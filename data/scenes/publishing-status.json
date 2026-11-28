@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-11-28T17:37:43.895117+00:00",
+  "checked_at": "2026-11-28T20:42:04.320617+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
     "youtube": {
       "returned_posts": 19,
       "statuses": {
-        "error": 3,
-        "scheduled": 2,
+        "error": 4,
+        "scheduled": 1,
         "sent": 14
       }
     },
@@ -489,7 +489,7 @@
       "platforms": {
         "youtube": [
           {
-            "status": "scheduled",
+            "status": "error",
             "due": "2026-11-28T18:30:00.000Z"
           }
         ],
