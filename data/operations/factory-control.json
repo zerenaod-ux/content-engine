@@ -6,7 +6,7 @@
     "11:05",
     "19:05"
   ],
-  "due_slots": 2,
+  "due_slots": 3,
   "ready_today": 0,
   "daily_target": 3,
   "unused_visuals": 0,
@@ -15,5 +15,5 @@
   "pending_review": 0,
   "dispatches": 0,
   "requested_at": 0,
-  "checked_at": "2026-11-28T21:27:34.745540+00:00"
+  "checked_at": "2026-11-29T02:24:06.321717+00:00"
 }
