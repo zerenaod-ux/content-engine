@@ -37,12 +37,12 @@
       "state": "awaiting_review"
     },
     "daily-short": {
-      "run_id": "46290588266",
+      "run_id": "46393026415",
       "attempt": 1,
       "kind": "daily-short",
       "stage": "Waiting for fresh visuals",
       "label": "Waiting for fresh visuals",
-      "updated_at": "2026-11-29T17:37:06.447428+00:00",
+      "updated_at": "2026-11-30T09:42:18.308565+00:00",
       "source_branch": "main",
       "owner_approved": false,
       "state": "held_for_novelty",
