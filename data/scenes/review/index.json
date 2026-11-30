@@ -955,7 +955,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261128-0237/46099319095-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-long-20261129-2149",
+   "title": "How 10 Everyday Machines Really Work ⚙️",
+   "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-long-20261129-2149.mp4",
+   "folder": "saved",
+   "issue_number": 86,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/86",
+   "reviewed_at": "2026-11-30T04:01:01.865724+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-long-20261129-2149/46350514749-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-11-28T02:42:02.332318+00:00"
+ "updated_at": "2026-11-30T04:01:01.865724+00:00"
 }
