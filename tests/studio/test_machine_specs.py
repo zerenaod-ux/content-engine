@@ -47,11 +47,11 @@ class MachineSpecs(unittest.TestCase):
   with self.assertRaises(ms.SpecError):ms.install(bad)
   self.assertNotIn('ratchet_twin',REGISTRY)
  def test_machine_writer_adds_safe_math_import_to_generated_geometry(self):
-  code='def state(tl, t): return {"x": math.sin(t)}\\ndef draw(ax, tl, t, hidden=frozenset()): pass\\n'
+  code='def state(tl, t): return {"x": math.sin(t)}\ndef draw(ax, tl, t, hidden=frozenset()): pass\n'
   normalized=machine_writer.normalize_generated_code(code)
-  self.assertTrue(normalized.startswith('import math\\n'))
+  self.assertTrue(normalized.startswith('import math\n'))
   machine_writer.check_code(normalized)
-  already='import math\\n'+code
+  already='import math\n'+code
   self.assertEqual(machine_writer.normalize_generated_code(already),already)
 
  def test_machine_writer_moves_to_a_new_candidate_after_structural_rejection(self):
