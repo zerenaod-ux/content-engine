@@ -24,6 +24,7 @@ def validate(spec):
  """Return the spec with int beat keys, or raise SpecError naming the first problem."""
  if not isinstance(spec,dict):raise SpecError('spec must be an object')
  if 'TODO' in json.dumps(spec):raise SpecError('spec still has TODO text; finish it before installing')
+ if 'production_enabled' in spec and type(spec['production_enabled']) is not bool:raise SpecError('production_enabled must be true or false')
  for k in ('key','module','family','pattern','detect','block','description','actions','facts','source','contract','transitions','anchors'):
   if k not in spec:raise SpecError(f'missing field: {k}')
  key=spec['key']
@@ -102,7 +103,7 @@ def install(spec,components=None):
  others={v for k,v in novelty.FAMILIES.items() if k!=key}
  if spec['family'] in others:raise SpecError('visual family is already used by another machine')
  bounds=[{'channel':b['channel'],'min':getattr(module,b['min']) if isinstance(b['min'],str) else b['min'],'max':getattr(module,b['max']) if isinstance(b['max'],str) else b['max'],'message':b['message']} for b in spec.get('bounds',[])]
- REGISTRY[key]={'description':spec['description'],'actions':list(spec['actions']),'facts':dict(spec['facts']),'source':spec['source']}
+ REGISTRY[key]={'description':spec['description'],'actions':list(spec['actions']),'facts':dict(spec['facts']),'source':spec['source'],'production_enabled':spec.get('production_enabled',True)}
  action_contracts.CONTRACTS[key]=spec['contract'];action_contracts.SPEC_RULES[key]=spec.get('narration_rules',[]);action_contracts.SPEC_BOUNDS[key]=bounds
  narration_timing.TRANSITIONS[key]=set(spec['transitions']);narration_timing.ANCHORS[key]=dict(spec['anchors']);narration_timing.CUE_BANS[key]=spec.get('cue_bans',[])
  if spec.get('short_cutaway',True):narration_timing.SHORT_CUTAWAY.add(key)
