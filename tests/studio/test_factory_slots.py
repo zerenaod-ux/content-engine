@@ -2,7 +2,6 @@ import datetime
 import unittest
 
 from studio_lib.factory_slots import decision
-from zoneinfo import ZoneInfo
 
 
 class FactorySlotStatusTests(unittest.TestCase):
