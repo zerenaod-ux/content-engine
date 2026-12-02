@@ -33,5 +33,10 @@
     "idea": "music box comb",
     "reason": "No acceptable machine after 3 tries. Last problem: at least three of beats 1-6 must show a measurable movement in state(); found 2",
     "prompt_version": "production-preflight-v2"
+  },
+  {
+    "idea": "spring-loaded mousetrap",
+    "reason": "No acceptable machine after 3 tries. Last problem: at least three of beats 1-6 must show a measurable movement in state(); found 2",
+    "prompt_version": "production-preflight-v2"
   }
 ]
