@@ -139,7 +139,7 @@
  "label": {
   "from": 1,
   "to": 6,
-  "text": "Simplified model \u00b7 illustration"
+  "text": "Simplified model · illustration"
  },
  "title": "retractable pen",
  "writer": "machine_writer",
@@ -150,5 +150,6 @@
   "faces": 1047,
   "colours": 355
  },
- "writer_tries": 3
+ "writer_tries": 3,
+ "production_enabled": false
 }
