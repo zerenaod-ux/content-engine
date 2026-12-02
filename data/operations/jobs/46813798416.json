@@ -1,14 +1,13 @@
 {
   "run_id": "46813798416",
-  "attempt": 1,
+  "attempt": 2,
   "kind": "daily-short",
-  "stage": "Stopped",
-  "label": "Stopped",
-  "updated_at": "2026-12-02T05:25:14.136302+00:00",
+  "stage": "Waiting for the next scheduled slot",
+  "label": "Waiting for the next scheduled slot",
+  "updated_at": "2026-12-02T06:48:09.946621+00:00",
   "source_branch": "main",
   "owner_approved": false,
-  "retryable": true,
-  "next_retry_at": 1796191814.1362796,
-  "reason": "Temporary service or capacity failure",
-  "state": "waiting_to_resume"
+  "state": "idle",
+  "reason": "Waiting for the next scheduled slot",
+  "retryable": false
 }
