@@ -1,12 +1,12 @@
 {
-  "business_day": "2026-12-01",
+  "business_day": "2026-12-02",
   "timezone": "America/Chicago",
   "slots": [
     "03:05",
     "11:05",
     "19:05"
   ],
-  "due_slots": 3,
+  "due_slots": 0,
   "ready_today": 0,
   "daily_target": 3,
   "unused_visuals": 1,
@@ -15,5 +15,5 @@
   "pending_review": 0,
   "dispatches": 0,
   "requested_at": 0,
-  "checked_at": "2026-12-02T03:05:51.525650+00:00"
+  "checked_at": "2026-12-02T06:47:12.736767+00:00"
 }
