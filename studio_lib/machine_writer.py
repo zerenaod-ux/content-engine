@@ -310,18 +310,22 @@ def save(spec,folder=None):
 IDEAS=['retractable ballpoint pen','garage door torsion spring','mechanical pencil','toilet flush valve','hand-crank pencil sharpener','car jack scissor lift','window blind cord lock','tape measure with locking blade','hand-cranked can opener','salad spinner','drip coffee valve','sewing machine bobbin hook','music box comb','hand egg beater','spring-loaded mousetrap','cam-operated pop-up sprinkler','folding pocketknife lock','manual citrus press']
 MAX_WRITTEN=len(IDEAS)
 
-def pick_idea(specs_dir=None):
+def pick_idea(specs_dir=None, rows=None):
  from studio_lib import novelty
  have=sorted((Path(specs_dir) if specs_dir else ROOT/'machines').glob('mw_*.json'))
  if len(have)>=MAX_WRITTEN:return None
  used={json.loads(f.read_text()).get('title','').lower() for f in have}
- for i in IDEAS:
-  if i in used or any(re.search(p,i) for p in novelty.PATTERNS.values()):continue
-  return i
+ if rows is None:rows=novelty.records()
+ spent=set().union(*(novelty.families(r) for r in rows)) if rows else set()
+ for idea in IDEAS:
+  if idea.lower() in used or novelty.duplicate(idea,rows):continue
+  if novelty.families({'topic':idea}) & spent:continue
+  if any(re.search(p,idea) for p in novelty.PATTERNS.values()):continue
+  return idea
  return None
 
-def auto(ask=None,workdir='machine-writer'):
- idea=os.environ.get('MACHINE_IDEA') or pick_idea()
+def auto(ask=None,workdir='machine-writer',rows=None):
+ idea=os.environ.get('MACHINE_IDEA') or pick_idea(rows=rows)
  if not idea:print('No new machine idea left or limit reached');return None
  spec=write(idea,ask=ask,workdir=workdir);print('wrote',save(spec));return spec
 
