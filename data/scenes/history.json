@@ -1853,5 +1853,19 @@
     "category": "tested mechanism",
     "record_run": "46097841327",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: director rejected: beat 1: motion_cue must name this action or the internal part being revealed; beat 0: open with one concrete problem or useful question ending with ?; Do not narrate the screen (cover, illustrated, simplified, nothing moves); say what the real parts do; beat 4: name the actual visible part for this action, not a generic description\n",
+    "date": "2026-12-02",
+    "topic": "How a Retractable Ballpoint Pen Extends the Tip When the Button Is Pressed",
+    "title": "",
+    "subject": "mw_retractable_ballpoint_pe",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "46787134980",
+    "record_attempt": "1",
+    "owner": "46787134980"
   }
 ]
