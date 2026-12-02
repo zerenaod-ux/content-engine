@@ -8,7 +8,7 @@ The model returns JSON: object words, eight beat facts, narration words and the 
   5. runs the picture check (richness, motion) on a fixture timeline,
   6. only then writes machines/<key>.json (code included) for the normal spec loader.
 Failures go back to the model as plain feedback, up to three tries. Videos made from the new machine still wait for the owner's review."""
-import ast,json,os,re,subprocess,sys,types
+import ast,json,os,re,subprocess,sys,types,urllib.error
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 MAX_CODE=24000
@@ -213,7 +213,8 @@ def check_spec(draft,key,outdir):
  machine_spec.install(spec,director.COMPONENTS)
  tl=fixture_tl();plan={'mechanism':key,'hook':'How it works','picture_zoom':1.0}
  os.environ['CE_VISION_CHECK']='off';Path(outdir).mkdir(parents=True,exist_ok=True)
- try:director.verify_component(plan,tl,Path(outdir)/'director-preflight')
+ preflight=Path(outdir)/'director-preflight';preflight.mkdir(parents=True,exist_ok=True)
+ try:director.verify_component(plan,tl,preflight)
  except ValueError as e:raise WriterError('director component preflight failed: '+str(e))
  def picture(x,z):
   r=director.component_picture(x,tl,plan,want_scene=True,zoom_scale=z/float(plan.get('picture_zoom',1.0)));return r[0],r[1].faces
@@ -313,24 +314,68 @@ def save(spec,folder=None):
 IDEAS=['retractable ballpoint pen','garage door torsion spring','mechanical pencil','toilet flush valve','hand-crank pencil sharpener','car jack scissor lift','window blind cord lock','tape measure with locking blade','hand-cranked can opener','salad spinner','drip coffee valve','sewing machine bobbin hook','music box comb','hand egg beater','spring-loaded mousetrap','cam-operated pop-up sprinkler','folding pocketknife lock','manual citrus press']
 MAX_WRITTEN=len(IDEAS)
 
-def pick_idea(specs_dir=None, rows=None):
+WRITER_PROMPT_VERSION='production-preflight-v2'
+REJECTION_PATH='data/scenes/machine-writer-rejections.json'
+
+def _read_rejected_ideas():
+ if os.environ.get('GITHUB_ACTIONS')=='true' and os.environ.get('GH_TOKEN'):
+  from studio_lib.service_queue import read_document
+  rows,_=read_document(REJECTION_PATH,[])
+ else:
+  path=ROOT/REJECTION_PATH
+  rows=json.loads(path.read_text()) if path.exists() else []
+ if not isinstance(rows,list) or any(not isinstance(r,dict) for r in rows):raise ValueError('Machine-writer rejection ledger is malformed')
+ return {str(r.get('idea','')).casefold() for r in rows if r.get('prompt_version')==WRITER_PROMPT_VERSION}
+
+def _remember_rejected_idea(idea,reason):
+ row={'idea':idea,'reason':str(reason)[:500],'prompt_version':WRITER_PROMPT_VERSION}
+ if os.environ.get('GITHUB_ACTIONS')!='true' or not os.environ.get('GH_TOKEN'):
+  path=ROOT/REJECTION_PATH;path.parent.mkdir(parents=True,exist_ok=True)
+  rows=json.loads(path.read_text()) if path.exists() else []
+  if not isinstance(rows,list):raise ValueError('Machine-writer rejection ledger is malformed')
+  if not any(r.get('idea')==idea and r.get('prompt_version')==WRITER_PROMPT_VERSION for r in rows):rows.append(row)
+  path.write_text(json.dumps(rows,indent=2)+'\\n');return
+ from studio_lib.service_queue import read_document,write_document
+ for attempt in range(6):
+  rows,sha=read_document(REJECTION_PATH,[])
+  if not isinstance(rows,list):raise ValueError('Machine-writer rejection ledger is malformed')
+  if not any(r.get('idea')==idea and r.get('prompt_version')==WRITER_PROMPT_VERSION for r in rows):rows.append(row)
+  try:write_document(REJECTION_PATH,rows,sha,'Remember a machine idea that failed structural review');return
+  except urllib.error.HTTPError as e:
+   if e.code not in (409,422) or attempt==5:raise
+
+def pick_idea(specs_dir=None, rows=None, rejected=()):
  from studio_lib import novelty
+ excluded={str(x).casefold() for x in rejected}
  have=sorted((Path(specs_dir) if specs_dir else ROOT/'machines').glob('mw_*.json'))
  if len(have)>=MAX_WRITTEN:return None
  used={json.loads(f.read_text()).get('title','').lower() for f in have}
  if rows is None:rows=novelty.records()
  spent=set().union(*(novelty.families(r) for r in rows)) if rows else set()
  for idea in IDEAS:
-  if idea.lower() in used or novelty.duplicate(idea,rows):continue
+  if idea.casefold() in excluded or idea.lower() in used or novelty.duplicate(idea,rows):continue
   if novelty.families({'topic':idea}) & spent:continue
   if any(re.search(p,idea) for p in novelty.PATTERNS.values()):continue
   return idea
  return None
 
 def auto(ask=None,workdir='machine-writer',rows=None):
- idea=os.environ.get('MACHINE_IDEA') or pick_idea(rows=rows)
- if not idea:print('No new machine idea left or limit reached');return None
- spec=write(idea,ask=ask,workdir=workdir);print('wrote',save(spec));return spec
+ forced=os.environ.get('MACHINE_IDEA')
+ rejected=_read_rejected_ideas();max_candidates=1 if forced else 3
+ for _ in range(max_candidates):
+  idea=forced or pick_idea(rows=rows,rejected=rejected)
+  if not idea:print('No untried supported machine idea remains');return None
+  try:spec=write(idea,ask=ask,workdir=workdir,max_tries=3)
+  except WriterError as e:
+   rejected.add(idea.casefold())
+   try:_remember_rejected_idea(idea,str(e))
+   except Exception as save_error:print('could not persist rejected machine idea:',str(save_error)[:160],flush=True)
+   print('machine idea held; trying a different concept: %s: %s'%(idea,str(e)[:300]),flush=True)
+   if forced:raise
+   continue
+  print('wrote',save(spec));return spec
+ print('Machine writer exhausted its bounded candidate attempts; temporary provider errors remain eligible for recovery',flush=True)
+ return None
 
 if __name__=='__main__':
  if len(sys.argv)>=2 and sys.argv[1]=='--check':_cli(sys.argv[2:])
