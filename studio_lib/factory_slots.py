@@ -44,6 +44,14 @@ def decision(now,videos,available,active=False,pending=0,cap=None):
  else:reason='A due generation slot needs a fresh video'
  return {'business_day':now.date().isoformat(),'timezone':'America/Chicago','slots':['03:05','11:05','19:05'],'due_slots':due,'ready_today':ready,'daily_target':3,'unused_visuals':len(available),'should_build':bool(remaining and available and not active and not held),'reason':reason,'pending_review':pending}
 
+def available_visuals(catalog,rows,owner=None):
+ """Return known unspent visuals, or one candidate the strict machine writer can validate."""
+ pairs=novelty.available_pairs(catalog,rows,owner)
+ if pairs:return pairs
+ from studio_lib.machine_writer import pick_idea
+ idea=pick_idea()
+ return [('_automatic_machine_writer',idea)] if idea else []
+
 def snapshot(exclude_run=None):
  now=datetime.datetime.now(datetime.timezone.utc)
  videos,_=read_document('data/scenes/videos.json',None)
@@ -51,7 +59,7 @@ def snapshot(exclude_run=None):
  runs=github('actions/runs?per_page=60')['workflow_runs']
  active=any(r.get('name')=='scene-factory' and str(r.get('id'))!=str(exclude_run) and r.get('status') in (('in_progress',) if exclude_run else ('queued','in_progress','waiting','requested','pending')) for r in runs)
  # 2026-11-23 owner: kit-recipe fallback PAUSED; hand-built machines now give many stories each (machines/meta/stories.json)
- available=novelty.available_pairs(REGISTRY,novelty.records())
+ available=available_visuals(REGISTRY,novelty.records())
  from studio_lib import stories
  index,_=read_document('data/scenes/review/index.json',{});items=index.get('items',[]) if isinstance(index,dict) else []
  cap=int(stories._data().get('max_review_backlog',3)) if stories.enabled() else None
