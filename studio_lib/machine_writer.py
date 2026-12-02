@@ -78,6 +78,22 @@ def _unbound_locals(tree):
   run(fn.body,params,allst,fn.name)
  return problems
 
+def normalize_generated_code(code):
+ """Apply deterministic safe imports required by generated geometry helpers."""
+ if not isinstance(code,str):return code
+ try:tree=ast.parse(code)
+ except SyntaxError:return code
+ imports=set()
+ for node in ast.walk(tree):
+  if isinstance(node,ast.Import):
+   imports.update(a.name for a in node.names)
+  elif isinstance(node,ast.ImportFrom):
+   if node.module=='math' or node.module=='studio_lib.math':imports.add('math')
+ uses_math=any(isinstance(n,ast.Name) and n.id=='math' and isinstance(n.ctx,ast.Load) for n in ast.walk(tree))
+ if uses_math and 'math' not in imports:
+  return 'import math\\n'+code
+ return code
+
 def check_code(code):
  """Raise WriterError naming the first thing the allow-list does not permit."""
  if not isinstance(code,str) or not code.strip():raise WriterError('code is empty')
@@ -301,6 +317,7 @@ def write(idea,ask=None,workdir='machine-writer',max_tries=10):
   draft=ask(PROMPT.format(idea=idea,feedback=feedback,actions=', '.join(ACTIONS),example=example_code(),signatures=part_signatures()))
   try:
    if not isinstance(draft,dict):raise WriterError('answer was not a JSON object')
+   draft['code']=normalize_generated_code(draft.get('code'))
    check_code(draft.get('code'))
    spec=run_sandbox(draft,key,Path(workdir)/('try%d'%attempt));spec['writer_tries']=attempt;return spec
   except WriterError as e:
