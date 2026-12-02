@@ -1,0 +1,154 @@
+{
+ "key": "mw_retractable_ballpoint_pe",
+ "module": "studio_lib.mw_retractable_ballpoint_pe",
+ "family": "mw_retractable_ballpoint_pe",
+ "pattern": "\\b(ballpoint|clicker|ink\\ pen|pen|retractable|writing\\ tool)s?\\b",
+ "detect": "ballpoint|clicker|ink\\ pen|pen|retractable|writing\\ tool",
+ "block": "(?!x)x",
+ "description": "shows a ballpoint pen that extends and retracts, no hand or desk is shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "The camera frames the whole pen, showing its cylindrical body, the metal clip, and the hidden internal spring; the desk and hand are omitted.",
+  "cutaway": "The top cover lifts, revealing the spring and the gear that drives the tip; the background stays static and no fingers appear.",
+  "drive": "The gear rotates as the button is pressed, pulling the spring and pushing the tip outward; the pen's outer shell does not deform.",
+  "response": "The tip slides out, the ink reservoir moves forward, and the gear teeth stay engaged; the clip remains in place.",
+  "hold": "The tip stays fully extended while the button is held down; no further motion occurs and the background stays unchanged.",
+  "repeat": "Pressing the button again reverses the gear, compressing the spring and retracting the tip; the clip and body stay visible.",
+  "limit": "The gear reaches its mechanical stop, the spring is fully compressed, and the tip cannot retract further; the camera still shows the whole pen.",
+  "payoff": "The tip is fully extended and ready to write, the pen looks like a normal ballpoint; no hand or paper is shown."
+ },
+ "source": "https://www.britannica.com/technology/ballpoint-pen",
+ "contract": {
+  "subjects": [
+   "\\b(body|casing|rivets)",
+   "\\b(button|casing|clip|cover)",
+   "\\b(button|gear|spring)",
+   "\\b(gear|ink|tip)",
+   "\\b(body|gear|spring)",
+   "\\b(button|gear|spring)",
+   "\\b(clip|gear|spring)",
+   "\\b(body|ink|tip)"
+  ],
+  "moves": {
+   "1": {
+    "cover": 1
+   },
+   "2": {
+    "slide": 1,
+    "turn": 1
+   },
+   "3": {
+    "slide": 1,
+    "turn": 1
+   },
+   "5": {
+    "slide": -1,
+    "turn": -1
+   },
+   "6": {
+    "slide": -1,
+    "turn": -1
+   },
+   "7": {
+    "cover": -1
+   }
+  },
+  "holds": {
+   "0": [
+    "cover",
+    "slide",
+    "turn"
+   ],
+   "1": [
+    "slide",
+    "turn"
+   ],
+   "2": [
+    "cover"
+   ],
+   "3": [
+    "cover"
+   ],
+   "4": [
+    "cover",
+    "slide",
+    "turn"
+   ],
+   "5": [
+    "cover"
+   ],
+   "6": [
+    "cover"
+   ],
+   "7": [
+    "slide",
+    "turn"
+   ]
+  },
+  "visible": [
+   [
+    2,
+    "body"
+   ],
+   [
+    2,
+    "tip"
+   ],
+   [
+    2,
+    "spring"
+   ],
+   [
+    2,
+    "clip"
+   ],
+   [
+    2,
+    "gear"
+   ],
+   [
+    2,
+    "button"
+   ],
+   [
+    2,
+    "rivets"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "lets\\ lift\\ the\\ cover|watch\\ the\\ spring\\ unwind",
+  "payoff": "ready\\ to\\ write|the\\ tip\\ is\\ fully\\ extended"
+ },
+ "narration_rules": [],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Simplified model \u00b7 illustration"
+ },
+ "title": "retractable pen",
+ "writer": "machine_writer",
+ "code": "import functools\nfrom studio_lib.mesh import ease\nfrom studio_lib.narration_timing import progress\nfrom studio_lib.solid_parts import background as gradient\nfrom studio_lib import parts_rich as P\n\nFLOOR = 0.30\nGROUND = (34, 47, 59)\n\ndef state(t, tl):\n    # initialise all channels\n    beat = 0\n    cover = 0.0\n    turn = 0.0\n    slide = 0.0\n    # determine current beat\n    beats = tl['beats']\n    i = min(7, next((j for j, b in enumerate(beats) if t < b['end']), 7))\n    beat = i\n    # cover lifts during beat 1 (cutaway)\n    cover = ease(progress(t, beats[1])) * (1 - ease(progress(t, beats[7])))\n    # gear turns during beats 2,3,5,6\n    turn = 3.1416 * (ease(progress(t, beats[2])) + ease(progress(t, beats[3])) - ease(progress(t, beats[5])) - ease(progress(t, beats[6])))\n    # tip slides during beats 2,3 (extend) and 5,6 (retract)\n    slide = 1.5 * (ease(progress(t, beats[2])) + ease(progress(t, beats[3]))) - 1.5 * (ease(progress(t, beats[5])) + ease(progress(t, beats[6])))\n    return {'beat': beat, 'cover': cover, 'turn': turn, 'slide': slide}\n\n@functools.lru_cache(maxsize=1)\ndef background():\n    return gradient((15, 27, 39), (41, 60, 74))\n\ndef draw(s, t, tl, hidden=()):\n    # initialise locals\n    p = state(t, tl)\n    # body cylinder (main barrel)\n    if 'body' not in hidden:\n        P.tube(s, (0, 0, 2.5), (0, 0, 0.5), 0.45, (200, 210, 220), n=32, chamfer=0.02, cap=True)\n    # metal clip on the side\n    if 'clip' not in hidden:\n        P.hex_prism(s, (0.6, 0, 2.4), 0.08, 0.0, 0.2, 0.0, (180, 180, 190))\n    # spring inside the barrel\n    if 'spring' not in hidden:\n        P.spring(s, (0, -0.05, 2.5), (0, 0.05, 2.5), 8, 0.07, 0.015, (170, 190, 180), steps=12, squash=0.9)\n    # gear that drives the tip, hidden behind the cover\n    if 'gear' not in hidden:\n        P.gear(s, (-0.2, 0, 2.5), 0.15, 12, p['turn'], 0.03, (150, 130, 120), y=0.0, tip=0.04, root=0.06, hub=0.02, holes=3, hole_r=0.01, mark=True)\n    # button that lifts the cover\n    if 'button' not in hidden:\n        P.disc(s, (0, 0, 2.55), 0.07, 0.0, (220, 120, 110), n=24)\n    # cover plate that moves up/down\n    if 'cover' not in hidden and p['cover'] < 0.99:\n        P.plate(s, (-0.3, -0.12 + 0.6 * p['cover'], 2.5), (0.6, 0.02, 0.6), (94, 110, 122), tiles=(4, 2), bevel=0.01)\n    # tip that slides out\n    if 'tip' not in hidden:\n        tip_z = 2.5 - 0.3 + 0.3 * p['slide']\n        P.tube(s, (0, 0, tip_z), (0, 0, tip_z + 0.25), 0.05, (210, 180, 150), n=24, chamfer=0.01, cap=True)\n    # rivets for visual detail\n    if 'rivets' not in hidden:\n        rivet_pts = [(-0.4, 0, 2.5), (0.4, 0, 2.5), (0, 0, 2.2)]\n        P.rivets(s, rivet_pts, 0.015, (120, 130, 140))\n    return p\n\nSHOTS = [\n    ((0, 0, 2.5), 1.4, FLOOR),\n    ((0, 0, 2.5), 1.6, FLOOR),\n    ((-0.2, 0, 2.5), 1.8, FLOOR),\n    ((0, 0, 2.5), 1.7, FLOOR),\n    ((0, 0, 2.5), 1.5, FLOOR),\n    ((-0.2, 0, 2.5), 1.8, FLOOR),\n    ((0, 0, 2.5), 1.6, FLOOR),\n    ((0, 0, 2.5), 1.4, FLOOR)\n]\n\ndef shot(i):\n    idx = min(i, 7)\n    return SHOTS[idx]\n\ndef elevation(t, tl):\n    return 6.0\n",
+ "picture_check": {
+  "score": 7.6,
+  "zoom": 2.371,
+  "faces": 1047,
+  "colours": 355
+ },
+ "writer_tries": 3
+}
