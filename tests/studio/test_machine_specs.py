@@ -20,7 +20,11 @@ class MachineSpecs(unittest.TestCase):
    key=f.stem
    with self.subTest(key=key),tempfile.TemporaryDirectory() as folder:
     tl={'beats':[{'start':i*6,'end':(i+1)*6,'action':a,'camera':'wide','say':'Engineering test fixture only'} for i,a in enumerate(REGISTRY[key]['actions'])],'duration':48,'motion_policy':'fixture'}
-    verify_component({'mechanism':key,'beats':tl['beats'],'hook':'Engineering check'},tl,Path(folder))
+    plan={'mechanism':key,'beats':tl['beats'],'hook':'Engineering check'}
+    if REGISTRY[key].get('production_enabled') is False:
+     with self.assertRaisesRegex(ValueError,'not visibly exposed'):
+      verify_component(plan,tl,Path(folder))
+    else:verify_component(plan,tl,Path(folder))
  def test_bad_specs_are_refused_with_a_plain_reason(self):
   good=self.spec();ms.validate(good)
   cases={
