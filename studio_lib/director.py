@@ -105,15 +105,15 @@ def repair_causal_sections(plan,issues,diagnostic=None):
     if not isinstance(plan,dict) or plan.get('mechanism') not in action_contracts.CONTRACTS:return None
     beats=plan.get('beats')
     if not isinstance(beats,list) or len(beats)!=8 or not all(isinstance(b,dict) for b in beats):return None
-    indices={int(i) for issue in issues for i in re.findall(r'beat (\d+)(?::|\\s)',issue)}
-    global_issues=[issue for issue in issues if not re.search(r'beat \d+(?::|\\s)',issue)]
+    indices={int(i) for issue in issues for i in re.findall(r'beat (\d+)(?::|\s)',issue)}
+    global_issues=[issue for issue in issues if not re.search(r'beat \d+(?::|\s)',issue)]
     allowed=('total narration needs','Explain at least three','Repeated narration','Use audience-facing','Do not narrate the screen','open with one concrete problem')
     if any(not issue.startswith(allowed) for issue in global_issues):return None
     if any(issue.startswith('open with one concrete problem') for issue in global_issues):indices.add(0)
     if any(issue.startswith('Do not narrate the screen') for issue in global_issues):
         for i,b in enumerate(beats):
             spoken=str(b.get('say',''))
-            if re.search(r'\\b(camera frames|on.?screen|screen|illustrat(?:ed|ion)|simplified|nothing moves|nothing is shown)\\b',spoken,re.I):indices.add(i)
+            if re.search(r'\b(camera frames|on.?screen|screen|illustrat(?:ed|ion)|simplified|nothing moves|nothing is shown)\b',spoken,re.I):indices.add(i)
     if global_issues:
         # Preserve concise accepted hook/reveal beats. Length repair belongs in
         # the explanatory mechanism steps, not another long introduction.
@@ -132,7 +132,7 @@ def repair_causal_sections(plan,issues,diagnostic=None):
             candidate=json.loads(json.dumps(result));candidate['beats'][i]['say']=row['say']
             candidate=narration_timing.normalize_cues(candidate)
             local_errors=validate(candidate)+action_contracts.narration_errors(candidate)
-            if any(re.search(rf'beat {i}\\b',error) for error in local_errors):continue
+            if any(re.search(rf'beat {i}\b',error) for error in local_errors):continue
             result=candidate;seen.add(i)
     return result
 
