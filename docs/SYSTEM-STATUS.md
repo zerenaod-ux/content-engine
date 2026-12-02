@@ -2,11 +2,16 @@
 
 ## Current How It Ticks state
 
+The automatic visual-capacity path is on main. A real automatic run selected and installed a generated retractable-pen visual, then the director rejected the story before narration or rendering: its opening was not a concrete question, it described the scene presentation, and some beats did not name the visible part/action. No video or Studio card was created. Inspection also found an unsupported gear claim in that generated pen spec.
+
+The generated component now has a durable production-readiness flag; the pen spec is held out of topic selection until corrected. The scene writer’s targeted repair now recognizes these beat-level errors and requests only the failed lines using the saved facts, while preserving all strict factual, motion, duration, and no-repeat gates. A regression checks that a held component cannot be selected. This code still needs its cloud regression and next automatic video proof; these changes are not yet proven by a finished video.
+
+
 The automatic visual-capacity path is on main. When registered visuals are exhausted, scheduled or explicitly automatic runs can build a new machine in an isolated sandbox, then measure its motion, verify listed parts visibly change the image, and run picture detail, motion, color, and framing checks before registering it. New component selection now screens candidate ideas against saved topic history before spending time on a build. The permanent no-repeat and topic-reservation rules remain in force; the weaker kit-recipe fallback remains paused.
 
-- The focused visual-expansion regression passed after fixing its missing `edge-tts` dependency and adding a history-overlap check (run 46787042109).
+- The focused visual-expansion regression passed after fixing its missing `edge-tts` dependency and adding a history-overlap check (run 46787042109). The broad shared suite also passed (run 46787041894).
 - A real automatic proof on Dec 1 at 7:15 p.m. Chicago time built a candidate machine but found no acceptable non-repeating topic and correctly stopped before rendering. The generated spec could not be persisted because concurrent Git updates left temporary files unstaged. Both failure paths are corrected: rejection reasons are preserved in diagnostics, and component persistence now rebases with autostash.
-- The next automatic proof (run 46787134980) is in topic selection/component validation. It has not yet produced a video or Studio card. A finished video must still pass visual, narration, encoded-media, no-repeat, and Studio-delivery checks before being called ready. Studio approval remains manual; publishing stays off.
+- The next automatic proof (run 46787134980) failed at story planning after installing the pen spec. The run correctly stopped before narration/rendering and released its unfinished topic reservation. No Studio card exists. A new automatic proof must still pass visual, narration, encoded-media, no-repeat, and Studio-delivery checks before being called ready. Studio approval remains manual; publishing stays off.
 - The full shared regression suite is running. No claim of full reliability or “works for every topic” is made before a complete video proof passes.
 
 The finite candidate bank has 18 vetted concepts after known covered ideas were removed or replaced. The new filter avoids spending a machine build on a concept already present in saved topic history. A candidate list still does not make every subject render-ready.
