@@ -11,7 +11,7 @@ class AutomaticVisualExpansionTests(unittest.TestCase):
         from studio_lib.machine_writer import pick_idea
         with TemporaryDirectory() as root:
             rows=[{"topic":"How a retractable ballpoint pen works","state":"created"}]
-            self.assertEqual(pick_idea(specs_dir=root,rows=rows),"garage door torsion spring")
+            self.assertEqual(pick_idea(specs_dir=root,rows=rows),"mechanical pencil")
 
     def test_factory_admits_a_slot_when_a_validatable_visual_can_be_built(self):
         with patch("studio_lib.factory_slots.novelty.available_pairs", return_value=[]), patch(
