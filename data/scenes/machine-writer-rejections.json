@@ -8,5 +8,10 @@
     "idea": "toilet flush valve",
     "reason": "No acceptable machine after 3 tries. Last problem: director component preflight failed: flush_handle not visibly exposed",
     "prompt_version": "production-preflight-v2"
+  },
+  {
+    "idea": "tape measure with locking blade",
+    "reason": "No acceptable machine after 3 tries. Last problem: name words collide with the existing machine mw_retractable_ballpoint_pe",
+    "prompt_version": "production-preflight-v2"
   }
 ]
