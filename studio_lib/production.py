@@ -63,6 +63,9 @@ def _choose_topic(history_path=Path('data/scenes/history.json')):
         if reason:
             errors.append({'topic':answer['topic'],'reason':reason});continue
         Path('idea.json').write_text(json.dumps({'topic':answer['topic'],'topic_key':signature(answer['topic']),'category':'tested mechanism','subject':answer['mechanism'],'story':sid,'selected_by_system':True,'selection_owner':os.environ.get('GITHUB_RUN_ID'),'keywords':[]},indent=2));return answer['topic']
+    report=Path('auto-topic-rejections.json')
+    report.write_text(json.dumps({'rejected_candidates':errors,'reason':'No non-repeating supported topic survived the full-history checks'},indent=2)+'\\n')
+    print('topic selector rejected candidates: '+json.dumps(errors,ensure_ascii=False),flush=True)
     raise ValueError('No non-repeating supported topic survived the full-history checks')
 
 def recipe_topic(rows):
