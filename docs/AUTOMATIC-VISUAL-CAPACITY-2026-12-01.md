@@ -16,6 +16,8 @@ The December 1 scheduled factory reported no unused supported visuals. Its guard
 
 ## Safeguards and verification
 
-The focused visual-expansion regression passed on December 1 at 7:25 p.m. Chicago time after adding the missing `edge-tts` dependency and checking ideas against saved history. The wider shared suite is running.
+The focused visual-expansion regression passed on December 1 at 7:25 p.m. Chicago time after adding the missing `edge-tts` dependency and checking ideas against saved history. The wider shared suite passed (run 46787041894).
 
-A real proof generated a candidate component but stopped when all four selected topics failed the full-history originality check. The valid component was not retained because concurrent Git state blocked its push. The system now records rejected topic reasons, screens known history before building candidates, and uses an autostash on persistence retries. A new automatic run is underway; no video has yet completed or reached Studio under this path.
+A real automatic proof (run 46787134980) successfully selected and persisted a generated retractable-pen component, then stopped during story planning. The scene director rejected the draft for a missing opening question, screen-focused phrasing, and beats that did not name actual visible actions. No narration, render, or Studio card was produced. The automatic recovery correctly released the failed reservation. Review also found an unsupported gear in the generated pen description.
+
+To prevent this component from being reused prematurely, generated specs now carry a production-readiness flag and the candidate is held out of topic selection. The scene repair path now targets the exact failed beats while retaining every factual, motion, duration, and no-repeat check. A regression confirms quarantined components cannot be selected. Cloud regression and a new automatic video run are still required; do not call the format proven until a complete video passes inspection and reaches Studio.
