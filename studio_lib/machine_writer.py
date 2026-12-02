@@ -307,8 +307,8 @@ def save(spec,folder=None):
  folder=Path(folder) if folder else ROOT/'machines';folder.mkdir(parents=True,exist_ok=True)
  p=folder/(spec['key']+'.json');p.write_text(json.dumps(spec,indent=1)+'\n');return p
 
-IDEAS=['bicycle derailleur','door latch','retractable ballpoint pen','pop-up toaster lever','garage door torsion spring','mechanical pencil','toilet flush valve','hand-crank pencil sharpener','car jack scissor lift','window blind cord lock','tape measure with locking blade','bottle opener lever','revolving door','manual can opener','salad spinner','drip coffee valve','sewing machine bobbin hook','music box comb','hand egg beater','spring-loaded mousetrap']
-MAX_WRITTEN=12
+IDEAS=['retractable ballpoint pen','garage door torsion spring','mechanical pencil','toilet flush valve','hand-crank pencil sharpener','car jack scissor lift','window blind cord lock','tape measure with locking blade','hand-cranked can opener','salad spinner','drip coffee valve','sewing machine bobbin hook','music box comb','hand egg beater','spring-loaded mousetrap','cam-operated pop-up sprinkler','folding pocketknife lock','manual citrus press']
+MAX_WRITTEN=len(IDEAS)
 
 def pick_idea(specs_dir=None):
  from studio_lib import novelty
