@@ -3,5 +3,10 @@
     "idea": "mechanical pencil",
     "reason": "No acceptable machine after 3 tries. Last problem: at least three listed parts must visibly change the picture when hidden (found 2); make draw() honour the hidden argument",
     "prompt_version": "production-preflight-v2"
+  },
+  {
+    "idea": "toilet flush valve",
+    "reason": "No acceptable machine after 3 tries. Last problem: director component preflight failed: flush_handle not visibly exposed",
+    "prompt_version": "production-preflight-v2"
   }
 ]
