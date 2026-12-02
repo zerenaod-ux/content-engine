@@ -29,6 +29,11 @@ class NoveltyPolicyTests(unittest.TestCase):
   row['video']='already-rendered.mp4'
   self.assertTrue(novelty.reason(row['topic'],'cam_follower',[row],owner='test'))
 
+ def test_generated_visual_held_after_scene_review_is_not_selectable(self):
+  key='mw_retractable_ballpoint_pe'
+  self.assertFalse(REGISTRY[key]['production_enabled'])
+  self.assertNotIn((key,None),novelty.available_pairs(REGISTRY,[]))
+
  def test_unknown_visual_recipe_is_held(self):
   self.assertTrue(novelty.reason('A new sounding title','renamed_old_scene',[]))
 
