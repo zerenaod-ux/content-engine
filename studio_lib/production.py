@@ -21,12 +21,12 @@ def choose_topic(history_path=Path('data/scenes/history.json')):
         else:os.environ['CE_STORY']=before
         raise
 
-def expand_visual_pairs(pairs):
+def expand_visual_pairs(pairs, rows=None):
     """Create and install one strictly checked original visual when the catalog is exhausted."""
     if pairs:
         return pairs
     from studio_lib import machine_writer,machine_spec,director
-    spec=machine_writer.auto()
+    spec=machine_writer.auto(rows=rows)
     if not spec:
         raise ValueError('No unused visual family remains and the validated machine idea bank is exhausted')
     key=machine_spec.install(spec,director.COMPONENTS)
@@ -43,7 +43,7 @@ def _choose_topic(history_path=Path('data/scenes/history.json')):
         push_auto=os.environ.get('GITHUB_EVENT_NAME')=='push' and topic_file.is_file() and (topic_file.read_text().splitlines() or [''])[0].strip().lower()=='auto'
         automatic=os.environ.get('GITHUB_EVENT_NAME')=='schedule' or os.environ.get('CE_AUTOMATIC_SLOT')=='true' or push_auto
         if automatic:
-            pairs=expand_visual_pairs(pairs)
+            pairs=expand_visual_pairs(pairs,rows=rows)
         else:
             raise ValueError('No unused supported visual remains; automatic visual expansion is reserved for scheduled/recovery production')
     from studio_lib import variety
