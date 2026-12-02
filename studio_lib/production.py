@@ -39,7 +39,9 @@ def _choose_topic(history_path=Path('data/scenes/history.json')):
     pairs=novelty.available_pairs(REGISTRY,rows,os.environ.get('GITHUB_RUN_ID'))
     if os.environ.get('CE_FORCE_RECIPE')=='true':return recipe_topic(rows)   # explicit test only; the weaker kit-recipe path stays paused
     if not pairs:
-        automatic=os.environ.get('GITHUB_EVENT_NAME')=='schedule' or os.environ.get('CE_AUTOMATIC_SLOT')=='true'
+        topic_file=Path('topic.txt')
+        push_auto=os.environ.get('GITHUB_EVENT_NAME')=='push' and topic_file.is_file() and (topic_file.read_text().splitlines() or [''])[0].strip().lower()=='auto'
+        automatic=os.environ.get('GITHUB_EVENT_NAME')=='schedule' or os.environ.get('CE_AUTOMATIC_SLOT')=='true' or push_auto
         if automatic:
             pairs=expand_visual_pairs(pairs)
         else:
