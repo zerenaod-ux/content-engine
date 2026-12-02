@@ -334,7 +334,7 @@ def _remember_rejected_idea(idea,reason):
   rows=json.loads(path.read_text()) if path.exists() else []
   if not isinstance(rows,list):raise ValueError('Machine-writer rejection ledger is malformed')
   if not any(r.get('idea')==idea and r.get('prompt_version')==WRITER_PROMPT_VERSION for r in rows):rows.append(row)
-  path.write_text(json.dumps(rows,indent=2)+'\\n');return
+  path.write_text(json.dumps(rows,indent=2)+'\n');return
  from studio_lib.service_queue import read_document,write_document
  for attempt in range(6):
   rows,sha=read_document(REJECTION_PATH,[])
