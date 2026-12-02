@@ -1,6 +1,7 @@
 import copy,json,tempfile,unittest
 from pathlib import Path
-from studio_lib import machine_spec as ms,action_contracts,narration_timing
+from unittest.mock import patch
+from studio_lib import machine_spec as ms,action_contracts,narration_timing,machine_writer
 from studio_lib.registry import REGISTRY
 from studio_lib.director import verify_component,COMPONENTS
 from studio_lib.topic_scope import scope_error
@@ -45,6 +46,18 @@ class MachineSpecs(unittest.TestCase):
   bad=self.spec();bad.update(key='ratchet_twin');bad['family']='pendulum_escapement'
   with self.assertRaises(ms.SpecError):ms.install(bad)
   self.assertNotIn('ratchet_twin',REGISTRY)
+ def test_machine_writer_moves_to_a_new_candidate_after_structural_rejection(self):
+  with patch.object(machine_writer,'_read_rejected_ideas',return_value=set()), \\
+       patch.object(machine_writer,'pick_idea',side_effect=['bad idea','fresh idea']) as pick, \\
+       patch.object(machine_writer,'write',side_effect=[machine_writer.WriterError('bad visual'),{'key':'mw_fresh'}]) as write, \\
+       patch.object(machine_writer,'_remember_rejected_idea') as remember, \\
+       patch.object(machine_writer,'save',return_value=Path('machines/mw_fresh.json')):
+   result=machine_writer.auto(rows=[])
+  self.assertEqual(result,{'key':'mw_fresh'})
+  self.assertEqual(write.call_count,2)
+  self.assertIn('bad idea',pick.call_args_list[1].kwargs['rejected'])
+  remember.assert_called_once_with('bad idea','bad visual')
+
  def test_spec_narration_rules_and_cue_bans_are_enforced(self):
   plan={'mechanism':'ratchet_wrench','beats':[{'say':'The wrench handle'}]*8}
   plan['beats']=[dict(b) for b in plan['beats']];plan['beats'][3]['say']='The handle swings back and the bolt turns again with it'
