@@ -108,6 +108,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then echo auto > topic.txt
           elif [ -n "$TOPIC_IN" ]; then printf '%s\n' "$TOPIC_IN" > topic.txt; else head -n 1 publish/run.trigger > topic.txt; fi
+          if [ "${{ github.event_name }}" = "push" ] && [ "$(head -n 1 publish/run.trigger | tr -d '\\r' | tr '[:upper:]' '[:lower:]')" = "auto" ]; then echo "auto_retry_allowed=true" >> "$GITHUB_OUTPUT"; fi
           if [ "${{ github.event_name }}" = "push" ] && [ "$(sed -n '2p' publish/run.trigger)" = "cpu-voice-proof" ]; then export CE_FORCE_CPU_VOICE=1; fi
           python3 -m unittest discover -s tests/topic_guard -v
           python3 -m studio_lib.recovery run --kind daily-short --success-stage planning -- python3 -m studio_lib.production --prepare-only --topic-file topic.txt --out scene-factory.mp4
@@ -198,7 +199,7 @@ jobs:
           fi
           python3 -m studio_lib.durable_topics save-records
       - name: Retry automatically with a fresh topic (2026-11-23, owner rule - keep building without waiting)
-        if: always() && steps.capacity.outputs.should_build == 'true' && github.event_name != 'push'
+        if: always() && steps.capacity.outputs.should_build == 'true' && (github.event_name != 'push' || steps.production.outputs.auto_retry_allowed == 'true')
         env:
           GH_TOKEN: ${{ github.token }}
           TRY: ${{ github.event.inputs.retry }}
