@@ -212,6 +212,9 @@ def check_spec(draft,key,outdir):
   if other!=key and re.search(pat,' '.join(_words(draft.get('words',[])))):raise WriterError('name words collide with the existing machine '+other)
  machine_spec.install(spec,director.COMPONENTS)
  tl=fixture_tl();plan={'mechanism':key,'hook':'How it works','picture_zoom':1.0}
+ os.environ['CE_VISION_CHECK']='off';Path(outdir).mkdir(parents=True,exist_ok=True)
+ try:director.verify_component(plan,tl,Path(outdir)/'director-preflight')
+ except ValueError as e:raise WriterError('director component preflight failed: '+str(e))
  def picture(x,z):
   r=director.component_picture(x,tl,plan,want_scene=True,zoom_scale=z/float(plan.get('picture_zoom',1.0)));return r[0],r[1].faces
  os.environ['CE_VISION_CHECK']='off';Path(outdir).mkdir(parents=True,exist_ok=True)
@@ -262,7 +265,7 @@ Return {{"title","description","words","parts","subjects","cues","facts","source
 - parts: 5-8 lowercase_names of parts that draw() hides when its `hidden` tuple contains the name; each must visibly change the picture.
 - subjects: list of 8 lists of words, one list per beat, naming what is visible and described in that beat.
 - cues: {{"cutaway":[words spoken when the cover lifts],"payoff":[words spoken at the final result]}}.
-- facts: object with exactly these 8 keys {actions}; each 25-400 characters, plain, saying what that beat shows and what is not shown.
+- facts: object with exactly these 8 keys {actions}; each 25-400 characters, plain, naming the real part and its physical action. Facts must match the source and mechanism; do not invent parts such as gears, motors, or linkages. Do not describe camera moves, screen text, or production staging as mechanism facts. If the source does not support the named action, leave the idea for the system to reject rather than guessing.
 - source: an https link to a trustworthy page about the real machine.
 - code: python source defining state(t,tl), draw(s,t,tl,hidden=()), background(), elevation(t,tl), shot(i). Rules:
   * imports ONLY: math, functools, numpy, and from studio_lib: mesh (ease), narration_timing (progress), solid_parts (background), parts_rich (P). No other imports, no classes, no while loops, no names starting with underscore, no open/eval/exec/getattr/type/print.
