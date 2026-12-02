@@ -867,5 +867,13 @@
     "encoded_run": "46097841327",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "e6c4c06723e795f4efbd7959a318a5c3f8a05b22ce5accf6979581d9ee78cf4d"
+  },
+  {
+    "topic": "How a Retractable Ballpoint Pen Extends the Tip When the Button Is Pressed",
+    "visual_family": "mw_retractable_ballpoint_pe",
+    "owner": "46787134980",
+    "state": "reserved",
+    "policy": "original-idea-and-visuals-v1",
+    "mechanism": "mw_retractable_ballpoint_pe"
   }
 ]
