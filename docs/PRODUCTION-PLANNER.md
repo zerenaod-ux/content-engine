@@ -1,5 +1,13 @@
 # Production planner — current contract and evidence
 
+## Current execution plan — December 1, 2026
+
+The scheduled short factory previously stopped because every registered visual family had already been used. Main now connects that exhausted-catalog state to the isolated machine writer: the factory can create and validate a new distinct mechanism component, install it for topic selection, persist the validated spec, then continue the normal script/audio/render/quality/Studio path.
+
+Hard gates remain: full-history no-repeat checks; supported causal motion tied to narration; 40–70-second short duration; media/audio checks; Studio delivery; manual owner approval; no automatic publishing. If the idea bank, provider or visual proof fails, the run stays held and reports the failure. The first cloud run after this change is required before calling it proven.
+
+The next actions are cloud regression tests, then inspect the scheduled run through final media and Studio delivery. Do not trigger a duplicate/corrected idea or weaken the originality gate to force output.
+
 **Latest completed work — November 19:** two original visual families and stronger causal-story/motion gates are live. The system generated the new **49.8-second float-valve video** with the approved fixed narrator and delivered Studio card 60. Media and motion evidence pass; the card records a small refill-valve timing note. Owner approval remains manual. No old video was recreated. The combination lock is built and geometry-tested, with no production film yet. [Detailed evidence, corrections and limits](CAUSAL-CAPABILITY-EXPANSION.md).
 
 **New capability work (November 19):** two original visual families—tank float control and a three-wheel gated padlock—are implemented with causal story checks, exact-timeline movement/held-state evidence and targeted model repair. Local checks pass; cloud verification and the first automatic new-video proof remain pending. The fixed narrator, no-repeat ledger and manual publishing approval remain in force. [Scope and evidence](CAUSAL-CAPABILITY-EXPANSION.md).
