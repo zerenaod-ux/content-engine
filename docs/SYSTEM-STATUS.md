@@ -1,20 +1,23 @@
 # Production health update — December 2, 2026 (America/Chicago)
 
-## Current state
+## Current How It Ticks state
 
-The How It Ticks visual-capacity change is on main. When existing supported visuals are exhausted, a scheduled or automatic recovery run may ask the isolated machine writer for a new component. Its code must pass the allow-list and sandbox; its movement is measured; listed parts must visibly affect the frame; and picture detail, motion, color, and framing checks run before registration. The full-history novelty and reservation checks remain mandatory. Validated specs are saved to the machine registry. The lower-quality kit-recipe fallback remains paused.
+The automatic visual-capacity path is on main. When registered visuals are exhausted, scheduled or explicitly automatic runs can build a new machine in an isolated sandbox, then measure its motion, verify listed parts visibly change the image, and run picture detail, motion, color, and framing checks before registering it. New component selection now screens candidate ideas against saved topic history before spending time on a build. The permanent no-repeat and topic-reservation rules remain in force; the weaker kit-recipe fallback remains paused.
 
-The focused visual-expansion regression initially failed because its workflow omitted `edge-tts`, which is imported through the production renderer even though the focused tests do not create audio. I added the missing test dependency. The rerun passed on December 1 at 7:10 p.m. Chicago time. The wider shared How It Ticks suite was still running at the last check.
+- The focused visual-expansion regression passed after fixing its missing `edge-tts` dependency and adding a history-overlap check (run 46787042109).
+- A real automatic proof on Dec 1 at 7:15 p.m. Chicago time built a candidate machine but found no acceptable non-repeating topic and correctly stopped before rendering. The generated spec could not be persisted because concurrent Git updates left temporary files unstaged. Both failure paths are corrected: rejection reasons are preserved in diagnostics, and component persistence now rebases with autostash.
+- The next automatic proof (run 46787134980) is in topic selection/component validation. It has not yet produced a video or Studio card. A finished video must still pass visual, narration, encoded-media, no-repeat, and Studio-delivery checks before being called ready. Studio approval remains manual; publishing stays off.
+- The full shared regression suite is running. No claim of full reliability or “works for every topic” is made before a complete video proof passes.
 
-**No new video has completed under this expansion.** The latest recorded automatic factory build before these changes was held because no unused supported visual remained. The new path is implemented and its focused checks pass, but it is not proven until a scheduled build chooses a novel subject, renders, passes media and inspection checks, and creates a Studio review card. Manual Studio approval remains required; nothing auto-publishes. The full-video pipeline remains separate.
+The finite candidate bank has 18 vetted concepts after known covered ideas were removed or replaced. The new filter avoids spending a machine build on a concept already present in saved topic history. A candidate list still does not make every subject render-ready.
 
-The finite candidate bank now has 18 vetted concepts after known previously covered ideas were removed or replaced; it was not enlarged. If all candidates are exhausted or fail validation, the system must hold instead of repeating or making an unrelated video.
+## Current ShelfMade TikTok state
 
-## ShelfMade TikTok incident — December 1
+The Dec 1 incident record explains why TikTok stopped receiving new scheduled posts and why no alert fired: the publisher cut its daily batch in YouTube-first order, while Buffer silently rejected writes after the observed 10-post channel limit. The publisher correction is on master; its fairness regression passed (run 46782948905).
 
-The root cause and production correction are documented in [the incident record](https://github.com/zerenaod-ux/shelfmade-dashboard/blob/master/docs/SHELFMADE-TIKTOK-INCIDENT-2026-12-01.md). The publisher previously assembled YouTube first and cut the daily batch at the shared cap, starving TikTok. Buffer then rejected further creates at its observed 10-scheduled-post limit, but the publisher still exited successfully, so the failure alert did not fire.
+It now chooses the earliest-due cross-platform items, respects the observed cap, and exits failed on rejected Buffer handoffs so the existing alert workflow can see them. The phone alert checks failed publisher runs every 30 minutes. **A passing regression is not a successful TikTok post:** the next real publisher run must confirm TikTok appears in Buffer before service is considered restored. No new social post was manually scheduled during this work.
 
-The publisher now balances work by earliest due time, uses the observed queue limit, and exits as failed after recording partial handoffs when Buffer rejects a create. The regression workflow passed December 1 at 6:55 p.m. Chicago time. **This proves the code checks, not that TikTok has resumed posting:** no new TikTok post was scheduled during the fix, and the next real publisher run must confirm a successful handoff. The existing alert monitors failed publisher workflows; it does not guarantee notice of a platform-side event that is not reported by the publisher.
+[How It Ticks visual-capacity record](AUTOMATIC-VISUAL-CAPACITY-2026-12-01.md) · [ShelfMade TikTok incident record](https://github.com/zerenaod-ux/shelfmade-dashboard/blob/master/docs/SHELFMADE-TIKTOK-INCIDENT-2026-12-01.md).
 
 ## Older status notes
 
