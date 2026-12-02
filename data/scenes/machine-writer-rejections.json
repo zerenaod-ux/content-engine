@@ -13,5 +13,10 @@
     "idea": "tape measure with locking blade",
     "reason": "No acceptable machine after 3 tries. Last problem: name words collide with the existing machine mw_retractable_ballpoint_pe",
     "prompt_version": "production-preflight-v2"
+  },
+  {
+    "idea": "salad spinner",
+    "reason": "No acceptable machine after 3 tries. Last problem: NameError: name 'math' is not defined [in your code, line 44 (function draw): x=0.9*math.cos(ang)]",
+    "prompt_version": "production-preflight-v2"
   }
 ]
