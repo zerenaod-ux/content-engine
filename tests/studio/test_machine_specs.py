@@ -46,6 +46,14 @@ class MachineSpecs(unittest.TestCase):
   bad=self.spec();bad.update(key='ratchet_twin');bad['family']='pendulum_escapement'
   with self.assertRaises(ms.SpecError):ms.install(bad)
   self.assertNotIn('ratchet_twin',REGISTRY)
+ def test_machine_writer_adds_safe_math_import_to_generated_geometry(self):
+  code='def state(tl, t): return {"x": math.sin(t)}\\ndef draw(ax, tl, t, hidden=frozenset()): pass\\n'
+  normalized=machine_writer.normalize_generated_code(code)
+  self.assertTrue(normalized.startswith('import math\\n'))
+  machine_writer.check_code(normalized)
+  already='import math\\n'+code
+  self.assertEqual(machine_writer.normalize_generated_code(already),already)
+
  def test_machine_writer_moves_to_a_new_candidate_after_structural_rejection(self):
   with patch.object(machine_writer,'_read_rejected_ideas',return_value=set()), \
        patch.object(machine_writer,'pick_idea',side_effect=['bad idea','fresh idea']) as pick, \
