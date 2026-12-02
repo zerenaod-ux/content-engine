@@ -1,3 +1,4 @@
 auto
 Owner-requested fresh short proof: causal-component-actions-v4, native 1080p, request-only saved retention context; 2026-11-19
 Trigger automatic visual-capacity proof after new machine writer expansion; preserve full-history no-repeat checks. 2026-12-01
+Auto proof re-trigger after push-auto expansion guard; full-history novelty remains enforced. 2026-12-01
