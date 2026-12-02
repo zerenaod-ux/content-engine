@@ -91,7 +91,7 @@ def normalize_generated_code(code):
    if node.module=='math' or node.module=='studio_lib.math':imports.add('math')
  uses_math=any(isinstance(n,ast.Name) and n.id=='math' and isinstance(n.ctx,ast.Load) for n in ast.walk(tree))
  if uses_math and 'math' not in imports:
-  return 'import math\\n'+code
+  return 'import math\n'+code
  return code
 
 def check_code(code):
