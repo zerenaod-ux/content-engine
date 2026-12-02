@@ -38,5 +38,10 @@
     "idea": "spring-loaded mousetrap",
     "reason": "No acceptable machine after 3 tries. Last problem: at least three of beats 1-6 must show a measurable movement in state(); found 2",
     "prompt_version": "production-preflight-v2"
+  },
+  {
+    "idea": "folding pocketknife lock",
+    "reason": "No acceptable machine after 3 tries. Last problem: code does not parse: positional argument follows keyword argument (line 42)",
+    "prompt_version": "production-preflight-v2"
   }
 ]
