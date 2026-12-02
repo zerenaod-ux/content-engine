@@ -37,18 +37,15 @@
       "state": "awaiting_review"
     },
     "daily-short": {
-      "run_id": "46785520524",
+      "run_id": "46785708647",
       "attempt": 1,
       "kind": "daily-short",
-      "stage": "No-repeat hold",
-      "label": "No-repeat hold",
-      "updated_at": "2026-12-02T01:14:22.512722+00:00",
+      "stage": "selection",
+      "label": "Selecting a new topic",
+      "updated_at": "2026-12-02T01:15:39.280403+00:00",
       "source_branch": "main",
       "owner_approved": false,
-      "retryable": false,
-      "next_retry_at": null,
-      "reason": "No-repeat hold: a genuinely new idea and unused visual setup are required",
-      "state": "held_for_novelty"
+      "state": "running"
     }
   }
 }
