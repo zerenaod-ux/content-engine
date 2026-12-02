@@ -1,6 +1,12 @@
 ## Latest verified production state — December 1, 2026
 
-How It Ticks is **not currently meeting the three-new-shorts-per-day goal**. The last new independent short in the catalog is November 28; the November 29 entry is a compilation of prior clips. On December 1, the automatic check skipped rendering because the finite set of supported, unused visual families was exhausted. The system correctly held for novelty, but its early-slot status incorrectly said “Daily target covered.” That reporting logic was fixed on main and passed 340 cloud tests; the exhausted visual library remains a production blocker. See [current health and failure evidence](docs/SYSTEM-STATUS.md).
+The most recent new How It Ticks short remains “Why Egg‑Beater Blades Spin Faster Than Crank” (November 28). The November 29 compilation is not a new original video. On December 1 the factory correctly held because the registered, unused visual catalog was exhausted.
+
+**Capacity expansion is now implemented on main:** scheduled and bounded-recovery runs can ask the isolated machine writer to create a new original visual component, measure its motion, prove listed parts are visible, and pass the picture-quality check before installing it. Existing originality and Studio approval rules remain enforced. Generated component specs are persisted in the machine registry for later runs. Regression checks are in the cloud; the first successful scheduled generation and Studio delivery are still unverified. See [current health and failure evidence](docs/SYSTEM-STATUS.md) and [the production planner](docs/PRODUCTION-PLANNER.md).
+
+## ShelfMade publishing investigation — December 1, 2026
+
+ShelfMade TikTok stopped receiving new Buffer bookings because the publisher trimmed its daily allowance after ordering channels YouTube-first; TikTok did not get a fair turn. Buffer rejections were printed while GitHub still marked the workflow successful, so the alert job saw no failure. A fairness fix, explicit failed-handoff status, and matching queue limit are on ShelfMade main; its regression workflow is running. No new post was sent as part of the investigation. See the ShelfMade repository's incident note.
 
 ## Owner-selected narrator — November 19
 
