@@ -1,3 +1,7 @@
+## Latest verified production state — December 1, 2026
+
+How It Ticks is **not currently meeting the three-new-shorts-per-day goal**. The last new independent short in the catalog is November 28; the November 29 entry is a compilation of prior clips. On December 1, the automatic check skipped rendering because the finite set of supported, unused visual families was exhausted. The system correctly held for novelty, but its early-slot status incorrectly said “Daily target covered.” That reporting logic was fixed on main and passed 340 cloud tests; the exhausted visual library remains a production blocker. See [current health and failure evidence](docs/SYSTEM-STATUS.md).
+
 ## Owner-selected narrator — November 19
 
 The owner selected **clean Heart** after comparing audio samples. Future generation uses the fixed Heart voice, speech-only mixing and a 40 Hz cleanup filter to remove waveform offset/low-frequency rumble. Older speaker caches are rejected. Existing videos and publishing decisions remain unchanged. Rollout verification is in progress on the voice/camera change branch.
