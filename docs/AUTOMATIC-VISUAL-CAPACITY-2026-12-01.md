@@ -16,6 +16,6 @@ The December 1 scheduled factory reported no unused supported visuals. Its guard
 
 ## Safeguards and verification
 
-The focused cloud regression initially failed because its test workflow omitted `edge-tts`, which the imported production renderer requires. After adding that dependency, the focused visual-expansion checks passed on December 1 at 7:10 p.m. Chicago time. The wider shared regression suite was still running at the last check.
+The focused visual-expansion regression passed on December 1 at 7:25 p.m. Chicago time after adding the missing `edge-tts` dependency and checking ideas against saved history. The wider shared suite is running.
 
-No video has yet completed under the new path. The scheduled run must still prove actual new-topic selection, original visual generation, quality checks, and Studio delivery. A generated component does not imply every subject in the world is render-ready.
+A real proof generated a candidate component but stopped when all four selected topics failed the full-history originality check. The valid component was not retained because concurrent Git state blocked its push. The system now records rejected topic reasons, screens known history before building candidates, and uses an autostash on persistence retries. A new automatic run is underway; no video has yet completed or reached Studio under this path.
