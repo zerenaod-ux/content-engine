@@ -5,6 +5,7 @@ on:
       - studio_lib/production.py
       - studio_lib/factory_slots.py
       - studio_lib/machine_writer.py
+      - studio_lib/audio.py
       - tests/studio/test_visual_expansion.py
       - .github/workflows/visual-expansion-regression.yml
   workflow_dispatch:
@@ -18,6 +19,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python -m pip install --quiet numpy pillow
+      - run: python -m pip install --quiet numpy pillow edge-tts
       - name: Check automatic visual capacity and novelty holds
         run: python -m unittest discover -s tests/studio -p "test_visual_expansion.py" -v
