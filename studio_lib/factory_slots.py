@@ -35,7 +35,13 @@ def decision(now,videos,available,active=False,pending=0,cap=None):
   if stamped.date()==now.date():today.append(row['tag'])
  ready=len(set(today));remaining=max(0,due-ready)
  held=cap is not None and pending>=cap
- reason='A generation run is already active' if active else f'Waiting for owner review of {pending} videos before making more' if held and remaining else 'No unused supported visuals remain' if remaining and not available else 'Daily output target already covered' if not remaining else 'A due generation slot needs a fresh video'
+ if active:reason='A generation run is already active'
+ elif held and remaining:reason=f'Waiting for owner review of {pending} videos before making more'
+ elif remaining and not available:reason='No unused supported visuals remain'
+ elif due==0:reason='Waiting for the next scheduled slot'
+ elif ready>=3:reason='Daily target reached'
+ elif not remaining:reason='All currently due slots have output'
+ else:reason='A due generation slot needs a fresh video'
  return {'business_day':now.date().isoformat(),'timezone':'America/Chicago','slots':['03:05','11:05','19:05'],'due_slots':due,'ready_today':ready,'daily_target':3,'unused_visuals':len(available),'should_build':bool(remaining and available and not active and not held),'reason':reason,'pending_review':pending}
 
 def snapshot(exclude_run=None):
@@ -61,7 +67,9 @@ def admit():
   with open(output,'a') as f:f.write('should_build='+str(result['should_build']).lower()+'\n')
  if scheduled and not result['should_build']:
   from studio_lib.recovery import record
-  record('daily-short','Waiting for fresh visuals' if not result['unused_visuals'] and result['due_slots']>result['ready_today'] else 'Daily target covered',state='held_for_novelty' if not result['unused_visuals'] and result['due_slots']>result['ready_today'] else 'idle',reason=result['reason'],retryable=False)
+  waiting_for_visuals=(not result['unused_visuals'] and result['due_slots']>result['ready_today'])
+  state='held_for_novelty' if waiting_for_visuals else 'idle'
+  record('daily-short',result['reason'],state=state,reason=result['reason'],retryable=False)
  print(json.dumps(result),flush=True)
  return result
 
