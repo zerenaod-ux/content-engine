@@ -55,7 +55,7 @@ class NoveltyPolicyTests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as root:
    base=Path(root);(base/'history.json').write_text('[]');(base/'videos.json').write_text('[]')
    with patch('studio_lib.production.novelty.records',return_value=rows),patch('studio_lib.production.call') as model:
-    with self.assertRaisesRegex(ValueError,'No unused hand-built machine or story remains'):choose_topic(base/'history.json')
+    with self.assertRaisesRegex(ValueError,'No unused supported visual remains'):choose_topic(base/'history.json')
     model.assert_not_called()
     with patch.dict(os.environ,{'CE_FORCE_RECIPE':'true'}),patch('studio_lib.production.recipe_topic',return_value='How a new thing works') as recipe:
      self.assertEqual(choose_topic(base/'history.json'),'How a new thing works');recipe.assert_called_once()
