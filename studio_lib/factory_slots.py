@@ -49,7 +49,7 @@ def available_visuals(catalog,rows,owner=None):
  pairs=novelty.available_pairs(catalog,rows,owner)
  if pairs:return pairs
  from studio_lib.machine_writer import pick_idea
- idea=pick_idea()
+ idea=pick_idea(rows=rows)
  return [('_automatic_machine_writer',idea)] if idea else []
 
 def snapshot(exclude_run=None):
