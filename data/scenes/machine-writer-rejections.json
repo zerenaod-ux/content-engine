@@ -18,5 +18,10 @@
     "idea": "salad spinner",
     "reason": "No acceptable machine after 3 tries. Last problem: NameError: name 'math' is not defined [in your code, line 44 (function draw): x=0.9*math.cos(ang)]",
     "prompt_version": "production-preflight-v2"
+  },
+  {
+    "idea": "drip coffee valve",
+    "reason": "No acceptable machine after 3 tries. Last problem: director component preflight failed: seal not visibly exposed",
+    "prompt_version": "production-preflight-v2"
   }
 ]
