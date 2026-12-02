@@ -126,7 +126,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "machines: persist validated generated visual"
           for attempt in 1 2 3 4; do
-            if git pull --rebase -q && git push -q; then exit 0; fi
+            if git pull --rebase --autostash -q && git push -q; then exit 0; fi
             sleep 5
           done
           echo "Could not persist validated visual component" >&2
@@ -234,6 +234,7 @@ jobs:
             attempts/
             *-log.txt
             auto-*.json
+            auto-topic-rejections.json
             metrics.json
             daily-resume-provenance.json
             component-output/production/*.json
