@@ -156,6 +156,9 @@ def available_pairs(catalog,rows,owner=None):
  out=[]
  for k in catalog:
   if k not in FAMILIES or k.startswith('recipe_'):continue
+  # A generated visual can pass geometry and still fail factual scene review. Keep it
+  # installed for audit, but do not offer it again until its spec is repaired.
+  if catalog[k].get('production_enabled') is False:continue
   if FAMILIES[k] not in blocked:out.append((k,None))
   for s in stories.stories_for(k):
    if FAMILIES[k]+'::'+s['id'] in blocked:continue
