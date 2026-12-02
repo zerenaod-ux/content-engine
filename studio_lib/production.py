@@ -21,13 +21,29 @@ def choose_topic(history_path=Path('data/scenes/history.json')):
         else:os.environ['CE_STORY']=before
         raise
 
+def expand_visual_pairs(pairs):
+    """Create and install one strictly checked original visual when the catalog is exhausted."""
+    if pairs:
+        return pairs
+    from studio_lib import machine_writer,machine_spec,director
+    spec=machine_writer.auto()
+    if not spec:
+        raise ValueError('No unused visual family remains and the validated machine idea bank is exhausted')
+    key=machine_spec.install(spec,director.COMPONENTS)
+    return [(key,None)]
+
 def _choose_topic(history_path=Path('data/scenes/history.json')):
     rows=history(Path(history_path).parent,os.environ.get('GITHUB_RUN_ID'))
     rows+=novelty.records()
     from studio_lib import stories,winners
     pairs=novelty.available_pairs(REGISTRY,rows,os.environ.get('GITHUB_RUN_ID'))
-    if os.environ.get('CE_FORCE_RECIPE')=='true':return recipe_topic(rows)   # manual test only; automatic kit fallback PAUSED 2026-11-23 (owner: far weaker than hand-built machines)
-    if not pairs:raise ValueError('No unused hand-built machine or story remains; kit-recipe fallback is paused until the owner approves it')
+    if os.environ.get('CE_FORCE_RECIPE')=='true':return recipe_topic(rows)   # explicit test only; the weaker kit-recipe path stays paused
+    if not pairs:
+        automatic=os.environ.get('GITHUB_EVENT_NAME')=='schedule' or os.environ.get('CE_AUTOMATIC_SLOT')=='true'
+        if automatic:
+            pairs=expand_visual_pairs(pairs)
+        else:
+            raise ValueError('No unused supported visual remains; automatic visual expansion is reserved for scheduled/recovery production')
     from studio_lib import variety
     key,sid=stories.pick(variety.prefer(pairs,rows),rows,winners.weights())
     os.environ['CE_HOOK_STYLE']=variety.hook_style(rows)
