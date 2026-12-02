@@ -28,5 +28,10 @@
     "idea": "sewing machine bobbin hook",
     "reason": "No acceptable machine after 3 tries. Last problem: NameError: name 'math' is not defined [in your code, line 52 (function draw): (hook_center[0] + 0.4 * math.cos(p['hook_angle']), hook_center[1] + 0.4 * math.sin(p['hook_angle']), hook_center[2]),]",
     "prompt_version": "production-preflight-v2"
+  },
+  {
+    "idea": "music box comb",
+    "reason": "No acceptable machine after 3 tries. Last problem: at least three of beats 1-6 must show a measurable movement in state(); found 2",
+    "prompt_version": "production-preflight-v2"
   }
 ]
