@@ -47,10 +47,10 @@ class MachineSpecs(unittest.TestCase):
   with self.assertRaises(ms.SpecError):ms.install(bad)
   self.assertNotIn('ratchet_twin',REGISTRY)
  def test_machine_writer_moves_to_a_new_candidate_after_structural_rejection(self):
-  with patch.object(machine_writer,'_read_rejected_ideas',return_value=set()), \\
-       patch.object(machine_writer,'pick_idea',side_effect=['bad idea','fresh idea']) as pick, \\
-       patch.object(machine_writer,'write',side_effect=[machine_writer.WriterError('bad visual'),{'key':'mw_fresh'}]) as write, \\
-       patch.object(machine_writer,'_remember_rejected_idea') as remember, \\
+  with patch.object(machine_writer,'_read_rejected_ideas',return_value=set()), \
+       patch.object(machine_writer,'pick_idea',side_effect=['bad idea','fresh idea']) as pick, \
+       patch.object(machine_writer,'write',side_effect=[machine_writer.WriterError('bad visual'),{'key':'mw_fresh'}]) as write, \
+       patch.object(machine_writer,'_remember_rejected_idea') as remember, \
        patch.object(machine_writer,'save',return_value=Path('machines/mw_fresh.json')):
    result=machine_writer.auto(rows=[])
   self.assertEqual(result,{'key':'mw_fresh'})
