@@ -1,10 +1,5 @@
 {
-  "leases": {
-    "ai": {
-      "owner": "46806568809-1-ai",
-      "until": 1796184644.5739553
-    }
-  },
+  "leases": {},
   "waiters": [],
   "cooldowns": {
     "api.groq.com": 1796185926.216191,
