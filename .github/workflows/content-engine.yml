@@ -112,6 +112,25 @@ jobs:
           python3 -m unittest discover -s tests/topic_guard -v
           python3 -m studio_lib.recovery run --kind daily-short --success-stage planning -- python3 -m studio_lib.production --prepare-only --topic-file topic.txt --out scene-factory.mp4
           python3 -m studio_lib.recovery run --kind daily-short -- python3 -m studio_lib.production --topic-file topic.txt --out scene-factory.mp4
+      - name: Persist any newly validated visual component
+        if: always() && steps.capacity.outputs.should_build == 'true'
+        run: |
+          shopt -s nullglob
+          generated=(machines/mw_*.json)
+          for file in "${generated[@]}"; do git add "$file"; done
+          if git diff --cached --quiet; then
+            echo "No new validated visual component to persist"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "machines: persist validated generated visual"
+          for attempt in 1 2 3 4; do
+            if git pull --rebase -q && git push -q; then exit 0; fi
+            sleep 5
+          done
+          echo "Could not persist validated visual component" >&2
+          exit 1
       - name: Verify the tested-component review contract
         if: steps.capacity.outputs.should_build == 'true'
         run: |
@@ -188,7 +207,7 @@ jobs:
           if [ ! -f scene-factory.mp4 ] && [ "$n" -lt 6 ]; then
             # free AI limits reset by the minute; a rejected plan or picture just needs another topic/machine
             sleep $((300 + 420*n))
-            gh api -X POST repos/${{ github.repository }}/actions/workflows/content-engine.yml/dispatches -f ref=${{ github.ref_name }} -f 'inputs[topic]=auto' -f "inputs[retry]=$((n+1))" || true
+            gh api -X POST repos/${{ github.repository }}/actions/workflows/content-engine.yml/dispatches -f ref=${{ github.ref_name }} -f 'inputs[topic]=auto' -f 'inputs[automatic_slot]=true' -f "inputs[retry]=$((n+1))" || true
             echo "retry $((n+1)) dispatched"
           fi
       - name: Attach to release
