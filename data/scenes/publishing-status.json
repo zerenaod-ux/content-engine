@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04T07:52:45.465479+00:00",
+  "checked_at": "2026-12-04T15:00:10.138061+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -572,10 +572,10 @@
     "available": true,
     "platforms": {
       "youtube": {
-        "views": 1055.0,
+        "views": 1059.0,
         "reactions": 12.0,
         "reported_posts": 6,
-        "source_updated_at": "2026-12-03T08:53:14.870Z"
+        "source_updated_at": "2026-12-04T10:19:19.184Z"
       },
       "instagram": {
         "views": 882.0,
