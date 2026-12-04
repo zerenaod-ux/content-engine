@@ -2,10 +2,13 @@
   "run_id": "47444775475",
   "attempt": 1,
   "kind": "daily-short",
-  "stage": "selection",
-  "label": "Selecting a new topic",
-  "updated_at": "2026-12-04T23:12:48.846855+00:00",
+  "stage": "Stopped",
+  "label": "Stopped",
+  "updated_at": "2026-12-04T23:12:54.479445+00:00",
   "source_branch": "main",
   "owner_approved": false,
-  "state": "running"
+  "retryable": false,
+  "next_retry_at": null,
+  "reason": "Needs a code, content or configuration correction",
+  "state": "needs_attention"
 }
