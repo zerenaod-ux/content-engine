@@ -1,19 +1,19 @@
 {
-  "business_day": "2026-12-05",
+  "business_day": "2026-12-06",
   "timezone": "America/Chicago",
   "slots": [
     "03:05",
     "11:05",
     "19:05"
   ],
-  "due_slots": 3,
+  "due_slots": 0,
   "ready_today": 0,
   "daily_target": 3,
   "unused_visuals": 1,
-  "should_build": true,
-  "reason": "A due generation slot needs a fresh video",
+  "should_build": false,
+  "reason": "Waiting for the next scheduled slot",
   "pending_review": 0,
-  "dispatches": 3,
-  "requested_at": 1796524423.4310393,
-  "checked_at": "2026-12-06T02:33:43.431017+00:00"
+  "dispatches": 0,
+  "requested_at": 0,
+  "checked_at": "2026-12-06T08:42:25.871138+00:00"
 }
