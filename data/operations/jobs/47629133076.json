@@ -1,0 +1,13 @@
+{
+  "run_id": "47629133076",
+  "attempt": 1,
+  "kind": "daily-short",
+  "stage": "Waiting for the next scheduled slot",
+  "label": "Waiting for the next scheduled slot",
+  "updated_at": "2026-12-06T08:41:05.845209+00:00",
+  "source_branch": "main",
+  "owner_approved": false,
+  "state": "idle",
+  "reason": "Waiting for the next scheduled slot",
+  "retryable": false
+}
