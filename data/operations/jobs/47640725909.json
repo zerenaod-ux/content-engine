@@ -1,0 +1,11 @@
+{
+  "run_id": "47640725909",
+  "attempt": 1,
+  "kind": "daily-short",
+  "stage": "selection",
+  "label": "Selecting a new topic",
+  "updated_at": "2026-12-06T10:52:45.411957+00:00",
+  "source_branch": "main",
+  "owner_approved": false,
+  "state": "running"
+}
