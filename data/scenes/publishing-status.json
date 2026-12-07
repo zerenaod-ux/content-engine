@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-07T10:33:37.282977+00:00",
+  "checked_at": "2026-12-07T13:44:31.736377+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -587,7 +587,7 @@
         "views": 1884.0,
         "reactions": 121.0,
         "reported_posts": 7,
-        "source_updated_at": "2026-12-07T03:32:34.663Z"
+        "source_updated_at": "2026-12-07T13:22:09.465Z"
       }
     },
     "scope": "recent 20 published posts",
