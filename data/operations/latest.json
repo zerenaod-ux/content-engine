@@ -40,12 +40,15 @@
       "run_id": "48114817313",
       "attempt": 1,
       "kind": "daily-short",
-      "stage": "voice",
-      "label": "Generating narration",
-      "updated_at": "2026-12-08T17:12:05.163863+00:00",
+      "stage": "Stopped",
+      "label": "Stopped",
+      "updated_at": "2026-12-08T17:13:01.176861+00:00",
       "source_branch": "main",
       "owner_approved": false,
-      "state": "running"
+      "retryable": true,
+      "next_retry_at": 1796752681.1768339,
+      "reason": "Temporary service or capacity failure",
+      "state": "waiting_to_resume"
     }
   }
 }
