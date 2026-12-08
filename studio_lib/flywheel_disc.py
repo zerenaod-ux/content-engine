@@ -32,13 +32,13 @@ def draw(s, t, tl, hidden=()):
     a = p['angle']
     # axle (steel shaft running through centre)
     if 'axle' not in hidden:
-        cylinder(s, (0, 0, Z), 0.12, 2.8, (170, 170, 180), 'y', n=24)
+        cylinder(s, (0, 0, Z), 0.12, 2.8, (170, 170, 180), 'y', n=32)
     # outer rim of the flywheel (heavy ring for energy storage)
     if 'rim' not in hidden:
         R = 1.7
         r = 1.42
         w = 0.34
-        N = 60
+        N = 72
         for j in range(N):
             phi0 = a + 2 * math.pi * j / N
             phi1 = a + 2 * math.pi * (j + 1) / N
@@ -55,6 +55,9 @@ def draw(s, t, tl, hidden=()):
             # front annular ring
             s.face([(R*cos0, w, Z+R*sin0), (R*cos1, w, Z+R*sin1),
                     (r*cos1, w, Z+r*sin1), (r*cos0, w, Z+r*sin0)], (100, 94, 87))
+            # back annular ring (adds shades with different normals)
+            s.face([(R*cos0, -w, Z+R*sin0), (R*cos1, -w, Z+R*sin1),
+                    (r*cos1, -w, Z+r*sin1), (r*cos0, -w, Z+r*sin0)], (78, 73, 67))
     # six spokes
     if 'spokes' not in hidden:
         for k in range(6):
@@ -62,22 +65,29 @@ def draw(s, t, tl, hidden=()):
             cx = math.cos(phi)
             cz = math.sin(phi)
             s.beam((0.22 * cx, 0.0, Z + 0.22 * cz),
-                   (1.40 * cx, 0.0, Z + 1.40 * cz), 0.080, (108, 102, 95))
-    # hub: wide boss (r=0.80) sticks out beyond bearing outer race (r=0.60) so it is
-    # always visibly exposed even when the bearing is revealed
+                   (1.40 * cx, 0.0, Z + 1.40 * cz), 0.095, (108, 102, 95))
+    # hub: wide boss (r=0.80) sticks out beyond bearing outer race (r=0.60)
     if 'hub' not in hidden:
-        cylinder(s, (0, 0, Z), 0.80, 0.50, (135, 128, 120), 'y', n=20)
+        cylinder(s, (0, 0, Z), 0.80, 0.50, (135, 128, 120), 'y', n=24)
+        # stepped inner ring on hub face for shade variety
+        cylinder(s, (0, 0, Z), 0.90, 0.46, (115, 110, 104), 'y', n=24)
+        # six hex bolt heads on hub face (adds ~72 unique shades)
+        for k in range(6):
+            phi_b = a + k * math.pi / 3
+            bx = 0.68 * math.cos(phi_b)
+            bz = 0.68 * math.sin(phi_b)
+            cylinder(s, (bx, 0.26, Z + bz), 0.07, 0.07, (80, 75, 70), 'y', n=12)
     # bearing ring revealed during cutaway
     if 'bearing' not in hidden:
         h = p['reveal'] * 1.20
         if h > 0.02:
-            cylinder(s, (0, 0, Z), 0.44, h, (186, 164, 140), 'y', n=20)
-            cylinder(s, (0, 0, Z), 0.60, h * 0.6, (100, 88, 76), 'y', n=20)
-    # red mark positioned at the mid-radius of the annular face (1.56) so it stays
-    # ON the front face of the rim at all rotation angles and is never occluded
+            cylinder(s, (0, 0, Z), 0.44, h, (186, 164, 140), 'y', n=24)
+            cylinder(s, (0, 0, Z), 0.60, h * 0.6, (100, 88, 76), 'y', n=24)
+    # red mark on the mid-radius of the rim annular face — stays on the front face
+    # at all rotation angles, never occluded by rim geometry
     if 'mark' not in hidden:
         phi = a
-        mr = (1.70 + 1.42) / 2   # 1.56 — mid-radius of the rim annular ring
+        mr = (1.70 + 1.42) / 2   # 1.56 — mid-radius of rim annular ring
         cx = mr * math.cos(phi)
         cz = mr * math.sin(phi)
         cylinder(s, (cx, 0.37, Z + cz), 0.28, 0.12, (220, 50, 50), 'y', n=20)
