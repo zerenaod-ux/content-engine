@@ -1867,19 +1867,5 @@
     "record_run": "46787134980",
     "record_attempt": "1",
     "owner": "46787134980"
-  },
-  {
-    "techniques": [],
-    "failure_cause": "tested component rejected: director rejected: beat 4: must be a complete sentence of at least 6 words, not a fragment\n",
-    "date": "2026-12-08",
-    "topic": "Why a Flywheel Keeps Spinning After the Push Stops",
-    "title": "",
-    "subject": "flywheel_disc",
-    "keywords": [],
-    "category": "tested mechanism",
-    "failed": true,
-    "record_run": "48175557099",
-    "record_attempt": "1",
-    "owner": "48175557099"
   }
 ]
