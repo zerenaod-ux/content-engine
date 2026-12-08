@@ -1,0 +1,66 @@
+{
+  "key": "centrifugal_governor",
+  "module": "studio_lib.centrifugal_governor",
+  "family": "centrifugal_governor",
+  "pattern": "mechanical_speed_regulator",
+  "actions": [
+    "intro: governor at rest, arms hanging, shaft still",
+    "cut: camera reveals fly-arms and collar on shaft",
+    "drive: shaft spins, arms begin to rise outward",
+    "response: arms reach half-angle, collar climbs shaft",
+    "hold: full speed, arms nearly horizontal, collar at top, throttle restricted",
+    "repeat: speed eases back, arms droop, collar slides down, throttle opens",
+    "limit: speed rises again, arms lift, self-regulating cycle",
+    "payoff: stable governed speed, arms steady at mid-angle"
+  ],
+  "facts": [
+    "James Watt invented the centrifugal governor in 1788 to regulate steam-engine speed",
+    "The faster the shaft spins, the higher the fly-balls rise due to centrifugal force",
+    "Rising balls push the collar up the shaft through lower links",
+    "The collar moves a throttle valve, restricting steam and slowing the engine",
+    "This creates a self-regulating feedback loop that holds a nearly constant speed",
+    "Governors were essential to safe steam power during the Industrial Revolution"
+  ],
+  "contract": {
+    "subjects": ["centrifugal governor", "fly-balls", "throttle valve", "speed regulator"],
+    "moves": [
+      {"beat": 2, "part": "balls", "change": "arms rise from vertical as shaft spins"},
+      {"beat": 3, "part": "collar", "change": "collar climbs shaft as arms spread further"},
+      {"beat": 4, "part": "valve", "change": "throttle valve closes, restricting flow"},
+      {"beat": 5, "part": "balls", "change": "arms droop as speed falls"},
+      {"beat": 6, "part": "balls", "change": "arms rise again as engine re-accelerates"}
+    ],
+    "holds": [
+      {"beat": 4, "part": "balls", "condition": "arms held out, full centrifugal spread"},
+      {"beat": 7, "part": "balls", "condition": "arms at steady governed angle"}
+    ],
+    "visible": [
+      [0, "shaft"],
+      [0, "balls"],
+      [1, "balls"],
+      [1, "collar"],
+      [2, "balls"],
+      [3, "collar"],
+      [4, "balls"],
+      [4, "valve"],
+      [5, "balls"],
+      [6, "balls"]
+    ]
+  },
+  "transitions": {
+    "1": "cut reveals the governor from the side",
+    "7": "cut closes as speed stabilises"
+  },
+  "anchors": {
+    "pivot": [0.0, 0.0, 4.0],
+    "collar_rest": [0.0, 0.0, 2.8],
+    "valve": [-1.8, 0.0, 2.6]
+  },
+  "narration_rules": [
+    "explain centrifugal force in plain language",
+    "draw clear cause-effect chain: speed → arms rise → collar up → throttle closes → speed falls",
+    "emphasise the feedback loop — it was the first practical automatic control system"
+  ],
+  "label": "centrifugal governor",
+  "title": "How a Centrifugal Governor Works"
+}

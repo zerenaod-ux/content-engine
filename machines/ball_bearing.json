@@ -1,0 +1,63 @@
+{
+  "key": "ball_bearing",
+  "module": "studio_lib.ball_bearing",
+  "family": "ball_bearing",
+  "pattern": "rolling_element_bearing",
+  "actions": [
+    "intro: bearing at rest, outer race visible, shaft still",
+    "cut: cross-section reveals balls and inner race",
+    "drive: shaft rotates, inner race spins, balls roll along outer raceway",
+    "response: cage keeps balls evenly spaced as they orbit",
+    "hold: steady rotation, balls share the radial load",
+    "repeat: radial load applied, balls on loaded side compress slightly",
+    "limit: shaft speed increases, balls orbit faster",
+    "payoff: smooth frictionless rotation, all parts working together"
+  ],
+  "facts": [
+    "Ball bearings replace sliding friction with rolling friction, reducing energy loss by up to 90%",
+    "The balls roll between two raceways — one on the shaft (inner) and one in the housing (outer)",
+    "A cage or retainer keeps the balls evenly spaced so they cannot collide",
+    "Deep-groove ball bearings can carry both radial (sideways) and axial (thrust) loads",
+    "The balls are ground to within a few micrometres of a perfect sphere",
+    "Rolling contact means surfaces meet at a point rather than a line, spreading wear evenly"
+  ],
+  "contract": {
+    "subjects": ["ball bearing", "steel balls", "inner race", "outer race"],
+    "moves": [
+      {"beat": 1, "part": "balls", "change": "cross-section cuts away to show ball positions"},
+      {"beat": 2, "part": "balls", "change": "balls begin orbiting as inner race spins"},
+      {"beat": 3, "part": "cage", "change": "cage travels with balls at half the shaft speed"},
+      {"beat": 5, "part": "balls", "change": "radial load deflects ball positions slightly"}
+    ],
+    "holds": [
+      {"beat": 4, "part": "balls", "condition": "balls evenly spaced around raceway"},
+      {"beat": 7, "part": "balls", "condition": "balls orbiting smoothly at steady speed"}
+    ],
+    "visible": [
+      [0, "outer_race"],
+      [0, "shaft"],
+      [1, "balls"],
+      [1, "inner_race"],
+      [2, "balls"],
+      [3, "cage"],
+      [4, "balls"],
+      [5, "balls"]
+    ]
+  },
+  "transitions": {
+    "1": "cut reveals the internal ball arrangement",
+    "7": "cut closes as bearing runs smoothly"
+  },
+  "anchors": {
+    "centre": [0.0, 0.0, 2.6],
+    "inner_race": [0.0, 0.0, 2.6],
+    "ball_orbit_r": 1.05
+  },
+  "narration_rules": [
+    "contrast sliding friction vs rolling friction to build intuition",
+    "explain why the cage travels at half the shaft speed",
+    "emphasise the precision grinding that makes bearings work"
+  ],
+  "label": "ball bearing",
+  "title": "How a Ball Bearing Works"
+}

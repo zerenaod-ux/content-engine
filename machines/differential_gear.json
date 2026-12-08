@@ -1,0 +1,67 @@
+{
+  "key": "differential_gear",
+  "module": "studio_lib.differential_gear",
+  "family": "differential_gear",
+  "pattern": "epicyclic_speed_splitter",
+  "actions": [
+    "intro: differential housing with ring gear visible, axle shafts at rest",
+    "cut: housing opens to reveal ring gear, carrier, pinions and side gears",
+    "drive: ring gear spins, carrier rotates, both axle shafts turn at equal speed",
+    "response: pinion gears orbit with carrier, side gears rotate equally",
+    "hold: straight-line driving, no relative pinion spin, both wheels same speed",
+    "repeat: vehicle turns a corner, outer wheel must travel further",
+    "limit: pinions spin on their axes, letting right axle accelerate and left axle slow",
+    "payoff: vehicle exits corner smoothly, differential self-equalises torque"
+  ],
+  "facts": [
+    "A differential lets drive wheels turn at different speeds while both receive engine torque",
+    "The ring gear carries the full drive torque from the driveshaft to the carrier",
+    "Pinion gears sit on a cross-shaft inside the carrier and mesh with both side gears",
+    "During straight-line driving the pinions do not spin on their own axes",
+    "In a corner the outer wheel travels a longer arc, so the pinions spin to compensate",
+    "Without a differential, one tyre would have to scrub sideways through every corner"
+  ],
+  "contract": {
+    "subjects": ["differential", "ring gear", "pinion gears", "side gears", "axle shafts"],
+    "moves": [
+      {"beat": 1, "part": "ring_gear", "change": "housing opens, ring gear becomes visible"},
+      {"beat": 2, "part": "ring_gear", "change": "ring gear begins spinning"},
+      {"beat": 3, "part": "pinions", "change": "carrier and pinions orbit with ring gear"},
+      {"beat": 5, "part": "pinions", "change": "pinions begin spinning on their axes for cornering"},
+      {"beat": 6, "part": "right_axle", "change": "right axle speeds up as left slows"}
+    ],
+    "holds": [
+      {"beat": 4, "part": "pinions", "condition": "pinions locked, both axles at same speed"},
+      {"beat": 7, "part": "pinions", "condition": "speed difference balanced, smooth exit"}
+    ],
+    "visible": [
+      [0, "housing"],
+      [0, "ring_gear"],
+      [1, "pinions"],
+      [1, "carrier"],
+      [2, "ring_gear"],
+      [3, "pinions"],
+      [4, "left_axle"],
+      [4, "right_axle"],
+      [5, "pinions"],
+      [6, "right_axle"]
+    ]
+  },
+  "transitions": {
+    "1": "cut reveals the internal gear arrangement",
+    "7": "cut closes as vehicle exits the corner"
+  },
+  "anchors": {
+    "centre": [0.0, 0.0, 0.0],
+    "ring_gear_r": 1.9,
+    "left_axle": [-2.8, 0.0, 0.0],
+    "right_axle": [2.8, 0.0, 0.0]
+  },
+  "narration_rules": [
+    "build up from simple spur gears to explain the epicyclic action",
+    "use the corner-turning scenario to make the need concrete",
+    "explain why torque is equal to both wheels even when speeds differ"
+  ],
+  "label": "differential gear",
+  "title": "How a Car Differential Works"
+}
