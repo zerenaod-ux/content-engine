@@ -1190,20 +1190,6 @@
     "date": "2026-11-24",
     "topic": "Why a Ratchet Wrench Prevents Backward Motion",
     "title": "",
-    "subject": "ratchet_wrench",
-    "keywords": [],
-    "category": "tested mechanism",
-    "failed": true,
-    "record_run": "45293677189",
-    "record_attempt": "1",
-    "owner": "45293677189"
-  },
-  {
-    "techniques": [],
-    "failure_cause": "tested component rejected: Measured audio did not uniquely contain action cue in beat 7; hold before rendering\n",
-    "date": "2026-11-24",
-    "topic": "Why a Ratchet Wrench Prevents Backward Motion",
-    "title": "",
     "subject": "",
     "keywords": [],
     "category": "",
@@ -1321,20 +1307,6 @@
     "record_run": "45333461622",
     "record_attempt": "1",
     "owner": "45333461622"
-  },
-  {
-    "techniques": [],
-    "failure_cause": "tested component rejected: Complete-output gate rejected: ['Story evidence belongs to a different plan', 'Causal motion evidence belongs to a different plan or timeline']\n",
-    "date": "2026-11-24",
-    "topic": "Why does a ratchet wrench click when you swing it back?",
-    "title": "",
-    "subject": "ratchet_wrench",
-    "keywords": [],
-    "category": "tested mechanism",
-    "failed": true,
-    "record_run": "45335442765",
-    "record_attempt": "1",
-    "owner": "45335442765"
   },
   {
     "techniques": [],
@@ -1704,20 +1676,6 @@
   },
   {
     "techniques": [],
-    "failure_cause": "tested component rejected: director rejected: beat 3: must be a complete sentence of at least 6 words, not a fragment; beat 5: must be a complete sentence of at least 6 words, not a fragment\n",
-    "date": "2026-11-27",
-    "topic": "Why a Geneva Drive Turns Continuous Rotation into Precise Intermittent Steps",
-    "title": "",
-    "subject": "geneva_drive",
-    "keywords": [],
-    "category": "tested mechanism",
-    "failed": true,
-    "record_run": "45970680338",
-    "record_attempt": "1",
-    "owner": "45970680338"
-  },
-  {
-    "techniques": [],
     "failure_cause": "",
     "date": "2026-11-27",
     "topic": "Why a Seesaw Lifts a Heavy Child With a Light Push",
@@ -1754,20 +1712,6 @@
   },
   {
     "techniques": [],
-    "failure_cause": "tested component rejected: director rejected: beat 1: motion_cue must name this action or the internal part being revealed; beat 1: do not narrate the cover, cutaway or illustration; say what the real parts do\n",
-    "date": "2026-11-27",
-    "topic": "Why pulling a handle lifts a weight only half as far",
-    "title": "",
-    "subject": "pulley_lift",
-    "keywords": [],
-    "category": "tested mechanism",
-    "failed": true,
-    "record_run": "46080572941",
-    "record_attempt": "1",
-    "owner": "46080572941"
-  },
-  {
-    "techniques": [],
     "failure_cause": "",
     "date": "2026-11-27",
     "topic": "How a Scissor Jack Raises a Platform with Each Crank Turn",
@@ -1777,20 +1721,6 @@
     "category": "tested mechanism",
     "record_run": "46081219355",
     "record_attempt": "1"
-  },
-  {
-    "techniques": [],
-    "failure_cause": "tested component rejected: director rejected: title: no car, rain or motor is depicted; speak only of the crank, coupler and arm; preserve the engine safety order; preserve the engine safety order; beat 0: no car, rain or motor is depicted; speak only of the crank, coupler and arm; beat 2: no car, rain or motor is depicted; speak only of the crank, coupler and arm; beat 3: no car, rain or motor is depicted; speak only of the crank, coupler and arm\n",
-    "date": "2026-11-27",
-    "topic": "Why a windshield wiper arm sweeps back\u2011and\u2011forth while the crank spins",
-    "title": "",
-    "subject": "wiper_linkage",
-    "keywords": [],
-    "category": "tested mechanism",
-    "failed": true,
-    "record_run": "46081401124",
-    "record_attempt": "1",
-    "owner": "46081401124"
   },
   {
     "techniques": [],
@@ -1818,20 +1748,6 @@
   },
   {
     "techniques": [],
-    "failure_cause": "tested component rejected: director rejected: title: no car, rain or motor is depicted; speak only of the crank, coupler and arm; need exactly the eight supported action beats\n",
-    "date": "2026-11-28",
-    "topic": "Why a Windshield Wiper Blade Sweeps Back and Forth \u2699\ufe0f",
-    "title": "",
-    "subject": "wiper_linkage",
-    "keywords": [],
-    "category": "tested mechanism",
-    "failed": true,
-    "record_run": "46081401124",
-    "record_attempt": "2",
-    "owner": "46081401124"
-  },
-  {
-    "techniques": [],
     "failure_cause": "",
     "date": "2026-11-28",
     "topic": "Why each turn of the winch crank lifts the crate only a little",
@@ -1853,19 +1769,5 @@
     "category": "tested mechanism",
     "record_run": "46097841327",
     "record_attempt": "1"
-  },
-  {
-    "techniques": [],
-    "failure_cause": "tested component rejected: director rejected: beat 1: motion_cue must name this action or the internal part being revealed; beat 0: open with one concrete problem or useful question ending with ?; Do not narrate the screen (cover, illustrated, simplified, nothing moves); say what the real parts do; beat 4: name the actual visible part for this action, not a generic description\n",
-    "date": "2026-12-02",
-    "topic": "How a Retractable Ballpoint Pen Extends the Tip When the Button Is Pressed",
-    "title": "",
-    "subject": "mw_retractable_ballpoint_pe",
-    "keywords": [],
-    "category": "tested mechanism",
-    "failed": true,
-    "record_run": "46787134980",
-    "record_attempt": "1",
-    "owner": "46787134980"
   }
 ]
