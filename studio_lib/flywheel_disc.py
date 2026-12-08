@@ -86,7 +86,7 @@ def draw(s, t, tl, hidden=()):
     # red mark on the mid-radius of the rim annular face — stays on the front face
     # at all rotation angles, never occluded by rim geometry
     if 'mark' not in hidden:
-        phi = a
+        phi = a + math.pi  # antipodal: at beat midpoints keeps mark in upper wheel arc
         mr = (1.70 + 1.42) / 2   # 1.56 — mid-radius of rim annular ring
         cx = mr * math.cos(phi)
         cz = mr * math.sin(phi)
