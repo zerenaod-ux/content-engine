@@ -58,5 +58,10 @@
     "idea": "how a rotary can opener cuts through the lid as the user turns the handle",
     "reason": "No acceptable machine after 3 tries. Last problem: Picture check failed; nothing was rendered: beat 1 at 8.1s: flat shading (3 tones); parts look like plain boxes; beat 1 at 10.8s: flat shading (3 tones); parts look like plain boxes; beat 2 at 14.1s: flat shading (5 tones); parts look like plain boxes; beat 2 at 16.8s: flat shading (4 tones); parts ",
     "prompt_version": "production-preflight-v2"
+  },
+  {
+    "idea": "how a bicycle hand pump pushes air into a tyre by drawing in air on the upstroke and compressing it on the downstroke",
+    "reason": "No acceptable machine after 3 tries. Last problem: at least three listed parts must visibly change the picture when hidden (found 2); make draw() honour the hidden argument",
+    "prompt_version": "production-preflight-v2"
   }
 ]
