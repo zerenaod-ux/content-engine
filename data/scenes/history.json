@@ -1867,19 +1867,5 @@
     "record_run": "46787134980",
     "record_attempt": "1",
     "owner": "46787134980"
-  },
-  {
-    "techniques": [],
-    "failure_cause": "tested component rejected: Measured audio did not uniquely contain action cue in beat 7; hold before rendering\n",
-    "date": "2026-12-08",
-    "topic": "Why a Flywheel Keeps a Toy Car Moving After Release",
-    "title": "",
-    "subject": "flywheel_disc",
-    "keywords": [],
-    "category": "tested mechanism",
-    "failed": true,
-    "record_run": "48159799064",
-    "record_attempt": "1",
-    "owner": "48159799064"
   }
 ]
