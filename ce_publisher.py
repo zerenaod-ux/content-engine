@@ -57,9 +57,9 @@ def video_url(tag):
     return video_url_default(tag)
 
 def platforms_for(item):
-    """Compilations and long-form videos go to YouTube only; Instagram and TikTok reject >60s uploads."""
+    """Compilations are excluded from Buffer entirely: too long for Shorts/Reels, needs direct YT API."""
     if item.get('kind') == 'long' or item.get('format') == 'compilation':
-        return ['youtube']
+        return []
     return list(CHANNELS.keys())
 def video_url_default(tag):   # public, direct mp4 (Buffer must fetch it): jsDelivr copy on gh-pages (made at build time)
     return 'https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@gh-pages/videos/%s.mp4' % tag
