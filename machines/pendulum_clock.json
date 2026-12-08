@@ -1,0 +1,70 @@
+{
+  "key": "pendulum_clock",
+  "module": "studio_lib.pendulum_clock",
+  "family": "pendulum_escapement",
+  "pattern": "\\b(pendulum clock|grandfather clock|longcase clock|pendulum escapement|anchor escapement)s?\\b",
+  "detect": "pendulum clock|grandfather clock|longcase clock|pendulum escapement|anchor escapement",
+  "block": "(?!x)x",
+  "description": "A swinging pendulum rocks a two-armed anchor that lets the escape wheel advance exactly one tooth per swing, counting time while a falling weight supplies energy.",
+  "actions": ["intro", "cutaway", "drive", "response", "hold", "repeat", "limit", "payoff"],
+  "facts": {
+    "intro": "A brass pendulum swings below a gear train inside a wooden case. A falling weight on a cord supplies the energy that keeps it going.",
+    "cutaway": "The front door opens to reveal the escape wheel toothed like a crown and the two-armed anchor that rocks with the pendulum above it.",
+    "drive": "As the pendulum swings, one arm of the anchor catches a tooth and briefly stops the escape wheel. The wheel pushes back on the arm and adds a tiny impulse to the pendulum.",
+    "response": "The pendulum swings the other way. The first arm releases and the wheel advances exactly one tooth before the second arm catches the next.",
+    "hold": "The pendulum now swings back again. Each half-swing corresponds to one tooth of the escape wheel advancing and one audible tick.",
+    "repeat": "Swing follows swing. The wheel advances one tooth per swing, the falling weight supplies just enough energy to keep going, and the hands on the dial creep forward.",
+    "limit": "The pendulum only swings at its own natural period set by its length. A longer rod slows the clock regardless of how heavy the driving weight is.",
+    "payoff": "Weight, anchor, wheel and pendulum work together. The weight supplies energy, the pendulum counts time, and the anchor links them by releasing one tooth per tick."
+  },
+  "source": "https://en.wikipedia.org/wiki/Anchor_escapement",
+  "contract": {
+    "subjects": [
+      "\\b(pendulum|weight|clock|gear|case)",
+      "\\b(anchor|escape|wheel|pendulum|door)",
+      "\\b(anchor|arm|tooth|escape|wheel)",
+      "\\b(pendulum|arm|tooth|escape|advance)",
+      "\\b(pendulum|swing|tooth|tick|half)",
+      "\\b(swing|weight|wheel|tooth|hands)",
+      "\\b(pendulum|length|period|weight|rod)",
+      "\\b(weight|anchor|wheel|pendulum|tick)"
+    ],
+    "moves": {
+      "1": {"cut": 1},
+      "2": {"theta": 1, "turn": 1},
+      "3": {"theta": 1, "turn": 1},
+      "4": {"theta": 1, "turn": 1},
+      "5": {"theta": 1, "turn": 1},
+      "7": {"cut": -1}
+    },
+    "holds": {
+      "0": ["turn"]
+    },
+    "visible": [
+      [0, "pendulum"],
+      [0, "door"],
+      [1, "pendulum"],
+      [2, "pendulum"],
+      [2, "escape"],
+      [3, "pendulum"],
+      [3, "anchor"],
+      [4, "pendulum"],
+      [5, "weight"]
+    ]
+  },
+  "transitions": ["cutaway", "payoff"],
+  "anchors": {
+    "cutaway": "anchor|escape|wheel|pendulum|arm",
+    "payoff": "weight|anchor|wheel|pendulum|tick"
+  },
+  "narration_rules": [
+    {
+      "pattern": "\\b(quartz|battery|electric|digital|electronic)s?\\b",
+      "message": "this is a mechanical weight-driven pendulum clock only; no electronics are shown"
+    }
+  ],
+  "cue_bans": [],
+  "bounds": [],
+  "label": {"from": 1, "to": 6, "text": "Pendulum clock · anchor escapement one tooth per swing"},
+  "title": "pendulum clock"
+}

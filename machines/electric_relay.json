@@ -1,0 +1,68 @@
+{
+  "key": "electric_relay",
+  "module": "studio_lib.electric_relay",
+  "family": "electromagnetic_relay",
+  "pattern": "\\b(electric relay|electromagnetic relay|electromechanical relay|relay switch|relay coil)s?\\b",
+  "detect": "electric relay|electromagnetic relay|electromechanical relay|relay switch",
+  "block": "(?!x)x",
+  "description": "A small control current magnetises an iron core that pulls a spring-loaded armature down onto a contact, closing a separate load circuit.",
+  "actions": ["intro", "cutaway", "drive", "response", "hold", "repeat", "limit", "payoff"],
+  "facts": {
+    "intro": "A coil of copper wire sits next to an iron core. A spring-loaded armature rests above, touching one fixed contact while a separate load circuit waits.",
+    "cutaway": "The front cover lifts to show the iron core, the copper coil wound around it, the pivoting armature and the two contacts it bridges.",
+    "drive": "A small current enters the control coil. The coil makes the iron core into an electromagnet that attracts the armature toward it.",
+    "response": "The armature swings down and its tip touches the second contact. The load circuit is now complete and current flows through the lamp.",
+    "hold": "While control current flows, the electromagnet holds the armature against the contact. The load circuit stays closed without further effort.",
+    "repeat": "Cut the control current and the coil loses magnetism. The return spring pulls the armature back and the load circuit opens again.",
+    "limit": "The core can only pull the armature as hard as the coil current allows. Too little current and the spring wins, keeping the contacts open.",
+    "payoff": "Coil, core, armature and contacts work together. A tiny signal in the coil controls a powerful circuit through the contacts, with no moving parts in the load path."
+  },
+  "source": "https://en.wikipedia.org/wiki/Relay",
+  "contract": {
+    "subjects": [
+      "\\b(coil|core|armature|contact|relay)",
+      "\\b(coil|core|armature|contact|cover)",
+      "\\b(coil|current|core|magnet|armature)",
+      "\\b(armature|contact|circuit|lamp|current)",
+      "\\b(coil|core|armature|contact|circuit)",
+      "\\b(coil|current|spring|armature|open)",
+      "\\b(coil|current|spring|armature|limit)",
+      "\\b(coil|core|armature|contact|signal)"
+    ],
+    "moves": {
+      "1": {"cut": 1},
+      "3": {"angle": -1},
+      "5": {"angle": 1},
+      "7": {"cut": -1}
+    },
+    "holds": {
+      "0": ["angle"],
+      "4": ["angle"]
+    },
+    "visible": [
+      [0, "coil"],
+      [0, "armature"],
+      [1, "coil"],
+      [1, "core"],
+      [2, "coil"],
+      [3, "armature"],
+      [4, "coil"],
+      [4, "armature"]
+    ]
+  },
+  "transitions": ["cutaway", "payoff"],
+  "anchors": {
+    "cutaway": "coil|core|armature|contact|cover",
+    "payoff": "coil|core|armature|contact|signal"
+  },
+  "narration_rules": [
+    {
+      "pattern": "\\b(solid[- ]state|transistor|semiconductor|MOSFET|thyristor)s?\\b",
+      "message": "this is an electromechanical relay only; no solid-state switching is shown"
+    }
+  ],
+  "cue_bans": [],
+  "bounds": [],
+  "label": {"from": 1, "to": 6, "text": "Electric relay · coil magnetises core, armature closes contacts"},
+  "title": "electric relay"
+}

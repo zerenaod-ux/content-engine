@@ -1,0 +1,69 @@
+{
+  "key": "camera_iris",
+  "module": "studio_lib.iris",
+  "family": "optical_iris",
+  "pattern": "\\b(camera iris|iris diaphragm|aperture blades?|iris aperture|lens aperture|f-stop blades?)s?\\b",
+  "detect": "camera iris|iris diaphragm|aperture blades|iris aperture|lens aperture",
+  "block": "(?!x)x",
+  "description": "Seven overlapping pivoted blades rotate together via a cam ring to open or narrow a circular aperture that controls how much light passes through a lens.",
+  "actions": ["intro", "cutaway", "drive", "response", "hold", "repeat", "limit", "payoff"],
+  "facts": {
+    "intro": "Seven thin metal blades overlap in a circle inside a camera lens. Together they form an adjustable opening that controls how much light reaches the sensor.",
+    "cutaway": "The front cover lifts away to show each blade pivoting on its own pin. A second ring of slots connects to each blade so that rotating one ring moves all blades at once.",
+    "drive": "Rotate the cam ring and every blade pivots outward at the same time. The circular opening in the centre grows wider.",
+    "response": "More light passes through the wider opening and the sensor receives a brighter image. Each blade traces its own arc around its pivot pin.",
+    "hold": "At full open all seven blades have swung to their outermost positions. The opening is as wide as the lens housing allows.",
+    "repeat": "Rotate the ring the other way and all blades close inward together. The opening shrinks smoothly back to a small circle.",
+    "limit": "Each blade can only travel as far as its curved slot allows. The slot sets the minimum and maximum aperture sizes precisely.",
+    "payoff": "Blades, pivot pins and cam ring work together. One rotation of the ring moves every blade at once, changing the aperture size in a smooth, circular step."
+  },
+  "source": "https://en.wikipedia.org/wiki/Diaphragm_(optics)",
+  "contract": {
+    "subjects": [
+      "\\b(blade|iris|aperture|lens|circle)",
+      "\\b(blade|pin|ring|slot|pivot)",
+      "\\b(ring|blade|pivot|open|wide)",
+      "\\b(blade|opening|light|sensor|arc)",
+      "\\b(blade|open|housing|full|position)",
+      "\\b(ring|blade|close|small|circle)",
+      "\\b(blade|slot|aperture|limit|size)",
+      "\\b(blade|pin|ring|aperture|smooth)"
+    ],
+    "moves": {
+      "1": {"cut": 1},
+      "2": {"angle": 1},
+      "3": {"angle": 1},
+      "5": {"angle": -1},
+      "7": {"cut": -1}
+    },
+    "holds": {
+      "0": ["angle"],
+      "4": ["angle"]
+    },
+    "visible": [
+      [0, "blades"],
+      [0, "cover"],
+      [1, "blades"],
+      [1, "ring"],
+      [2, "blades"],
+      [3, "blades"],
+      [5, "blades"],
+      [5, "ring"]
+    ]
+  },
+  "transitions": ["cutaway", "payoff"],
+  "anchors": {
+    "cutaway": "blade|pin|ring|slot|pivot",
+    "payoff": "blade|pin|ring|aperture|smooth"
+  },
+  "narration_rules": [
+    {
+      "pattern": "\\b(shutter|exposure time|ISO|focal length|depth of field)s?\\b",
+      "message": "focus only on how the blades and cam ring control the aperture opening; do not discuss shutter speed, ISO or focal length"
+    }
+  ],
+  "cue_bans": [],
+  "bounds": [],
+  "label": {"from": 1, "to": 6, "text": "Camera iris · seven blades and a cam ring control the aperture"},
+  "title": "camera iris"
+}

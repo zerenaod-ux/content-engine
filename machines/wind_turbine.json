@@ -1,0 +1,65 @@
+{
+  "key": "wind_turbine",
+  "module": "studio_lib.wind",
+  "family": "rotary_generator",
+  "pattern": "\\b(wind turbine|wind generator|wind power|wind energy|wind farm)s?\\b",
+  "detect": "wind turbine|wind generator|wind power|wind energy|wind farm",
+  "block": "(?!x)x",
+  "description": "Three rotating blades drive a shaft directly into a ring of magnets inside copper coils; moving magnets push electrons through the wire.",
+  "actions": ["intro", "cutaway", "drive", "response", "hold", "repeat", "limit", "payoff"],
+  "facts": {
+    "intro": "Three large blades catch the wind on a horizontal shaft above a tall tower. Behind them a generator sits inside the nacelle housing.",
+    "cutaway": "Pulling back the nacelle shell reveals the main shaft, a brake disc and a ring of copper coils around a rotating magnet drum.",
+    "drive": "Wind pushes the blades and the shaft begins to spin. The magnet drum inside the generator turns with it at the same speed.",
+    "response": "Spinning magnets sweep past each copper coil and push electrons through the wire. Wind speed controls the rate of change and so the voltage.",
+    "hold": "The blades keep turning at a steady speed. Magnetic flux through each coil changes continually as long as the shaft spins.",
+    "repeat": "A second gust accelerates the blades. The coil voltages rise with shaft speed because magnets sweep past coils faster.",
+    "limit": "At very high winds the blades pitch sideways to spill the wind and limit rotation speed. Too fast and the coils overheat.",
+    "payoff": "Blades, shaft, magnets and coils all work together. Wind makes the shaft turn, the shaft moves magnets past coils, and moving magnets make electricity."
+  },
+  "source": "https://en.wikipedia.org/wiki/Wind_turbine",
+  "contract": {
+    "subjects": [
+      "\\b(blade|shaft|tower|nacelle|wind)",
+      "\\b(nacelle|shaft|coil|magnet|brake)",
+      "\\b(blade|shaft|spin|wind|magnet)",
+      "\\b(magnet|coil|electron|voltage|wind)",
+      "\\b(blade|shaft|spin|flux|coil)",
+      "\\b(blade|gust|voltage|magnet|speed)",
+      "\\b(blade|pitch|wind|speed|limit)",
+      "\\b(blade|shaft|magnet|coil|electricity)"
+    ],
+    "moves": {
+      "0": {"angle": 1},
+      "1": {"angle": 1, "cut": 1},
+      "2": {"angle": 1},
+      "3": {"angle": 1},
+      "4": {"angle": 1},
+      "5": {"angle": 1},
+      "7": {"cut": -1}
+    },
+    "holds": {},
+    "visible": [
+      [0, "blades"],
+      [0, "shell"],
+      [1, "blades"],
+      [2, "blades"],
+      [3, "blades"]
+    ]
+  },
+  "transitions": ["cutaway", "payoff"],
+  "anchors": {
+    "cutaway": "nacelle|shaft|coil|magnet|brake",
+    "payoff": "blade|shaft|magnet|coil|electricity"
+  },
+  "narration_rules": [
+    {
+      "pattern": "\\b(gearbox|transmission|grid|inverter)s?\\b",
+      "message": "this is a direct-drive turbine; there is no gearbox shown"
+    }
+  ],
+  "cue_bans": [],
+  "bounds": [],
+  "label": {"from": 1, "to": 6, "text": "Wind turbine · direct-drive magnets in copper coils"},
+  "title": "wind turbine"
+}

@@ -1,0 +1,62 @@
+{
+  "key": "photovoltaic_cell",
+  "module": "studio_lib.solar",
+  "family": "photovoltaic_cell",
+  "pattern": "\\b(solar cell|photovoltaic|solar panel|PV cell|solar power|solar energy)s?\\b",
+  "detect": "solar cell|photovoltaic|solar panel|PV cell|solar power|solar energy",
+  "block": "(?!x)x",
+  "description": "Sunlight knocks electrons loose in a silicon junction; the built-in electric field sweeps them to the front contact, producing direct current.",
+  "actions": ["intro", "cutaway", "drive", "response", "hold", "repeat", "limit", "payoff"],
+  "facts": {
+    "intro": "A flat silicon panel tilted toward light. On its face a grid of silver contacts collects current; on its back a metal sheet returns it.",
+    "cutaway": "Peeling back the front glass reveals three internal layers: an anti-reflection coating, a thin blue n-type layer and a thicker p-type base.",
+    "drive": "Light hits the n-type surface and knocks electrons loose. Each photon that finds a silicon atom can free exactly one electron.",
+    "response": "The built-in electric field at the junction between the n and p layers sweeps free electrons toward the front contact and holes toward the back.",
+    "hold": "Electrons pile up at the front contact and holes at the back. This charge separation is the voltage the cell produces.",
+    "repeat": "Close the external circuit and electrons flow as current through the wire. The more light, the more electrons freed, the more current.",
+    "limit": "Only photons with the right energy free electrons. Infrared passes through unused; ultraviolet is absorbed at the surface. The cell uses a narrow slice of the solar spectrum.",
+    "payoff": "Coating, junction and contacts work together. The junction creates the field, the field drives the separated charges, and the contacts collect them as useful current."
+  },
+  "source": "https://en.wikipedia.org/wiki/Solar_cell",
+  "contract": {
+    "subjects": [
+      "\\b(panel|silicon|contact|light|solar)",
+      "\\b(layer|coating|junction|n-type|p-type)",
+      "\\b(light|photon|electron|silicon|knock)",
+      "\\b(junction|field|electron|hole|contact)",
+      "\\b(electron|hole|contact|voltage|charge)",
+      "\\b(circuit|current|electron|light|wire)",
+      "\\b(photon|energy|infrared|spectrum|electron)",
+      "\\b(junction|field|contact|charge|current)"
+    ],
+    "moves": {
+      "1": {"cut": 1},
+      "7": {"cut": -1}
+    },
+    "holds": {
+      "0": ["cut"]
+    },
+    "visible": [
+      [0, "panel"],
+      [1, "panel"],
+      [2, "panel"],
+      [5, "light"],
+      [5, "panel"]
+    ]
+  },
+  "transitions": ["cutaway", "payoff"],
+  "anchors": {
+    "cutaway": "layer|coating|junction|n-type|p-type",
+    "payoff": "junction|field|contact|charge|current"
+  },
+  "narration_rules": [
+    {
+      "pattern": "\\b(inverter|battery|grid|watt|kilowatt|megawatt)s?\\b",
+      "message": "focus on the photovoltaic conversion inside the cell only; no inverter or grid storage is shown"
+    }
+  ],
+  "cue_bans": [],
+  "bounds": [],
+  "label": {"from": 1, "to": 6, "text": "Solar cell · light frees electrons at the silicon junction"},
+  "title": "solar cell"
+}

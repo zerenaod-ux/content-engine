@@ -1,0 +1,70 @@
+{
+  "key": "zipper",
+  "module": "studio_lib.zipper",
+  "family": "zipper_interlock",
+  "pattern": "\\b(zipper|zip fastener|zip[- ]pull|zip closure|interlocking teeth)s?\\b",
+  "detect": "zipper|zip fastener|zip pull|zip closure|interlocking teeth",
+  "block": "(?!x)x",
+  "description": "A slider pulls two rows of staggered metal teeth together and apart; each tooth head locks into the gap between two opposing teeth.",
+  "actions": ["intro", "cutaway", "drive", "response", "hold", "repeat", "limit", "payoff"],
+  "facts": {
+    "intro": "Two rows of metal teeth on fabric tapes face each other. A slider links them into a single tight chain when pulled toward the closed end.",
+    "cutaway": "The front half of the slider lifts away to reveal two Y-shaped guide channels. As the slider moves, one channel meshes the teeth and the other spreads them.",
+    "drive": "Pull the slider toward the closed end. The guide channels pick up teeth from each tape and press them together so the heads interlock.",
+    "response": "Meshed teeth interlock like clasped fingers. Each tooth head fits into the gap between two opposing teeth, locking the tapes tightly together.",
+    "hold": "At full closure all teeth are meshed. The interlocked heads resist spreading because every tooth is braced sideways by its neighbours.",
+    "repeat": "Pull the slider back toward the open end. The wedge at the rear of the guide channel forces the teeth apart and the tapes separate smoothly.",
+    "limit": "Each tooth can only mesh with the one tooth directly across it. Misaligned teeth jam the slider instead of locking.",
+    "payoff": "Teeth, tapes and slider work together. The slider meshes teeth on the way in and forces them apart on the way back, guided by the two channels inside it."
+  },
+  "source": "https://en.wikipedia.org/wiki/Zipper",
+  "contract": {
+    "subjects": [
+      "\\b(tooth|teeth|tape|slider|zipper)",
+      "\\b(slider|channel|tooth|guide|mesh)",
+      "\\b(slider|tooth|tape|mesh|interlock)",
+      "\\b(tooth|head|gap|interlock|tape)",
+      "\\b(tooth|mesh|closed|braced|neighbour)",
+      "\\b(slider|tooth|wedge|apart|tape)",
+      "\\b(tooth|align|jam|slider|mesh)",
+      "\\b(tooth|tape|slider|channel|mesh)"
+    ],
+    "moves": {
+      "1": {"cut": 1},
+      "2": {"slider": 1},
+      "3": {"slider": 1},
+      "4": {"slider": 1},
+      "6": {"slider": -1},
+      "7": {"cut": -1}
+    },
+    "holds": {
+      "0": ["slider"],
+      "5": ["slider"]
+    },
+    "visible": [
+      [0, "tapes"],
+      [0, "teeth"],
+      [1, "tapes"],
+      [1, "slider"],
+      [2, "slider"],
+      [3, "teeth"],
+      [4, "teeth"],
+      [5, "divider"]
+    ]
+  },
+  "transitions": ["cutaway", "payoff"],
+  "anchors": {
+    "cutaway": "slider|channel|tooth|guide|mesh",
+    "payoff": "tooth|tape|slider|channel|mesh"
+  },
+  "narration_rules": [
+    {
+      "pattern": "\\b(velcro|button|snap|magnetic closure)s?\\b",
+      "message": "describe only the zipper's interlocking tooth mechanism; do not compare to other fasteners"
+    }
+  ],
+  "cue_bans": [],
+  "bounds": [],
+  "label": {"from": 1, "to": 6, "text": "Zipper · staggered teeth mesh as the slider passes"},
+  "title": "zipper"
+}

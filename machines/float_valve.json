@@ -1,0 +1,68 @@
+{
+  "key": "float_valve",
+  "module": "studio_lib.float_valve",
+  "family": "tank_float_control",
+  "pattern": "\\b(float valve|ball valve|ball cock|float cock|toilet fill valve|cistern valve|ballcock)s?\\b",
+  "detect": "float valve|ball valve|ball cock|float cock|toilet fill valve|cistern valve|ballcock",
+  "block": "(?!x)x",
+  "description": "A hollow ball float on a pivoting arm controls a water inlet plug; rising water lifts the float and closes the valve automatically.",
+  "actions": ["intro", "cutaway", "drive", "response", "hold", "repeat", "limit", "payoff"],
+  "facts": {
+    "intro": "A hollow ball float rides on a pivoting arm inside a water tank. A plug at the other end of the arm blocks the water inlet when the float is high.",
+    "cutaway": "The arm tilts with the water level. When the float is low the arm tilts down and pulls the plug away from its seat to let water flow in.",
+    "drive": "Water enters through the open inlet. The rising water lifts the float and the arm begins to tilt back up.",
+    "response": "As the arm rises the plug is pushed back toward the seat. The opening narrows and the inflow slows as the float climbs.",
+    "hold": "At the full level the float sits high and the plug seals the seat completely. No more water enters until some is drawn off.",
+    "repeat": "Open an outlet and the level drops. The float falls, the plug opens and the fill cycle starts again automatically.",
+    "limit": "The arm's pivot range is fixed. The float can only push the plug so far, so the valve closes at the same water level every time.",
+    "payoff": "Float, arm and plug work together. A rising float closes the valve, a falling float opens it, and no power is needed."
+  },
+  "source": "https://en.wikipedia.org/wiki/Float_valve",
+  "contract": {
+    "subjects": [
+      "\\b(float|arm|plug|tank|water)",
+      "\\b(arm|plug|seat|float|tilt)",
+      "\\b(float|water|rise|arm|inlet)",
+      "\\b(arm|plug|seat|float|slow)",
+      "\\b(float|plug|seal|level|full)",
+      "\\b(float|arm|plug|outlet|fill)",
+      "\\b(arm|pivot|float|level|valve)",
+      "\\b(float|arm|plug|valve|water)"
+    ],
+    "moves": {
+      "1": {"cut": 1},
+      "2": {"level": 1},
+      "3": {"level": 1},
+      "5": {"level": -1},
+      "6": {"level": 1},
+      "7": {"cut": -1}
+    },
+    "holds": {
+      "0": ["level"],
+      "4": ["level"]
+    },
+    "visible": [
+      [0, "float"],
+      [0, "water"],
+      [2, "float"],
+      [3, "float"],
+      [5, "float"],
+      [5, "water"]
+    ]
+  },
+  "transitions": ["cutaway", "payoff"],
+  "anchors": {
+    "cutaway": "arm|plug|seat|tilt|float",
+    "payoff": "float|arm|plug|valve|water"
+  },
+  "narration_rules": [
+    {
+      "pattern": "\\b(toilet|cistern|flush|bathroom)s?\\b",
+      "message": "describe the mechanism itself, not the appliance it is fitted to"
+    }
+  ],
+  "cue_bans": [],
+  "bounds": [],
+  "label": {"from": 1, "to": 6, "text": "Float valve · buoyant arm controls the inlet plug"},
+  "title": "float valve"
+}

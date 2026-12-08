@@ -1,0 +1,67 @@
+{
+  "key": "stapler",
+  "module": "studio_lib.stapler",
+  "family": "staple_clinching",
+  "pattern": "\\b(stapler|stapling machine|office stapler|desk stapler|paper stapler)s?\\b",
+  "detect": "stapler|stapling machine|office stapler|desk stapler",
+  "block": "(?!x)x",
+  "description": "A spring-loaded driver blade pushes a U-shaped staple through paper; two angled anvil channels clinch both legs flat on the underside.",
+  "actions": ["intro", "cutaway", "drive", "response", "hold", "repeat", "limit", "payoff"],
+  "facts": {
+    "intro": "A desk stapler sits on a table. Its handle drives a strip of staples down through paper and against an anvil below the paper slot.",
+    "cutaway": "Pulling back the front section reveals the magazine, the driver blade above it and the two-channel anvil set into the base below the paper.",
+    "drive": "Press the handle down and the driver blade pushes the front staple out of the magazine and through the paper in one stroke.",
+    "response": "Both legs of the staple hit the angled anvil channels. Each channel guides one leg inward, bending it flat against the underside of the paper.",
+    "hold": "The bent legs lock the paper in place. The crown sits flat on top while both legs grip the underside, completing the bond.",
+    "repeat": "Release the handle and a feed spring pushes the next staple forward into the driver channel, ready for the next press.",
+    "limit": "The magazine holds a fixed number of staples. When empty the driver hits the base and no staple emerges.",
+    "payoff": "Driver, anvil and feed spring work together. The driver pushes the staple, the anvil clinches the legs, and the spring reloads automatically."
+  },
+  "source": "https://en.wikipedia.org/wiki/Stapler",
+  "contract": {
+    "subjects": [
+      "\\b(stapler|handle|magazine|driver|anvil)",
+      "\\b(magazine|driver|blade|anvil|channel)",
+      "\\b(driver|handle|staple|paper|push)",
+      "\\b(anvil|leg|channel|clinch|flat)",
+      "\\b(leg|crown|paper|flat|bond)",
+      "\\b(handle|spring|staple|feed|next)",
+      "\\b(magazine|staple|driver|empty|limit)",
+      "\\b(driver|anvil|spring|staple|clinch)"
+    ],
+    "moves": {
+      "2": {"feed": 1},
+      "3": {"crown_z": -1},
+      "4": {"crown_z": -1},
+      "6": {"driver_z": 1}
+    },
+    "holds": {
+      "0": ["crown_z"],
+      "1": ["crown_z"],
+      "5": ["crown_z"]
+    },
+    "visible": [
+      [0, "anvil"],
+      [0, "driver"],
+      [2, "driver"],
+      [3, "anvil"],
+      [3, "driver"],
+      [5, "anvil"]
+    ]
+  },
+  "transitions": ["cutaway", "payoff"],
+  "anchors": {
+    "cutaway": "magazine|driver|blade|anvil|channel",
+    "payoff": "driver|anvil|spring|staple|clinch"
+  },
+  "narration_rules": [
+    {
+      "pattern": "\\b(electric stapler|pneumatic|staple gun|power stapler)s?\\b",
+      "message": "this is a manual desk stapler only; no electric or pneumatic mechanism is shown"
+    }
+  ],
+  "cue_bans": [],
+  "bounds": [],
+  "label": {"from": 1, "to": 6, "text": "Stapler · driver blade and clinching anvil"},
+  "title": "stapler"
+}

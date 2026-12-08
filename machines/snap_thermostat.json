@@ -1,0 +1,68 @@
+{
+  "key": "snap_thermostat",
+  "module": "studio_lib.snap_thermostat",
+  "family": "snap_disc_switch",
+  "pattern": "\\b(snap[- ]disc|bimetal thermostat|snap thermostat|snap switch|thermostatic disc|snap[- ]action switch)s?\\b",
+  "detect": "snap disc|snap thermostat|snap switch|thermostatic disc|bimetal thermostat",
+  "block": "(?!x)x",
+  "description": "A domed bimetal disc snaps instantly to its inverted shape when heated, pushing a pin that opens a contact and breaks the circuit.",
+  "actions": ["intro", "cutaway", "drive", "response", "hold", "repeat", "limit", "payoff"],
+  "facts": {
+    "intro": "A domed bimetal disc sits under a push-pin that rests against a spring contact arm. At room temperature the disc curves upward and the circuit is closed.",
+    "cutaway": "The cap lifts to reveal the disc, the pin above it and the spring contact arm. At cool temperature the disc curves up and the pin holds the contact closed.",
+    "drive": "Heat flows into the disc from the heater below. The two bonded metals expand at different rates and tension builds in the dome.",
+    "response": "When the disc reaches its trip temperature the dome snaps to the opposite concave shape in an instant. The sudden inversion pushes the pin up sharply.",
+    "hold": "The disc stays inverted as long as it stays hot. The pin holds the contact arm open and the circuit stays broken.",
+    "repeat": "Remove the heat source and the disc cools. When it falls below its reset temperature it snaps back to convex and the contact closes again.",
+    "limit": "The snap temperature is set by the alloy choice and disc thickness at manufacture. The same disc always trips at the same temperature.",
+    "payoff": "Disc, pin and contacts work together. The disc converts a temperature threshold into a sudden mechanical step, and the pin carries that step to the contacts."
+  },
+  "source": "https://en.wikipedia.org/wiki/Bimetallic_strip",
+  "contract": {
+    "subjects": [
+      "\\b(disc|pin|contact|arm|circuit)",
+      "\\b(disc|pin|contact|arm|cap)",
+      "\\b(disc|heat|metal|dome|tension)",
+      "\\b(disc|snap|dome|pin|contact)",
+      "\\b(disc|pin|contact|arm|open)",
+      "\\b(disc|cool|snap|contact|close)",
+      "\\b(disc|temperature|snap|alloy|trip)",
+      "\\b(disc|pin|contact|temperature|snap)"
+    ],
+    "moves": {
+      "1": {"cut": 1},
+      "3": {"hot": 1},
+      "6": {"hot": -1},
+      "7": {"cut": -1}
+    },
+    "holds": {
+      "0": ["hot"],
+      "4": ["hot"]
+    },
+    "visible": [
+      [0, "disc"],
+      [0, "contacts"],
+      [1, "disc"],
+      [1, "pin"],
+      [2, "disc"],
+      [3, "disc"],
+      [4, "disc"],
+      [5, "contacts"]
+    ]
+  },
+  "transitions": ["cutaway", "payoff"],
+  "anchors": {
+    "cutaway": "disc|pin|contact|arm|cap",
+    "payoff": "disc|pin|contact|temperature|snap"
+  },
+  "narration_rules": [
+    {
+      "pattern": "\\b(electronic|digital thermostat|smart thermostat|programmable|sensor chip)s?\\b",
+      "message": "this is a purely mechanical bimetal snap disc; no electronics are shown"
+    }
+  ],
+  "cue_bans": [],
+  "bounds": [],
+  "label": {"from": 1, "to": 6, "text": "Snap thermostat · bimetal disc snaps at trip temperature"},
+  "title": "snap thermostat"
+}
