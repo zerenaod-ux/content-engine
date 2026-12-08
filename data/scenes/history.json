@@ -1867,5 +1867,19 @@
     "record_run": "46787134980",
     "record_attempt": "1",
     "owner": "46787134980"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: mark not visibly exposed\n",
+    "date": "2026-12-08",
+    "topic": "Why a Flywheel Keeps Spinning After a Push \u2699\ufe0f",
+    "title": "",
+    "subject": "flywheel_disc",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48174233992",
+    "record_attempt": "1",
+    "owner": "48174233992"
   }
 ]
