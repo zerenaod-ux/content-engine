@@ -52,9 +52,15 @@ def free_slots(platform, taken, now):
 def video_url(tag):
     try:
         for v in json.loads((B / 'data/scenes/videos.json').read_text()):
-            if v.get('tag') == tag and 'jsdelivr' in v.get('video', ''): return v['video']
+            if v.get('tag') == tag and v.get('video', ''): return v['video']  # prefer stored URL (may be gh-pages for large files jsDelivr blocks at 20 MB)
     except (OSError, ValueError): pass
     return video_url_default(tag)
+
+def platforms_for(item):
+    """Compilations and long-form videos go to YouTube only; Instagram and TikTok reject >60s uploads."""
+    if item.get('kind') == 'long' or item.get('format') == 'compilation':
+        return ['youtube']
+    return list(CHANNELS.keys())
 def video_url_default(tag):   # public, direct mp4 (Buffer must fetch it): jsDelivr copy on gh-pages (made at build time)
     return 'https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@gh-pages/videos/%s.mp4' % tag
 
@@ -119,7 +125,7 @@ def main():
     plan = []
     for plat in CHANNELS:
         taken = set(held[plat]); room = max(0, cap - len(held[plat]))
-        waiting = newest_waiting(approved,state,plat)
+        waiting = [i for i in newest_waiting(approved,state,plat) if plat in platforms_for(i)]
         for item in waiting[:room]:
             slots = free_slots(plat, taken, now)
             if not slots: break
