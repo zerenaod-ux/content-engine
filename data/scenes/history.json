@@ -1867,19 +1867,5 @@
     "record_run": "46787134980",
     "record_attempt": "1",
     "owner": "46787134980"
-  },
-  {
-    "techniques": [],
-    "failure_cause": "tested component rejected: Picture check failed; nothing was rendered: machine is built from too few facets/shades (324 faces, 147 shades; needs 250/170); use the rich parts library\n",
-    "date": "2026-12-08",
-    "topic": "Why a Flywheel Keeps a Toy Car Moving After a Push \u2699\ufe0f",
-    "title": "",
-    "subject": "flywheel_disc",
-    "keywords": [],
-    "category": "tested mechanism",
-    "failed": true,
-    "record_run": "48150574144",
-    "record_attempt": "1",
-    "owner": "48150574144"
   }
 ]
