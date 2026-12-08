@@ -57,8 +57,8 @@ def video_url(tag):
     return video_url_default(tag)
 
 def platforms_for(item):
-    """Compilations are excluded from Buffer entirely: too long for Shorts/Reels, needs direct YT API."""
-    if item.get('kind') == 'long' or item.get('format') == 'compilation':
+    """Compilations (ce-long-* tag) are excluded from Buffer: too long for Shorts/Reels; needs direct YT API."""
+    if str(item.get('tag', '')).startswith('ce-long-'):
         return []
     return list(CHANNELS.keys())
 def video_url_default(tag):   # public, direct mp4 (Buffer must fetch it): jsDelivr copy on gh-pages (made at build time)
