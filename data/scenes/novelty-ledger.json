@@ -867,5 +867,13 @@
     "encoded_run": "46097841327",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "e6c4c06723e795f4efbd7959a318a5c3f8a05b22ce5accf6979581d9ee78cf4d"
+  },
+  {
+    "topic": "Why pulling a rope lifts a heavy weight only half as far as the handle moves",
+    "visual_family": "pulley_lift",
+    "owner": "48187447520",
+    "state": "reserved",
+    "policy": "original-idea-and-visuals-v1",
+    "mechanism": "pulley_lift"
   }
 ]
