@@ -63,22 +63,24 @@ def draw(s, t, tl, hidden=()):
             cz = math.sin(phi)
             s.beam((0.22 * cx, 0.0, Z + 0.22 * cz),
                    (1.40 * cx, 0.0, Z + 1.40 * cz), 0.080, (108, 102, 95))
-    # hub at the centre
+    # hub: wide boss (r=0.80) sticks out beyond bearing outer race (r=0.60) so it is
+    # always visibly exposed even when the bearing is revealed
     if 'hub' not in hidden:
-        cylinder(s, (0, 0, Z), 0.28, 0.70, (135, 128, 120), 'y', n=20)
-    # bearing ring revealed during cutaway (made large so it is clearly visible)
+        cylinder(s, (0, 0, Z), 0.80, 0.50, (135, 128, 120), 'y', n=20)
+    # bearing ring revealed during cutaway
     if 'bearing' not in hidden:
         h = p['reveal'] * 1.20
         if h > 0.02:
             cylinder(s, (0, 0, Z), 0.44, h, (186, 164, 140), 'y', n=20)
-            # outer race ring for extra contrast
             cylinder(s, (0, 0, Z), 0.60, h * 0.6, (100, 88, 76), 'y', n=20)
-    # large red reference mark on rim showing rotation clearly
+    # red mark positioned at the mid-radius of the annular face (1.56) so it stays
+    # ON the front face of the rim at all rotation angles and is never occluded
     if 'mark' not in hidden:
         phi = a
-        cx = 1.78 * math.cos(phi)
-        cz = 1.78 * math.sin(phi)
-        cylinder(s, (cx, 0.36, Z + cz), 0.22, 0.14, (220, 50, 50), 'y', n=20)
+        mr = (1.70 + 1.42) / 2   # 1.56 — mid-radius of the rim annular ring
+        cx = mr * math.cos(phi)
+        cz = mr * math.sin(phi)
+        cylinder(s, (cx, 0.37, Z + cz), 0.28, 0.12, (220, 50, 50), 'y', n=20)
     return p
 
 SHOTS = [
