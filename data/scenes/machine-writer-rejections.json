@@ -68,5 +68,10 @@
     "idea": "how a trebuchet uses a falling counterweight to whip its throwing arm upward and sling a projectile",
     "reason": "No acceptable machine after 3 tries. Last problem: Picture check failed; nothing was rendered: beat 1 at 8.1s: machine fills only 2% of the stage; zoom in; beat 1 at 10.8s: machine fills only 2% of the stage; zoom in; beat 2 at 14.1s: machine fills only 5% of the stage; zoom in; beat 2 at 16.8s: machine fills only 5% of the stage; zoom in",
     "prompt_version": "production-preflight-v2"
+  },
+  {
+    "idea": "how a spinning flywheel stores rotational energy in its heavy rim as the shaft turns and releases it when the shaft slows",
+    "reason": "No acceptable machine after 3 tries. Last problem: cues.cutaway must be a JSON list of lowercase words spoken at that moment, e.g. {\"cutaway\":[\"cover\",\"lifts\"],\"payoff\":[\"finally\",\"released\"]}",
+    "prompt_version": "production-preflight-v2"
   }
 ]
