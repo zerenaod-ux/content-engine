@@ -1450,5 +1450,17 @@
     "record_run": "48419954410",
     "record_attempt": "1",
     "owner": "48419954410"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-09",
+    "topic": "Why a Drum Brake Can Stop a Rotating Wheel Instantly",
+    "title": "How Drum Brakes Halt Wheels Instantly \u2699\ufe0f",
+    "subject": "drum_brake",
+    "keywords": [],
+    "category": "tested mechanism",
+    "record_run": "48421548800",
+    "record_attempt": "1"
   }
 ]
