@@ -1340,5 +1340,19 @@
     "record_run": "48227622615",
     "record_attempt": "1",
     "owner": "48227622615"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-09",
+    "topic": "Why a Flyball Governor Limits Engine Speed \u2699\ufe0f",
+    "title": "",
+    "subject": "centrifugal_governor",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48231097642",
+    "record_attempt": "1",
+    "owner": "48231097642"
   }
 ]
