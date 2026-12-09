@@ -1,3 +1,40 @@
+# Production health update — December 9, 2026 (America/Chicago)
+
+## How It Ticks: what changed
+
+- **Machine foundry** (`machine-foundry.yml`): writes new machines ahead of time, once a day at 04:23 UTC, target 6
+  ready. Each AI-written machine must pass the director's own visibility test and an art-director vision judge
+  (`beauty_judge.py`, looks-like and beauty at least 7 of 10). Ideas come from a 150+ idea bank
+  (`machine_ideas.py`); a failed idea rests 3 days, and only failures under the current writer version count.
+- **Hand-built machines added:** planetary gears, drum brake, Wankel engine, pumpjack (each with tests).
+- **Builds only use stocked machines.** With none ready a build holds as "Waiting for the machine foundry" and
+  starts the foundry, instead of failing and retrying.
+- **Machines are no longer burned by failures.** A build that fails before making a video gives its machine back.
+- **Heartbeat** (`heartbeat.yml`): a self-renewing 10-minute loop, because GitHub schedules ran only 9 of about
+  288 expected recovery slots in 3 days. Recovery, autopilot and publish-verify also restart it.
+- **Short format:** 25 to 45 seconds, 75 to 105 words (`short_format.py`). The two best Shorts were 39 s and 48 s;
+  57 to 58 s Shorts got 82 to 97 views.
+- **Titles:** `safe_title` falls back to "How a {machine} Works" when the AI title fails; the director now has 7
+  tries instead of 4.
+- **Workflow renamed** `content-engine.yml` to `how-it-ticks-factory.yml` (stopped a notification flood).
+
+## Current blocker
+
+Free AI capacity. On Dec 9 the 12:35 PM build (run 48375669197) stopped with "free request/time budget exhausted":
+Groq hit its 200,000-token daily cap, OpenRouter and the keyless service returned 429, Gemini returned 503.
+Finished stages stay cached for the next run. Reliable daily posting needs one paid AI key.
+
+## Channel numbers (vidIQ, Nov 1 to Dec 9)
+
+15 Shorts, 5,320 views, 4 subscribers; about 90% of views from the Shorts feed; almost no shares.
+
+## Plan
+
+1. Add a paid AI key (owner decision); then daily builds stop depending on free quotas.
+2. Keep Shorts at 30 to 45 s with a concrete question title, like the best performer "How Turning a Handle Lights a Lamp".
+3. Connect the Doodles, MindLore and ShelfMade channels to vidIQ (on hold by the owner) and study what gets shares.
+4. Watch each foundry run: ready machines should stay at 6.
+
 # Production health update — December 2, 2026 (America/Chicago)
 
 ## Current How It Ticks state
