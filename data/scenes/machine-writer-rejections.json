@@ -73,5 +73,10 @@
     "idea": "how a spinning flywheel stores rotational energy in its heavy rim as the shaft turns and releases it when the shaft slows",
     "reason": "No acceptable machine after 3 tries. Last problem: cues.cutaway must be a JSON list of lowercase words spoken at that moment, e.g. {\"cutaway\":[\"cover\",\"lifts\"],\"payoff\":[\"finally\",\"released\"]}",
     "prompt_version": "production-preflight-v2"
+  },
+  {
+    "idea": "retractable ballpoint pen",
+    "reason": "No acceptable machine after 3 tries. Last problem: director component preflight failed: tip not visibly exposed",
+    "prompt_version": "production-preflight-v2"
   }
 ]
