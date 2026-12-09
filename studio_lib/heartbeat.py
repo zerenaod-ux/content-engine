@@ -41,7 +41,8 @@ def tick():
  try:
   from studio_lib import machine_foundry
   n=len(machine_foundry.ready_machines());report['ready_machines']=n
-  if n<machine_foundry.TARGET:report['foundry_started']=machine_foundry.kick(min_gap=3*3600)
+  # one foundry run a day at most: writing machines uses a lot of the free AI quota the video builds also need
+  if n<machine_foundry.TARGET:report['foundry_started']=machine_foundry.kick(min_gap=20*3600)
  except Exception as e:report['foundry_error']=str(e)[:200]
  print(json.dumps(report),flush=True)
  return report

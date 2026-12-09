@@ -4,12 +4,12 @@ name: machine-foundry
 # Nothing here makes or posts a video. Every machine passes the machine writer's full checks.
 on:
   schedule:
-    - cron: '23 */3 * * *'   # every three hours
+    - cron: '23 4 * * *'   # once a day, between the 01:05 and 09:05 video slots, so it does not eat the builds' free AI quota
   workflow_dispatch:
     inputs:
       target:
         description: 'How many ready machines to keep in stock'
-        default: '9'
+        default: '6'
 permissions:
   contents: write
   actions: write
@@ -39,7 +39,7 @@ jobs:
           CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
-        run: python -m studio_lib.machine_foundry run --target "${{ github.event.inputs.target || '9' }}" --budget 3300
+        run: python -m studio_lib.machine_foundry run --target "${{ github.event.inputs.target || '6' }}" --budget 3300
       - name: Save new machines
         if: always()
         run: |

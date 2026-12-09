@@ -13,7 +13,7 @@ import argparse,datetime,json,os,sys,time,urllib.error
 from pathlib import Path
 from studio_lib import machine_ideas,machine_writer,novelty
 ROOT=Path(__file__).resolve().parent.parent
-TARGET=9            # three days at three videos a day
+TARGET=6            # two days at three videos a day (2026-12-09: was 9; the foundry shares the free AI quota with video builds)
 TRIES_PER_IDEA=5    # model attempts per idea, each with the last failure as feedback
 LOG='data/operations/machine-foundry.json'
 

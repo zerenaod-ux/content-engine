@@ -22,7 +22,7 @@ class HeartbeatTests(unittest.TestCase):
         self.assertIn('factory_error',r);kick.assert_not_called()
         with patch('studio_lib.factory_slots.watch',return_value={}), patch.object(machine_foundry,'ready_machines',return_value=[]), patch.object(machine_foundry,'kick',return_value=True) as kick:
             heartbeat.tick()
-        kick.assert_called_once_with(min_gap=3*3600)
+        kick.assert_called_once_with(min_gap=20*3600)
 
     def test_run_sleeps_between_ticks(self):
         naps=[]

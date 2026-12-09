@@ -170,3 +170,9 @@ def sweep(s,points,r,color,n=12,closed=False,strands=0,lay=.34,phase=0.):
   for j in range(n):
    i=(j+1)%n;s.face([rings[k][j],rings[k][i],rings[q][i],rings[q][j]],shade(color,(.45+.6*tones[k][j]) if strands else .88+.12*math.cos(2*math.pi*j/n-.9)))
  if not closed:s.face(rings[0],color);s.face(rings[-1],color)
+
+
+def arrow(*a,**k):
+    """Alias of hb.arrow: the machine writer's AI kept calling P.arrow (2026-12-09)."""
+    from studio_lib import hb
+    return hb.arrow(*a,**k)
