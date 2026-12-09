@@ -78,17 +78,5 @@
     "idea": "retractable ballpoint pen",
     "reason": "No acceptable machine after 3 tries. Last problem: director component preflight failed: tip not visibly exposed",
     "prompt_version": "production-preflight-v2"
-  },
-  {
-    "idea": "salad spinner",
-    "reason": "No acceptable machine after 5 tries. Last problem: director component preflight failed: lid not visibly exposed; handle not visibly exposed; spring not visibly exposed; basket not visibly exposed",
-    "prompt_version": "foundry-v3",
-    "at": "2026-12-09T05:28:50+00:00"
-  },
-  {
-    "idea": "manual citrus press",
-    "reason": "No acceptable machine after 5 tries. Last problem: director component preflight failed: lever not visibly exposed; press_plate not visibly exposed; spout not visibly exposed; rivets not visibly exposed; handle not visibly exposed",
-    "prompt_version": "foundry-v3",
-    "at": "2026-12-09T05:32:32+00:00"
   }
 ]
