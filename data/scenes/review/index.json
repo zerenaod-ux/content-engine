@@ -994,7 +994,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261209-0225/48213865408-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261209-0543",
+   "title": "Why Ball Bearings Enable Smooth Shaft Spin ⚙️",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@d03a8271355388ee078c7e084bf6941c4fb43ce1/videos/ce-20261209-0543.mp4",
+   "folder": "saved",
+   "issue_number": 89,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/89",
+   "reviewed_at": "2026-12-09T14:08:50.573280+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261209-0543/48320195242-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-09T02:32:48.710998+00:00"
+ "updated_at": "2026-12-09T14:08:50.573280+00:00"
 }
