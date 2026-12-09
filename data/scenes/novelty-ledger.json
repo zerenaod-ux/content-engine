@@ -905,5 +905,15 @@
     "state": "reserved",
     "policy": "original-idea-and-visuals-v1",
     "mechanism": "ball_bearing"
+  },
+  {
+    "topic": "Why a Ball Bearing Lets a Shaft Spin Smoothly",
+    "mechanism": "ball_bearing",
+    "visual_family": "ball_bearing",
+    "state": "created",
+    "owner": "48235364206",
+    "encoded_run": "48235364206",
+    "policy": "original-idea-and-visuals-v1",
+    "media_sha256": "9b41ac8afe5e98141ed47d562248e2f0ba8d1bad33e25134e0399b386eb1cd3d"
   }
 ]
