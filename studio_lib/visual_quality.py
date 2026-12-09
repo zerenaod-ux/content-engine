@@ -2,7 +2,7 @@
 import functools
 import numpy as np
 from PIL import Image,ImageDraw,ImageFilter
-POLICY='native-studio-1080-v1'
+POLICY='native-studio-1080-v1'   # delivered size and supersampling; the surface look is cinematic.POLICY
 SAMPLE_SCALE=2
 WIDTH,HEIGHT=1080,1920
 KEY=np.array([-.36,-.48,.80])

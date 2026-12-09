@@ -30,12 +30,12 @@ def bar(s,p0,p1,w,thick,y,color=STEEL,eyes=True):
    P.disc(s,(q[0],0,q[2]),w*.36,y-thick/2-.02,sh(color,.62),n=18)
 def block(s,c,size,color=STEEL,bevel=.05):P.chamfer_box(s,c,size,color,bevel=bevel)
 def thread(s,x0,x1,z,y,r,phase,pitch=.28,color=STEEL,core=None):
- """Threaded shaft along x. Ridges slide along the shaft as phase grows, so turning is visible."""
- P.tube(s,(x0,y,z),(x1,y,z),r*.78,core or sh(color,.7),n=16)
- k0=int(math.floor((x0-phase)/pitch))-1
- xs=[phase+k*pitch for k in range(k0,k0+int((x1-x0)/pitch)+3)]
- for x in xs:
-  if x0+.02<x<x1-.02:P.tube(s,(x-.045,y,z),(x+.045,y,z),r,sh(color,1.05),n=16,chamfer=.02)
+ """Threaded shaft along x with one continuous helical ridge. Turning the shaft once carries the ridge one pitch along, exactly as a real screw does."""
+ P.tube(s,(x0,y,z),(x1,y,z),r*.78,core or sh(color,.7),n=24)
+ n=18;a0=x0+.03;a1=x1-.03;m=max(2,int((a1-a0)/pitch*n));pts=[]
+ for k in range(m+1):
+  x=a0+(a1-a0)*k/m;q=2*math.pi*(x-phase)/pitch;pts.append((x,y+r*.86*math.sin(q),z+r*.86*math.cos(q)))
+ P.sweep(s,pts,max(.03,min(r*.2,pitch*.24)),sh(color,1.05),n=8)
 def arrow(s,base,head,color=ARROW,w=.04):
  base=np.asarray(base,float);head=np.asarray(head,float);d=head-base;L=np.linalg.norm(d)
  if L<1e-6:return
@@ -64,10 +64,8 @@ def rack(s,x0,x1,zp,pitch,phase,y,thick,color=STEEL,body=.55,hgt_up=.114,hgt_dn=
 def wheel_spokes(s,c,r_out,r_in,y,angle,spokes,color,thick=.16,spoke_w=.12):
  """Rim (annulus tube ring) with spokes to a hub; turns with angle."""
  cx,cz=c
- n=36
- for k in range(n):
-  a=angle+k*2*math.pi/n;b=a+2*math.pi/n
-  P.tube(s,(cx+(r_out-.05)*math.cos(a),y,cz+(r_out-.05)*math.sin(a)),(cx+(r_out-.05)*math.cos(b),y,cz+(r_out-.05)*math.sin(b)),.075,sh(color,.8+.3*math.cos(a-1.0)),n=8)
+ n=60
+ P.sweep(s,[(cx+(r_out-.05)*math.cos(angle+k*2*math.pi/n),y,cz+(r_out-.05)*math.sin(angle+k*2*math.pi/n)) for k in range(n)],.08,color,n=10,closed=True)
  for k in range(spokes):
   a=angle+k*2*math.pi/spokes
   bar(s,(cx+r_in*math.cos(a),cz+r_in*math.sin(a)),(cx+(r_out-.1)*math.cos(a),cz+(r_out-.1)*math.sin(a)),spoke_w,thick,y,color,eyes=False)

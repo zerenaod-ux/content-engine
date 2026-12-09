@@ -17,10 +17,11 @@ def state(t,tl):
 @functools.lru_cache(maxsize=1)
 def background():return gradient((15,27,39),(41,60,74))
 
-def rope(s,a,b,y=-.1):P.tube(s,(a[0],y,a[1]),(b[0],y,b[1]),.045,ROPE,n=8)
-def arc(s,c,r,a0,a1,y=-.1,n=14):
- pts=[(c[0]+r*math.cos(a0+(a1-a0)*k/n),c[1]+r*math.sin(a0+(a1-a0)*k/n)) for k in range(n+1)]
- for u,v in zip(pts,pts[1:]):rope(s,u,v,y)
+def rope_path(zm,zh,y=-.1):
+ """One continuous rope: tied end, under the moving wheel, over the fixed wheel, down to the handle."""
+ seg=lambda a,b,n:[(a[0]+(b[0]-a[0])*k/n,y,a[1]+(b[1]-a[1])*k/n) for k in range(n)]
+ arc=lambda c,r,a0,a1,n:[(c[0]+r*math.cos(a0+(a1-a0)*k/n),y,c[1]+r*math.sin(a0+(a1-a0)*k/n)) for k in range(n)]
+ return seg((0,6.35),(0,zm),26)+arc((XM,zm),RM,math.pi,2*math.pi,22)+seg((2*RM,zm),(2*RM,ZF),24)+arc((XF,ZF),RF,0,math.pi,30)+seg((XF-RF,ZF),(XF-RF,zh+.35),24)+[(XF-RF,y,zh+.3)]
 def draw(s,t,tl,hidden=()):
  p=state(t,tl);h=p['h'];cut=p['cut'];beat=p['beat'];zm=ZM0+h;zh=ZM0+.1-2*h
  if 'frame' not in hidden:
@@ -36,11 +37,7 @@ def draw(s,t,tl,hidden=()):
   hb.wheel_spokes(s,(XM,zm),RM,.15,-.05,h/RM,5,hb.sh(hb.WARM,.95),thick=.2,spoke_w=.1)
   hb.pin(s,XF,ZF,-.05,.13,hb.BRASS,.5);hb.pin(s,XM,zm,-.05,.1,hb.BRASS,.5)
  if 'rope' not in hidden:
-  rope(s,(0,6.35),(0,zm))                       # tied end down to the moving pulley
-  arc(s,(XM,zm),RM,math.pi,2*math.pi)             # under the moving pulley
-  rope(s,(2*RM,zm),(2*RM,ZF))                   # up to the fixed pulley
-  arc(s,(XF,ZF),RF,0,math.pi)                   # over the fixed pulley
-  rope(s,(XF-RF,ZF),(XF-RF,zh+.35))             # down to the handle
+  P.sweep(s,rope_path(zm,zh),.062,ROPE,n=14,strands=3)
  if 'weight' not in hidden:
   P.tube(s,(XM,-.05,zm-RM-.0),(XM,-.05,zm-1.0),.05,hb.sh(hb.STEEL,.8),n=8)
   hb.block(s,(XM,-.05,zm-1.55),(1.3,.9,1.1),hb.BRASS,.07)

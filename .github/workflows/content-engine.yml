@@ -38,8 +38,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 75   # tested components use CPU rendering, no generative GPU batch
+    timeout-minutes: 120   # the studio renderer needs about one second per frame on this CPU
     env:
+      CE_REQUIRE_LOOK: '1'   # never fall back to the plain look
       CE_FORCE_RECIPE: ${{ github.event.inputs.kit_recipe }}
     steps:
       - uses: actions/checkout@v4
@@ -57,7 +58,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CE_AUTOMATIC_SLOT: ${{ github.event.inputs.automatic_slot }}
         run: python -m studio_lib.factory_slots admit
-      - run: pip install --quiet numpy pillow edge-tts faster-whisper kokoro-onnx==0.6.1
+      - run: pip install --quiet numpy pillow edge-tts faster-whisper kokoro-onnx==0.6.1 numba==0.68.1 opencv-python-headless
         if: steps.capacity.outputs.should_build == 'true'
       - name: Verify runner media tools and font before any generation
         if: steps.capacity.outputs.should_build == 'true'

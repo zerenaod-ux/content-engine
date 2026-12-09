@@ -1,3 +1,13 @@
+## New studio look and script editor — December 8, 2026
+
+The owner skipped the pulley video because it looked plain and the explanation was not exciting.
+
+- `studio_lib/cinematic.py` renders the same tested geometry with real depth, smooth metal, reflections, soft shadows, a polished floor and glow. Machine authors change nothing. Covers show as clear acrylic, so the machine is visible from the first second. The camera opens close and pulls back, and frames each machine to fill the screen. Each machine has its own studio colour.
+- The factory job sets `CE_REQUIRE_LOOK=1`: if the renderer is missing, the job stops instead of making a plain video. `CE_LOOK=plain` gives the old look for comparison.
+- `studio_lib/editor.py` scores each script for curiosity, clarity and payoff, and rewrites weak ones before voice and render. A rewrite is kept only when it is valid and scores higher. Facts, action order and the fact audit are unchanged.
+- Screw threads are now one true spiral, and wheels have seamless rims.
+- Not proven yet: a full cloud run with voice, and the owner's verdict. The picture check cannot judge beauty.
+
 ## Factory request storm and broken machine files — December 8, 2026
 
 - Recovery now shortlists due retries from its checkout. Before, every check read all 303 saved job files through the GitHub API. It also no longer runs after a factory run that was only cancelled while waiting in line.

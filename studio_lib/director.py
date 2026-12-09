@@ -4,10 +4,10 @@ from studio_lib.duration import require_duration,require_video_duration
 Supported: bascule bridge, photovoltaic cell and single-acting piston pump.
 Unsupported topics are rejected instead of receiving an unrelated component.
 """
-import os,argparse,asyncio,hashlib,json,math,re,shutil,subprocess,time
+import functools,os,argparse,asyncio,hashlib,json,math,re,shutil,subprocess,time
 from pathlib import Path
 import numpy as np
-from PIL import Image,ImageDraw
+from PIL import Image,ImageDraw,ImageFont
 from studio_lib.providers import call
 from studio_lib import novelty
 from studio_lib import narration_timing
@@ -17,6 +17,7 @@ from studio_lib.mechanisms import bridge,boat,APPROACHES
 from studio_lib.render import BG,FONT,TITLE
 from studio_lib.audio import narrate,assemble
 from studio_lib.checkpoints import Checkpoint
+from studio_lib import cinematic,editor
 from studio_lib.registry import REGISTRY
 from studio_lib import solar,pump,wind,iris,float_valve,combination_lock,electric_relay,snap_thermostat,clothespin,zipper,stapler,optical_fiber,pendulum_clock
 from studio_lib import action_contracts,visual_quality
@@ -243,6 +244,10 @@ def component_camera(t,tl,plan):
         zoom,target,az=tracked_shot(t,beats,i,module)
         from studio_lib.camera_direction import flourish
         zoom,target,az=flourish(t,beats[i],i,len(beats),zoom,target,az)
+        if cinematic_look():
+            if i==0:   # open on gleaming metal, then pull back to the whole machine before the middle of the first sentence
+                back=ease(t/max(.8,min(2.2,.45*(beats[0]['end']-beats[0]['start']))));zoom*=1+1.15*(1-back);az+=.42*(1-back)
+            join=ease((t-beats[i]['start'])/1.1);zoom*=math.exp(math.log(fitted_zoom(module,mechanism,max(0,i-1),tl))*(1-join)+math.log(fitted_zoom(module,mechanism,i,tl))*join)
     elif mechanism=='photovoltaic_cell':target=np.array([-.1,0,2.15]);zoom=1.55+.55*close;az=.30+.08*math.sin(t*.035)
     elif mechanism=='piston_pump':target=np.array([-.4,0,2.3]);zoom=.94+.46*close;az=.34+.06*math.sin(t*.04)
     else:
@@ -252,24 +257,59 @@ def component_camera(t,tl,plan):
     if v:zoom*=float(v['zoom']);az+=float(v['az'])   # a story looks at the same machine from a different side
     return zoom,target,az
 
+def cinematic_look():
+    """On wherever the renderer is installed. The factory job requires it (CE_REQUIRE_LOOK), so a missing package stops the job instead of quietly making plain videos."""
+    if os.environ.get('CE_LOOK')=='plain':return False
+    if not cinematic.AVAILABLE and os.environ.get('CE_REQUIRE_LOOK')=='1':raise RuntimeError('The cinematic renderer is not installed; refusing to render a plain video')
+    return cinematic.AVAILABLE
+@functools.lru_cache(maxsize=2)
+def title_shade(size):
+    y=np.linspace(0,1280,size[1]);a=np.clip((y-150)/170,0,1)**1.2*.86+.14
+    return Image.fromarray(np.repeat((a*255).astype(np.uint8)[:,None],size[0],1))
+from studio_lib.render import FONTPATH
+BOLD=TITLE
+for _p in (FONTPATH.replace('DejaVuSans.ttf','DejaVuSans-Bold.ttf'),FONTPATH.replace('-Regular','-Bold')):
+    if _p!=FONTPATH and Path(_p).is_file():BOLD=ImageFont.truetype(_p,43);break
+FIT={}
+def fitted_zoom(module,mechanism,i,tl):
+    """How much closer the camera can go so the machine fills the phone screen. Measured from the real drawing, once per shot."""
+    key=(mechanism,i,round(tl['duration'],2))
+    if key in FIT:return FIT[key]
+    beat=tl['beats'][i];t=(beat['start']+beat['end'])/2;target,zoom,az=module.shot(i);edge=i in (0,len(tl['beats'])-1)
+    if not edge:zoom=min(3.3,zoom*1.25)
+    best=1.
+    for k in np.arange(1.,1.62,.03):
+        s=Scene(t,zoom*k,target,az,elevation=module.elevation(t,tl) if hasattr(module,'elevation') else 10);module.draw(s,t,tl,('cover',))
+        q=np.array([p for _,poly,_ in s.faces for p in poly]);lo,hi=np.percentile(q,(0,100) if edge else (4,96),axis=0)
+        lo[1]=q[:,1].min()   # nothing, arrows included, may run up into the title
+        if lo[0]<(34 if edge else 4) or hi[0]>(686 if edge else 716) or lo[1]<(325 if edge else 250) or hi[1]>(1130 if edge else 1150):break
+        best=float(k)
+    FIT[key]=best;return best
 def component_picture(t,tl,plan,hidden=(),want_scene=False,zoom_scale=1.0):
     mechanism=plan['mechanism'];module=COMPONENTS[mechanism]
     zoom,target,az=component_camera(t,tl,plan);zoom*=float(plan.get('picture_zoom',1.0))*zoom_scale   # picture check can ask for a bigger or smaller view
-    base_bg=module.background() if hasattr(module,'background') else BG
-    scale=visual_quality.SAMPLE_SCALE;base_bg=base_bg.resize((720*scale,1280*scale),Image.Resampling.BICUBIC)
-    dark=getattr(module,'DARK',mechanism=='camera_iris')
+    scale=visual_quality.SAMPLE_SCALE;look=cinematic_look()
+    dark=look or getattr(module,'DARK',mechanism=='camera_iris')
     height=(module.elevation(t,tl) if hasattr(module,'elevation') else 10)+float((plan.get('story_view') or {}).get('elev',0))
-    im=base_bg.copy();ground=Scene(t,zoom,target,az,elevation=height,raster_scale=scale,lighting=True);s=Scene(t,zoom,target,az,elevation=height,raster_scale=scale,lighting=True)
     floor=getattr(module,'FLOOR',.35 if mechanism=='camera_iris' else -.1)
-    if hasattr(module,'GROUND_ALPHA'):ground.glass([[-1000,-1000,floor],[1000,-1000,floor],[1000,1000,floor],[-1000,1000,floor]],tuple(module.GROUND)+(module.GROUND_ALPHA,));ground.paint(im)   # see-through stage floor: the spotlight glows through
+    def make():return Scene(t,zoom,target,az,elevation=height,raster_scale=scale,lighting=True)
+    if look:
+        s,bare,clear=cinematic.split_cover(module,make,t,tl,hidden,measure=want_scene);ground,wall=cinematic.theme(mechanism)
+        im=cinematic.render(bare,floor,ground,wall,scale,phase=-.35+.7*t/max(1.,tl['duration']),clear=clear)
+        im=Image.composite(im,Image.new('RGB',im.size,(5,8,13)),title_shade(im.size));d=ImageDraw.Draw(im)   # keeps the title readable when a part passes behind it
+        d.text((42*scale,65*scale),'HOW IT TICKS',font=visual_quality.font(FONT),fill=(214,185,109))
     else:
-        ground.face([[-1000,-1000,floor],[1000,-1000,floor],[1000,1000,floor],[-1000,1000,floor]],getattr(module,'GROUND',(28,33,40) if mechanism=='camera_iris' else (218,229,224)));ground.paint(im)
-    module.draw(s,t,tl,hidden);visual_quality.shadow(s,im,floor);s.paint(im)
-    mask=Image.new('L',im.size);md=ImageDraw.Draw(mask)
-    for y in range(300*scale):md.line((0,y,720*scale,y),fill=255 if y<245*scale else int(255*(300*scale-y)/(55*scale)))
-    im.paste(base_bg,(0,0),mask);d=ImageDraw.Draw(im);d.text((42*scale,65*scale),'HOW IT TICKS',font=visual_quality.font(FONT),fill=(225,231,230) if dark else (31,77,89))
+        base_bg=module.background() if hasattr(module,'background') else BG;base_bg=base_bg.resize((720*scale,1280*scale),Image.Resampling.BICUBIC)
+        im=base_bg.copy();ground=make();s=make()
+        if hasattr(module,'GROUND_ALPHA'):ground.glass([[-1000,-1000,floor],[1000,-1000,floor],[1000,1000,floor],[-1000,1000,floor]],tuple(module.GROUND)+(module.GROUND_ALPHA,));ground.paint(im)   # see-through stage floor: the spotlight glows through
+        else:
+            ground.face([[-1000,-1000,floor],[1000,-1000,floor],[1000,1000,floor],[-1000,1000,floor]],getattr(module,'GROUND',(28,33,40) if mechanism=='camera_iris' else (218,229,224)));ground.paint(im)
+        module.draw(s,t,tl,hidden);visual_quality.shadow(s,im,floor);s.paint(im)
+        mask=Image.new('L',im.size);md=ImageDraw.Draw(mask)
+        for y in range(300*scale):md.line((0,y,720*scale,y),fill=255 if y<245*scale else int(255*(300*scale-y)/(55*scale)))
+        im.paste(base_bg,(0,0),mask);d=ImageDraw.Draw(im);d.text((42*scale,65*scale),'HOW IT TICKS',font=visual_quality.font(FONT),fill=(225,231,230) if dark else (31,77,89))
     import textwrap
-    for j,line in enumerate(textwrap.wrap(plan['hook'],26)[:3]):d.text((42*scale,(125+j*55)*scale),line,font=visual_quality.font(TITLE),fill=(242,231,208) if dark else (30,65,78))
+    for j,line in enumerate(textwrap.wrap(plan['hook'],26)[:3]):d.text((42*scale,(125+j*55)*scale),line,font=visual_quality.font(BOLD if look else TITLE),fill=(255,246,226) if dark else (30,65,78))
     beat=min(7,next((j for j,b in enumerate(tl['beats']) if t<b['end']),7))
     label=None
     if mechanism=='wind_turbine' and beat==5:label='Magnetic field · illustration'
@@ -286,6 +326,7 @@ def component_picture(t,tl,plan,hidden=(),want_scene=False,zoom_scale=1.0):
     if mechanism=='zipper' and 1<=beat<=6:label='Enlarged slider section'
     if mechanism=='stapler' and 1<=beat<=6:label='Paper section · input force illustrated'
     if mechanism=='optical_fiber' and 1<=beat<=6:label='Enlarged ray model · slowed illustration'
+    if look and label and re.search(r'simplified|illustrat',label,re.I):label='Working model'+(' · slowed' if 'slowed' in label else '')+' · simplified'
     if label:d.text((42*scale,1120*scale),label,font=visual_quality.font(FONT),fill=(225,231,230) if dark else (31,77,89))
     if hasattr(module,'callouts'):
         f=visual_quality.font(FONT);placed=[]
@@ -297,7 +338,7 @@ def component_picture(t,tl,plan,hidden=(),want_scene=False,zoom_scale=1.0):
             d.line((px*scale,py*scale,(x+w/2)*scale,(y+h)*scale),fill=(255,255,255) if dark else (31,77,89),width=2*scale)
             d.rounded_rectangle((x*scale,y*scale,(x+w)*scale,(y+h)*scale),radius=12*scale,fill=(250,244,226) if not dark else (36,48,66),outline=(31,77,89) if not dark else (140,190,220),width=2*scale)
             d.text(((x+13)*scale,(y+7)*scale),text,font=f,fill=(31,57,66) if not dark else (232,240,246))
-    if mechanism.startswith('recipe_'):   # big burned-in speech captions, 3 words at a time (what the 1K+ hits had)
+    if look or mechanism.startswith('recipe_'):   # big burned-in speech captions, 3 words at a time (what the 1K+ hits had)
         from studio_lib.camera_direction import clause_starts
         b=tl['beats'][beat];cs=clause_starts(b);bend=float(b['start'])+.08+float(b.get('voice_duration') or 4.)
         parts=[q for q in re.split(r'(?<=[,;:.!?])\s+',str(b.get('say',''))) if q.strip()]
@@ -305,7 +346,7 @@ def component_picture(t,tl,plan,hidden=(),want_scene=False,zoom_scale=1.0):
             en=cs[k+1] if k+1<len(cs) else bend
             if st<=t<en:
                 w=txt.split();gs=[' '.join(w[i:i+3]) for i in range(0,len(w),3)] or [txt];g=gs[min(len(gs)-1,int((t-st)/max(.01,en-st)*len(gs)))]
-                f=TITLE.font_variant(size=58*scale);tb=d.textbbox((0,0),g,font=f);x=(720*scale-(tb[2]-tb[0]))/2
+                f=BOLD.font_variant(size=54*scale);tb=d.textbbox((0,0),g,font=f);x=(720*scale-(tb[2]-tb[0]))/2
                 d.text((x,1040*scale),g,font=f,fill=(255,255,255),stroke_width=5*scale,stroke_fill=(8,10,16));break
     d.line((42*scale,1195*scale,678*scale,1195*scale),fill=(170,200,200),width=3*scale);d.line((42*scale,1195*scale,(42+636*t/tl['duration'])*scale,1195*scale),fill=(221,102,57),width=3*scale)
     return (visual_quality.finish(im),s) if want_scene else visual_quality.finish(im)
@@ -330,7 +371,7 @@ def verify(plan,tl,out):
 def verify_overview(plan,tl,out):
     module=COMPONENTS[plan['mechanism']]
     samples=[]
-    for i,fraction in [(0,.05),(0,.5),(0,.95),(7,.95)]:
+    for i,fraction in [(0,.5),(0,.95),(7,.95)]:   # the first moment is a deliberate close-up that pulls back to the whole machine
         beat=tl['beats'][i];t=beat['start']+(beat['end']-beat['start'])*fraction
         zoom,target,az=component_camera(t,tl,plan);scene=Scene(t,zoom,target,az,elevation=(module.elevation(t,tl) if hasattr(module,'elevation') else 10)+float((plan.get('story_view') or {}).get('elev',0)))
         module.draw(scene,t,tl,hidden=('light','wind'))
@@ -382,6 +423,21 @@ def verify_component(plan,tl,out):
     for i,b in enumerate(tl['beats']):sheet.paste(picture((b['start']+b['end'])/2,tl,plan).resize((360,640)),((i%4)*360,(i//4)*640))
     sheet.save(out/'contact.jpg');(out/'component-checks.json').write_text(json.dumps({'errors':errors,'measurements':measure,'owner_approved':False,'scope':mechanism},indent=2))
     if errors:raise ValueError('; '.join(errors))
+def _frame(job):
+    i,tl,plan=job;return picture(i/30,tl,plan).tobytes()
+def frames(n,tl,plan):
+    """Every frame in order. Two machine cores share one frame, so a four-core runner draws two frames at a time."""
+    workers=max(1,(os.cpu_count() or 1)//2)
+    if workers<2 or not cinematic_look():
+        for i in range(n):yield _frame((i,tl,plan))
+        return
+    import multiprocessing
+    old=os.environ.get('NUMBA_NUM_THREADS');os.environ['NUMBA_NUM_THREADS']='2'
+    try:
+        with multiprocessing.get_context('spawn').Pool(workers) as pool:yield from pool.imap(_frame,((i,tl,plan) for i in range(n)),chunksize=4)
+    finally:
+        if old is None:os.environ.pop('NUMBA_NUM_THREADS',None)
+        else:os.environ['NUMBA_NUM_THREADS']=old
 def audit_is_clean(out):
     try:return json.loads((Path(out)/'narration-critique.json').read_text()).get('errors')==[]
     except (OSError,ValueError,AttributeError):return False
@@ -405,7 +461,11 @@ def run(topic,out,mechanism=None):
             saved=save('needs_audit',plan,**prior)
         print('resume generated director plan without rewriting its narration',flush=True)
     else:
-        plan=plan_topic(topic,out,mechanism=mechanism);saved=save('needs_audit',plan)
+        plan=plan_topic(topic,out,mechanism=mechanism)
+        if plan['mechanism']!='bascule_bridge':
+            key=plan['mechanism'];facts=[REGISTRY[key]['facts'][a] for a in REGISTRY[key]['actions']]
+            plan=editor.improve(plan,facts,validate,call,out,normalize=lambda p:narration_timing.normalize_cues(normalize_narration(p)),transitions=narration_timing.TRANSITIONS.get(key,()),anchors=narration_timing.ANCHORS.get(key))
+        saved=save('needs_audit',plan)
     if saved['stage']=='needs_repair':
         plan=plan_topic(topic,out,validate(plan) if saved.get('repair_kind')=='validation' else saved['errors'],plan,mechanism=mechanism);saved=save('needs_audit',plan)
     # A resumed plan has no audit file in this fresh output folder. Audit it here, where it can still be repaired;
@@ -449,7 +509,7 @@ def run(topic,out,mechanism=None):
     print('CE_STAGE=render',flush=True)
     render_start=time.monotonic();render_hit=False
     root=Path(__file__).resolve().parent
-    render_sig=hashlib.sha256(b''.join((root/p).read_bytes() for p in ['director.py','narration_timing.py','mechanisms.py','mesh.py','solar.py','pump.py','wind.py','iris.py','float_valve.py','combination_lock.py','solid_parts.py','camera_direction.py','electric_relay.py','snap_thermostat.py','clothespin.py','zipper.py','stapler.py','optical_fiber.py','pendulum_clock.py','machine_spec.py','kit/recipe.py','kit/register.py','action_contracts.py','visual_quality.py','registry.py'])+b''.join(p.read_bytes() for p in machine_spec.render_files())+json.dumps([tl,plan.get('picture_zoom',1.0)],sort_keys=True).encode()).hexdigest()
+    render_sig=hashlib.sha256(b''.join((root/p).read_bytes() for p in ['director.py','cinematic.py','parts_rich.py','hb.py','narration_timing.py','mechanisms.py','mesh.py','solar.py','pump.py','wind.py','iris.py','float_valve.py','combination_lock.py','solid_parts.py','camera_direction.py','electric_relay.py','snap_thermostat.py','clothespin.py','zipper.py','stapler.py','optical_fiber.py','pendulum_clock.py','machine_spec.py','kit/recipe.py','kit/register.py','action_contracts.py','visual_quality.py','registry.py'])+b''.join(p.read_bytes() for p in machine_spec.render_files())+json.dumps([tl,plan.get('picture_zoom',1.0)],sort_keys=True).encode()).hexdigest()
     cached=Path(fields.get('silent_path','/nonexistent'))
     if fields.get('render_signature')==render_sig and cached.is_file() and hashlib.sha256(cached.read_bytes()).hexdigest()==fields.get('silent_sha256'):
         shutil.copyfile(cached,out/'silent.mp4');render_hit=True
@@ -457,8 +517,8 @@ def run(topic,out,mechanism=None):
         width,height=picture(0,tl,plan).size
         p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pixel_format','rgb24','-video_size',f'{width}x{height}','-framerate','30','-i','-','-an','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p',str(out/'silent.mp4')],stdin=subprocess.PIPE)
         n=math.ceil(tl['duration']*30)
-        for i in range(n):
-            p.stdin.write(picture(i/30,tl,plan).tobytes())
+        for i,frame in enumerate(frames(n,tl,plan)):
+            p.stdin.write(frame)
             if i%150==0:print(f'component render {i}/{n}',flush=True)
         p.stdin.close()
         if p.wait():raise RuntimeError('component render failed')

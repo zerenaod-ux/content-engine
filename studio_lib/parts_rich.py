@@ -152,3 +152,21 @@ def piston_cylinder(s,base,radius,height,head_u,color,glass=(170,220,235,70),rod
  return {'head_z':zc}
 
 CATALOGUE=['tube','disc','annulus','gear','spring','hook_link','chamfer_box','plate','rivets','hex_prism','piston_cylinder']
+
+def sweep(s,points,r,color,n=12,closed=False,strands=0,lay=.34,phase=0.):
+ """Round bar that follows a path with shared rings, so bends have no seams. strands>0 twists it into a laid rope."""
+ p=np.asarray(points,float);m=len(p);d=(np.roll(p,-1,0)-np.roll(p,1,0)) if closed else np.gradient(p,axis=0)
+ d/=np.maximum(np.linalg.norm(d,axis=1),1e-9)[:,None];run=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))]
+ u=_perp(d[0])[0];rings=[];tones=[]
+ for k in range(m):
+  u=_unit(u-d[k]*(u@d[k]));v=np.cross(d[k],u);ring=[];tone=[]
+  for j in range(n):
+   a=2*math.pi*j/n;w=1.
+   if strands:w=.80+.20*abs(math.cos(strands*.5*(a-2*math.pi*(run[k]+phase)/(lay*strands))))
+   ring.append(p[k]+r*w*(u*math.cos(a)+v*math.sin(a)));tone.append(w)
+  rings.append(ring);tones.append(tone)
+ for k in range(m if closed else m-1):
+  q=(k+1)%m
+  for j in range(n):
+   i=(j+1)%n;s.face([rings[k][j],rings[k][i],rings[q][i],rings[q][j]],shade(color,(.45+.6*tones[k][j]) if strands else .88+.12*math.cos(2*math.pi*j/n-.9)))
+ if not closed:s.face(rings[0],color);s.face(rings[-1],color)

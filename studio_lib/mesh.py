@@ -16,7 +16,7 @@ class Scene:
     """A tiny perspective mesh renderer; all assets remain local and reusable."""
     def __init__(self,t,zoom,target,azimuth,elevation=10,raster_scale=1,lighting=False):
         self.t=t; self.glass_faces=[]; self.faces=[]; self.lines=[]; self.gear_marks=[]
-        self.raster_scale=raster_scale;self.lighting=lighting;self.world_faces=[]
+        self.raster_scale=raster_scale;self.lighting=lighting;self.world_faces=[];self.solids=[];self.panes=[];self.raw=False   # raw: only collect surfaces; the studio renderer lights them
         self.target=np.array(target,dtype=float)
         self.eye=self.target+np.array([math.sin(azimuth)*16,-math.cos(azimuth)*16,elevation])/zoom
         self.forward=unit(self.target-self.eye)
@@ -37,6 +37,8 @@ class Scene:
             if len(clipped)<3:return
             p=np.array(clipped)
         if self.lighting:
+            self.solids.append((p.copy(),color,bias))
+            if self.raw:return
             from studio_lib.visual_quality import lit_color
             color=lit_color(p,color,self.eye)
             self.world_faces.append(p.copy())
@@ -79,6 +81,7 @@ class Scene:
     def glass(self,points,rgba):
         """Translucent face (bottle glass): drawn after every solid face so the parts inside show through."""
         q,dep=self.project(np.asarray(points,float))
+        if self.lighting:self.panes.append((np.asarray(points,float),rgba))
         if min(dep)>=.2:self.glass_faces.append((float(dep.mean()),[tuple(x) for x in q],rgba))
     def paint(self,im):
         d=ImageDraw.Draw(im)
