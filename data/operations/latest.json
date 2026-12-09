@@ -40,12 +40,15 @@
       "run_id": "48342200131",
       "attempt": 1,
       "kind": "daily-short",
-      "stage": "picture_check",
-      "label": "picture_check",
-      "updated_at": "2026-12-09T16:27:35.250714+00:00",
+      "stage": "Stopped",
+      "label": "Stopped",
+      "updated_at": "2026-12-09T16:27:46.208787+00:00",
       "source_branch": "main",
       "owner_approved": false,
-      "state": "running"
+      "retryable": true,
+      "next_retry_at": 1796836366.20876,
+      "reason": "Temporary service or capacity failure",
+      "state": "waiting_to_resume"
     }
   }
 }
