@@ -1300,5 +1300,17 @@
     "category": "tested mechanism",
     "record_run": "48203661421",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-09",
+    "topic": "Why a Stapler Bends Staples Only When Paper Is Present",
+    "title": "Why a Stapler Bends Staples Only With Paper \u2699\ufe0f",
+    "subject": "stapler",
+    "keywords": [],
+    "category": "tested mechanism",
+    "record_run": "48211706371",
+    "record_attempt": "1"
   }
 ]
