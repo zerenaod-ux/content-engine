@@ -59,4 +59,4 @@ class DailySlots(unittest.TestCase):
   events=[]
   def read(path,default):return ({'enabled':True} if path=='publish/factory-policy.json' else {},None)
   with patch.object(slots,'read_document',side_effect=read),patch.object(slots,'snapshot',return_value=result),patch.object(slots,'write_document',side_effect=lambda *a:events.append('reserve')),patch.object(slots,'github',side_effect=lambda *a:events.append(a)):
-   slots.watch();self.assertEqual(events[0],'reserve');self.assertEqual(events[1][0],'actions/workflows/content-engine.yml/dispatches');self.assertEqual(events[1][2]['inputs'],{'topic':'auto','automatic_slot':'true'})
+   slots.watch();self.assertEqual(events[0],'reserve');self.assertEqual(events[1][0],'actions/workflows/how-it-ticks-factory.yml/dispatches');self.assertEqual(events[1][2]['inputs'],{'topic':'auto','automatic_slot':'true'})

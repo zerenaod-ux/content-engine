@@ -99,7 +99,7 @@ def watch():
  if result['should_build']:
   report.update(dispatches=attempts+1,requested_at=time.time())
   write_document(STATE,report,sha,'Reserve one bounded missing daily factory dispatch')
-  github('actions/workflows/content-engine.yml/dispatches','POST',{'ref':'main','inputs':{'topic':'auto','automatic_slot':'true'}})
+  github('actions/workflows/how-it-ticks-factory.yml/dispatches','POST',{'ref':'main','inputs':{'topic':'auto','automatic_slot':'true'}})
   print('Requested one missing automatic generation slot; no approval or publishing action',flush=True)
  else:write_document(STATE,report,sha,'Record daily generation capacity and next required work')
  return report

@@ -1,4 +1,5 @@
 name: scene-factory
+# File renamed 2026-12-08 from content-engine.yml: an outside script kept starting the old file every 23 seconds. Keep this name private to this repo.
 # Tested components own geometry/motion; AI chooses supported topics and writes narration.
 # Unsupported topics fail explicitly; three automatic generation slots per day.
 # HOW IT TICKS: independent cloud generation, with three daily slots authorized November 17.
@@ -209,7 +210,7 @@ jobs:
           if [ ! -f scene-factory.mp4 ] && [ "$n" -lt 6 ]; then
             # free AI limits reset by the minute; a rejected plan or picture just needs another topic/machine
             sleep $((300 + 420*n))
-            gh api -X POST repos/${{ github.repository }}/actions/workflows/content-engine.yml/dispatches -f ref=${{ github.ref_name }} -f 'inputs[topic]=auto' -f 'inputs[automatic_slot]=true' -f "inputs[retry]=$((n+1))" || true
+            gh api -X POST repos/${{ github.repository }}/actions/workflows/how-it-ticks-factory.yml/dispatches -f ref=${{ github.ref_name }} -f 'inputs[topic]=auto' -f 'inputs[automatic_slot]=true' -f "inputs[retry]=$((n+1))" || true
             echo "retry $((n+1)) dispatched"
           fi
       - name: Attach to release

@@ -60,7 +60,7 @@ Prepared clean speech-only mixing, slower fixed-speaker delivery and closer spok
 
 The fourth system is How It Ticks. Repository and workflow names retain `content-engine`. It generates explainers using a limited tested animation library on GitHub Actions, with no laptop production. Unsupported topics are held. Completed videos go to Studio; only owner-approved Saved videos are eligible for enabled publishing. Historical entries below describe earlier configurations; the latest verified state above takes precedence.
 
-- Runs by itself twice a day (`.github/workflows/content-engine.yml`, 04:05 and 09:05 UTC). Start by hand: push `publish/run.trigger` (first line `auto` or a topic).
+- Runs by itself twice a day (`.github/workflows/how-it-ticks-factory.yml`, 04:05 and 09:05 UTC). Start by hand: push `publish/run.trigger` (first line `auto` or a topic).
 - Each video is saved in its own release (tag `ce-YYYYMMDD-HHMM`); the list is `data/scenes/videos.json`. A `scene-review` issue is opened and shown in the owner's phone app Review tab, plus one ntfy ping.
 - `scene_lib/ideas.py` thinks of a new topic and never repeats (`data/scenes/history.json`). `scene_lib/writer.py` plans and writes the scene, `scene_lib/validate.py` checks it, `scene_lib/scene.html` draws it, `scene_lib/assemble.py` adds voice, sound and music.
 - Secrets (names only): GROQ_API_KEY, GEMINI_API_KEY (optional: OPENROUTER_API_KEY, CEREBRAS_API_KEY, MISTRAL_API_KEY), NTFY_TOPIC.
