@@ -1,0 +1,13 @@
+{
+  "run_id": "48234088387",
+  "attempt": 1,
+  "kind": "daily-short",
+  "stage": "Waiting for the machine foundry: no unused machine is ready",
+  "label": "Waiting for the machine foundry: no unused machine is ready",
+  "updated_at": "2026-12-09T05:12:56.365832+00:00",
+  "source_branch": "main",
+  "owner_approved": false,
+  "state": "waiting_for_machine",
+  "reason": "Waiting for the machine foundry: no unused machine is ready",
+  "retryable": false
+}
