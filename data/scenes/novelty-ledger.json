@@ -897,13 +897,5 @@
     "encoded_run": "48211706371",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "38cb1f922f9329076afd768a03aa3c5a4f9c3fb009b50da8c46687cb442ee711"
-  },
-  {
-    "topic": "Why a windshield wiper only sweeps a limited arc",
-    "visual_family": "wiper_linkage",
-    "owner": "48213254539",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "wiper_linkage"
   }
 ]
