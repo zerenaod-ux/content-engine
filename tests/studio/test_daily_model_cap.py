@@ -1,62 +1,61 @@
 """2026-12-09: a Groq per-model daily cap must move to the next Groq model, not cool down all of Groq.
 On Dec 9 every How It Ticks build failed on 'tokens per day (TPD)' for openai/gpt-oss-120b while the other Groq
 models still had their own daily allowance."""
-import io
-import json
-import urllib.error
-
-import pytest
+import contextlib, io, json, os, tempfile, unittest, urllib.error
+from pathlib import Path
+from unittest.mock import patch
 
 from studio_lib import providers
-
-
-def http429(msg, retry_after="455"):
-    body = json.dumps({"error": {"message": msg}}).encode()
-    return urllib.error.HTTPError("u", 429, "Too Many", {"Retry-After": retry_after}, io.BytesIO(body))
-
 
 TPD = ("Rate limit reached for model `openai/gpt-oss-120b` in organization `org_x` service tier `on_demand` "
        "on tokens per day (TPD): Limit 200000, Used 199992, Requested 1365.")
 
 
-def test_daily_cap_detection():
-    assert providers.daily_model_cap(TPD)
-    assert providers.daily_model_cap("requests per day (RPD)")
-    assert not providers.daily_model_cap("Rate limit reached on tokens per minute (TPM)")
-    assert not providers.daily_model_cap("")
+def http429(msg):
+    body = json.dumps({"error": {"message": msg}}).encode()
+    return urllib.error.HTTPError("u", 429, "Too Many", {"Retry-After": "455"}, io.BytesIO(body))
 
 
-def test_daily_cap_moves_to_next_model_on_same_service(tmp_path, monkeypatch):
-    monkeypatch.setenv("CE_METRICS_PATH", str(tmp_path / "metrics.json"))
-    for env in ("GEMINI_API_KEY", "CEREBRAS_API_KEY", "OPENROUTER_API_KEY", "MISTRAL_API_KEY", "GITHUB_MODELS_TOKEN"):
-        monkeypatch.delenv(env, raising=False)
-    monkeypatch.setenv("GROQ_API_KEY", "gsk_test")
-    providers._UNAVAILABLE.clear()
-    monkeypatch.setattr(providers, "KEYLESS", [])
-    monkeypatch.setattr(providers, "cooling_down", lambda host: False)
-    cooled = []
-    monkeypatch.setattr(providers, "remember_cooldown", lambda host, at: cooled.append(host))
-    monkeypatch.setattr(providers.llm, "_models", lambda env, base, prefs, key: ["openai/gpt-oss-120b", "llama-3.3-70b-versatile"])
-    asked = []
+class DailyModelCapTests(unittest.TestCase):
+    def test_daily_cap_detection(self):
+        self.assertTrue(providers.daily_model_cap(TPD))
+        self.assertTrue(providers.daily_model_cap("requests per day (RPD)"))
+        self.assertFalse(providers.daily_model_cap("Rate limit reached on tokens per minute (TPM)"))
+        self.assertFalse(providers.daily_model_cap(""))
 
-    def fake_req(url, key, body):
-        asked.append(body["model"])
-        if body["model"] == "openai/gpt-oss-120b":
-            # llm._req also records a whole-service limit before raising, as it does in production
-            p = tmp_path / "metrics.json"
-            m = json.loads(p.read_text()) if p.exists() else {}
-            m.setdefault("rate_limits", {})["api.groq.com"] = {"retry_at": 9e18, "retry_after": "455"}
-            p.write_text(json.dumps(m))
-            raise http429(TPD)
-        return {"choices": [{"message": {"content": "{\"ok\": true}"}}]}
+    def test_daily_cap_moves_to_next_model_on_same_service(self):
+        with tempfile.TemporaryDirectory() as d:
+            metrics = Path(d) / "metrics.json"
+            env = {k: v for k, v in os.environ.items() if k not in (
+                "GEMINI_API_KEY", "CEREBRAS_API_KEY", "OPENROUTER_API_KEY", "MISTRAL_API_KEY", "GITHUB_MODELS_TOKEN")}
+            env.update({"CE_METRICS_PATH": str(metrics), "GROQ_API_KEY": "gsk_test"})
+            asked, cooled = [], []
 
-    monkeypatch.setattr(providers.llm, "_req", fake_req)
-    import contextlib
-    monkeypatch.setattr(providers, "lease", lambda name: contextlib.nullcontext())
-    assert providers._call_once("s", "p") == {"ok": True}
-    assert asked == ["openai/gpt-oss-120b", "llama-3.3-70b-versatile"]
-    assert cooled == []  # no whole-service cooldown for a single model's daily cap
-    ledger = json.loads((tmp_path / "metrics.json").read_text())
-    assert ["https://api.groq.com/openai/v1", "openai/gpt-oss-120b"] in ledger["exhausted_models"]
-    assert "api.groq.com" not in ledger.get("rate_limits", {})
-    providers._UNAVAILABLE.clear()
+            def fake_req(url, key, body):
+                asked.append(body["model"])
+                if body["model"] == "openai/gpt-oss-120b":
+                    m = json.loads(metrics.read_text()) if metrics.exists() else {}
+                    m.setdefault("rate_limits", {})["api.groq.com"] = {"retry_at": 9e18, "retry_after": "455"}
+                    metrics.write_text(json.dumps(m))   # llm._req records a whole-service limit, as in production
+                    raise http429(TPD)
+                return {"choices": [{"message": {"content": "{\"ok\": true}"}}]}
+
+            providers._UNAVAILABLE.clear()
+            with patch.dict(os.environ, env, clear=True), \
+                 patch.object(providers, "KEYLESS", []), \
+                 patch.object(providers, "cooling_down", lambda host: False), \
+                 patch.object(providers, "remember_cooldown", lambda host, at: cooled.append(host)), \
+                 patch.object(providers, "lease", lambda name: contextlib.nullcontext()), \
+                 patch.object(providers.llm, "_models", lambda e, b, p, k: ["openai/gpt-oss-120b", "llama-3.3-70b-versatile"]), \
+                 patch.object(providers.llm, "_req", fake_req):
+                self.assertEqual(providers._call_once("s", "p"), {"ok": True})
+            providers._UNAVAILABLE.clear()
+            self.assertEqual(asked, ["openai/gpt-oss-120b", "llama-3.3-70b-versatile"])
+            self.assertEqual(cooled, [])   # no whole-service cooldown for one model's daily cap
+            ledger = json.loads(metrics.read_text())
+            self.assertIn(["https://api.groq.com/openai/v1", "openai/gpt-oss-120b"], ledger["exhausted_models"])
+            self.assertNotIn("api.groq.com", ledger.get("rate_limits", {}))
+
+
+if __name__ == "__main__":
+    unittest.main()
