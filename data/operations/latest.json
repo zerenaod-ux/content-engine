@@ -37,12 +37,12 @@
       "state": "awaiting_review"
     },
     "daily-short": {
-      "run_id": "48205766650",
+      "run_id": "48211706371",
       "attempt": 1,
       "kind": "daily-short",
-      "stage": "render",
-      "label": "Rendering animation",
-      "updated_at": "2026-12-09T01:35:35.304404+00:00",
+      "stage": "selection",
+      "label": "Selecting a new topic",
+      "updated_at": "2026-12-09T02:17:11.525677+00:00",
       "source_branch": "main",
       "owner_approved": false,
       "state": "running"
