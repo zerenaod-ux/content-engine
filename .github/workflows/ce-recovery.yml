@@ -34,3 +34,8 @@ jobs:
           python -m studio_lib.recovery watch
           python -m studio_lib.factory_slots watch
           python -m studio_lib.unattended
+      - name: Keep the heartbeat alive (GitHub timers are unreliable here)
+        if: always()
+        continue-on-error: true
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: python3 -m studio_lib.heartbeat ensure

@@ -11,6 +11,7 @@ on:
     paths: [.github/workflows/ce-publish-verify.yml, publish/verify_status.py]
 permissions:
   contents: write
+  actions: write   # to restart the heartbeat
 concurrency:
   group: how-it-ticks-publishing-status
   cancel-in-progress: false
@@ -38,3 +39,8 @@ jobs:
           name: publishing-status
           path: publish-status-report.json
           retention-days: 7
+      - name: Keep the heartbeat alive (GitHub timers are unreliable here)
+        if: always()
+        continue-on-error: true
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: python3 -m studio_lib.heartbeat ensure

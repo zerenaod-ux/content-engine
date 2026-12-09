@@ -95,15 +95,15 @@ def status():
  n=len(ready_machines())
  return {'ready_machines':n,'target':TARGET,'days_of_stock':round(n/3,1)}
 
-def kick():
- """Start a foundry run now (used by the factory when the stock is empty). Never raises."""
+def kick(min_gap=7200):
+ """Start a foundry run unless one is active or one started less than min_gap seconds ago. Never raises."""
  try:
   from studio_lib.service_queue import github
   runs=github('actions/workflows/machine-foundry.yml/runs?per_page=5').get('workflow_runs',[])
   if any(r.get('status') in ('queued','in_progress','waiting','requested','pending') for r in runs):return False
-  # at most one extra run every two hours, so an empty stock never becomes a storm of runs
+  # spacing between runs, so a low stock never becomes a storm of runs
   last=max((r.get('created_at','') for r in runs),default='')
-  if last and (datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(last.replace('Z','+00:00'))).total_seconds()<7200:return False
+  if last and (datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(last.replace('Z','+00:00'))).total_seconds()<min_gap:return False
   github('actions/workflows/machine-foundry.yml/dispatches','POST',{'ref':'main'})
   print('Started the machine foundry',flush=True);return True
  except Exception as e:

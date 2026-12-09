@@ -1,0 +1,47 @@
+name: heartbeat
+# 2026-12-09: GitHub's timers barely fire on this repo, so the factory was often never woken up.
+# This job checks every 10 minutes for about 5 h 40 min, then starts the next heartbeat.
+# It only starts due video slots (bounded by the daily target) and the machine foundry. It never approves or publishes.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 */2 * * *'   # backup restart if the chain ever breaks
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: heartbeat
+  cancel-in-progress: false
+jobs:
+  beat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      # machine files need these to load; a machine that fails to load is not counted as ready
+      - run: pip install --quiet numpy pillow numba==0.68.1 opencv-python-headless
+      - name: Stop if another heartbeat is already running
+        id: single
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          python - <<'PY'
+          import os
+          from studio_lib import heartbeat
+          others=heartbeat.running(exclude=os.environ['GITHUB_RUN_ID'])
+          busy=any(r.get('status')=='in_progress' for r in others)
+          open(os.environ['GITHUB_OUTPUT'],'a').write('busy=%s\n'%str(busy).lower())
+          print('another heartbeat is running' if busy else 'this is the only heartbeat')
+          PY
+      - name: Check every 10 minutes
+        if: steps.single.outputs.busy != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CE_SHARED_SERVICES: '1'
+        run: python -m studio_lib.heartbeat run
+      - name: Start the next heartbeat
+        if: (success() || failure()) && steps.single.outputs.busy != 'true'
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: python -m studio_lib.heartbeat ensure --exclude "$GITHUB_RUN_ID"

@@ -33,6 +33,7 @@ jobs:
           CE_VISION_CHECK: 'off'
           CE_MAX_SECONDS: '3300'   # free AI budget for the whole run (default 480 s stopped the first run after one idea)
           CE_MAX_REQUESTS: '200'
+          CE_METRICS_PATH: ${{ runner.temp }}/foundry-metrics.json   # fresh budget: the repo's metrics.json has an old start time
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
