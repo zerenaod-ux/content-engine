@@ -366,7 +366,7 @@ def save(spec,folder=None):
 
 IDEAS=['retractable ballpoint pen','garage door torsion spring','mechanical pencil','toilet flush valve','hand-crank pencil sharpener','car jack scissor lift','window blind cord lock','tape measure with locking blade','hand-cranked can opener','salad spinner','drip coffee valve','sewing machine bobbin hook','music box comb','hand egg beater','spring-loaded mousetrap','cam-operated pop-up sprinkler','folding pocketknife lock','manual citrus press']
 
-WRITER_PROMPT_VERSION='foundry-v3'
+WRITER_PROMPT_VERSION='foundry-v4'   # v4: real example + hb helpers + art-director judge
 REJECTION_PATH='data/scenes/machine-writer-rejections.json'
 
 def _rejection_rows():

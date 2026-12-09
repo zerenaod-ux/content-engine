@@ -20,6 +20,7 @@ class IdeaRestTests(unittest.TestCase):
     def test_recent_failure_rests_and_old_failure_returns(self):
         rows = [{"idea": "salad spinner", "at": ago(1)}, {"idea": "garlic press", "at": ago(5)}]
         resting = machine_ideas.resting(rows, now=NOW)
+        self.assertNotIn("salad spinner", machine_ideas.resting([{"idea": "salad spinner", "at": ago(1), "prompt_version": "old"}], now=NOW, version="new"))
         self.assertIn("salad spinner", resting)
         self.assertNotIn("garlic press", resting)
 

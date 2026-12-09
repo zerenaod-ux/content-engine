@@ -79,6 +79,7 @@ def resting(rows,now=None,version=None):
  now=now or datetime.datetime.now(datetime.timezone.utc);count={};last={}
  for r in rows if isinstance(rows,list) else []:
   if not isinstance(r,dict):continue
+  if version and r.get('prompt_version')!=version:continue   # a new writer version gives every idea a fresh start
   idea=_clean(r.get('idea',''))
   if not idea:continue
   count[idea]=count.get(idea,0)+1
@@ -86,7 +87,6 @@ def resting(rows,now=None,version=None):
   try:t=datetime.datetime.fromisoformat(at) if at else None
   except ValueError:t=None
   if t and (idea not in last or t>last[idea]):last[idea]=t
-  if not t and version and r.get('prompt_version')==version:last[idea]=now   # old undated rejection of this prompt: rest it once
  out=set()
  for idea,n in count.items():
   if n>=MAX_TRIES:out.add(idea)
