@@ -67,7 +67,10 @@ def watch():
  # by overwriting its record. Never repeats a successful publishing operation.
  for path in retry_candidates():
   item={'path':path}
-  record_data,record_sha=read_document(path,{})
+  try:record_data,record_sha=read_document(path,{})
+  except urllib.error.HTTPError as e:
+   if e.code not in (403,429):raise
+   print('GitHub request limit reached; retries wait for the next check',flush=True);return
   if not record_data.get('retryable') or (record_data.get('next_retry_at') or float('inf'))>time.time():continue
   run=github('actions/runs/'+str(record_data['run_id']))
   if run['status']!='completed' or run['conclusion']!='failure':continue

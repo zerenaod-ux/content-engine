@@ -57,3 +57,12 @@ class RequestBudgetTests(unittest.TestCase):
   from pathlib import Path
   text=(Path(__file__).resolve().parents[2]/'.github/workflows/ce-recovery.yml').read_text()
   self.assertIn("github.event.workflow_run.conclusion != 'cancelled'",text)
+
+class LimitTests(unittest.TestCase):
+ def test_request_limit_waits_instead_of_failing(self):
+  import urllib.error
+  from unittest.mock import patch
+  from studio_lib import recovery
+  err=urllib.error.HTTPError('u',403,'Forbidden',{},None)
+  with patch('studio_lib.recovery.retry_candidates',return_value=['data/operations/jobs/1.json']),patch('studio_lib.recovery.read_document',side_effect=err),patch('studio_lib.recovery.github') as api:recovery.watch()
+  api.assert_not_called()
