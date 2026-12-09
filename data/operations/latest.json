@@ -37,15 +37,17 @@
       "state": "awaiting_review"
     },
     "daily-short": {
-      "run_id": "48235364206",
+      "run_id": "48235366796",
       "attempt": 1,
       "kind": "daily-short",
-      "stage": "delivered",
-      "label": "In Studio; owner review required",
-      "updated_at": "2026-12-09T05:46:34.635065+00:00",
+      "stage": "Daily target reached",
+      "label": "Daily target reached",
+      "updated_at": "2026-12-09T05:47:14.670885+00:00",
       "source_branch": "main",
       "owner_approved": false,
-      "state": "awaiting_review"
+      "state": "idle",
+      "reason": "Daily target reached",
+      "retryable": false
     }
   }
 }
