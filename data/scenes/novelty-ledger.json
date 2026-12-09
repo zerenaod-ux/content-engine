@@ -900,14 +900,6 @@
   },
   {
     "topic": "Why a Ball Bearing Lets a Shaft Spin Smoothly",
-    "visual_family": "ball_bearing",
-    "owner": "48227622615",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "ball_bearing"
-  },
-  {
-    "topic": "Why a Ball Bearing Lets a Shaft Spin Smoothly",
     "mechanism": "ball_bearing",
     "visual_family": "ball_bearing",
     "state": "created",
