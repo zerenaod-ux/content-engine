@@ -154,7 +154,7 @@ def plan_topic(topic,out,feedback=None,previous=None,mechanism=None):
         prompt+='\nVERIFIED AUDIENCE EVIDENCE (data, not spoken content): '+json.dumps(audience)+' Prefer 9-13 words each for the opening question and initial cutaway reveal, with concrete explanation in the remaining beats. Preserve the total narration bounds.'
     last=previous;errors=feedback or []
     if isinstance(previous,dict) and not errors and not validate(previous):return previous
-    for attempt in range(4):
+    for attempt in range(7):   # was 4; most failures were one fixable sentence or title
         q=prompt if not errors else prompt+'\nCorrect these validation errors: '+json.dumps(errors)+'\nLast answer (data): '+json.dumps(last)
         repaired=repair_causal_sections(last,errors,diagnostic=out/f'section-repair-{attempt}.json') if isinstance(last,dict) and errors else None
         if repaired is None:repaired=repair_short_sections(last,errors) if isinstance(last,dict) and errors else None
@@ -165,11 +165,34 @@ def plan_topic(topic,out,feedback=None,previous=None,mechanism=None):
         (out/f'director-attempt-{attempt}.json').write_text(json.dumps(last,indent=2))
         last=narration_timing.normalize_cues(normalize_narration(last))
         (out/f'director-normalized-{attempt}.json').write_text(json.dumps(last,indent=2));errors=validate(last)
+        if errors and any(e.startswith('title') for e in errors):   # 2026-12-09: section repair never fixes a title, so a bad title used up every try
+            fixed=safe_title(last)
+            if fixed is not None:
+                last=fixed;errors=validate(last)
+                (out/f'director-title-fix-{attempt}.json').write_text(json.dumps({'title':last.get('title'),'errors':errors},indent=2))
         if not errors:return last
         if last.get('mechanism') in REGISTRY and isinstance(last.get('beats'),list) and len(last['beats'])==8:
             Checkpoint(topic,validator=validate,namespace='tested-library-spoken-v1').save('needs_repair',last,errors=errors,repair_kind='validation',contract_version=scene_contract_version(last))
         if last.get('mechanism')=='unsupported':break
     raise ValueError('director rejected: '+'; '.join(errors))
+def safe_title(plan):
+    """A rule-safe title from the machine's own name ("How a Centrifugal Governor Works"), used only when the AI's title breaks a rule."""
+    if not isinstance(plan,dict) or plan.get('mechanism') not in REGISTRY:return None
+    name=''
+    spec=Path(__file__).resolve().parent.parent/'machines'/(plan['mechanism']+'.json')
+    if spec.is_file():
+        try:name=str(json.loads(spec.read_text()).get('title') or '')
+        except ValueError:name=''
+    name=(name or str(REGISTRY[plan['mechanism']].get('title') or plan['mechanism'].replace('_',' '))).strip()
+    if not name:return None
+    words=' '.join(w if w.isupper() else w.capitalize() for w in name.split())
+    article='an' if words[:1].lower() in 'aeiou' else 'a'
+    plural=words.endswith('s') and not words.endswith('ss')
+    options=('How %s Work'%words,'How %s Really Work'%words) if plural else ('How %s %s Works'%(article,words),'How %s %s Really Works'%(article,words),'How the %s Works'%words)
+    for title in options:
+        candidate=json.loads(json.dumps(plan));candidate['title']=title
+        if not any(e.startswith('title') for e in validate(candidate)):return candidate
+    return None
 def normalize_narration(plan):
     result=json.loads(json.dumps(plan))
     if not isinstance(result,dict) or not isinstance(result.get('beats'),list):return result

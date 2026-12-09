@@ -134,3 +134,13 @@ class BeautyJudgeTests(unittest.TestCase):
             self.assertFalse(ok["pass"])
             with self.assertRaises(RuntimeError):
                 beauty_judge.judge("salad spinner", f.name, ask=lambda p, b: {"problems": []})
+
+
+class SafeTitleTests(unittest.TestCase):
+    def test_fallback_title_uses_the_machine_name_and_passes_the_title_rules(self):
+        from studio_lib import director, machine_spec
+        machine_spec.ensure_loaded()
+        r = director.safe_title({"mechanism": "planetary_gears", "title": "How a car gearbox works", "beats": []})
+        self.assertEqual(r["title"], "How a Planetary Gear Set Works")
+        self.assertFalse([e for e in director.validate(r) if e.startswith("title")])
+        self.assertIsNone(director.safe_title({"mechanism": "nope", "title": "x"}))
