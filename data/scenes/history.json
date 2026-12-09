@@ -1326,5 +1326,17 @@
     "record_run": "48213254539",
     "record_attempt": "1",
     "owner": "48213254539"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-09",
+    "topic": "Why a Ball Bearing Lets a Shaft Spin Smoothly",
+    "title": "Why Ball Bearings Enable Smooth Shaft Spin \u2699\ufe0f",
+    "subject": "ball_bearing",
+    "keywords": [],
+    "category": "tested mechanism",
+    "record_run": "48235364206",
+    "record_attempt": "1"
   }
 ]
