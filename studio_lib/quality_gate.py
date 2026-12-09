@@ -52,8 +52,10 @@ def check_evidence(root,kind):
                 if json.loads((root/'component-checks.json').read_text()).get('errors')!=[]:
                     errors.append('Component motion/visibility evidence failed')
                 if plan.get('mechanism')!='bascule_bridge':
+                    from studio_lib.director import OVERVIEW_SAMPLES
                     samples=json.loads((root/'overview-checks.json').read_text()).get('samples',[])
-                    if len(samples)!=4 or any(s.get('errors')!=[] for s in samples):errors.append('Whole-object framing evidence failed')
+                    # 2026-12-08: was a fixed 4; the pull-back opening dropped one sample and every video failed here
+                    if len(samples)!=len(OVERVIEW_SAMPLES) or any(s.get('errors')!=[] for s in samples):errors.append('Whole-object framing evidence failed')
             except (OSError,ValueError,KeyError,TypeError) as e:errors.append('Spoken-action evidence unavailable or invalid: '+str(e))
         if plan.get('story_policy')=='causal-visible-explanation-v2':
             for name in ('story-checks.json','causal-motion-checks.json'):

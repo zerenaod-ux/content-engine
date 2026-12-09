@@ -21,16 +21,16 @@ def choose_topic(history_path=Path('data/scenes/history.json')):
         else:os.environ['CE_STORY']=before
         raise
 
+class NoMachineReady(ValueError):
+    """No unused machine is in stock. Not a failure of this build: the foundry makes machines."""
+
 def expand_visual_pairs(pairs, rows=None):
-    """Create and install one strictly checked original visual when the catalog is exhausted."""
+    """2026-12-08: builds no longer invent machines; the machine foundry keeps a stock instead."""
     if pairs:
         return pairs
-    from studio_lib import machine_writer,machine_spec,director
-    spec=machine_writer.auto(rows=rows)
-    if not spec:
-        raise ValueError('No unused visual family remains and the validated machine idea bank is exhausted')
-    key=machine_spec.install(spec,director.COMPONENTS)
-    return [(key,None)]
+    from studio_lib import machine_foundry
+    machine_foundry.kick()
+    raise NoMachineReady('No unused machine is ready yet; the machine foundry was asked to make one')
 
 def _choose_topic(history_path=Path('data/scenes/history.json')):
     rows=history(Path(history_path).parent,os.environ.get('GITHUB_RUN_ID'))
@@ -39,13 +39,7 @@ def _choose_topic(history_path=Path('data/scenes/history.json')):
     pairs=novelty.available_pairs(REGISTRY,rows,os.environ.get('GITHUB_RUN_ID'))
     if os.environ.get('CE_FORCE_RECIPE')=='true':return recipe_topic(rows)   # explicit test only; the weaker kit-recipe path stays paused
     if not pairs:
-        topic_file=Path('topic.txt')
-        push_auto=os.environ.get('GITHUB_EVENT_NAME')=='push' and topic_file.is_file() and (topic_file.read_text().splitlines() or [''])[0].strip().lower()=='auto'
-        automatic=os.environ.get('GITHUB_EVENT_NAME')=='schedule' or os.environ.get('CE_AUTOMATIC_SLOT')=='true' or push_auto
-        if automatic:
-            pairs=expand_visual_pairs(pairs,rows=rows)
-        else:
-            raise ValueError('No unused supported visual remains; automatic visual expansion is reserved for scheduled/recovery production')
+        pairs=expand_visual_pairs(pairs,rows=rows)
     from studio_lib import variety
     key,sid=stories.pick(variety.prefer(pairs,rows),rows,winners.weights())
     os.environ['CE_HOOK_STYLE']=variety.hook_style(rows)

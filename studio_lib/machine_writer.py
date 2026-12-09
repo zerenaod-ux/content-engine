@@ -78,21 +78,37 @@ def _unbound_locals(tree):
   run(fn.body,params,allst,fn.name)
  return problems
 
+IMPORT_FIXES={
+ 'math':'import math',
+ 'np':'import numpy as np',
+ 'numpy':'import numpy',
+ 'functools':'import functools',
+ 'P':'from studio_lib import parts_rich as P',
+ 'parts_rich':'from studio_lib import parts_rich',
+ 'ease':'from studio_lib.mesh import ease',
+ 'progress':'from studio_lib.narration_timing import progress',
+ 'mesh':'from studio_lib import mesh',
+ 'solid_parts':'from studio_lib import solid_parts',
+ 'narration_timing':'from studio_lib import narration_timing',
+}
+
 def normalize_generated_code(code):
- """Apply deterministic safe imports required by generated geometry helpers."""
+ """Add the safe imports the model forgot (2026-12-08: 'math is not defined' and similar sank whole ideas)."""
  if not isinstance(code,str):return code
  try:tree=ast.parse(code)
  except SyntaxError:return code
- imports=set()
+ bound=set()
  for node in ast.walk(tree):
-  if isinstance(node,ast.Import):
-   imports.update(a.name for a in node.names)
-  elif isinstance(node,ast.ImportFrom):
-   if node.module=='math' or node.module=='studio_lib.math':imports.add('math')
- uses_math=any(isinstance(n,ast.Name) and n.id=='math' and isinstance(n.ctx,ast.Load) for n in ast.walk(tree))
- if uses_math and 'math' not in imports:
-  return 'import math\n'+code
- return code
+  if isinstance(node,ast.Import):bound.update((a.asname or a.name).split('.')[0] for a in node.names)
+  elif isinstance(node,ast.ImportFrom):bound.update(a.asname or a.name for a in node.names)
+  elif isinstance(node,(ast.FunctionDef,ast.Lambda)):
+   bound.update(a.arg for a in node.args.args+node.args.kwonlyargs)
+   if isinstance(node,ast.FunctionDef):bound.add(node.name)
+  elif isinstance(node,ast.Name) and isinstance(node.ctx,ast.Store):bound.add(node.id)
+  elif isinstance(node,ast.arg):bound.add(node.arg)
+ used={n.id for n in ast.walk(tree) if isinstance(n,ast.Name) and isinstance(n.ctx,ast.Load)}
+ add=[line for name,line in IMPORT_FIXES.items() if name in used and name not in bound]
+ return ''.join(l+'\n' for l in add)+code if add else code
 
 def check_code(code):
  """Raise WriterError naming the first thing the allow-list does not permit."""
@@ -329,12 +345,11 @@ def save(spec,folder=None):
  p=folder/(spec['key']+'.json');p.write_text(json.dumps(spec,indent=1)+'\n');return p
 
 IDEAS=['retractable ballpoint pen','garage door torsion spring','mechanical pencil','toilet flush valve','hand-crank pencil sharpener','car jack scissor lift','window blind cord lock','tape measure with locking blade','hand-cranked can opener','salad spinner','drip coffee valve','sewing machine bobbin hook','music box comb','hand egg beater','spring-loaded mousetrap','cam-operated pop-up sprinkler','folding pocketknife lock','manual citrus press']
-MAX_WRITTEN=len(IDEAS)
 
-WRITER_PROMPT_VERSION='production-preflight-v2'
+WRITER_PROMPT_VERSION='foundry-v3'
 REJECTION_PATH='data/scenes/machine-writer-rejections.json'
 
-def _read_rejected_ideas():
+def _rejection_rows():
  if os.environ.get('GITHUB_ACTIONS')=='true' and os.environ.get('GH_TOKEN'):
   from studio_lib.service_queue import read_document
   rows,_=read_document(REJECTION_PATH,[])
@@ -342,37 +357,43 @@ def _read_rejected_ideas():
   path=ROOT/REJECTION_PATH
   rows=json.loads(path.read_text()) if path.exists() else []
  if not isinstance(rows,list) or any(not isinstance(r,dict) for r in rows):raise ValueError('Machine-writer rejection ledger is malformed')
- return {str(r.get('idea','')).casefold() for r in rows if r.get('prompt_version')==WRITER_PROMPT_VERSION}
+ return rows
+
+def _read_rejected_ideas():
+ """Ideas resting after a failure (2026-12-08: a failure is no longer a permanent ban; see machine_ideas)."""
+ from studio_lib import machine_ideas
+ return machine_ideas.resting(_rejection_rows(),version=WRITER_PROMPT_VERSION)
 
 def _remember_rejected_idea(idea,reason):
- row={'idea':idea,'reason':str(reason)[:500],'prompt_version':WRITER_PROMPT_VERSION}
+ import datetime
+ row={'idea':idea,'reason':str(reason)[:500],'prompt_version':WRITER_PROMPT_VERSION,'at':datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')}
  if os.environ.get('GITHUB_ACTIONS')!='true' or not os.environ.get('GH_TOKEN'):
   path=ROOT/REJECTION_PATH;path.parent.mkdir(parents=True,exist_ok=True)
   rows=json.loads(path.read_text()) if path.exists() else []
   if not isinstance(rows,list):raise ValueError('Machine-writer rejection ledger is malformed')
-  if not any(r.get('idea')==idea and r.get('prompt_version')==WRITER_PROMPT_VERSION for r in rows):rows.append(row)
+  rows.append(row)
   path.write_text(json.dumps(rows,indent=2)+'\n');return
  from studio_lib.service_queue import read_document,write_document
  for attempt in range(6):
   rows,sha=read_document(REJECTION_PATH,[])
   if not isinstance(rows,list):raise ValueError('Machine-writer rejection ledger is malformed')
-  if not any(r.get('idea')==idea and r.get('prompt_version')==WRITER_PROMPT_VERSION for r in rows):rows.append(row)
+  rows.append(row)
   try:write_document(REJECTION_PATH,rows,sha,'Remember a machine idea that failed structural review');return
   except urllib.error.HTTPError as e:
    if e.code not in (409,422) or attempt==5:raise
 
-def pick_idea(specs_dir=None, rows=None, rejected=()):
- from studio_lib import novelty
- excluded={str(x).casefold() for x in rejected}
+def pick_idea(specs_dir=None, rows=None, rejected=(), ideas=None):
+ """Next idea from the bank (and AI-proposed ideas) that is not resting and names no existing machine."""
+ from studio_lib import novelty,machine_ideas
+ excluded={machine_ideas._clean(x) for x in rejected}
  have=sorted((Path(specs_dir) if specs_dir else ROOT/'machines').glob('mw_*.json'))
- if len(have)>=MAX_WRITTEN:return None
  used={json.loads(f.read_text()).get('title','').lower() for f in have}
  if rows is None:rows=novelty.records()
  spent=set().union(*(novelty.families(r) for r in rows)) if rows else set()
- for idea in IDEAS:
-  if idea.casefold() in excluded or idea.lower() in used or novelty.duplicate(idea,rows):continue
+ for idea in (ideas if ideas is not None else machine_ideas.all_ideas()):
+  if machine_ideas._clean(idea) in excluded or idea.lower() in used or novelty.duplicate(idea,rows):continue
   if novelty.families({'topic':idea}) & spent:continue
-  if any(re.search(p,idea) for p in novelty.PATTERNS.values()):continue
+  if machine_ideas.taken(idea,novelty.PATTERNS):continue
   return idea
  return None
 

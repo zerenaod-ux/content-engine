@@ -368,10 +368,11 @@ def verify(plan,tl,out):
     for i,b in enumerate(tl['beats']):sheet.paste(picture((b['start']+b['end'])/2,tl,plan).resize((360,640)),((i%4)*360,(i//4)*640))
     sheet.save(out/'contact.jpg');(out/'component-checks.json').write_text(json.dumps({'errors':errors,'owner_approved':False,'scope':'tested bascule bridge only'},indent=2))
     if errors:raise ValueError('; '.join(errors))
+OVERVIEW_SAMPLES=((0,.5),(0,.95),(7,.95))   # the quality gate checks this exact count
 def verify_overview(plan,tl,out):
     module=COMPONENTS[plan['mechanism']]
     samples=[]
-    for i,fraction in [(0,.5),(0,.95),(7,.95)]:   # the first moment is a deliberate close-up that pulls back to the whole machine
+    for i,fraction in OVERVIEW_SAMPLES:   # the first moment is a deliberate close-up that pulls back to the whole machine
         beat=tl['beats'][i];t=beat['start']+(beat['end']-beat['start'])*fraction
         zoom,target,az=component_camera(t,tl,plan);scene=Scene(t,zoom,target,az,elevation=(module.elevation(t,tl) if hasattr(module,'elevation') else 10)+float((plan.get('story_view') or {}).get('elev',0)))
         module.draw(scene,t,tl,hidden=('light','wind'))

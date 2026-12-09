@@ -45,12 +45,10 @@ def decision(now,videos,available,active=False,pending=0,cap=None):
  return {'business_day':now.date().isoformat(),'timezone':'America/Chicago','slots':['03:05','11:05','19:05'],'due_slots':due,'ready_today':ready,'daily_target':3,'unused_visuals':len(available),'should_build':bool(remaining and available and not active and not held),'reason':reason,'pending_review':pending}
 
 def available_visuals(catalog,rows,owner=None):
- """Return known unspent visuals, or one candidate the strict machine writer can validate."""
- pairs=novelty.available_pairs(catalog,rows,owner)
- if pairs:return pairs
- from studio_lib.machine_writer import pick_idea
- idea=pick_idea(rows=rows)
- return [('_automatic_machine_writer',idea)] if idea else []
+ """Machines already in stock and never shown. 2026-12-08: an untried idea is no longer counted as
+ available; that made every build start, fail to invent a machine and retry. The machine foundry
+ (studio_lib/machine_foundry.py) fills the stock on its own schedule."""
+ return novelty.available_pairs(catalog,rows,owner)
 
 def snapshot(exclude_run=None):
  now=datetime.datetime.now(datetime.timezone.utc)
@@ -70,14 +68,20 @@ def snapshot(exclude_run=None):
 def admit():
  scheduled=os.environ.get('GITHUB_EVENT_NAME')=='schedule' or os.environ.get('CE_AUTOMATIC_SLOT')=='true'
  result=snapshot(os.environ.get('GITHUB_RUN_ID')) if scheduled else {'should_build':True,'reason':'Explicitly requested system-generated sample or unfinished recovery'}
+ no_machine=not available_visuals(REGISTRY,novelty.records(),os.environ.get('GITHUB_RUN_ID'))
+ if no_machine and result['should_build']:
+  result=dict(result,should_build=False,reason='Waiting for the machine foundry: no unused machine is ready')
  output=os.environ.get('GITHUB_OUTPUT')
  if output:
   with open(output,'a') as f:f.write('should_build='+str(result['should_build']).lower()+'\n')
- if scheduled and not result['should_build']:
+ if no_machine:
+  from studio_lib import machine_foundry
+  machine_foundry.kick()
+ if not result['should_build']:
   from studio_lib.recovery import record
-  waiting_for_visuals=(not result['unused_visuals'] and result['due_slots']>result['ready_today'])
-  state='held_for_novelty' if waiting_for_visuals else 'idle'
-  record('daily-short',result['reason'],state=state,reason=result['reason'],retryable=False)
+  state='waiting_for_machine' if no_machine else ('held_for_novelty' if not result.get('unused_visuals',1) else 'idle')
+  try:record('daily-short',result['reason'],state=state,reason=result['reason'],retryable=False)
+  except Exception as e:print('could not record the hold:',str(e)[:160],flush=True)
  print(json.dumps(result),flush=True)
  return result
 
@@ -86,6 +90,9 @@ def watch():
  if not isinstance(policy,dict) or policy.get('enabled') is not True:
   print('Daily catch-up is staged; regular scheduled generation is unchanged',flush=True);return {'enabled':False}
  result=snapshot();old,sha=read_document(STATE,{})
+ if not result.get('unused_visuals'):
+  from studio_lib import machine_foundry
+  machine_foundry.kick()
  if not isinstance(old,dict):raise ValueError('Factory reconciliation record is malformed')
  day=result['business_day'];attempts=int(old.get('dispatches',0)) if old.get('business_day')==day else 0
  pending=old.get('requested_at',0) if old.get('business_day')==day else 0

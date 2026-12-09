@@ -1,0 +1,64 @@
+name: machine-foundry
+# 2026-12-08: keeps a stock of ready, checked machines so How It Ticks builds never wait for one.
+# Before this, builds invented their own machine and failed for ten days once the 18 fixed ideas were spent.
+# Nothing here makes or posts a video. Every machine passes the machine writer's full checks.
+on:
+  schedule:
+    - cron: '23 */3 * * *'   # every three hours
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'How many ready machines to keep in stock'
+        default: '9'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: machine-foundry
+  cancel-in-progress: false
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install --quiet numpy pillow numba==0.68.1 opencv-python-headless
+      - name: Make machines until the stock is full or time runs out
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CE_SHARED_SERVICES: '1'
+          CE_VISION_CHECK: 'off'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+        run: python -m studio_lib.machine_foundry run --target "${{ github.event.inputs.target || '9' }}" --budget 3300
+      - name: Save new machines
+        if: always()
+        run: |
+          shopt -s nullglob
+          for f in machines/mw_*.json; do git add "$f"; done
+          if git diff --cached --quiet; then echo "No new machine this run"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "foundry: add ready machines"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --autostash -q && git push -q; then echo saved; exit 0; fi
+            sleep 7
+          done
+          echo "Could not save the new machines" >&2; exit 1
+      - name: Show the report
+        if: always()
+        run: |
+          [ -f foundry-report.json ] && cat foundry-report.json || true
+          [ -f foundry-report.json ] && python - <<'PY' >> "$GITHUB_STEP_SUMMARY" || true
+          import json
+          r=json.load(open('foundry-report.json'))
+          print(f"**Ready machines:** {r['stock']} of {r['target']}  ")
+          print(f"**Made this run:** {', '.join(m['idea'] for m in r['made']) or 'none'}  ")
+          for f in r['failed']:print(f"- resting: {f['idea']}: {f['reason'][:160]}")
+          PY

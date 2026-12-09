@@ -60,6 +60,7 @@ Prepared clean speech-only mixing, slower fixed-speaker delivery and closer spok
 
 The fourth system is How It Ticks. Repository and workflow names retain `content-engine`. It generates explainers using a limited tested animation library on GitHub Actions, with no laptop production. Unsupported topics are held. Completed videos go to Studio; only owner-approved Saved videos are eligible for enabled publishing. Historical entries below describe earlier configurations; the latest verified state above takes precedence.
 
+- Machines come from the machine foundry (`.github/workflows/machine-foundry.yml`, every 3 hours). It keeps about 3 days of ready, checked machines in stock. Builds only use stocked machines; with none ready a build stops cleanly as "waiting for the machine foundry" instead of failing and retrying.
 - Runs by itself twice a day (`.github/workflows/how-it-ticks-factory.yml`, 04:05 and 09:05 UTC). Start by hand: push `publish/run.trigger` (first line `auto` or a topic).
 - Each video is saved in its own release (tag `ce-YYYYMMDD-HHMM`); the list is `data/scenes/videos.json`. A `scene-review` issue is opened and shown in the owner's phone app Review tab, plus one ntfy ping.
 - `scene_lib/ideas.py` thinks of a new topic and never repeats (`data/scenes/history.json`). `scene_lib/writer.py` plans and writes the scene, `scene_lib/validate.py` checks it, `scene_lib/scene.html` draws it, `scene_lib/assemble.py` adds voice, sound and music.
