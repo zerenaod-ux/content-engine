@@ -12,7 +12,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20   # 2026-12-09: suite takes ~8-10 min with the picture checks
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 1, fetch-tags: false}
