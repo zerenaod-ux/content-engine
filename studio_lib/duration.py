@@ -2,14 +2,14 @@
 import math
 import subprocess
 
-MIN_SECONDS = 40.0
-MAX_SECONDS = 70.0
+from studio_lib.short_format import SECONDS as _S
+MIN_SECONDS, MAX_SECONDS = _S   # 2026-12-09: was 40-70; the channel's data favours about 30-35 s
 
 
 def require_duration(seconds):
     value = float(seconds)
     if not math.isfinite(value) or not MIN_SECONDS <= value <= MAX_SECONDS:
-        raise ValueError('Short video must be 40-70 seconds; measured %.3f seconds. Repair narration and actions, never pad with silence.' % value)
+        raise ValueError('Short video must be %d-%d seconds; measured %.3f seconds. Repair narration and actions, never pad with silence.' % (MIN_SECONDS, MAX_SECONDS, value))
     return value
 
 

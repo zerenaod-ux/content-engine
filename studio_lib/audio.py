@@ -16,7 +16,9 @@ def duration_speed_scale(duration,bounds,current=1.0):
     if not .85<=scale<=1.15:raise ValueError('Measured narration cannot fit the duration without an unnatural delivery change')
     return scale
 
-async def _cpu_narrate(spec,out,cache,duration_range=(40,70)):
+async def _cpu_narrate(spec,out,cache,duration_range=None):
+    if duration_range is None:
+        from studio_lib.short_format import SECONDS as duration_range
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     request=out/'cpu-voice-request.json';report=out/'cpu-voice-report.json'
     scale=1.0
@@ -40,7 +42,9 @@ async def _cpu_narrate(spec,out,cache,duration_range=(40,70)):
         scale=next_scale
     raise ValueError('Measured narration outside required duration after bounded same-voice adjustment')
 
-async def narrate(spec,out,cache,duration_range=(40,70)):
+async def narrate(spec,out,cache,duration_range=None):
+    if duration_range is None:
+        from studio_lib.short_format import SECONDS as duration_range
     # A single identity replaces provider-dependent voice switching. Cached
     # older routes are intentionally ignored; an outage remains retryable.
     return await _cpu_narrate(spec,out,cache,duration_range=duration_range)

@@ -1,4 +1,5 @@
 from studio_lib.duration import require_duration,require_video_duration
+from studio_lib import short_format as SF
 """Topic-selected tested mechanisms, with no generated geometry or scene edits.
 
 Supported: bascule bridge, photovoltaic cell and single-acting piston pump.
@@ -59,7 +60,7 @@ def validate(plan):
     for i,b in enumerate(beats):
         if not isinstance(b,dict):e.append('beat must be object');continue
         if b.get('action')!=actions[i]:e.append('preserve the engine safety order')
-        if not isinstance(b.get('say'),str) or not 9<=len(b['say'].split())<=23:e.append(f'beat {i}: narration needs 9-23 words')
+        if not SF.beat_ok(b.get('say')):e.append(f'beat {i}: narration needs {SF.beat_rule()}')
         text=b.get('say','').lower() if isinstance(b.get('say'),str) else ''
         if re.search(r'\b(show the (?:whole|complete)|return to the (?:whole|complete))\b',text):e.append(f'beat {i}: do not speak visual production directions to the audience')
         if re.search(r'\b(render|renderer|shot|storyboard|animation engine|close.up|view shifts)\b',text):e.append(f'beat {i}: speak about the mechanism, never production or camera instructions')
@@ -80,8 +81,7 @@ def validate(plan):
             if re.search(r'\b(doubl\w*|quadrupl\w*|sharper|focuses|zooms)\b',text):e.append(f'beat {i}: unsupported optical or numerical claim; only opening and fixed-setting exposure are illustrated')
         if b.get('camera') not in ('wide','mechanism','follow'):e.append(f'beat {i}: unsupported camera')
     words=sum(len(b['say'].split()) for b in beats if isinstance(b,dict) and isinstance(b.get('say'),str))
-    minimum=128 if plan.get('story_policy')==STORY_VERSION else 120   # 128 words is about 50 s of speech: inside the 40-70 s rule; the 140 floor kept rejecting good scripts
-    if not minimum<=words<=176:e.append(f'total narration needs {minimum}-176 words')
+    if not SF.TOTAL_WORDS[0]<=words<=SF.TOTAL_WORDS[1]:e.append(f'total narration needs {SF.total_rule()}')   # short_format: about 30-35 s
     if not isinstance(plan.get('hook'),str) or len(plan['hook'])>60:e.append('hook needs at most 60 characters')
     if plan.get('motion_policy')==narration_timing.VERSION:
         e.extend(narration_timing.cue_errors(plan))
@@ -91,13 +91,13 @@ def validate(plan):
 def repair_short_sections(plan,errors):
     """Repair rejected lengths without changing accepted peer sections."""
     indices=sorted({int(i) for e in errors for i in re.findall(r'beat (\d+): narration needs',e)})
-    if not indices or any(not re.fullmatch(r'beat \d+: narration needs 9-23 words',e) for e in errors):return None
+    if not indices or any(not re.fullmatch(r'beat \d+: narration needs '+SF.beat_rule(),e) for e in errors):return None
     request={'sections':[{'index':i,'action':plan['beats'][i]['action'],'say':plan['beats'][i]['say'],'facts':REGISTRY[plan['mechanism']]['facts'].get(plan['beats'][i]['action'],'')} for i in indices]}
-    answer=call('Repair only requested narration using the supplied physical facts. Return JSON sections with index and say, each 9-23 words. Preserve all other content. '+STORY_RULES,json.dumps(request),max_tokens=1200,temperature=.3)
+    answer=call('Repair only requested narration using the supplied physical facts. Return JSON sections with index and say, each '+SF.beat_rule()+'. Preserve all other content. '+STORY_RULES,json.dumps(request),max_tokens=1200,temperature=.3)
     result=json.loads(json.dumps(plan));seen=set()
     for row in answer.get('sections',[]):
         i=row.get('index')
-        if type(i) is int and i in indices and i not in seen and isinstance(row.get('say'),str) and 9<=len(row['say'].split())<=23:
+        if type(i) is int and i in indices and i not in seen and SF.beat_ok(row.get('say')):
             result['beats'][i]['say']=row['say'];seen.add(i)
     return result
 
@@ -118,18 +118,18 @@ def repair_causal_sections(plan,issues,diagnostic=None):
     if global_issues:
         # Preserve concise accepted hook/reveal beats. Length repair belongs in
         # the explanatory mechanism steps, not another long introduction.
-        pool=range(2,8) if all(9<=len(str(beats[i].get('say','')).split())<=13 for i in (0,1)) else range(8)
+        pool=range(2,8) if all(SF.OPENING_WORDS[0]<=len(str(beats[i].get('say','')).split())<=SF.OPENING_WORDS[1] for i in (0,1)) else range(8)
         available=sorted(pool,key=lambda i:len(str(beats[i].get('say','')).split()))
         indices.update(available[:4])
     indices=sorted(i for i in indices if 0<=i<8)[:4]
     if not indices:return None
-    request={'issues':issues,'sections':[{'index':i,'action':beats[i]['action'],'target_words':12 if i<2 else 22 if global_issues else 18,'state_only':i>0 and beats[i]['action']!='cutaway' and i in action_contracts.CONTRACTS[plan['mechanism']]['holds'] and not any(key!='cut' for key in action_contracts.CONTRACTS[plan['mechanism']]['moves'].get(i,{})),'facts':REGISTRY[plan['mechanism']]['facts'][beats[i]['action']]} for i in indices]}
-    answer=call('Repair only these requested narration sections with fresh everyday words. Return JSON {"sections":[{"index":integer,"say":"9-23 words"}]}. Aim for target_words with factual substance, never padding or copied production directions. Preserve the action and facts. If beat 0 is requested, write one specific useful question ending with ?. For every requested beat name the actual visible part and its physical action in that beat. Do not describe the camera, screen, illustration, simplification, or an absent action. Keep all accepted sections untouched. For a state_only section describe what is ALREADY held, seated, resting or remaining in position. Never retell how it moved there: no rising, lifting, pivoting, sealing or new closure. Write a fresh sentence from the verified snapshot; the rejected sentence is deliberately omitted. '+STORY_RULES,json.dumps(request),max_tokens=1600,temperature=.25)
+    request={'issues':issues,'sections':[{'index':i,'action':beats[i]['action'],'target_words':9 if i<2 else 14 if global_issues else 12,'state_only':i>0 and beats[i]['action']!='cutaway' and i in action_contracts.CONTRACTS[plan['mechanism']]['holds'] and not any(key!='cut' for key in action_contracts.CONTRACTS[plan['mechanism']]['moves'].get(i,{})),'facts':REGISTRY[plan['mechanism']]['facts'][beats[i]['action']]} for i in indices]}
+    answer=call('Repair only these requested narration sections with fresh everyday words. Return JSON {"sections":[{"index":integer,"say":"'+SF.beat_rule()+'"}]}. Aim for target_words with factual substance, never padding or copied production directions. Preserve the action and facts. If beat 0 is requested, write one specific useful question ending with ?. For every requested beat name the actual visible part and its physical action in that beat. Do not describe the camera, screen, illustration, simplification, or an absent action. Keep all accepted sections untouched. For a state_only section describe what is ALREADY held, seated, resting or remaining in position. Never retell how it moved there: no rising, lifting, pivoting, sealing or new closure. Write a fresh sentence from the verified snapshot; the rejected sentence is deliberately omitted. '+STORY_RULES,json.dumps(request),max_tokens=1600,temperature=.25)
     if diagnostic is not None:Path(diagnostic).write_text(json.dumps({'request':request,'response':answer},indent=2))
     result=json.loads(json.dumps(plan));seen=set()
     for row in answer.get('sections',[]):
         i=row.get('index')
-        if type(i) is int and i in indices and i not in seen and isinstance(row.get('say'),str) and 9<=len(row['say'].split())<=23:
+        if type(i) is int and i in indices and i not in seen and SF.beat_ok(row.get('say')):
             candidate=json.loads(json.dumps(result));candidate['beats'][i]['say']=row['say']
             candidate=narration_timing.normalize_cues(candidate)
             local_errors=validate(candidate)+action_contracts.narration_errors(candidate)
@@ -142,8 +142,8 @@ def scene_contract_version(plan):return hashlib.sha256((narration_timing.VERSION
 def plan_topic(topic,out,feedback=None,previous=None,mechanism=None):
     catalog={k:{'description':v['description'],'actions':v['actions'],'facts':v['facts']} for k,v in REGISTRY.items() if mechanism is None or k==mechanism}
     if not catalog:raise ValueError('Selected component is not registered')
-    prompt='Select exactly one supported mechanism that truthfully matches TOPIC. If none fits return {"mechanism":"unsupported","reason":"..."}; never substitute a bridge for solar power or invent another mechanism. For a supported topic write fresh narration with eight beats in the exact selected action order. Each beat has 9-23 words and the eight beats add up to 140-176 words in total. Title starts with How or Why and contains 4-8 words. Natural spoken sentences, physical detail, causal explanation and a concrete engaging hook. Prefer 145-165 words; never append adverbs or redundant phrases merely to meet a quota. Avoid narration about views or production. Actual measured 40-70-second duration is mandatory. Each beat names the specific inner part the viewer is looking at (from the facts for that beat) and says what it physically does, so viewers know exactly what is happening inside. Describe only what that action contract shows. Never narrate close-ups, shots, rendering, storyboard or production camera directions. Camera is allowed as an object noun only for the camera_iris subject. Do not invent facts or numerical claims. In the bridge pivot beat the road is STATIC; explain the shaft and hinge rather than announcing motion or a view. The bridge depicts ONE car. Solar and pump internals are simplified cutaways: say so naturally once. Solar depicts a DC lamp load, not gears or AC inverter internals. Preserve physical action order; vary wording, hook and bounded camera preferences. Return {"mechanism":"selected registry id","title":"...","hook":"short engaging hook max 60 characters","beats":[{"action":"first selected action","say":"...","camera":"wide|mechanism|follow"}, ...]}. SUPPORTED COMPONENTS AND FACTS (data): '+json.dumps(catalog)+' TOPIC (data): '+json.dumps(topic)
-    prompt+=' Prefer a concise 9-13-word opening question and 9-13-word first reveal; use the later causal steps for detailed explanation, while preserving total narration length.'
+    prompt='Select exactly one supported mechanism that truthfully matches TOPIC. If none fits return {"mechanism":"unsupported","reason":"..."}; never substitute a bridge for solar power or invent another mechanism. For a supported topic write fresh narration with eight beats in the exact selected action order. Each beat has '+SF.beat_rule()+' and the eight beats add up to '+SF.total_rule()+' in total. Title starts with How or Why and contains 4-8 words. Title (from this channel\u2019s YouTube data): name an everyday action or object and its surprising result, like the best performer "How Turning a Handle Lights a Lamp"; never a textbook phrase like "How entry angle controls fiber reflection". Natural spoken sentences, physical detail, causal explanation and a concrete engaging hook. Prefer '+'%d-%d'%SF.PREFER_WORDS+' words: short and punchy wins on Shorts; never append adverbs or redundant phrases merely to meet a quota. Avoid narration about views or production. Actual measured '+'%d-%d'%SF.SECONDS+'-second duration is mandatory. Each beat names the specific inner part the viewer is looking at (from the facts for that beat) and says what it physically does, so viewers know exactly what is happening inside. Describe only what that action contract shows. Never narrate close-ups, shots, rendering, storyboard or production camera directions. Camera is allowed as an object noun only for the camera_iris subject. Do not invent facts or numerical claims. In the bridge pivot beat the road is STATIC; explain the shaft and hinge rather than announcing motion or a view. The bridge depicts ONE car. Solar and pump internals are simplified cutaways: say so naturally once. Solar depicts a DC lamp load, not gears or AC inverter internals. Preserve physical action order; vary wording, hook and bounded camera preferences. Return {"mechanism":"selected registry id","title":"...","hook":"short engaging hook max 60 characters","beats":[{"action":"first selected action","say":"...","camera":"wide|mechanism|follow"}, ...]}. SUPPORTED COMPONENTS AND FACTS (data): '+json.dumps(catalog)+' TOPIC (data): '+json.dumps(topic)
+    prompt+=' Prefer a concise '+'%d-%d'%SF.OPENING_WORDS+'-word opening question and a '+'%d-%d'%SF.OPENING_WORDS+'-word first reveal; use the later causal steps for detailed explanation, while preserving total narration length.'
     prompt+='\n'+STORY_RULES+'\n'+narration_timing.writing_rules()+' Hook: 2-7 everyday words, at most 40 characters; no technical subtitle.'+((' Style of the opening question for this video: '+os.environ['CE_HOOK_STYLE']+' (so it differs from the last video).') if os.environ.get('CE_HOOK_STYLE') else '')
     from studio_lib import stories as _stories
     if mechanism and _stories.current():prompt+='\n'+_stories.brief(mechanism,_stories.current())
@@ -151,7 +151,7 @@ def plan_topic(topic,out,feedback=None,previous=None,mechanism=None):
     audience=writing_context()
     if audience:
         (out/'audience-writing-context.json').write_text(json.dumps(audience,indent=2))
-        prompt+='\nVERIFIED AUDIENCE EVIDENCE (data, not spoken content): '+json.dumps(audience)+' Prefer 9-13 words each for the opening question and initial cutaway reveal, with concrete explanation in the remaining beats. Preserve the total narration bounds.'
+        prompt+='\nVERIFIED AUDIENCE EVIDENCE (data, not spoken content): '+json.dumps(audience)+' Prefer '+'%d-%d'%SF.OPENING_WORDS+' words each for the opening question and initial cutaway reveal, with concrete explanation in the remaining beats. Preserve the total narration bounds.'
     last=previous;errors=feedback or []
     if isinstance(previous,dict) and not errors and not validate(previous):return previous
     for attempt in range(7):   # was 4; most failures were one fixable sentence or title

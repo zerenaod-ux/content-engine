@@ -16,10 +16,10 @@ class MeasuredPacingTests(unittest.TestCase):
     request=json.loads(Path(command[command.index('--spec')+1]).read_text());requests.append(request)
     report={'provider':PROVIDER,'voice':VOICE,'voice_policy':VERSION,'cached_lines':0,'lines':[{'voice':'fixture.wav','speaker':VOICE,'delivery':{'pause_after':.18}} for _ in request['beats']]}
     Path(command[command.index('--report')+1]).write_text(json.dumps(report))
-   def probe(*a,**kw):return str(4.7/requests[-1]['delivery_speed_scale']).encode()
+   def probe(*a,**kw):return str(5.6/requests[-1]['delivery_speed_scale']).encode()   # a bit long for short_format.SECONDS: one faster retake
    with patch('studio_lib.audio.subprocess.run',side_effect=render),patch('studio_lib.audio.subprocess.check_output',side_effect=probe):
     result=asyncio.run(_cpu_narrate(spec,d,d))
   self.assertEqual(len(requests),2);self.assertEqual(result['voice'],VOICE)
-  self.assertTrue(40<=result['duration']<=70)
+  self.assertTrue(25<=result['duration']<=45)
   self.assertEqual([r['beats'] for r in requests],[spec['beats'],spec['beats']])
   self.assertTrue(all(b['end']-b['start']-b['voice_duration']<.4 for b in result['beats']))

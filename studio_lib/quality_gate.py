@@ -71,7 +71,8 @@ def check_evidence(root,kind):
 def seal(root,kind,media):
     root=Path(root);errors=check_evidence(root,kind)
     duration=float(media['duration']);width=int(media['width']);height=int(media['height'])
-    bounds=(40,70) if kind=='short' else (120,300)
+    from studio_lib.short_format import SECONDS
+    bounds=SECONDS if kind=='short' else (120,300)
     if not math.isfinite(duration) or not bounds[0]<=duration<=bounds[1]:errors.append('Encoded duration outside format range')
     if kind=='original_full' and width*9!=height*16:errors.append('Full video is not native landscape')
     if kind=='short' and height<=width:errors.append('Short video is not portrait')
