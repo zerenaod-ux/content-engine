@@ -68,6 +68,9 @@ def snapshot(exclude_run=None):
 def admit():
  scheduled=os.environ.get('GITHUB_EVENT_NAME')=='schedule' or os.environ.get('CE_AUTOMATIC_SLOT')=='true'
  result=snapshot(os.environ.get('GITHUB_RUN_ID')) if scheduled else {'should_build':True,'reason':'Explicitly requested system-generated sample or unfinished recovery'}
+ from studio_lib import machine_spec
+ machine_spec.ensure_loaded()
+ if machine_spec._STATE.get('problems'):print('machine files that did not load:',json.dumps(machine_spec._STATE['problems'])[:600],flush=True)
  no_machine=not available_visuals(REGISTRY,novelty.records(),os.environ.get('GITHUB_RUN_ID'))
  if no_machine and result['should_build']:
   result=dict(result,should_build=False,reason='Waiting for the machine foundry: no unused machine is ready')
