@@ -37,12 +37,12 @@
       "state": "awaiting_review"
     },
     "daily-short": {
-      "run_id": "48234820134",
+      "run_id": "48235066576",
       "attempt": 1,
       "kind": "daily-short",
       "stage": "Waiting for the machine foundry: no unused machine is ready",
       "label": "Waiting for the machine foundry: no unused machine is ready",
-      "updated_at": "2026-12-09T05:17:07.512947+00:00",
+      "updated_at": "2026-12-09T05:19:07.399060+00:00",
       "source_branch": "main",
       "owner_approved": false,
       "state": "waiting_for_machine",
