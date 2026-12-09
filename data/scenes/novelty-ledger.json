@@ -907,13 +907,5 @@
     "encoded_run": "48227622615",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "0c35e2e2b33e0f06e560b6d927e80f271857520bc5cf723f1ca2f2f68743ba2c"
-  },
-  {
-    "topic": "Why a Flyball Governor Limits Engine Speed \u2699\ufe0f",
-    "visual_family": "centrifugal_governor",
-    "owner": "48231097642",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "centrifugal_governor"
   }
 ]
