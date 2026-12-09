@@ -1,0 +1,156 @@
+{
+ "key": "pumpjack",
+ "module": "studio_lib.pumpjack",
+ "family": "pumpjack",
+ "pattern": "\\b(pumpjacks?|nodding\\ donkeys?|oil\\ well\\ pumpjacks?|horse\\ ?head\\ pumps?)\\b",
+ "detect": "pumpjack|nodding\\ donkey|horse\\ ?head\\ pump",
+ "block": "(?!x)x",
+ "description": "A gearbox crank with a counterweight pulls a pitman arm that rocks a walking beam on a samson post; the curved horse head keeps its wire vertical and lifts the polished rod straight up and down. No oil, pump barrel, valves, underground well or engine fuel is shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "Introduce an oil-field pumpjack: a long yellow walking beam on an A-shaped samson post, a curved horse head at the front, and a polished rod hanging into the well head. Everything is still.",
+  "cutaway": "Behind the guard is a gearbox with a crank and a heavy counterweight. A long pitman arm joins the crank to the tail of the walking beam.",
+  "drive": "The gearbox turns the crank. As the crank pin goes round, the pitman arm pulls the tail of the beam down, so the beam tips on its pivot and the horse head rises.",
+  "response": "The rising horse head lifts the wire and the polished rod straight up out of the well head. The counterweight swings down on the other side of the crank.",
+  "hold": "Nothing moves for this explanation. The horse head is curved around the beam's pivot, so the wire always leaves it at the same spot and hangs straight down.",
+  "repeat": "The crank keeps turning. The pitman arm pushes the tail back up, the horse head dips, and the rod goes straight down again: one full stroke for each turn of the crank.",
+  "limit": "The crank turns back the other way, and the beam, horse head and rod run through their stroke in reverse.",
+  "payoff": "Crank, pitman arm, walking beam and horse head work together: a turning crank becomes a straight up-and-down stroke of the polished rod."
+ },
+ "source": "https://en.wikipedia.org/wiki/Pumpjack",
+ "contract": {
+  "subjects": [
+   "\\b(beam|crank|counterweights?|pitman|arm|rod|head|wire|post|gearbox|pumpjack|tail|pivot)",
+   "\\b(beam|crank|counterweights?|pitman|arm|rod|head|wire|post|gearbox|pumpjack|tail|pivot)",
+   "\\b(beam|crank|counterweights?|pitman|arm|rod|head|wire|post|gearbox|pumpjack|tail|pivot)",
+   "\\b(beam|crank|counterweights?|pitman|arm|rod|head|wire|post|gearbox|pumpjack|tail|pivot)",
+   "\\b(beam|crank|counterweights?|pitman|arm|rod|head|wire|post|gearbox|pumpjack|tail|pivot)",
+   "\\b(beam|crank|counterweights?|pitman|arm|rod|head|wire|post|gearbox|pumpjack|tail|pivot)",
+   "\\b(beam|crank|counterweights?|pitman|arm|rod|head|wire|post|gearbox|pumpjack|tail|pivot)",
+   "\\b(beam|crank|counterweights?|pitman|arm|rod|head|wire|post|gearbox|pumpjack|tail|pivot)"
+  ],
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "2": {
+    "beam": 1,
+    "crank": 1,
+    "rod": -1
+   },
+   "3": {
+    "beam": 1,
+    "crank": 1,
+    "rod": -1
+   },
+   "5": {
+    "crank": 1
+   },
+   "6": {
+    "beam": -1,
+    "crank": -1,
+    "rod": 1
+   },
+   "7": {
+    "cut": -1
+   }
+  },
+  "holds": {
+   "0": [
+    "beam",
+    "crank",
+    "cut",
+    "rod"
+   ],
+   "1": [
+    "beam",
+    "crank",
+    "rod"
+   ],
+   "2": [
+    "cut"
+   ],
+   "3": [
+    "cut"
+   ],
+   "4": [
+    "beam",
+    "crank",
+    "cut",
+    "rod"
+   ],
+   "5": [
+    "cut"
+   ],
+   "6": [
+    "cut"
+   ],
+   "7": [
+    "beam",
+    "crank",
+    "rod"
+   ]
+  },
+  "visible": [
+   [
+    0,
+    "beam"
+   ],
+   [
+    2,
+    "crank"
+   ],
+   [
+    2,
+    "beam"
+   ],
+   [
+    3,
+    "pitman"
+   ],
+   [
+    5,
+    "rod"
+   ],
+   [
+    6,
+    "crank"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "behind|gearbox|crank|counterweight|pitman",
+  "payoff": "crank|stroke|rod|beam|straight"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(oil\\ flows?|barrels?\\ (of|per)|gallons?|liters?|litres?|valves?|underground|reservoir|sucker\\ rod\\ pump|plunger|engine|diesel|electric\\ motor|petroleum|crude|per\\ day|percent)\\b",
+   "message": "no oil flow, pump barrel, valve, underground part or motor is shown; speak only of the crank, pitman arm, beam, horse head, wire and rod"
+  },
+  {
+   "pattern": "\\b(cutaway|covers?|guards?|illustrated|simplified)\\b",
+   "message": "do not narrate the guard, cutaway or illustration; say what the real parts do"
+  }
+ ],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Pumpjack \u00b7 guard removed"
+ },
+ "title": "pumpjack"
+}
