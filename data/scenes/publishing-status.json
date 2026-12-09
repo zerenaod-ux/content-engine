@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-09T12:25:52.646465+00:00",
+  "checked_at": "2026-12-09T14:10:28.544223+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -575,6 +575,30 @@
           {
             "status": "scheduled",
             "due": "2026-12-10T00:00:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261209-0543",
+      "title": "Why Ball Bearings Enable Smooth Shaft Spin \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ]
       }
