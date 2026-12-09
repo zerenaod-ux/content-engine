@@ -917,5 +917,13 @@
     "encoded_run": "48421548800",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "9a59826204bd16d9c9760e4ac6edc51920d8feecc0bf41863b92bf7235693d84"
+  },
+  {
+    "topic": "Why the Orange Carrier Turns Slower Than the Sun \u2699\ufe0f",
+    "visual_family": "planetary_gears",
+    "owner": "48375669197",
+    "state": "reserved",
+    "policy": "original-idea-and-visuals-v1",
+    "mechanism": "planetary_gears"
   }
 ]
