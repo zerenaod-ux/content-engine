@@ -1908,5 +1908,38 @@
     },
     "record_run": "48235364206",
     "record_attempt": "1"
+  },
+  {
+    "date": "2026-12-09",
+    "tag": "ce-20261209-2246",
+    "title": "How Drum Brakes Halt Wheels Instantly \u2699\ufe0f",
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@7b36da10d0cca45c51d890066f34c8a9a52a43d4/videos/ce-20261209-2246.mp4",
+    "topic": "Why a Drum Brake Can Stop a Rotating Wheel Instantly",
+    "topic_key": "brake drum instantly rotate stop wheel",
+    "generation_origin": {
+      "event": "workflow_dispatch",
+      "automatic_slot": true,
+      "run_id": "48421548800",
+      "attempt": 1,
+      "event_sha": "6e9c5bb920848020a358c65ca943a767cddfd0da",
+      "source_ref": "main",
+      "manual_media_edits": false
+    },
+    "production_evidence": {
+      "policy": "unattended-proof-v1",
+      "novelty_policy": "original-idea-and-visuals-v1",
+      "width": 1080,
+      "height": 1920,
+      "duration": 36.966667,
+      "media_sha256": "9a59826204bd16d9c9760e4ac6edc51920d8feecc0bf41863b92bf7235693d84",
+      "alignment_revision": "causal-component-actions-v4",
+      "render_policy": "native-studio-1080-v1",
+      "voice": "af_heart",
+      "voice_policy": "how-it-ticks-narrator-v4-heart-clean",
+      "errors": [],
+      "owner_approved": false
+    },
+    "record_run": "48421548800",
+    "record_attempt": "1"
   }
 ]
