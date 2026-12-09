@@ -1,11 +1,11 @@
 {
   "state": "awaiting_next_unattended_delivery",
-  "checked_at": "2026-12-09T05:19:28.699039+00:00",
+  "checked_at": "2026-12-09T05:21:17.859889+00:00",
   "verified": false,
   "note": "Manual proof videos and skipped quota slots do not prove a newly generated unattended video.",
   "next_eligible_slot": "2026-12-09T03:05:00-06:00",
   "daily_target": 3,
   "completed_today": 2,
-  "quota_reason": "No unused supported visuals remain",
+  "quota_reason": "A due generation slot needs a fresh video",
   "schedule_note": "An intended start window, not a completion promise; queued jobs and GitHub schedule delays are possible."
 }
