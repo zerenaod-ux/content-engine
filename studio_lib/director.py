@@ -382,6 +382,9 @@ def verify_component(plan,tl,out):
     for i,b in enumerate(tl['beats']):sheet.paste(picture((b['start']+b['end'])/2,tl,plan).resize((360,640)),((i%4)*360,(i//4)*640))
     sheet.save(out/'contact.jpg');(out/'component-checks.json').write_text(json.dumps({'errors':errors,'measurements':measure,'owner_approved':False,'scope':mechanism},indent=2))
     if errors:raise ValueError('; '.join(errors))
+def audit_is_clean(out):
+    try:return json.loads((Path(out)/'narration-critique.json').read_text()).get('errors')==[]
+    except (OSError,ValueError,AttributeError):return False
 def run(topic,out,mechanism=None):
     require_supported(topic)
     reserved_family=novelty.reserve_new(topic,mechanism)
@@ -405,6 +408,10 @@ def run(topic,out,mechanism=None):
         plan=plan_topic(topic,out,mechanism=mechanism);saved=save('needs_audit',plan)
     if saved['stage']=='needs_repair':
         plan=plan_topic(topic,out,validate(plan) if saved.get('repair_kind')=='validation' else saved['errors'],plan,mechanism=mechanism);saved=save('needs_audit',plan)
+    # A resumed plan has no audit file in this fresh output folder. Audit it here, where it can still be repaired;
+    # otherwise the final gate audits it after the full render and a rejection throws the finished video away.
+    if saved['stage'] not in ('needs_audit','needs_repair') and not audit_is_clean(out):
+        saved=save('needs_audit',plan,**{k:saved[k] for k in ('timeline','render_signature','silent_path','silent_sha256') if k in saved})
     if saved['stage']=='needs_audit':
         for review_attempt in range(3):   # 2026-11-23: one more repair pass before giving up
             errors=critique(plan,out)

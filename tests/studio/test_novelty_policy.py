@@ -30,9 +30,11 @@ class NoveltyPolicyTests(unittest.TestCase):
   self.assertTrue(novelty.reason(row['topic'],'cam_follower',[row],owner='test'))
 
  def test_generated_visual_held_after_scene_review_is_not_selectable(self):
-  key='mw_retractable_ballpoint_pe'
-  self.assertFalse(REGISTRY[key]['production_enabled'])
-  self.assertNotIn((key,None),novelty.available_pairs(REGISTRY,[]))
+  # Uses an installed machine, so the rule stays tested after a held visual is deleted.
+  key='stapler';catalog={key:dict(REGISTRY[key],production_enabled=True)}
+  self.assertIn((key,None),novelty.available_pairs(catalog,[]))
+  catalog[key]['production_enabled']=False
+  self.assertEqual(novelty.available_pairs(catalog,[]),[])
 
  def test_unknown_visual_recipe_is_held(self):
   self.assertTrue(novelty.reason('A new sounding title','renamed_old_scene',[]))

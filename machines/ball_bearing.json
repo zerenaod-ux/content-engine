@@ -1,63 +1,146 @@
 {
-  "key": "ball_bearing",
-  "module": "studio_lib.ball_bearing",
-  "family": "ball_bearing",
-  "pattern": "rolling_element_bearing",
-  "actions": [
-    "intro: bearing at rest, outer race visible, shaft still",
-    "cut: cross-section reveals balls and inner race",
-    "drive: shaft rotates, inner race spins, balls roll along outer raceway",
-    "response: cage keeps balls evenly spaced as they orbit",
-    "hold: steady rotation, balls share the radial load",
-    "repeat: radial load applied, balls on loaded side compress slightly",
-    "limit: shaft speed increases, balls orbit faster",
-    "payoff: smooth frictionless rotation, all parts working together"
+ "key": "ball_bearing",
+ "module": "studio_lib.ball_bearing",
+ "family": "ball_bearing",
+ "pattern": "\\b(ball\\ bearing|rolling\\ bearing|bearing\\ ball)s?\\b",
+ "detect": "ball\\ bearing|rolling\\ bearing|bearing\\ ball",
+ "block": "(?!x)x",
+ "description": "A steel shaft turns inside a fixed outer ring while eight balls roll between the two rings in a brass cage; no lubrication, heat, efficiency figure or wheel shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "Introduce a recognizable ball bearing: a thick fixed outer ring, a steel shaft through the middle with a red mark, and a round front shield. Everything is still.",
+  "cutaway": "Inside are eight steel balls between an inner ring and an outer ring. One ball is orange, and a brass cage keeps the balls apart.",
+  "drive": "The shaft turns and the inner ring turns with it. The balls roll along both rings instead of sliding.",
+  "response": "The shaft keeps turning and the balls travel around the ring more slowly than the shaft. In this bearing they go about one third as far as the shaft turns.",
+  "hold": "No part moves for this explanation. The outer ring is fixed, and each ball touches the inner ring on one side and the outer ring on the other.",
+  "repeat": "The shaft turns further in the same direction. The brass cage travels with the balls and keeps the gaps between them equal.",
+  "limit": "The shaft turns back the other way. The balls and the cage reverse too, because the balls roll on the inner ring without slipping.",
+  "payoff": "Shaft, balls and rings work together: the balls roll between the rings so the shaft can turn inside a part that stays still."
+ },
+ "source": "https://en.wikipedia.org/wiki/Ball_bearing",
+ "contract": {
+  "subjects": [
+   "\\b(shaft|balls?|rings?|cage|bearing|steel)",
+   "\\b(shaft|balls?|rings?|cage|bearing|steel)",
+   "\\b(shaft|balls?|rings?|cage|bearing|steel)",
+   "\\b(shaft|balls?|rings?|cage|bearing|steel)",
+   "\\b(shaft|balls?|rings?|cage|bearing|steel)",
+   "\\b(shaft|balls?|rings?|cage|bearing|steel)",
+   "\\b(shaft|balls?|rings?|cage|bearing|steel)",
+   "\\b(shaft|balls?|rings?|cage|bearing|steel)"
   ],
-  "facts": [
-    "Ball bearings replace sliding friction with rolling friction, reducing energy loss by up to 90%",
-    "The balls roll between two raceways — one on the shaft (inner) and one in the housing (outer)",
-    "A cage or retainer keeps the balls evenly spaced so they cannot collide",
-    "Deep-groove ball bearings can carry both radial (sideways) and axial (thrust) loads",
-    "The balls are ground to within a few micrometres of a perfect sphere",
-    "Rolling contact means surfaces meet at a point rather than a line, spreading wear evenly"
-  ],
-  "contract": {
-    "subjects": ["ball bearing", "steel balls", "inner race", "outer race"],
-    "moves": [
-      {"beat": 1, "part": "balls", "change": "cross-section cuts away to show ball positions"},
-      {"beat": 2, "part": "balls", "change": "balls begin orbiting as inner race spins"},
-      {"beat": 3, "part": "cage", "change": "cage travels with balls at half the shaft speed"},
-      {"beat": 5, "part": "balls", "change": "radial load deflects ball positions slightly"}
-    ],
-    "holds": [
-      {"beat": 4, "part": "balls", "condition": "balls evenly spaced around raceway"},
-      {"beat": 7, "part": "balls", "condition": "balls orbiting smoothly at steady speed"}
-    ],
-    "visible": [
-      [0, "outer_race"],
-      [0, "shaft"],
-      [1, "balls"],
-      [1, "inner_race"],
-      [2, "balls"],
-      [3, "cage"],
-      [4, "balls"],
-      [5, "balls"]
-    ]
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "2": {
+    "shaft": 1
+   },
+   "3": {
+    "shaft": 1
+   },
+   "5": {
+    "shaft": 1
+   },
+   "6": {
+    "shaft": -1
+   },
+   "7": {
+    "cut": -1
+   }
   },
-  "transitions": {
-    "1": "cut reveals the internal ball arrangement",
-    "7": "cut closes as bearing runs smoothly"
+  "holds": {
+   "0": [
+    "cut",
+    "shaft"
+   ],
+   "1": [
+    "shaft"
+   ],
+   "2": [
+    "cut"
+   ],
+   "3": [
+    "cut"
+   ],
+   "4": [
+    "cut",
+    "shaft"
+   ],
+   "5": [
+    "cut"
+   ],
+   "6": [
+    "cut"
+   ],
+   "7": [
+    "shaft"
+   ]
   },
-  "anchors": {
-    "centre": [0.0, 0.0, 2.6],
-    "inner_race": [0.0, 0.0, 2.6],
-    "ball_orbit_r": 1.05
+  "visible": [
+   [
+    0,
+    "outer"
+   ],
+   [
+    0,
+    "shaft"
+   ],
+   [
+    2,
+    "balls"
+   ],
+   [
+    2,
+    "inner"
+   ],
+   [
+    3,
+    "cage"
+   ],
+   [
+    5,
+    "balls"
+   ],
+   [
+    6,
+    "cage"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "inside|balls?|ring|cage|orange",
+  "payoff": "balls?|rings?|shaft|roll"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(frictionless|no friction|grease|oil|lubricat\\w*|percent|efficien\\w*)\\b",
+   "message": "no friction figure or lubrication is shown; speak only of rolling, rings, balls and cage"
   },
-  "narration_rules": [
-    "contrast sliding friction vs rolling friction to build intuition",
-    "explain why the cage travels at half the shaft speed",
-    "emphasise the precision grinding that makes bearings work"
-  ],
-  "label": "ball bearing",
-  "title": "How a Ball Bearing Works"
+  {
+   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  }
+ ],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Ball bearing \u00b7 one ball painted to follow"
+ },
+ "title": "ball bearing"
 }

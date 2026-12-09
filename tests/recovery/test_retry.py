@@ -26,5 +26,34 @@ class WatcherTests(unittest.TestCase):
     if path.startswith('contents/'):return [{'type':'file','path':'data/operations/jobs/123.json'}]
     if method=='POST':return {}
     return {'id':123,'head_branch':branch,'name':name,'status':status,'conclusion':result,'run_attempt':1,'head_sha':'policy-source'}
-   with patch('studio_lib.recovery.github',side_effect=api),patch('studio_lib.recovery.read_document',return_value=(dict(record),'sha')),patch('studio_lib.recovery.write_document'):watch()
+   with patch('studio_lib.recovery.retry_candidates',return_value=['data/operations/jobs/123.json']),patch('studio_lib.recovery.github',side_effect=api),patch('studio_lib.recovery.read_document',return_value=(dict(record),'sha')),patch('studio_lib.recovery.write_document'):watch()
    self.assertEqual(any(method=='POST' for _,method in calls),expected)
+
+class RequestBudgetTests(unittest.TestCase):
+ def test_hundreds_of_finished_jobs_cost_no_requests(self):
+  import datetime,json,tempfile,time
+  from pathlib import Path
+  from unittest.mock import patch
+  from studio_lib import recovery
+  now=time.time();stamp=lambda hours:datetime.datetime.fromtimestamp(now-hours*3600,datetime.timezone.utc).isoformat()
+  due={'retryable':True,'next_retry_at':now-60,'updated_at':stamp(1)}
+  with tempfile.TemporaryDirectory() as folder:
+   root=Path(folder)
+   for i in range(300):(root/f'{i}.json').write_text(json.dumps({'retryable':False,'next_retry_at':None,'updated_at':stamp(1)}))
+   (root/'old.json').write_text(json.dumps({**due,'updated_at':stamp(72)}))
+   (root/'later.json').write_text(json.dumps({**due,'next_retry_at':now+600}))
+   (root/'broken.json').write_text('{')
+   self.assertEqual(recovery.retry_candidates(root,now),[])
+   with patch('studio_lib.recovery.retry_candidates',return_value=recovery.retry_candidates(root,now)),patch('studio_lib.recovery.github') as api,patch('studio_lib.recovery.read_document') as read:recovery.watch()
+   api.assert_not_called();read.assert_not_called()
+   (root/'due.json').write_text(json.dumps(due))
+   self.assertEqual(recovery.retry_candidates(root,now),[(root/'due.json').as_posix()])
+ def test_a_record_fixed_since_checkout_is_not_retried(self):
+  from unittest.mock import patch
+  from studio_lib import recovery
+  with patch('studio_lib.recovery.retry_candidates',return_value=['data/operations/jobs/123.json']),patch('studio_lib.recovery.read_document',return_value=({'retryable':False},'sha')),patch('studio_lib.recovery.github') as api:recovery.watch()
+  api.assert_not_called()
+ def test_cancelled_factory_runs_do_not_start_recovery(self):
+  from pathlib import Path
+  text=(Path(__file__).resolve().parents[2]/'.github/workflows/ce-recovery.yml').read_text()
+  self.assertIn("github.event.workflow_run.conclusion != 'cancelled'",text)

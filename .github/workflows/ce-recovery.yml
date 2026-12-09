@@ -17,6 +17,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   resume:
+    # A factory run cancelled while waiting in line made nothing to recover. Checking after each one created hundreds of runs.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

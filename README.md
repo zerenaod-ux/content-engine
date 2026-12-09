@@ -1,3 +1,11 @@
+## Factory request storm and broken machine files — December 8, 2026
+
+- Recovery now shortlists due retries from its checkout. Before, every check read all 303 saved job files through the GitHub API. It also no longer runs after a factory run that was only cancelled while waiting in line.
+- A resumed plan is audited before voice and render, where it can be repaired. Before, its first audit could run after the full render and throw the finished video away.
+- Nine specs added on December 8 overrode machines that already worked, or could not load. They are in `machines/_drafts/`, so the built-in versions are active again. `differential_gear` is also there: its drawing is not a working differential yet.
+- `ball_bearing` and `centrifugal_governor` were rebuilt with exact geometry and valid specs. They pass the motion, visibility and picture checks locally. No cloud run or video has proven them yet.
+- Not fixed here: something outside this repository keeps starting `scene-factory` under the owner's account.
+
 ## Latest verified production state — December 1, 2026
 
 The most recent new How It Ticks short remains “Why Egg‑Beater Blades Spin Faster Than Crank” (November 28). The November 29 compilation is not a new original video. On December 1 the factory correctly held because the registered, unused visual catalog was exhausted.

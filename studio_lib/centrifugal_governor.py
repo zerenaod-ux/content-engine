@@ -1,157 +1,75 @@
-"""Watt centrifugal governor: spinning fly-balls on hinged arms lift a collar that throttles the engine."""
-import math
+"""Flyball governor: two balls on hinged arms swing out as the spindle turns faster, pull a collar up, and a lever lowers a gate into a pipe.
+Exact linkage: arm joint and lower link have the same length D, so the collar sits 2*D*cos(angle) below the top hinge. Teaching model."""
+import functools,math
 import numpy as np
 from studio_lib.mesh import ease
 from studio_lib.narration_timing import progress
-from studio_lib.solid_parts import cylinder, sphere, background as gradient
+from studio_lib.solid_parts import background as gradient,sphere
+from studio_lib import parts_rich as P,hb
+FLOOR=.30;GROUND=(34,47,59);DARK=True
+SX=-.75;TOP=5.9;ARM=2.05;D=1.2;BALL=.36;A0=math.radians(24)
+FX=.95;GX=2.05   # lever pivot and gate positions
 
-FLOOR = 0.30
-GROUND = (216, 206, 192)
-DARK = False
+def collar(angle):return TOP-2*D*math.cos(angle)
+Z0=collar(A0);FZ=Z0+.35
+def angle_for(lift):return math.acos((TOP-Z0-lift)/(2*D))
+def lift_at(t,b):
+ e=[ease(progress(t,b[k])) for k in range(8)]
+ return .26*e[2]+.24*e[3]+.22*e[5]-.42*e[6]
+def spin_at(t,b):
+ """Spindle angle: still until the drive beat, then always turning, faster when the balls are further out."""
+ start=b[2].get('motion_window',(b[2]['start'],))[0]
+ if t<=start:return 0.
+ x=np.linspace(start,t,160);w=np.array([min(1.,(v-start)/.8)*(1.5+2.2*lift_at(v,b)) for v in x])
+ return float(np.sum((w[1:]+w[:-1])*np.diff(x))/2)
+def state(t,tl):
+ b=tl['beats'];i=min(7,next((j for j,x in enumerate(b) if t<x['end']),7));lift=lift_at(t,b);zc=Z0+lift
+ tilt=(zc-FZ)/(FX-SX)                                  # lever slope; its other end moves the opposite way
+ gate=FZ-tilt*(GX-FX)
+ return dict(beat=i,cut=ease(progress(t,b[1]))*(1-ease(progress(t,b[7]))),lift=lift,spin=spin_at(t,b),collar_z=zc,gate_z=gate,opening=gate-(FZ-(Z0-FZ)/(FX-SX)*(GX-FX)))
+@functools.lru_cache(maxsize=1)
+def background():return gradient((15,27,39),(41,60,74))
 
-# Geometry constants
-SHAFT_Z_BOT = 0.55
-SHAFT_Z_TOP = 5.0
-PIVOT_Z = 4.0        # hinge point on shaft
-SHAFT_X = 0.0
-ARM_LENGTH = 1.80    # from pivot to ball centre
-LINK_LENGTH = 1.50   # lower link length
-BALL_R = 0.32
-COLLAR_Z0 = 2.80     # collar resting z
-MAX_ANGLE = math.radians(68)  # max arm spread angle from vertical
-
-def arm_state(speed):
-    """Arm angle from vertical as a function of normalised speed 0-1."""
-    return MAX_ANGLE * ease(speed)
-
-def collar_z(angle):
-    """Collar z rises as arms spread."""
-    return COLLAR_Z0 + 0.85 * math.sin(angle)
-
-def ball_pos(phi, angle):
-    """3D position of one ball given orbit angle phi and arm spread angle."""
-    r_flat = ARM_LENGTH * math.sin(angle)
-    z_ball = PIVOT_Z - ARM_LENGTH * math.cos(angle)
-    return (r_flat * math.cos(phi), r_flat * math.sin(phi), z_ball)
-
-def link_mid(phi, angle):
-    """Midpoint of lower link for drawing."""
-    bx, by, bz = ball_pos(phi, angle)
-    cz = collar_z(angle)
-    return (bx * 0.5, by * 0.5, (bz + cz) * 0.5)
-
-def state(t, tl):
-    beats = tl['beats']
-    i = min(7, next((j for j, b in enumerate(beats) if t < b['end']), 7))
-    if i < 2:
-        speed = 0.0
-    elif i == 2:
-        speed = 0.55 * ease(progress(t, beats[2]))
-    elif i == 3:
-        speed = 0.55 + 0.45 * ease(progress(t, beats[3]))
-    elif i < 5:
-        speed = 1.0
-    elif i == 5:
-        speed = 1.0 - 0.5 * ease(progress(t, beats[5]))
-    elif i == 6:
-        speed = 0.5 + 0.5 * ease(progress(t, beats[6]))
-    else:
-        speed = 1.0
-    angle = arm_state(speed)
-    cz = collar_z(angle)
-    phi = t * 2.8    # orbit angle (continuous rotation)
-    cut = ease(progress(t, beats[1])) * (1 - ease(progress(t, beats[7])))
-    return dict(beat=i, speed=speed, angle=angle, phi=phi, collar_z=cz, cut=cut)
-
-def background():
-    return gradient((246, 237, 221), (218, 208, 192))
-
-def draw(s, t, tl, hidden=()):
-    p = state(t, tl)
-    angle = p['angle']
-    phi = p['phi']
-    cz = p['collar_z']
-    cut = p['cut']
-
-    # Base and housing
-    s.box((0, 0, 0.42), (3.4, 3.0, 0.28), (120, 112, 102))
-    s.box((0, 0, 0.60), (1.6, 1.4, 0.40), (138, 128, 116))
-    cylinder(s, (0, 0, 0.75), 0.52, 0.30, (108, 100, 92), 'z', n=20)
-
-    # Central shaft
-    if 'shaft' not in hidden:
-        cylinder(s, (0, 0, (SHAFT_Z_BOT + SHAFT_Z_TOP) / 2), 0.09,
-                 SHAFT_Z_TOP - SHAFT_Z_BOT, (162, 174, 182), 'z', n=28)
-        # Drive bevel gear at base
-        s.gear((0, 0, 0.90), 0.44, 16, phi * 0.5, (196, 148, 72))
-
-    # Pivot collar on shaft
-    cylinder(s, (0, 0, PIVOT_Z), 0.22, 0.25, (178, 165, 148), 'z', n=20)
-
-    # Two fly-arms, balls and lower links (symmetric at phi and phi+pi)
-    for k, arm_phi in enumerate((phi, phi + math.pi)):
-        cp, sp = math.cos(arm_phi), math.sin(arm_phi)
-        # Hinge block on shaft
-        hinge = (0.09 * cp, 0.09 * sp, PIVOT_Z)
-        # Ball position
-        bx, by, bz = ball_pos(arm_phi, angle)
-        # Arm beam from pivot to ball
-        if 'arms' not in hidden:
-            s.beam(hinge, (bx, by, bz), 0.055, (148, 138, 124))
-        # Fly-ball
-        if 'balls' not in hidden:
-            sphere(s, (bx, by, bz), BALL_R,
-                   (88, 102, 112) if k == 0 else (96, 108, 118), n=20, bands=10)
-        # Lower link from ball down to collar point
-        collar_pt = (0.14 * cp, 0.14 * sp, cz)
-        if 'links' not in hidden:
-            # Rough midpoint handle — beam from ball to collar
-            s.beam((bx * 0.55, by * 0.55, bz * 0.72 + cz * 0.28),
-                   collar_pt, 0.045, (165, 155, 140))
-            s.beam((bx, by, bz), (bx * 0.55, by * 0.55, bz * 0.72 + cz * 0.28),
-                   0.045, (165, 155, 140))
-
-    # Sliding collar on shaft
-    if 'collar' not in hidden:
-        cylinder(s, (0, 0, cz), 0.28, 0.32, (194, 182, 162), 'z', n=28)
-        # Collar flange
-        cylinder(s, (0, 0, cz + 0.18), 0.44, 0.08, (178, 168, 150), 'z', n=28)
-
-    # Throttle valve lever connected to collar
-    if 'valve' not in hidden:
-        valve_z = cz - 0.08
-        s.beam((-0.44, 0, valve_z), (-1.55, 0, valve_z + 0.12 - 0.28 * math.sin(angle)), 0.05, (142, 132, 122))
-        # Valve disc
-        cylinder(s, (-1.80, 0, valve_z + 0.18 - 0.28 * math.sin(angle)),
-                 0.38, 0.08, (104, 118, 128), 'x', n=20)
-        # Pipe sections
-        cylinder(s, (-2.30, 0, valve_z + 0.20 - 0.28 * math.sin(angle)),
-                 0.42, 0.90, (120, 132, 140), 'x', n=20)
-        cylinder(s, (-1.30, 0, valve_z + 0.16 - 0.28 * math.sin(angle)),
-                 0.42, 0.90, (120, 132, 140), 'x', n=20)
-
-    # Speed indicator label disc
-    if cut > 0.05 and 'gauge' not in hidden:
-        cylinder(s, (1.60, 0, 2.60), 0.55, 0.06, (232, 220, 198), 'x', n=24)
-        angle_shown = angle
-        cylinder(s, (1.57, 0.46 * math.sin(angle_shown), 2.60 + 0.46 * math.cos(angle_shown)),
-                 0.06, 0.12, (196, 72, 52), 'x', n=12)
-
-    return p
-
-SHOTS = [
-    ((0.2, -0.5, 3.0), 1.4, 0.35),   # whole governor from side
-    ((0.0, -0.6, 3.5), 1.8, 0.28),   # flyball arms and collar
-    ((0.0, -0.5, 3.4), 2.2, 0.32),   # balls rising
-    ((0.0, -0.4, 3.6), 2.8, 0.30),   # full speed, arms out
-    ((0.0, -0.3, 2.8), 3.2, 0.26),   # collar high, valve restricted
-    ((0.0, -0.5, 3.4), 2.4, 0.30),   # slowing, collar dropping
-    ((-1.6, -0.4, 2.9), 2.6, 0.55),  # valve opening
-    ((0.2, -0.5, 3.0), 1.4, 0.35),   # payoff: whole machine
-]
-
-def shot(i):
-    return SHOTS[min(i, 7)]
-
-def elevation(t, tl):
-    return 7.0
+def draw(s,t,tl,hidden=()):
+ p=state(t,tl);zc=p['collar_z'];cut=p['cut'];beat=p['beat'];phi=p['spin']+.25;ang=angle_for(p['lift'])
+ if 'frame' not in hidden:
+  P.plate(s,(.4,1.95,3.6),(6.0,.14,6.0),hb.PLATE,tiles=(8,9))
+  hb.block(s,(.4,.2,.5),(5.8,1.6,.4),hb.DARK,.07)
+  hb.block(s,(SX,0,.95),(1.0,.9,.5),hb.MID,.06)
+  hb.block(s,(FX,.12,(FZ+.7)/2),(.22,.2,FZ-.7),hb.MID,.04)
+  P.rivets(s,[(x,.5) for x in (-2.2,-1.5,.2,2.9)],.07,hb.BRASS,y=-.64)
+ if 'spindle' not in hidden:
+  P.tube(s,(SX,0,1.1),(SX,0,TOP+.3),.1,hb.STEEL,n=16,chamfer=.03)
+  P.tube(s,(SX,0,TOP-.14),(SX,0,TOP+.14),.24,hb.BRASS,n=20,chamfer=.05)
+  P.tube(s,(SX,0,1.25),(SX,0,1.45),.5,hb.sh(hb.BRASS,.9),n=28,chamfer=.05)
+  for k in range(6):
+   a=phi+k*math.pi/3;P.tube(s,(SX+.5*math.cos(a),.5*math.sin(a),1.26),(SX+.5*math.cos(a),.5*math.sin(a),1.44),.05,hb.RED if k==0 else hb.DARK,n=8)
+ for k in (0,1):
+  a=phi+k*math.pi;c,d=math.cos(a),math.sin(a)
+  def q(r,z):return (SX+r*c,r*d,z)
+  joint=q(D*math.sin(ang),TOP-D*math.cos(ang));ball=q(ARM*math.sin(ang),TOP-ARM*math.cos(ang))
+  if 'arms' not in hidden:
+   P.tube(s,q(0.,TOP),ball,.06,hb.STEEL,n=10);P.tube(s,joint,q(0.,zc),.05,hb.sh(hb.STEEL,.85),n=10);sphere(s,joint,.1,hb.BRASS,n=10,bands=6)
+  if 'balls' not in hidden:sphere(s,ball,BALL,hb.WARM if k==0 else (226,176,92),n=18,bands=10)
+ if 'collar' not in hidden:
+  for lo,hi,r in ((-.2,-.08,.34),(-.08,.08,.24),(.08,.2,.34)):P.tube(s,(SX,0,zc+lo),(SX,0,zc+hi),r,hb.RED,n=24,chamfer=.03)
+ if 'lever' not in hidden:
+  hb.bar(s,(SX+.2,zc-(zc-FZ)/(FX-SX)*.2),(GX,p['gate_z']),.16,.12,-.38,hb.STEEL);hb.pin(s,FX,FZ,-.3,.11,hb.BRASS,.5)
+ # Pipe with a window: the gate drops into it as the collar rises.
+ pz=1.75
+ if 'pipe' not in hidden:
+  for z in (pz-.62,pz+.62):hb.block(s,(GX,0,z),(1.7,.8,.14),hb.MID,.04)
+  hb.block(s,(GX,.42,pz),(1.7,.08,1.1),(38,74,98),.02)
+  for x in (GX-.85,GX+.85):hb.block(s,(x,0,pz+.62),(.14,.95,.3),hb.DARK,.03);hb.block(s,(x,0,pz-.62),(.14,.95,.3),hb.DARK,.03)
+ bottom=pz+.48+(p['opening'])*1.0
+ if 'gate' not in hidden:
+  P.tube(s,(GX,-.1,bottom+.5),(GX,-.1,p['gate_z']),.05,hb.STEEL,n=10)
+  hb.block(s,(GX,-.1,bottom+.35),(.22,.62,.9),hb.BRASS,.03)
+ if beat in (2,3,5,6):
+  sg=1 if beat==6 else -1;hb.arrow(s,(GX+.5,-.6,3.05-.3*sg),(GX+.5,-.6,3.05+.3*sg),hb.ARROW,.04)   # shows which way the gate goes
+ if 'cover' not in hidden and cut<.99:
+  z=pz+7.*cut;hb.block(s,(GX,-.62,z),(1.6,.1,1.2),hb.COVER,.05);P.rivets(s,[(GX+x,z+y) for x in (-.65,.65) for y in (-.45,.45)],.05,hb.STEEL,y=-.69)
+ return p
+SHOTS=[((.2,0,3.5),1.5,.2),((.4,0,3.2),1.6,.25),((-.1,0,3.7),1.65,-.2),((.3,0,3.4),1.65,.15),((.3,0,3.4),1.6,.28),((.2,0,3.5),1.65,-.15),((.4,0,3.3),1.6,.2),((.2,0,3.5),1.5,.2)]
+def shot(i):return SHOTS[min(i,7)]
+def elevation(t,tl):return 4.

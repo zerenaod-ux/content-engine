@@ -1,66 +1,161 @@
 {
-  "key": "centrifugal_governor",
-  "module": "studio_lib.centrifugal_governor",
-  "family": "centrifugal_governor",
-  "pattern": "mechanical_speed_regulator",
-  "actions": [
-    "intro: governor at rest, arms hanging, shaft still",
-    "cut: camera reveals fly-arms and collar on shaft",
-    "drive: shaft spins, arms begin to rise outward",
-    "response: arms reach half-angle, collar climbs shaft",
-    "hold: full speed, arms nearly horizontal, collar at top, throttle restricted",
-    "repeat: speed eases back, arms droop, collar slides down, throttle opens",
-    "limit: speed rises again, arms lift, self-regulating cycle",
-    "payoff: stable governed speed, arms steady at mid-angle"
+ "key": "centrifugal_governor",
+ "module": "studio_lib.centrifugal_governor",
+ "family": "centrifugal_governor",
+ "pattern": "\\b(centrifugal\\ governor|flyball\\ governor|fly\\-ball\\ governor|engine\\ governor|speed\\ governor)s?\\b",
+ "detect": "centrifugal\\ governor|flyball\\ governor|fly\\-ball\\ governor|engine\\ governor|speed\\ governor",
+ "block": "(?!x)x",
+ "description": "Two balls on hinged arms swing outward as a spindle turns faster, raising a collar whose lever lowers a gate into a pipe; no engine, steam, boiler or people shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "Introduce a recognizable flyball governor: an upright spindle, two heavy orange and brass balls on hinged arms, a red collar, and a lever leading to a pipe. Everything is still.",
+  "cutaway": "Inside the pipe is a brass gate on a rod. The rod hangs from the far end of the lever, and the red collar holds the near end.",
+  "drive": "The spindle turns and speeds up. The balls swing outward on their hinged arms, and the arms pull the red collar up the spindle.",
+  "response": "The spindle turns faster still. The collar climbs higher, the lever tips on its pivot, and the gate goes down into the pipe.",
+  "hold": "The spindle keeps turning at a steady speed. The balls, the collar and the gate all stay at the same height while that speed does not change.",
+  "repeat": "The spindle speeds up again. The balls swing further out, the collar rises again, and the gate leaves a smaller opening in the pipe.",
+  "limit": "The spindle slows down. The balls drop inward, the collar slides down, and the lever lifts the gate so the opening grows again.",
+  "payoff": "Balls, collar, lever and gate work together: more speed closes the gate a little, and less speed opens it, so the speed corrects itself."
+ },
+ "source": "https://en.wikipedia.org/wiki/Centrifugal_governor",
+ "contract": {
+  "subjects": [
+   "\\b(balls?|spindle|collar|arms?|lever|gate|governor|pipe)",
+   "\\b(balls?|spindle|collar|arms?|lever|gate|governor|pipe)",
+   "\\b(balls?|spindle|collar|arms?|lever|gate|governor|pipe)",
+   "\\b(balls?|spindle|collar|arms?|lever|gate|governor|pipe)",
+   "\\b(balls?|spindle|collar|arms?|lever|gate|governor|pipe)",
+   "\\b(balls?|spindle|collar|arms?|lever|gate|governor|pipe)",
+   "\\b(balls?|spindle|collar|arms?|lever|gate|governor|pipe)",
+   "\\b(balls?|spindle|collar|arms?|lever|gate|governor|pipe)"
   ],
-  "facts": [
-    "James Watt invented the centrifugal governor in 1788 to regulate steam-engine speed",
-    "The faster the shaft spins, the higher the fly-balls rise due to centrifugal force",
-    "Rising balls push the collar up the shaft through lower links",
-    "The collar moves a throttle valve, restricting steam and slowing the engine",
-    "This creates a self-regulating feedback loop that holds a nearly constant speed",
-    "Governors were essential to safe steam power during the Industrial Revolution"
-  ],
-  "contract": {
-    "subjects": ["centrifugal governor", "fly-balls", "throttle valve", "speed regulator"],
-    "moves": [
-      {"beat": 2, "part": "balls", "change": "arms rise from vertical as shaft spins"},
-      {"beat": 3, "part": "collar", "change": "collar climbs shaft as arms spread further"},
-      {"beat": 4, "part": "valve", "change": "throttle valve closes, restricting flow"},
-      {"beat": 5, "part": "balls", "change": "arms droop as speed falls"},
-      {"beat": 6, "part": "balls", "change": "arms rise again as engine re-accelerates"}
-    ],
-    "holds": [
-      {"beat": 4, "part": "balls", "condition": "arms held out, full centrifugal spread"},
-      {"beat": 7, "part": "balls", "condition": "arms at steady governed angle"}
-    ],
-    "visible": [
-      [0, "shaft"],
-      [0, "balls"],
-      [1, "balls"],
-      [1, "collar"],
-      [2, "balls"],
-      [3, "collar"],
-      [4, "balls"],
-      [4, "valve"],
-      [5, "balls"],
-      [6, "balls"]
-    ]
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "2": {
+    "lift": 1
+   },
+   "3": {
+    "lift": 1
+   },
+   "5": {
+    "lift": 1
+   },
+   "6": {
+    "lift": -1
+   },
+   "7": {
+    "cut": -1
+   }
   },
-  "transitions": {
-    "1": "cut reveals the governor from the side",
-    "7": "cut closes as speed stabilises"
+  "holds": {
+   "0": [
+    "cut",
+    "lift"
+   ],
+   "1": [
+    "lift"
+   ],
+   "2": [
+    "cut"
+   ],
+   "3": [
+    "cut"
+   ],
+   "4": [
+    "cut",
+    "lift"
+   ],
+   "5": [
+    "cut"
+   ],
+   "6": [
+    "cut"
+   ],
+   "7": [
+    "lift"
+   ]
   },
-  "anchors": {
-    "pivot": [0.0, 0.0, 4.0],
-    "collar_rest": [0.0, 0.0, 2.8],
-    "valve": [-1.8, 0.0, 2.6]
+  "visible": [
+   [
+    0,
+    "balls"
+   ],
+   [
+    0,
+    "spindle"
+   ],
+   [
+    1,
+    "gate"
+   ],
+   [
+    2,
+    "balls"
+   ],
+   [
+    2,
+    "collar"
+   ],
+   [
+    3,
+    "lever"
+   ],
+   [
+    3,
+    "gate"
+   ],
+   [
+    5,
+    "arms"
+   ],
+   [
+    6,
+    "gate"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "inside|gate|rod|pipe|lever",
+  "payoff": "balls?|collar|lever|gate|speed"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(steam|engine|boiler|watt|locomotive|factory)s?\\b",
+   "message": "no engine or steam is depicted; speak only of the spindle, balls, collar, lever and gate"
   },
-  "narration_rules": [
-    "explain centrifugal force in plain language",
-    "draw clear cause-effect chain: speed → arms rise → collar up → throttle closes → speed falls",
-    "emphasise the feedback loop — it was the first practical automatic control system"
-  ],
-  "label": "centrifugal governor",
-  "title": "How a Centrifugal Governor Works"
+  {
+   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  }
+ ],
+ "cue_bans": [],
+ "bounds": [
+  {
+   "channel": "opening",
+   "min": -0.75,
+   "max": 0.001,
+   "message": "Gate left its pipe travel"
+  }
+ ],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Flyball governor \u00b7 gate in a pipe section"
+ },
+ "title": "flyball governor"
 }

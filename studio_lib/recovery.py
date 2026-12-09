@@ -1,5 +1,6 @@
 """Persist readable job stages and retry only known temporary failures."""
 import argparse,datetime,json,os,subprocess,sys,time,urllib.error
+from pathlib import Path
 from studio_lib.service_queue import read_document,write_document,github
 LABELS={'selection':'Selecting a new topic','planning':'Writing and checking narration','voice':'Generating narration','render':'Rendering animation','audio':'Checking finished audio','delivery':'Sending to Studio','ready':'Rendered; Studio delivery pending','delivered':'In Studio; owner review required','queued':'Waiting for shared services'}
 
@@ -43,16 +44,30 @@ def execute(kind,command,success_stage='ready'):
  else:record(kind,'delivered' if last_stage=='delivered' else success_stage,state='awaiting_review' if last_stage=='delivered' else 'rendered' if success_stage=='ready' else 'running')
  return status
 
+RETRY_WINDOW_HOURS=48
+
+def retry_candidates(root='data/operations/jobs',now=None):
+ """Shortlist due retries from this job's own checkout, using no GitHub requests.
+
+ Reading every saved job through the API cost one request per file (303 files on 2026-12-08), so a burst of recovery
+ runs can spend the hourly allowance that builds also need. The caller re-reads each shortlisted record before acting.
+ Delays are at most 45 minutes and attempts stop at 4, so a record untouched for 48 hours is history, not a pending retry."""
+ now=time.time() if now is None else now;out=[]
+ for path in sorted(Path(root).glob('*.json')):
+  try:
+   data=json.loads(path.read_text())
+   if not isinstance(data,dict) or data.get('retryable') is not True or (data.get('next_retry_at') or float('inf'))>now:continue
+   updated=datetime.datetime.fromisoformat(data['updated_at']).timestamp()
+  except (ValueError,KeyError,TypeError,OSError) as e:print('Skipped unreadable job record '+path.name+': '+str(e)[:120],flush=True);continue
+  if now-updated<=RETRY_WINDOW_HOURS*3600:out.append(path.as_posix())
+ return out
+
 def watch():
  # One coordinator workflow is serialized; a successful rerun removes eligibility
  # by overwriting its record. Never repeats a successful publishing operation.
- try:files=github('contents/data/operations/jobs?ref=main')
- except urllib.error.HTTPError as e:
-  if e.code==404:return
-  raise
- for item in files:
-  if item.get('type')!='file':continue
-  record_data,record_sha=read_document(item['path'],{})
+ for path in retry_candidates():
+  item={'path':path}
+  record_data,record_sha=read_document(path,{})
   if not record_data.get('retryable') or (record_data.get('next_retry_at') or float('inf'))>time.time():continue
   run=github('actions/runs/'+str(record_data['run_id']))
   if run['status']!='completed' or run['conclusion']!='failure':continue
