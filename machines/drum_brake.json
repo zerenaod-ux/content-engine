@@ -1,0 +1,154 @@
+{
+ "key": "drum_brake",
+ "module": "studio_lib.drum_brake",
+ "family": "drum_brake",
+ "pattern": "\\b(drum\\ brakes?|brake\\ drums?|brake\\ shoes?|shoe\\ brakes?)s?\\b",
+ "detect": "drum\\ brake|brake\\ drum|brake\\ shoe|shoe\\ brake",
+ "block": "(?!x)x",
+ "description": "Inside a turning cast-iron drum, a wheel cylinder pushes two curved shoes outward about an anchor pin; their linings rub the drum and stop it, and red springs pull them back. No car, pedal, fluid flow, heat or stopping distance is shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "Introduce a drum brake behind the drum's round face, mounted on a backing plate with five wheel studs. Everything is still.",
+  "cutaway": "Inside the drum are two curved steel shoes with brown friction linings. A red wheel cylinder sits between their tops, an anchor pin holds their bottoms, and red springs join them.",
+  "drive": "The drum turns with the wheel. The shoes stay still and a small gap keeps their linings off the drum.",
+  "response": "The wheel cylinder's pistons push the tops of the shoes outward. Each shoe swings on the anchor pin until its lining presses on the inside of the drum, and friction slows the drum to a stop.",
+  "hold": "Nothing moves for this explanation. The linings are pressed on the drum, so the drum cannot turn while the shoes hold it.",
+  "repeat": "The push ends. The red springs pull the shoes back off the drum, the gap opens again, and the drum is free to turn.",
+  "limit": "The pistons push the shoes out again. The linings grip the drum once more and stop it, while the anchor pin takes the turning force.",
+  "payoff": "Cylinder, shoes, linings, springs and drum work together: pushing the shoes out turns the drum's motion into friction and stops the wheel."
+ },
+ "source": "https://en.wikipedia.org/wiki/Drum_brake",
+ "contract": {
+  "subjects": [
+   "\\b(drum|shoes?|linings?|cylinder|pistons?|springs?|anchor|pin|brakes?|friction)",
+   "\\b(drum|shoes?|linings?|cylinder|pistons?|springs?|anchor|pin|brakes?|friction)",
+   "\\b(drum|shoes?|linings?|cylinder|pistons?|springs?|anchor|pin|brakes?|friction)",
+   "\\b(drum|shoes?|linings?|cylinder|pistons?|springs?|anchor|pin|brakes?|friction)",
+   "\\b(drum|shoes?|linings?|cylinder|pistons?|springs?|anchor|pin|brakes?|friction)",
+   "\\b(drum|shoes?|linings?|cylinder|pistons?|springs?|anchor|pin|brakes?|friction)",
+   "\\b(drum|shoes?|linings?|cylinder|pistons?|springs?|anchor|pin|brakes?|friction)",
+   "\\b(drum|shoes?|linings?|cylinder|pistons?|springs?|anchor|pin|brakes?|friction)"
+  ],
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "2": {
+    "drum": 1
+   },
+   "3": {
+    "drum": 1,
+    "push": 1
+   },
+   "5": {
+    "drum": 1,
+    "push": -1
+   },
+   "6": {
+    "drum": 1,
+    "push": 1
+   },
+   "7": {
+    "cut": -1
+   }
+  },
+  "holds": {
+   "0": [
+    "cut",
+    "drum",
+    "push"
+   ],
+   "1": [
+    "drum",
+    "push"
+   ],
+   "2": [
+    "cut",
+    "push"
+   ],
+   "3": [
+    "cut"
+   ],
+   "4": [
+    "cut",
+    "drum",
+    "push"
+   ],
+   "5": [
+    "cut"
+   ],
+   "6": [
+    "cut"
+   ],
+   "7": [
+    "drum",
+    "push"
+   ]
+  },
+  "visible": [
+   [
+    0,
+    "drum"
+   ],
+   [
+    2,
+    "drum"
+   ],
+   [
+    2,
+    "shoes"
+   ],
+   [
+    3,
+    "linings"
+   ],
+   [
+    3,
+    "cylinder"
+   ],
+   [
+    5,
+    "springs"
+   ],
+   [
+    6,
+    "anchor"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "inside|shoes?|linings?|cylinder|springs?",
+  "payoff": "friction|stops?|shoes?|drum|linings?"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(pedals?|fluid|hydraulic\\w*|master\\ cylinder|heat\\w*|hot|stopping\\ distance|abs|disc\\ brakes?|calipers?|percent|mph|km/h)\\b",
+   "message": "no pedal, fluid, heat or stopping figure is shown; speak only of the drum, shoes, linings, cylinder, springs and anchor"
+  },
+  {
+   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  }
+ ],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Drum brake \u00b7 drum face removed"
+ },
+ "title": "drum brake"
+}
