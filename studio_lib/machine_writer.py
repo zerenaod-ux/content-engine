@@ -216,6 +216,7 @@ def assemble(draft,key,moves,holds,visible):
   'transitions':['cutaway','payoff'],'anchors':anchors,'narration_rules':[],'cue_bans':[],'bounds':[],
   'label':{'from':1,'to':6,'text':'Simplified model · illustration'},'title':title,'writer':'machine_writer','code':draft['code']}
 
+VISIBLE_PIXELS=120   # director needs 45; margin for camera differences
 def prove_visible(key,module,parts):
  """A part counts as visible only when hiding it really changes the picture."""
  import numpy as np
@@ -224,8 +225,11 @@ def prove_visible(key,module,parts):
  for part in parts[:8]:
   for b in (2,3,4,5):
    t=b*6+3.;a=np.array(director.component_picture(t,tl,plan)).astype(int);z=np.array(director.component_picture(t,tl,plan,hidden=(part,))).astype(int)
-   if np.abs(a-z).sum()>2500:rows.append([b,part]);break
- if len({p for _,p in rows})<3:raise WriterError('at least three listed parts must visibly change the picture when hidden (found %d); make draw() honour the hidden argument'%len({p for _,p in rows}))
+   # Same test as director.verify_component, with margin (2026-12-08): the studio lighting shifts the whole
+   # frame by 1-2 levels when any geometry changes, so a summed difference called every part visible.
+   if int(np.count_nonzero(np.max(np.abs(a-z),axis=2)>22))>=VISIBLE_PIXELS:rows.append([b,part]);break
+ seen={p for _,p in rows};missing=[p for p in parts[:8] if p not in seen]
+ if len(seen)<3:raise WriterError('at least three listed parts must clearly change the picture when hidden (found %d: %s). Not visible: %s. Make those parts large, in front, and skipped by draw() when named in hidden'%(len(seen),', '.join(sorted(seen)) or 'none',', '.join(missing[:6])))
  return rows
 
 def check_spec(draft,key,outdir):
@@ -300,6 +304,7 @@ Return {{"title","description","words","parts","subjects","cues","facts","source
 - cues: {{"cutaway":[words spoken when the cover lifts],"payoff":[words spoken at the final result]}}.
 - facts: object with exactly these 8 keys {actions}; each 25-400 characters, plain, naming the real part and its physical action. Facts must match the source and mechanism; do not invent parts such as gears, motors, or linkages. Do not describe camera moves, screen text, or production staging as mechanism facts. If the source does not support the named action, leave the idea for the system to reject rather than guessing.
 - source: an https link to a trustworthy page about the real machine.
+- REALISM (an art director rejects anything below 7/10): the model must be instantly recognisable as a real {idea}: its true overall shape and proportions, every signature part a viewer expects, sensible materials (steel, brass, painted metal, rubber, plastic). Never an abstract arrangement of bars and loose gears. Many detailed parts, the machine large in frame.
 - code: python source defining state(t,tl), draw(s,t,tl,hidden=()), background(), elevation(t,tl), shot(i). Rules:
   * imports ONLY: math, functools, numpy, and from studio_lib: mesh (ease), narration_timing (progress), solid_parts (background), parts_rich (P). No other imports, no classes, no while loops, no names starting with underscore, no open/eval/exec/getattr/type/print.
   * Python scoping: assign EVERY local variable unconditionally at the top of each function (e.g. offset=0.0) BEFORE any if/elif; never define a name only inside a branch and use it after. Every subject list must contain at least one word that is a part name.
@@ -322,7 +327,7 @@ def example_code():
  text=(ROOT/'tools'/'new_machine.py').read_text();a=text.index("MODULE='''")+10;b=text.index("'''",a)
  return text[a:b].replace('{title}','Example').replace('{key}','example')
 
-def write(idea,ask=None,workdir='machine-writer',max_tries=10):
+def write(idea,ask=None,workdir='machine-writer',max_tries=10,judge=None):
  """Ask the model for a machine; return the checked spec (also saved to machines/<key>.json by save()). ask(prompt)->dict."""
  if ask is None:
   from studio_lib import providers
@@ -335,7 +340,15 @@ def write(idea,ask=None,workdir='machine-writer',max_tries=10):
    if not isinstance(draft,dict):raise WriterError('answer was not a JSON object')
    draft['code']=normalize_generated_code(draft.get('code'))
    check_code(draft.get('code'))
-   spec=run_sandbox(draft,key,Path(workdir)/('try%d'%attempt));spec['writer_tries']=attempt;return spec
+   spec=run_sandbox(draft,key,Path(workdir)/('try%d'%attempt));spec['writer_tries']=attempt
+   if judge is not None:   # foundry: the art director must accept the look before the machine is kept
+    sheet=Path(workdir)/('try%d'%attempt)/'picture'/'director-preflight'/'contact.jpg'
+    verdict=judge(idea,sheet);spec['beauty_judge']=verdict
+    print('art director: looks like %.0f/10, beauty %.0f/10'%(verdict['looks_like'],verdict['beauty']),flush=True)
+    if not verdict['pass']:
+     from studio_lib import beauty_judge
+     raise WriterError(beauty_judge.feedback(verdict,idea))
+   return spec
   except WriterError as e:
    if str(e).startswith(('ModuleNotFoundError','ImportError')):   # the job lacks a package; the model cannot fix that (2026-12-08)
     raise RuntimeError('machine checks cannot run here: '+str(e)[:200])

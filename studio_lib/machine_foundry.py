@@ -48,9 +48,11 @@ def _more_ideas(ask):
  _write(machine_ideas.AI_IDEAS_PATH,rows,sha,'Foundry: add %d new machine ideas'%len(fresh))
  return len(fresh)
 
-def run(target=TARGET,budget=3000,ask=None,write=None,save=None,now=time.time):
+def run(target=TARGET,budget=3000,ask=None,write=None,save=None,now=time.time,judge='default'):
  """Make machines until the stock reaches target or the budget (seconds) runs out. Returns a report."""
  write=write or machine_writer.write;save=save or machine_writer.save
+ if judge=='default':
+  from studio_lib import beauty_judge;judge=beauty_judge.judge
  start=now();made=[];failed=[];asked_for_ideas=False
  stock=len(ready_machines())
  print('foundry: %d ready machines, target %d'%(stock,target),flush=True)
@@ -66,7 +68,7 @@ def run(target=TARGET,budget=3000,ask=None,write=None,save=None,now=time.time):
    continue
   print('foundry: building "%s"'%idea,flush=True)
   try:
-   spec=write(idea,workdir='machine-writer/'+machine_ideas._clean(idea).replace(' ','_')[:30],max_tries=TRIES_PER_IDEA)
+   spec=write(idea,workdir='machine-writer/'+machine_ideas._clean(idea).replace(' ','_')[:30],max_tries=TRIES_PER_IDEA,judge=judge)
   except machine_writer.WriterError as e:
    failed.append({'idea':idea,'reason':str(e)[:300]})
    try:machine_writer._remember_rejected_idea(idea,str(e))

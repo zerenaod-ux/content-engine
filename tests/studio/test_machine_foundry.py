@@ -59,7 +59,7 @@ class FoundryRunTests(unittest.TestCase):
         ), patch.object(machine_writer, "pick_idea", side_effect=lambda **k: next(picks, None)), patch.object(
             machine_writer, "_remember_rejected_idea"
         ) as remember, patch.object(machine_foundry, "_more_ideas", return_value=0):
-            report = machine_foundry.run(target=target, budget=999, write=write, save=lambda s: saved.append(s) or "p")
+            report = machine_foundry.run(target=target, budget=999, write=write, save=lambda s: saved.append(s) or "p", judge=None)
         return report, saved, remember
 
     def test_full_stock_makes_nothing(self):
@@ -108,3 +108,28 @@ class SetupErrorTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 machine_writer.write("salad spinner", ask=ask, max_tries=5)
         self.assertEqual(len(calls), 1)
+
+
+class BeautyJudgeTests(unittest.TestCase):
+    def test_low_look_is_sent_back_as_feedback_and_good_look_is_kept(self):
+        import tempfile, os
+        from studio_lib import beauty_judge
+        verdicts = iter([{"pass": False, "looks_like": 3, "beauty": 6, "problems": ["looks like a bar"]},
+                         {"pass": True, "looks_like": 8, "beauty": 8, "problems": []}])
+        prompts = []
+        def ask(prompt):
+            prompts.append(prompt)
+            return {"code": "x"}
+        with patch.object(machine_writer, "check_code"), patch.object(machine_writer, "run_sandbox", return_value={"key": "mw_salad_spinner"}):
+            spec = machine_writer.write("salad spinner", ask=ask, max_tries=3, judge=lambda idea, sheet: next(verdicts))
+        self.assertEqual(spec["beauty_judge"]["looks_like"], 8)
+        self.assertIn("looks like a bar", prompts[1])
+
+    def test_judge_needs_both_scores(self):
+        from studio_lib import beauty_judge
+        import tempfile
+        with tempfile.NamedTemporaryFile(suffix=".jpg") as f:
+            ok = beauty_judge.judge("salad spinner", f.name, ask=lambda p, b: {"looks_like": 9, "beauty": 6, "problems": []})
+            self.assertFalse(ok["pass"])
+            with self.assertRaises(RuntimeError):
+                beauty_judge.judge("salad spinner", f.name, ask=lambda p, b: {"problems": []})
