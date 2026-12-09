@@ -1842,5 +1842,38 @@
     },
     "record_run": "48203661421",
     "record_attempt": "1"
+  },
+  {
+    "date": "2026-12-09",
+    "tag": "ce-20261209-0225",
+    "title": "Why a Stapler Bends Staples Only With Paper \u2699\ufe0f",
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c1bcbf9c10790437caadcfd9406e8138b77e3343/videos/ce-20261209-0225.mp4",
+    "topic": "Why a Stapler Bends Staples Only When Paper Is Present",
+    "topic_key": "bends only paper present stapler staples",
+    "generation_origin": {
+      "event": "workflow_dispatch",
+      "automatic_slot": true,
+      "run_id": "48211706371",
+      "attempt": 1,
+      "event_sha": "a7c09fe9b95d0fb7322675a05a8082111e9c8f28",
+      "source_ref": "main",
+      "manual_media_edits": false
+    },
+    "production_evidence": {
+      "policy": "unattended-proof-v1",
+      "novelty_policy": "original-idea-and-visuals-v1",
+      "width": 1080,
+      "height": 1920,
+      "duration": 50.633333,
+      "media_sha256": "38cb1f922f9329076afd768a03aa3c5a4f9c3fb009b50da8c46687cb442ee711",
+      "alignment_revision": "causal-component-actions-v4",
+      "render_policy": "native-studio-1080-v1",
+      "voice": "af_heart",
+      "voice_policy": "how-it-ticks-narrator-v4-heart-clean",
+      "errors": [],
+      "owner_approved": false
+    },
+    "record_run": "48211706371",
+    "record_attempt": "1"
   }
 ]
