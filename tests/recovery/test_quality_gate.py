@@ -31,3 +31,14 @@ class OutputGateTests(unittest.TestCase):
      seal(p,'short',media);self.assertIn('render-quality-checks.json',require_seal(p,'short')['hashes'])
     else:
      with self.assertRaises(ValueError):seal(p,'short',media)
+
+
+class FailureLabelTests(__import__('unittest').TestCase):
+    def test_gate_rejection_is_not_a_busy_service(self):
+        from studio_lib.recovery import classify_failure
+        info=classify_failure("Complete-output gate rejected: ['Whole-object framing evidence failed'] after a timeout warning",1)
+        self.assertFalse(info['retryable'])
+
+    def test_empty_machine_stock_is_a_hold(self):
+        from studio_lib.recovery import classify_failure
+        self.assertEqual(classify_failure('No unused machine is ready yet',1)['state'],'held_for_novelty')

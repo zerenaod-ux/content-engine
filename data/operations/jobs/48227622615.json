@@ -7,8 +7,8 @@
   "updated_at": "2026-12-09T04:42:04.741993+00:00",
   "source_branch": "main",
   "owner_approved": false,
-  "retryable": true,
-  "next_retry_at": 1796794024.7419639,
-  "reason": "Temporary service or capacity failure",
-  "state": "waiting_to_resume"
+  "retryable": false,
+  "next_retry_at": null,
+  "reason": "Final framing gate expected 4 samples; fixed in 789b7316. Not rerun on the old code.",
+  "state": "needs_attention"
 }
