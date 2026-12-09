@@ -49,3 +49,15 @@ class AutomaticVisualExpansionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WastedBuildTests(unittest.TestCase):
+    def test_failed_build_without_video_gives_its_machine_back(self):
+        from studio_lib import novelty
+        failed = {"topic": "Why a Drum Brake Stops a Wheel", "mechanism": "drum_brake", "failed": True, "failure_cause": "free request/time budget exhausted"}
+        made = dict(failed, failed=False, failure_cause="", state="created", media_sha256="abc")
+        catalog = {"drum_brake": {}}
+        self.assertEqual(novelty.available_pairs(catalog, [failed]), [("drum_brake", None)])
+        self.assertEqual(novelty.available_pairs(catalog, [made]), [])
+        self.assertTrue(novelty.wasted(failed))
+        self.assertFalse(novelty.wasted(made))

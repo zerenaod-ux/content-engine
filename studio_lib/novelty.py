@@ -80,6 +80,13 @@ def identity(topic,mechanism=None,story=None):
  if len(found)!=1:raise ValueError('A single registered visual family is required before generation')
  return next(iter(found))
 
+PRODUCED_STATES=('created','rendered','scheduled','published','skipped','deleted','saved')
+def produced(row):
+ return any(row.get(k) for k in ('video','tag','media_sha256','published_at','scheduled_at')) or row.get('state') in PRODUCED_STATES
+def wasted(row):
+ """A failed build that never made a video. Owner rule 2026-11-27: any run that ends without a video gives its
+ machine back. 2026-12-09: these rows still blocked the machine, so AI-limit failures burned 4 of 5 machines in a day."""
+ return (row.get('failed') is True or bool(row.get('failure_cause'))) and not produced(row) and row.get('state')!='reserved'
 def pending_owner(row,owner):
  if owner is None:return False
  belongs=any(str(row.get(k))==str(owner) for k in ('owner','record_run','run_id'))
@@ -97,6 +104,7 @@ def reason(topic,mechanism,rows,owner=None):
  except ValueError as e:return str(e)
  prior=[row for row in rows if not pending_owner(row,owner)]
  repeated=duplicate(topic,prior)
+ prior=[row for row in prior if not wasted(row)]   # a failed build without a video does not use up its machine
  if repeated:return repeated+'; no reworded or corrected copy is allowed'
  if any(family in families(row) for row in prior):
   return 'Visual setup already used or reserved: '+family+'; a new title, format or camera angle is not a new video'
@@ -152,7 +160,7 @@ def story_repeats_earlier(question,mechanism,rows,limit=.5):
 def available_pairs(catalog,rows,owner=None):
  """Every (machine, story) still unspent: story None = the machine's original video. Hand-built machines only (kit recipes stay paused)."""
  from studio_lib import stories
- blocked=set().union(*(families(r) for r in rows if not pending_owner(r,owner))) if rows else set()
+ blocked=set().union(*(families(r) for r in rows if not pending_owner(r,owner) and not wasted(r))) if rows else set()
  out=[]
  for k in catalog:
   if k not in FAMILIES or k.startswith('recipe_'):continue
@@ -169,7 +177,7 @@ def available_pairs(catalog,rows,owner=None):
  return out if os.environ.get('CE_STORIES')=='on' else []   # owner 2026-11-24: a retelling of a machine already published looks like the same video; OFF until the owner asks (CE_STORIES=on)
 
 def unused(catalog,rows,owner=None):
- blocked=set().union(*(families(r) for r in rows if not pending_owner(r,owner))) if rows else set()
+ blocked=set().union(*(families(r) for r in rows if not pending_owner(r,owner) and not wasted(r))) if rows else set()
  return {k:v for k,v in catalog.items() if k in FAMILIES and FAMILIES[k] not in blocked}
 
 def reserve_new(topic,mechanism=None):
