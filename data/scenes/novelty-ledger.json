@@ -890,14 +890,6 @@
   },
   {
     "topic": "Why a Stapler Bends Staples Only When Paper Is Present",
-    "visual_family": "staple_clinching",
-    "owner": "48211706371",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "stapler"
-  },
-  {
-    "topic": "Why a Stapler Bends Staples Only When Paper Is Present",
     "mechanism": "stapler",
     "visual_family": "staple_clinching",
     "state": "created",
