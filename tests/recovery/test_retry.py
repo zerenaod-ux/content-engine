@@ -18,7 +18,7 @@ class WatcherTests(unittest.TestCase):
   from unittest.mock import patch
   from studio_lib.recovery import watch
   record={'retryable':True,'next_retry_at':time.time()-1,'run_id':'123','kind':'short'}
-  for branch,name,status,result,expected in [('studio-cinematic-proof','Cinematic system comparison (not posted)','completed','failure',False),('main','scene-factory','completed','failure',True),('main','how-it-ticks-publisher','completed','failure',False),('main','scene-factory','completed','success',False),('unknown','scene-factory','completed','failure',False)]:
+  for branch,name,status,result,expected in [('studio-cinematic-proof','Cinematic system comparison (not posted)','completed','failure',False),('main','how-it-ticks-factory','completed','failure',True),('main','how-it-ticks-publisher','completed','failure',False),('main','how-it-ticks-factory','completed','success',False),('unknown','how-it-ticks-factory','completed','failure',False)]:
    calls=[]
    def api(path,method='GET',body=None):
     calls.append((path,method))

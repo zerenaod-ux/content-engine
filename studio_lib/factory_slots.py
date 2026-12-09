@@ -57,7 +57,7 @@ def snapshot(exclude_run=None):
  videos,_=read_document('data/scenes/videos.json',None)
  if not isinstance(videos,list):raise ValueError('Daily output history unavailable; refusing to guess quota')
  runs=github('actions/runs?per_page=60')['workflow_runs']
- active=any(r.get('name')=='scene-factory' and str(r.get('id'))!=str(exclude_run) and r.get('status') in (('in_progress',) if exclude_run else ('queued','in_progress','waiting','requested','pending')) for r in runs)
+ active=any(r.get('name')=='how-it-ticks-factory' and str(r.get('id'))!=str(exclude_run) and r.get('status') in (('in_progress',) if exclude_run else ('queued','in_progress','waiting','requested','pending')) for r in runs)
  # 2026-11-23 owner: kit-recipe fallback PAUSED; hand-built machines now give many stories each (machines/meta/stories.json)
  available=available_visuals(REGISTRY,novelty.records())
  from studio_lib import stories

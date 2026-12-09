@@ -1,5 +1,5 @@
-name: scene-factory
-# File renamed 2026-12-08 from content-engine.yml: an outside script kept starting the old file every 23 seconds. Keep this name private to this repo.
+name: how-it-ticks-factory
+# Renamed 2026-12-08 (file was content-engine.yml, name was scene-factory): an outside script kept starting it by name every 23 seconds.
 # Tested components own geometry/motion; AI chooses supported topics and writes narration.
 # Unsupported topics fail explicitly; three automatic generation slots per day.
 # HOW IT TICKS: independent cloud generation, with three daily slots authorized November 17.

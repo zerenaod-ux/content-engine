@@ -4,7 +4,7 @@ on:
     - cron: '*/15 * * * *'
   workflow_dispatch:
   workflow_run:
-    workflows: ['scene-factory', 'Cinematic system comparison (not posted)', 'Original How It Ticks full video', 'Recovery self-test']
+    workflows: ['how-it-ticks-factory', 'Cinematic system comparison (not posted)', 'Original How It Ticks full video', 'Recovery self-test']
     types: [completed]
   push:
     branches: [main]

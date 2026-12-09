@@ -9,7 +9,7 @@ def verify_row(row,run):
  automatic=run.get('event')=='schedule' or (run.get('event')=='workflow_dispatch' and origin.get('automatic_slot') is True and run.get('actor',{}).get('login')=='github-actions[bot]')
  if not automatic:errors.append('This is not an automatically started scheduled/catch-up run')
  if origin.get('event')!=run.get('event') or str(origin.get('run_id'))!=str(run.get('id')):errors.append('Run provenance does not match GitHub')
- if run.get('name')!='scene-factory' or run.get('head_branch')!='main' or origin.get('source_ref')!='main':errors.append('Unexpected production workflow or branch')
+ if run.get('name')!='how-it-ticks-factory' or run.get('head_branch')!='main' or origin.get('source_ref')!='main':errors.append('Unexpected production workflow or branch')
  if run.get('status')!='completed' or run.get('conclusion')!='success':errors.append('The full workflow has not completed successfully')
  if origin.get('attempt')!=1 or run.get('run_attempt')!=1:errors.append('This proof was not a first-attempt unattended completion')
  if origin.get('event_sha')!=run.get('head_sha'):errors.append('Event source commit mismatch')

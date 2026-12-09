@@ -69,7 +69,7 @@ jobs:
           config=json.loads(Path('publish/daily-quality-source.json').read_text())
           source=str(config['source_run'])
           origin=github('actions/runs/'+source)
-          assert origin.get('head_branch')=='main' and origin.get('name')=='scene-factory' and origin.get('conclusion') in ('failure','success'),'Untrusted automatic source'
+          assert origin.get('head_branch')=='main' and origin.get('name')=='how-it-ticks-factory' and origin.get('conclusion') in ('failure','success'),'Untrusted automatic source'
           rows=json.loads(Path('data/scenes/topic-ledger.json').read_text())
           owned=[row for row in rows if str(row.get('owner'))==source]
           assert len(owned)==1,'Original automatic reservation must exist'

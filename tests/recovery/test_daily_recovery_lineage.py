@@ -10,7 +10,7 @@ class RecoveryLineageTests(unittest.TestCase):
   def rows(path,*a,**k):return (ledger if path==durable.LEDGER else history),'sha'
   def github(path,*a,**k):
    if path.startswith('actions/runs/'):
-    return {'head_branch':'main','name':'scene-factory','conclusion':'failure','head_sha':'child-sha'}
+    return {'head_branch':'main','name':'how-it-ticks-factory','conclusion':'failure','head_sha':'child-sha'}
    return {'content':base64.b64encode(b'resume 101\n').decode()}
   with tempfile.TemporaryDirectory() as d,patch.dict(os.environ,{'GITHUB_ACTIONS':'true','GITHUB_RUN_ID':'303'}),patch.object(durable,'rows',side_effect=rows),patch.object(durable,'github',side_effect=github):
    try:
@@ -24,7 +24,7 @@ class RecoveryLineageTests(unittest.TestCase):
   old=Path.cwd();topic='How a float valve controls a tank'
   def rows(path,*a,**k):return ([{'topic':topic,'owner':'101'}] if path==durable.LEDGER else [{'topic':topic,'failed':True,'record_run':'202'}]),'sha'
   def github(path,*a,**k):
-   if path.startswith('actions/runs/'):return {'head_branch':'main','name':'scene-factory','conclusion':'failure','head_sha':'child'}
+   if path.startswith('actions/runs/'):return {'head_branch':'main','name':'how-it-ticks-factory','conclusion':'failure','head_sha':'child'}
    return {'content':base64.b64encode(b'auto\n').decode()}
   with tempfile.TemporaryDirectory() as d,patch.dict(os.environ,{'GITHUB_ACTIONS':'true','GITHUB_RUN_ID':'303'}),patch.object(durable,'rows',side_effect=rows),patch.object(durable,'github',side_effect=github):
    try:

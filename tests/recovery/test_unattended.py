@@ -4,7 +4,7 @@ from studio_lib import unattended as u
 class Unattended(unittest.TestCase):
  def fixtures(self):
   row={'tag':'ce-fixture','video':'https://example.invalid/media.mp4','generation_origin':{'event':'schedule','run_id':'123','attempt':1,'event_sha':'abc','source_ref':'main','manual_media_edits':False},'production_evidence':{'policy':'unattended-proof-v1','novelty_policy':'original-idea-and-visuals-v1','errors':[],'owner_approved':False,'width':1080,'height':1920,'duration':50,'alignment_revision':'causal-component-actions-v4','render_policy':'native-studio-1080-v1','media_sha256':'a'*64,'voice':'am_fenrir','voice_policy':'how-it-ticks-narrator-v2'}}
-  run={'id':123,'event':'schedule','name':'scene-factory','head_branch':'main','head_sha':'abc','status':'completed','conclusion':'success','run_attempt':1}
+  run={'id':123,'event':'schedule','name':'how-it-ticks-factory','head_branch':'main','head_sha':'abc','status':'completed','conclusion':'success','run_attempt':1}
   return row,run
  def test_real_completed_schedule_can_be_verified(self):
   row,run=self.fixtures();self.assertEqual(u.verify_row(row,run),[])

@@ -58,7 +58,7 @@ def reserve_remote(topic,owner,mechanism=None):
 
 def resume_topic(source_run):
     source=github('actions/runs/'+str(source_run))
-    if source.get('head_branch')!='main' or source.get('name')!='scene-factory' or source.get('conclusion')!='failure':
+    if source.get('head_branch')!='main' or source.get('name')!='how-it-ticks-factory' or source.get('conclusion')!='failure':
         raise ValueError('Untrusted daily recovery source')
     ledger,_=rows(LEDGER)
     owned=[r for r in ledger if str(r.get('owner'))==str(source_run)]
@@ -70,7 +70,7 @@ def resume_topic(source_run):
         candidate=str(row.get('record_run',''))
         if row.get('failed') is not True or row.get('topic')!=topic or not candidate.isdigit() or candidate in related:continue
         child=github('actions/runs/'+candidate)
-        if child.get('head_branch')!='main' or child.get('name')!='scene-factory' or child.get('conclusion')!='failure':continue
+        if child.get('head_branch')!='main' or child.get('name')!='how-it-ticks-factory' or child.get('conclusion')!='failure':continue
         trigger=github('contents/publish/run.trigger?ref='+str(child['head_sha']))
         first=base64.b64decode(trigger['content']).decode().splitlines()[0].strip()
         if first=='resume '+str(source_run):related.add(candidate)

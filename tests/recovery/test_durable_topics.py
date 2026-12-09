@@ -40,7 +40,7 @@ class DurableTopicTests(unittest.TestCase):
    with self.assertRaises(ValueError):durable.refresh_history()
    write.assert_not_called()
  def test_resume_requires_a_failed_trusted_job_and_one_original_reservation(self):
-  source={'head_branch':'main','name':'scene-factory','conclusion':'failure'}
+  source={'head_branch':'main','name':'how-it-ticks-factory','conclusion':'failure'}
   with patch.object(durable,'github',return_value=source),patch.object(durable,'rows',return_value=([{'topic':'How a pump moves water','owner':'7'}],'sha')):
    topic,owner=durable.resume_topic('7')
   self.assertEqual(owner,'7');self.assertEqual(durable.reservation_owner(topic),'7')
