@@ -1422,5 +1422,19 @@
     "record_run": "48356301116",
     "record_attempt": "1",
     "owner": "48356301116"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: free request/time budget exhausted; accepted stages remain cached\n",
+    "date": "2026-12-09",
+    "topic": "How a Flyball Governor Stabilizes Speed When Load Changes",
+    "title": "",
+    "subject": "centrifugal_governor",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48375669197",
+    "record_attempt": "1",
+    "owner": "48375669197"
   }
 ]
