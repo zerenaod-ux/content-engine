@@ -2,9 +2,9 @@
   "run_id": "48301543365",
   "attempt": 1,
   "kind": "daily-short",
-  "stage": "planning",
-  "label": "Writing and checking narration",
-  "updated_at": "2026-12-09T12:28:00.178999+00:00",
+  "stage": "queued",
+  "label": "Waiting for shared services",
+  "updated_at": "2026-12-09T12:28:08.624262+00:00",
   "source_branch": "main",
   "owner_approved": false,
   "state": "running"
