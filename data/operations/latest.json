@@ -37,17 +37,15 @@
       "state": "awaiting_review"
     },
     "daily-short": {
-      "run_id": "48235066576",
+      "run_id": "48235364206",
       "attempt": 1,
       "kind": "daily-short",
-      "stage": "Waiting for the machine foundry: no unused machine is ready",
-      "label": "Waiting for the machine foundry: no unused machine is ready",
-      "updated_at": "2026-12-09T05:19:07.399060+00:00",
+      "stage": "selection",
+      "label": "Selecting a new topic",
+      "updated_at": "2026-12-09T05:22:02.759607+00:00",
       "source_branch": "main",
       "owner_approved": false,
-      "state": "waiting_for_machine",
-      "reason": "Waiting for the machine foundry: no unused machine is ready",
-      "retryable": false
+      "state": "running"
     }
   }
 }
