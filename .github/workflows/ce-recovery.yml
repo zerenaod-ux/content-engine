@@ -26,6 +26,7 @@ jobs:
         with: {ref: main, fetch-depth: 1}
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
+      - run: pip install --quiet numpy pillow numba==0.68.1 opencv-python-headless   # machine files need these to load (2026-12-08)
       - name: Resume only eligible temporary failures, never approved publishing
         env:
           GH_TOKEN: ${{ github.token }}
