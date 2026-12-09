@@ -15,13 +15,13 @@ class ProductionTests(unittest.TestCase):
         work=Path(work);work.mkdir(parents=True)
         (work/'video.mp4').write_bytes(b'fixture-video')
         (work/'director-plan.json').write_text(json.dumps({'title':'How a Solar Cell Supplies Direct Current','mechanism':'photovoltaic_cell'}))
-        (work/'timeline.json').write_text(json.dumps({'duration':48,'beats':[{'start':0,'end':48,'say':'Authored test fixture, not an automatic video.','action':'panel'}]}))
+        (work/'timeline.json').write_text(json.dumps({'duration':35,'beats':[{'start':0,'end':35,'say':'Authored test fixture, not an automatic video.','action':'panel'}]}))
         (work/'component-checks.json').write_text(json.dumps({'errors':[]}))
         # Sealed fake evidence belongs to this mock integration fixture only.
         from studio_lib.quality_gate import seal
         (work/'plan.json').write_text('{}');(work/'narration-critique.json').write_text('{"errors":[]}')
         (work/'audio-review.json').write_text(json.dumps({'errors':[],'integrated_lufs':-16,'true_peak_dbfs':-2,'independent_asr_word_error_rate':0}))
-        seal(work,'short',{'duration':48,'width':720,'height':1280})
+        seal(work,'short',{'duration':35,'width':720,'height':1280})  # 2026-12-09: Shorts are 25 to 45 s
     def test_completed_build_emits_legacy_review_contract_without_autoapproval(self):
         Path('topic.txt').write_text('How solar panels work\n')
         with patch('studio_lib.production.run',side_effect=self.fake_build):build('topic.txt','finished.mp4')

@@ -5,14 +5,19 @@ import numpy as np
 from studio_lib.registry import REGISTRY
 from studio_lib.director import validate,verify,picture,normalize_narration
 from studio_lib import solar,pump,wind
+# 2026-12-09 short format: 6 to 16 words a beat, 75 to 105 words in total (studio_lib/short_format.py).
+_WORDS='This authored engineering fixture checks visible component behavior inside one controlled test stage today'.split()
+def short_say(n_beats):
+    k=max(6,min(16,round(90/max(1,n_beats))))
+    return ' '.join(_WORDS[:k])+'.'
 def fixture(kind):
-    return {'mechanism':kind,'title':'How This Tested Mechanism Transfers Useful Energy','hook':'Look inside the moving mechanism','beats':[{'action':a,'say':'This authored engineering fixture checks visible component behavior rather than proving automatically generated narration quality within this controlled engineering test.','camera':'mechanism' if i in (2,3,4,5) else 'wide'} for i,a in enumerate(REGISTRY[kind]['actions'])]}
+    return {'mechanism':kind,'title':'How This Tested Mechanism Transfers Useful Energy','hook':'Look inside the moving mechanism','beats':[{'action':a,'say':short_say(len(REGISTRY[kind]['actions'])),'camera':'mechanism' if i in (2,3,4,5) else 'wide'} for i,a in enumerate(REGISTRY[kind]['actions'])]}
 def timeline(kind):return {'beats':[dict(b,start=i*6,end=(i+1)*6) for i,b in enumerate(fixture(kind)['beats'])],'duration':48}
 class LibraryTests(unittest.TestCase):
     def test_all_registered_plans_validate(self):
         for kind in REGISTRY:
             plan=fixture(kind)
-            if kind=='camera_iris':plan['beats'][2]['say']='This simplified cutaway exposes the fixed pivots and blade control ring inside the camera so their physical connections become visible.'
+            if kind=='camera_iris':plan['beats'][2]['say']=' '.join('This cutaway exposes the fixed pivots and blade control ring inside the camera iris'.split()[:max(6,min(16,round(90/len(plan['beats']))))])+'.'
             self.assertEqual(validate(plan),[])
     def test_solar_load_requires_closed_circuit_stage(self):
         tl=timeline('photovoltaic_cell');self.assertFalse(solar.pose(29.9,tl)['powered']);self.assertTrue(solar.pose(30,tl)['powered'])

@@ -22,7 +22,16 @@
 
 Free AI capacity. On Dec 9 the 12:35 PM build (run 48375669197) stopped with "free request/time budget exhausted":
 Groq hit its 200,000-token daily cap, OpenRouter and the keyless service returned 429, Gemini returned 503.
-Finished stages stay cached for the next run. Reliable daily posting needs one paid AI key.
+Finished stages stay cached for the next run.
+
+**Fixed Dec 9 evening:** about 30 workflows across all systems share one Groq key, and Groq's free daily cap is
+per model. How It Ticks always asked `openai/gpt-oss-120b` first, and on its daily cap ("tokens per day (TPD)")
+put ALL of Groq on cooldown for up to an hour. Now a per-model daily cap only skips that model
+(`providers.daily_model_cap`, `providers.exhaust`) and the build moves to the next Groq model (Llama 3.3 70B,
+Qwen3 32B), each with its own daily allowance. Short per-minute limits still cool the service down as before.
+Test: `tests/studio/test_daily_model_cap.py`. Also fixed: three test fixtures still used the old long format.
+
+A paid AI key remains the reliable fix for daily posting.
 
 ## Channel numbers (vidIQ, Nov 1 to Dec 9)
 

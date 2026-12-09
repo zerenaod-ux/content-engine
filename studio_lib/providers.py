@@ -10,7 +10,38 @@ KEYLESS=[('KEYLESS_LLM7','https://api.llm7.io/v1',('gpt-oss','llama-3.3','qwen',
          ('KEYLESS_OVH','https://oai.endpoints.kepler.ai.cloud.ovh.net/v1',('gpt-oss-120b','llama-3_3','qwen','llama','mistral'))]
 KEYLESS_KEYS={'KEYLESS_LLM7':'unused','KEYLESS_OVH':''}
 
+def daily_model_cap(message):
+    """True when a 429 is one model's DAILY cap (Groq: 'tokens per day (TPD)' / 'requests per day (RPD)'),
+    not a short per-minute rate limit."""
+    import re
+    return bool(re.search(r'per day|\((?:TPD|RPD)\)|daily (?:token|request)', message or '', re.I))
+
+
+def exhaust(base,model):
+    """Remember for this run (all processes sharing CE_METRICS_PATH) that a model's daily cap is used up."""
+    _UNAVAILABLE.add((base,model))
+    path=Path(os.environ.get('CE_METRICS_PATH','metrics.json'))
+    try:ledger=json.loads(path.read_text())
+    except (OSError,ValueError):ledger={}
+    seen=ledger.setdefault('exhausted_models',[])
+    if [base,model] not in seen:seen.append([base,model])
+    # llm._req records every 429 as a whole-service rate limit; a single model's daily cap is not one.
+    import urllib.parse
+    ledger.get('rate_limits',{}).pop(urllib.parse.urlparse(base).hostname,None)
+    try:path.write_text(json.dumps(ledger,indent=1))
+    except OSError:pass
+    print('studio: daily cap reached for',model,'- trying the next model on this service',flush=True)
+
+
+def _load_exhausted():
+    try:
+        for base,model in json.loads(Path(os.environ.get('CE_METRICS_PATH','metrics.json')).read_text()).get('exhausted_models',[]):
+            _UNAVAILABLE.add((base,model))
+    except (OSError,ValueError,TypeError):pass
+
+
 def _call_once(system,prompt,max_tokens=10000,temperature=.5,reasoning_effort="low"):
+    _load_exhausted()
     # GitHub Models produced empty responses in the first proof run; do not
     # burn repeated fallback attempts on it. Other channels' router is untouched.
     providers=[p for p in llm.PROVIDERS if p[0]!='GITHUB_MODELS_TOKEN' and os.environ.get(p[0])]
@@ -26,7 +57,7 @@ def _call_once(system,prompt,max_tokens=10000,temperature=.5,reasoning_effort="l
         if cooling_down(host):
             failures.append('Shared provider cooldown active');continue
         key=os.environ[env].strip() if os.environ.get(env) else KEYLESS_KEYS.get(env,'')
-        rate_retries=0;json_mode=True;reasoning=True;model=None
+        rate_retries=0;json_mode=True;reasoning=True;model=None;model_name=None
         for turn in range(4):
             path=Path(os.environ.get('CE_METRICS_PATH','metrics.json'))
             try:ledger=json.loads(path.read_text())
@@ -57,6 +88,13 @@ def _call_once(system,prompt,max_tokens=10000,temperature=.5,reasoning_effort="l
                     try:r=llm._req(base+'/chat/completions',key,body)
                     except urllib.error.HTTPError as quota_error:
                         if quota_error.code==429:
+                            try:quota_error._studio_body=quota_error.read().decode('utf-8','replace')
+                            except Exception:quota_error._studio_body=''
+                        if quota_error.code==429 and daily_model_cap(quota_error._studio_body):
+                            # 2026-12-09: one model's daily token cap (Groq "tokens per day (TPD)"). The other models on
+                            # this service have their own daily allowance, so skip only this model, no service cooldown.
+                            exhaust(base,model_name)
+                        elif quota_error.code==429:
                             import email.utils
                             raw=quota_error.headers.get('Retry-After') if quota_error.headers else None
                             try:retry_at=time.time()+max(0,float(raw))
@@ -74,7 +112,7 @@ def _call_once(system,prompt,max_tokens=10000,temperature=.5,reasoning_effort="l
             except urllib.error.HTTPError as e:
                 last=f'{env.split("_")[0]} HTTP {e.code}'
                 try:
-                    payload=json.loads(e.read()).get('error',{})
+                    payload=json.loads(getattr(e,'_studio_body',None) or e.read()).get('error',{})
                     message=payload.get('message','')
                     # Avoid echoing any credential even if a provider includes it.
                     for credential in [os.environ.get(p[0],'') for p in providers]:
@@ -84,6 +122,8 @@ def _call_once(system,prompt,max_tokens=10000,temperature=.5,reasoning_effort="l
                 failures.append(last);print('studio provider refusal:',last,flush=True)
                 if e.code in (402,403,404) and model:
                     _UNAVAILABLE.add((base,model));continue
+                if e.code==429 and (base,model_name) in _UNAVAILABLE:
+                    continue   # that model's daily cap is used up: try this service's next model
                 if e.code==400 and json_mode and any(s in last.lower() for s in ('response_format','json_object','validate json','failed to generate json','json mode')):
                     json_mode=False;max_tokens=max(1200,max_tokens);continue
                 if e.code==400 and reasoning and 'reasoning' in last.lower():
