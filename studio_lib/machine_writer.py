@@ -12,8 +12,8 @@ import ast,json,os,re,subprocess,sys,types,urllib.error
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 MAX_CODE=24000
-ALLOWED_MODULES={'math','functools','numpy','studio_lib.mesh','studio_lib.narration_timing','studio_lib.solid_parts','studio_lib.parts_rich'}
-ALLOWED_FROM_STUDIO={'mesh','narration_timing','solid_parts','parts_rich'}
+ALLOWED_MODULES={'math','functools','numpy','studio_lib.mesh','studio_lib.narration_timing','studio_lib.solid_parts','studio_lib.parts_rich','studio_lib.hb'}
+ALLOWED_FROM_STUDIO={'mesh','narration_timing','solid_parts','parts_rich','hb'}
 BAD_NAMES={'eval','exec','open','compile','__import__','getattr','setattr','delattr','globals','locals','vars','input','breakpoint','type','object','memoryview','classmethod','staticmethod','super','exit','quit','print'}
 BAD_NODES=(ast.While,ast.ClassDef,ast.Global,ast.Nonlocal,ast.AsyncFunctionDef,ast.Await,ast.AsyncFor,ast.AsyncWith,ast.Yield,ast.YieldFrom,ast.Delete)
 ACTIONS=['intro','cutaway','drive','response','hold','repeat','limit','payoff']
@@ -90,6 +90,8 @@ IMPORT_FIXES={
  'mesh':'from studio_lib import mesh',
  'solid_parts':'from studio_lib import solid_parts',
  'narration_timing':'from studio_lib import narration_timing',
+ 'hb':'from studio_lib import hb',
+ 'sphere':'from studio_lib.solid_parts import sphere',
 }
 
 def normalize_generated_code(code):
@@ -306,7 +308,7 @@ Return {{"title","description","words","parts","subjects","cues","facts","source
 - source: an https link to a trustworthy page about the real machine.
 - REALISM (an art director rejects anything below 7/10): the model must be instantly recognisable as a real {idea}: its true overall shape and proportions, every signature part a viewer expects, sensible materials (steel, brass, painted metal, rubber, plastic). Never an abstract arrangement of bars and loose gears. Many detailed parts, the machine large in frame.
 - code: python source defining state(t,tl), draw(s,t,tl,hidden=()), background(), elevation(t,tl), shot(i). Rules:
-  * imports ONLY: math, functools, numpy, and from studio_lib: mesh (ease), narration_timing (progress), solid_parts (background), parts_rich (P). No other imports, no classes, no while loops, no names starting with underscore, no open/eval/exec/getattr/type/print.
+  * imports ONLY: math, functools, numpy, and from studio_lib: mesh (ease), narration_timing (progress), solid_parts (background, sphere), parts_rich (P), hb (machined helpers and colours). No other imports, no classes, no while loops, no names starting with underscore, no open/eval/exec/getattr/type/print.
   * Python scoping: assign EVERY local variable unconditionally at the top of each function (e.g. offset=0.0) BEFORE any if/elif; never define a name only inside a branch and use it after. Every subject list must contain at least one word that is a part name.
   * tl['beats'] is a list of 8 dicts with start/end seconds. Beat 0 intro, 1 cover lifts (cutaway), 2 drive, 3 response, 4 hold (nothing moves), 5 repeat, 6 limit, 7 payoff.
   * state(t,tl) returns a dict with 'beat' and float channels (e.g. cut, turn, slide) that really move per beat; a channel must stay constant in the beats where nothing moves it. At least three of beats 1-6 must move something.
@@ -314,18 +316,21 @@ Return {{"title","description","words","parts","subjects","cues","facts","source
   * shot(i) returns ((x,y,z) target, zoom, floor) per beat, framing the machine inside a 9:16 frame.
   * EXACT signatures of the parts helpers (call them exactly like this; every argument without a default is REQUIRED, colour is always a (r,g,b) tuple; the first argument s is the scene passed to draw):
 {signatures}
-Here is a working example of the module shape:
+Here is a real, published machine module (a ball bearing) showing the quality bar: machined rings with lit edge strips, shaded faces, brass rivets, a cover that lifts away, honest state(). Match this level of craft for YOUR object; do not copy its shapes:
 {example}'''
 
 def part_signatures():
  import inspect
- from studio_lib import parts_rich as _p
- names=('plate','gear','spring','tube','disc','annulus','hex_prism','piston_cylinder','rivets','hook_link','chamfer_box','tooth_profile')
- return '\n'.join('    P.'+n+str(inspect.signature(getattr(_p,n))) for n in names if hasattr(_p,n))
+ from studio_lib import parts_rich as _p,hb as _h,solid_parts as _s
+ names=('plate','gear','spring','tube','disc','annulus','hex_prism','piston_cylinder','rivets','hook_link','chamfer_box','tooth_profile','sweep')
+ rows=['    P.'+n+str(inspect.signature(getattr(_p,n))) for n in names if hasattr(_p,n)]
+ rows+=['    hb.'+n+str(inspect.signature(getattr(_h,n))) for n in ('sh','pin','bar','block','thread','arrow','hexhead','rack','wheel_spokes') if hasattr(_h,n)]
+ rows+=['    sphere'+str(inspect.signature(_s.sphere)),'    hb colours: STEEL DARK MID BRASS RED WARM PLATE ARROW COVER; hb.sh(colour,k) shades a colour (k 0.5 dark .. 1.3 bright)']
+ return '\n'.join(rows)
 
 def example_code():
- text=(ROOT/'tools'/'new_machine.py').read_text();a=text.index("MODULE='''")+10;b=text.index("'''",a)
- return text[a:b].replace('{title}','Example').replace('{key}','example')
+ """A real published machine (2026-12-08): the old crude scaffold was copied as plates and bars."""
+ return (ROOT/'studio_lib'/'ball_bearing.py').read_text()
 
 def write(idea,ask=None,workdir='machine-writer',max_tries=10,judge=None):
  """Ask the model for a machine; return the checked spec (also saved to machines/<key>.json by save()). ask(prompt)->dict."""
