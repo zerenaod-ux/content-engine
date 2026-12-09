@@ -1,0 +1,150 @@
+{
+ "key": "wankel_engine",
+ "module": "studio_lib.wankel_engine",
+ "family": "wankel_engine",
+ "pattern": "\\b(wankel(\\ engine)?|rotary\\ engines?|wankel\\ rotor)s?\\b",
+ "detect": "wankel|rotary\\ engine",
+ "block": "(?!x)x",
+ "description": "A three-tipped rotor turns inside a two-lobed housing on an eccentric shaft; a gear inside the rotor rolls on a fixed gear so the rotor turns one third as far as the shaft. No fuel, spark, flame, gas flow, car or power figure is shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "Introduce a Wankel rotary engine behind its oval front cover, bolted to a stand, with two spark plugs on the right and two ports on the left. Everything is still.",
+  "cutaway": "Inside, a rounded triangle called the rotor sits in a housing shaped like a fat figure eight. A brass gear inside the rotor meshes with a steel gear fixed in the middle.",
+  "drive": "The shaft turns. Its offset throw carries the rotor's centre around a small circle, and all three tips of the rotor slide along the housing wall.",
+  "response": "While the shaft turns, the rotor's brass gear rolls around the fixed gear, so the rotor turns more slowly than the shaft: one third as far.",
+  "hold": "Nothing moves for this explanation. The fixed gear has 20 teeth and the rotor's gear has 30, which is why the shaft makes three turns for every one turn of the rotor.",
+  "repeat": "The shaft keeps turning. The three spaces between the rotor's sides and the housing wall grow and shrink as the rotor goes round.",
+  "limit": "The shaft turns back the other way, and the rotor reverses with it, still turning one third as far and still touching the wall with all three tips.",
+  "payoff": "Rotor, housing, gears and shaft work together: the offset shaft and the fixed gear make the rotor roll around so its tips always follow the housing wall."
+ },
+ "source": "https://en.wikipedia.org/wiki/Wankel_engine",
+ "contract": {
+  "subjects": [
+   "\\b(rotor|housing|tips?|shaft|gears?|teeth|tooth|chambers?|sides?|walls?|seals?)",
+   "\\b(rotor|housing|tips?|shaft|gears?|teeth|tooth|chambers?|sides?|walls?|seals?)",
+   "\\b(rotor|housing|tips?|shaft|gears?|teeth|tooth|chambers?|sides?|walls?|seals?)",
+   "\\b(rotor|housing|tips?|shaft|gears?|teeth|tooth|chambers?|sides?|walls?|seals?)",
+   "\\b(rotor|housing|tips?|shaft|gears?|teeth|tooth|chambers?|sides?|walls?|seals?)",
+   "\\b(rotor|housing|tips?|shaft|gears?|teeth|tooth|chambers?|sides?|walls?|seals?)",
+   "\\b(rotor|housing|tips?|shaft|gears?|teeth|tooth|chambers?|sides?|walls?|seals?)",
+   "\\b(rotor|housing|tips?|shaft|gears?|teeth|tooth|chambers?|sides?|walls?|seals?)"
+  ],
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "2": {
+    "rotor": 1,
+    "shaft": 1
+   },
+   "3": {
+    "rotor": 1,
+    "shaft": 1
+   },
+   "5": {
+    "rotor": 1,
+    "shaft": 1
+   },
+   "6": {
+    "rotor": -1,
+    "shaft": -1
+   },
+   "7": {
+    "cut": -1
+   }
+  },
+  "holds": {
+   "0": [
+    "cut",
+    "rotor",
+    "shaft"
+   ],
+   "1": [
+    "rotor",
+    "shaft"
+   ],
+   "2": [
+    "cut"
+   ],
+   "3": [
+    "cut"
+   ],
+   "4": [
+    "cut",
+    "rotor",
+    "shaft"
+   ],
+   "5": [
+    "cut"
+   ],
+   "6": [
+    "cut"
+   ],
+   "7": [
+    "rotor",
+    "shaft"
+   ]
+  },
+  "visible": [
+   [
+    0,
+    "housing"
+   ],
+   [
+    2,
+    "rotor"
+   ],
+   [
+    2,
+    "shaft"
+   ],
+   [
+    3,
+    "gears"
+   ],
+   [
+    5,
+    "rotor"
+   ],
+   [
+    6,
+    "gears"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "inside|rotor|housing|gears?|triangle",
+  "payoff": "rotor|tips?|housing|gears?|shaft|wall"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(fuel|petrol|gasoline|spark\\w*|ignit\\w*|combust\\w*|burn\\w*|explo\\w*|flames?|exhaust\\w*|intake|horsepower|power\\ strokes?|mazda|cars?|rpm|compress\\w*)\\b",
+   "message": "no fuel, spark, burning, gas flow or car is shown; speak only of the rotor, housing, gears, shaft and tips"
+  },
+  {
+   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  }
+ ],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Wankel engine \u00b7 front cover removed"
+ },
+ "title": "wankel engine"
+}
