@@ -37,15 +37,17 @@
       "state": "awaiting_review"
     },
     "daily-short": {
-      "run_id": "48231097642",
+      "run_id": "48234088387",
       "attempt": 1,
       "kind": "daily-short",
-      "stage": "render",
-      "label": "Rendering animation",
-      "updated_at": "2026-12-09T05:00:52.886344+00:00",
+      "stage": "Waiting for the machine foundry: no unused machine is ready",
+      "label": "Waiting for the machine foundry: no unused machine is ready",
+      "updated_at": "2026-12-09T05:12:56.365832+00:00",
       "source_branch": "main",
       "owner_approved": false,
-      "state": "running"
+      "state": "waiting_for_machine",
+      "reason": "Waiting for the machine foundry: no unused machine is ready",
+      "retryable": false
     }
   }
 }
