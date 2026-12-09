@@ -94,3 +94,17 @@ class FoundryRunTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SetupErrorTests(unittest.TestCase):
+    def test_missing_package_stops_at_once_and_is_not_blamed_on_the_idea(self):
+        calls = []
+        def ask(prompt):
+            calls.append(1)
+            return {"code": "x"}
+        with patch.object(machine_writer, "check_code"), patch.object(
+            machine_writer, "run_sandbox", side_effect=machine_writer.WriterError("ModuleNotFoundError: No module named 'edge_tts'")
+        ):
+            with self.assertRaises(RuntimeError):
+                machine_writer.write("salad spinner", ask=ask, max_tries=5)
+        self.assertEqual(len(calls), 1)

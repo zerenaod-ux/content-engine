@@ -337,6 +337,8 @@ def write(idea,ask=None,workdir='machine-writer',max_tries=10):
    check_code(draft.get('code'))
    spec=run_sandbox(draft,key,Path(workdir)/('try%d'%attempt));spec['writer_tries']=attempt;return spec
   except WriterError as e:
+   if str(e).startswith(('ModuleNotFoundError','ImportError')):   # the job lacks a package; the model cannot fix that (2026-12-08)
+    raise RuntimeError('machine checks cannot run here: '+str(e)[:200])
    last=str(e);feedback='Your previous attempt was rejected: %s\nFix exactly that and return the full JSON again.'%last;print('machine writer try %d rejected: %s'%(attempt,last),flush=True)
  raise WriterError('No acceptable machine after %d tries. Last problem: %s'%(max_tries,last))
 

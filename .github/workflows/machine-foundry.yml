@@ -25,12 +25,14 @@ jobs:
         with: {ref: main, fetch-depth: 1}
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: pip install --quiet numpy pillow numba==0.68.1 opencv-python-headless
+      - run: pip install --quiet numpy pillow edge-tts faster-whisper kokoro-onnx==0.6.1 numba==0.68.1 opencv-python-headless   # same as the factory: the checks use the director
       - name: Make machines until the stock is full or time runs out
         env:
           GH_TOKEN: ${{ github.token }}
           CE_SHARED_SERVICES: '1'
           CE_VISION_CHECK: 'off'
+          CE_MAX_SECONDS: '3300'   # free AI budget for the whole run (default 480 s stopped the first run after one idea)
+          CE_MAX_REQUESTS: '200'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
