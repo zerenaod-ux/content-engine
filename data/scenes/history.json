@@ -1436,5 +1436,19 @@
     "record_run": "48375669197",
     "record_attempt": "1",
     "owner": "48375669197"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: Picture check failed; nothing was rendered: machine is built from too few facets/shades (578 faces, 110 shades; needs 250/170); use the rich parts library; machine is small in most shots (median fill 14%); frame it bigger\n",
+    "date": "2026-12-09",
+    "topic": "Why a Clothespin Releases Grip When Tails Are Relaxed",
+    "title": "",
+    "subject": "clothespin",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48419954410",
+    "record_attempt": "1",
+    "owner": "48419954410"
   }
 ]
