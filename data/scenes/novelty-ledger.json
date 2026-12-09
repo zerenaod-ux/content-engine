@@ -915,5 +915,15 @@
     "state": "reserved",
     "policy": "original-idea-and-visuals-v1",
     "mechanism": "drum_brake"
+  },
+  {
+    "topic": "Why a Drum Brake Can Stop a Rotating Wheel Instantly",
+    "mechanism": "drum_brake",
+    "visual_family": "drum_brake",
+    "state": "created",
+    "owner": "48421548800",
+    "encoded_run": "48421548800",
+    "policy": "original-idea-and-visuals-v1",
+    "media_sha256": "9a59826204bd16d9c9760e4ac6edc51920d8feecc0bf41863b92bf7235693d84"
   }
 ]
