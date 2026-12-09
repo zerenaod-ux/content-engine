@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "topic": "Why a Pumpjack Lifts the Rod Only on the Downstroke",
+    "topic_key": "downstroke lifts only pumpjack rod",
+    "owner": "48327704976",
+    "state": "reserved",
+    "mechanism": "pumpjack",
+    "visual_family": "pumpjack"
+  }
+]
