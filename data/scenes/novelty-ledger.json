@@ -880,14 +880,6 @@
   },
   {
     "topic": "Why a Pulley System Halves the Effort",
-    "visual_family": "pulley_lift",
-    "owner": "48203661421",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "pulley_lift"
-  },
-  {
-    "topic": "Why a Pulley System Halves the Effort",
     "mechanism": "pulley_lift",
     "visual_family": "pulley_lift",
     "state": "created",
