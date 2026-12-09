@@ -1462,5 +1462,17 @@
     "category": "tested mechanism",
     "record_run": "48421548800",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-09",
+    "topic": "Why the Orange Carrier Turns Slower Than the Sun \u2699\ufe0f",
+    "title": "Why the Orange Carrier Turns Slower \u2699\ufe0f",
+    "subject": "planetary_gears",
+    "keywords": [],
+    "category": "tested mechanism",
+    "record_run": "48375669197",
+    "record_attempt": "2"
   }
 ]
