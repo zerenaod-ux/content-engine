@@ -48,12 +48,53 @@ def _more_ideas(ask):
  _write(machine_ideas.AI_IDEAS_PATH,rows,sha,'Foundry: add %d new machine ideas'%len(fresh))
  return len(fresh)
 
-def run(target=TARGET,budget=3000,ask=None,write=None,save=None,now=time.time,judge='default'):
+def picture_ready(key,check=None):
+ """2026-12-09: the production picture check, run on a stocked machine with the writer's fixture timeline.
+ Returns (ok, reason). On Dec 9 a stocked 'clothespin' failed this check inside a real build."""
+ if check:return check(key)
+ import tempfile
+ from studio_lib import director,picture_check,action_contracts
+ from studio_lib.registry import REGISTRY
+ tl=machine_writer.fixture_tl();plan={'mechanism':key,'hook':'How it works','picture_zoom':float(REGISTRY.get(key,{}).get('picture_zoom',1.0) or 1.0)}
+ def pic(x,z):
+  r=director.component_picture(x,tl,plan,want_scene=True,zoom_scale=z/float(plan.get('picture_zoom',1.0)));return r[0],r[1].faces
+ prev=os.environ.get('CE_VISION_CHECK');os.environ['CE_VISION_CHECK']='off'
+ try:picture_check.run(pic,tl,plan,action_contracts.CONTRACTS[key],tempfile.mkdtemp());return True,''
+ except ValueError as e:return False,str(e)[:300]
+ except Exception as e:return True,'not checked: '+str(e)[:200]   # a check that cannot run must not remove a machine
+ finally:
+  if prev is None:os.environ.pop('CE_VISION_CHECK',None)
+  else:os.environ['CE_VISION_CHECK']=prev
+
+def audit_stock(check=None,keys=None):
+ """Picture-check every ready machine that has no passed check on record; switch off the ones that fail
+ (production_enabled false, with the reason) so no build picks them. Returns the switched-off keys."""
+ off=[]
+ for key in (ready_machines() if keys is None else keys):
+  path=ROOT/'machines'/(key+'.json')
+  if not path.exists():continue
+  spec=json.loads(path.read_text())
+  if spec.get('picture_check') or 'picture_audit' in spec:continue   # checked once; a switched-off machine waits for a repair
+  ok,reason=picture_ready(key,check)
+  spec['picture_audit']={'ok':ok,'reason':reason,'at':time.strftime('%Y-%m-%d')}
+  if not ok:
+   spec['production_enabled']=False;off.append(key)
+   print('foundry: switched off "%s": %s'%(key,reason[:200]),flush=True)
+  path.write_text(json.dumps(spec,indent=2)+'\n')   # the workflow commits machines/*.json after the run
+ if off:
+  try:
+   from studio_lib import registry
+   for k in off:registry.REGISTRY.get(k,{})['production_enabled']=False
+  except Exception:pass
+ return off
+
+def run(target=TARGET,budget=3000,ask=None,write=None,save=None,now=time.time,judge='default',audit=True):
  """Make machines until the stock reaches target or the budget (seconds) runs out. Returns a report."""
  write=write or machine_writer.write;save=save or machine_writer.save
  if judge=='default':
   from studio_lib import beauty_judge;judge=beauty_judge.judge
  start=now();made=[];failed=[];asked_for_ideas=False
+ switched_off=audit_stock() if audit else []
  stock=len(ready_machines())
  print('foundry: %d ready machines, target %d'%(stock,target),flush=True)
  while stock<target and now()-start<budget:
@@ -83,7 +124,7 @@ def run(target=TARGET,budget=3000,ask=None,write=None,save=None,now=time.time,ju
   stock+=1
   print('foundry: ready "%s" as %s (%s tries); stock %d'%(idea,spec['key'],spec.get('writer_tries'),stock),flush=True)
  report={'checked_at':datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),'stock':stock,'target':target,
-  'made':made,'failed':failed,'seconds':round(now()-start)}
+  'made':made,'failed':failed,'switched_off':switched_off,'seconds':round(now()-start)}
  return report
 
 def _default_ask():

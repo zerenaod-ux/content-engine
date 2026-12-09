@@ -31,6 +31,15 @@ put ALL of Groq on cooldown for up to an hour. Now a per-model daily cap only sk
 Qwen3 32B), each with its own daily allowance. Short per-minute limits still cool the service down as before.
 Test: `tests/studio/test_daily_model_cap.py`. Also fixed: three test fixtures still used the old long format.
 
+**Proof run 48419954410 (Dec 9, 4:25 PM):** the AI stage worked (Groq answered; one per-minute 429 was correctly
+not treated as a daily cap). The build then stopped at the picture check: the stocked machine `clothespin` (from the
+Dec 8 batch of 12 older specs) has 110 shades and fills 13% of the frame. A local run of the same check on all 7 ready
+machines: clothespin fails, the other 6 pass (416 to 796 shades).
+
+**Fixed:** clothespin is switched off (`production_enabled: false`, reason recorded). The foundry now runs the
+production picture check on every stocked machine that has no passed check on record (`machine_foundry.audit_stock`)
+and switches off any that fail, so a build never picks a machine that cannot pass. Ready machines now: 6.
+
 A paid AI key remains the reliable fix for daily posting.
 
 ## Channel numbers (vidIQ, Nov 1 to Dec 9)

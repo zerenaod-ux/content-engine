@@ -6,7 +6,16 @@
   "detect": "clothespin|clothes peg|spring clip|laundry clip",
   "block": "(?!x)x",
   "description": "Two rigid wooden jaws pivot on a preloaded torsion spring; squeezing the tails opens the jaws against the spring's stored force.",
-  "actions": ["intro", "cutaway", "drive", "response", "hold", "repeat", "limit", "payoff"],
+  "actions": [
+    "intro",
+    "cutaway",
+    "drive",
+    "response",
+    "hold",
+    "repeat",
+    "limit",
+    "payoff"
+  ],
   "facts": {
     "intro": "A clothespin is two wooden jaws held shut by a metal spring coil. The spring presses both jaws closed until something forces them apart.",
     "cutaway": "The spring coil sits between the two jaws on a central pivot pin. Its ends press outward against the inside of each jaw, keeping them pressed together.",
@@ -30,27 +39,64 @@
       "\\b(spring|jaw|stop|squeeze|grip)"
     ],
     "moves": {
-      "2": {"angle": 1},
-      "4": {"inserted": 1},
-      "5": {"angle": -1}
+      "2": {
+        "angle": 1
+      },
+      "4": {
+        "inserted": 1
+      },
+      "5": {
+        "angle": -1
+      }
     },
     "holds": {
-      "0": ["angle"],
-      "1": ["angle"],
-      "3": ["angle"],
-      "6": ["angle"],
-      "7": ["angle"]
+      "0": [
+        "angle"
+      ],
+      "1": [
+        "angle"
+      ],
+      "3": [
+        "angle"
+      ],
+      "6": [
+        "angle"
+      ],
+      "7": [
+        "angle"
+      ]
     },
     "visible": [
-      [0, "jaws"],
-      [0, "spring"],
-      [2, "jaws"],
-      [3, "jaws"],
-      [5, "jaws"],
-      [5, "spring"]
+      [
+        0,
+        "jaws"
+      ],
+      [
+        0,
+        "spring"
+      ],
+      [
+        2,
+        "jaws"
+      ],
+      [
+        3,
+        "jaws"
+      ],
+      [
+        5,
+        "jaws"
+      ],
+      [
+        5,
+        "spring"
+      ]
     ]
   },
-  "transitions": ["cutaway", "payoff"],
+  "transitions": [
+    "cutaway",
+    "payoff"
+  ],
   "anchors": {
     "cutaway": "spring|coil|pivot|tail|jaw",
     "payoff": "spring|jaw|stop|grip|squeeze"
@@ -63,6 +109,12 @@
   ],
   "cue_bans": [],
   "bounds": [],
-  "label": {"from": 1, "to": 6, "text": "Clothespin · torsion spring between two wooden jaws"},
-  "title": "clothespin"
+  "label": {
+    "from": 1,
+    "to": 6,
+    "text": "Clothespin \u00b7 torsion spring between two wooden jaws"
+  },
+  "title": "clothespin",
+  "production_enabled": false,
+  "production_note": "2026-12-09: fails the picture check (578 faces, 110 shades, median fill 13%); needs a richer model before it is built again."
 }

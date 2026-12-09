@@ -22,6 +22,9 @@ class MachineSpecs(unittest.TestCase):
    with self.subTest(key=key),tempfile.TemporaryDirectory() as folder:
     tl={'beats':[{'start':i*6,'end':(i+1)*6,'action':a,'camera':'wide','say':'Engineering test fixture only'} for i,a in enumerate(REGISTRY[key]['actions'])],'duration':48,'motion_policy':'fixture'}
     plan={'mechanism':key,'beats':tl['beats'],'hook':'Engineering check'}
+    spec_file=json.loads(f.read_text()) if f.suffix=='.json' else {}
+    if REGISTRY[key].get('production_enabled') is False and (spec_file.get('production_note') or spec_file.get('picture_audit',{}).get('ok') is False):
+     continue   # 2026-12-09: switched off for a recorded picture-check failure, not for visibility
     if REGISTRY[key].get('production_enabled') is False:
      with self.assertRaisesRegex(ValueError,'not visibly exposed'):
       verify_component(plan,tl,Path(folder))
