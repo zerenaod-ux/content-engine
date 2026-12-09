@@ -1352,5 +1352,19 @@
     "record_run": "48301543365",
     "record_attempt": "1",
     "owner": "48301543365"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: free request/time budget exhausted; accepted stages remain cached\n",
+    "date": "2026-12-09",
+    "topic": "Why a Drum Brake Stops a Rotating Wheel When the Pedal Is Pressed",
+    "title": "",
+    "subject": "drum_brake",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48303542426",
+    "record_attempt": "1",
+    "owner": "48303542426"
   }
 ]
