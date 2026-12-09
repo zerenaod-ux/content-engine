@@ -1326,5 +1326,19 @@
     "record_run": "48213254539",
     "record_attempt": "1",
     "owner": "48213254539"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: Complete-output gate rejected: ['Whole-object framing evidence failed']\n",
+    "date": "2026-12-09",
+    "topic": "Why a Ball Bearing Lets a Shaft Spin Smoothly",
+    "title": "",
+    "subject": "ball_bearing",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48227622615",
+    "record_attempt": "1",
+    "owner": "48227622615"
   }
 ]
