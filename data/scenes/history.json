@@ -1408,5 +1408,19 @@
     "record_run": "48342200131",
     "record_attempt": "1",
     "owner": "48342200131"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: free request/time budget exhausted; accepted stages remain cached\n",
+    "date": "2026-12-09",
+    "topic": "Why a Wankel Engine Rotates Its Rotor One\u2011Third as Fast as the Shaft",
+    "title": "",
+    "subject": "wankel_engine",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48356301116",
+    "record_attempt": "1",
+    "owner": "48356301116"
   }
 ]
