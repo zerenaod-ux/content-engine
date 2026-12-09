@@ -877,5 +877,13 @@
     "encoded_run": "48194886964",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "5a2cb18e144877147f33a2565f3d2784a7489d47c5e32d9e3127bb0aff07e5bc"
+  },
+  {
+    "topic": "Why a Pulley System Halves the Effort",
+    "visual_family": "pulley_lift",
+    "owner": "48203661421",
+    "state": "reserved",
+    "policy": "original-idea-and-visuals-v1",
+    "mechanism": "pulley_lift"
   }
 ]
