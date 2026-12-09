@@ -920,14 +920,6 @@
   },
   {
     "topic": "Why the Orange Carrier Turns Slower Than the Sun \u2699\ufe0f",
-    "visual_family": "planetary_gears",
-    "owner": "48375669197",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "planetary_gears"
-  },
-  {
-    "topic": "Why the Orange Carrier Turns Slower Than the Sun \u2699\ufe0f",
     "mechanism": "planetary_gears",
     "visual_family": "planetary_gears",
     "state": "created",
