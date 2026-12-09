@@ -1288,5 +1288,17 @@
     "record_run": "48194886964",
     "record_attempt": "1",
     "owner": "48194886964"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-09",
+    "topic": "Why a Pulley System Halves the Effort",
+    "title": "Why a Pulley System Halves Effort \u2699\ufe0f",
+    "subject": "pulley_lift",
+    "keywords": [],
+    "category": "tested mechanism",
+    "record_run": "48203661421",
+    "record_attempt": "1"
   }
 ]
