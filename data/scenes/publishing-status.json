@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-08T22:14:47.197275+00:00",
+  "checked_at": "2026-12-09T02:34:04.412515+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -13,15 +13,14 @@
     "instagram": {
       "returned_posts": 21,
       "statuses": {
-        "scheduled": 1,
+        "error": 1,
         "sent": 20
       }
     },
     "tiktok": {
       "returned_posts": 20,
       "statuses": {
-        "scheduled": 1,
-        "sent": 19
+        "sent": 20
       }
     }
   },
@@ -542,14 +541,38 @@
         ],
         "instagram": [
           {
-            "status": "scheduled",
+            "status": "error",
             "due": "2026-12-09T01:00:00.000Z"
           }
         ],
         "tiktok": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-09T00:00:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261209-0225",
+      "title": "Why a Stapler Bends Staples Only With Paper \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ]
       }
@@ -574,9 +597,9 @@
     "available": true,
     "platforms": {
       "youtube": {
-        "views": 1060.0,
-        "reactions": 12.0,
-        "reported_posts": 6,
+        "views": 978.0,
+        "reactions": 11.0,
+        "reported_posts": 5,
         "source_updated_at": "2026-12-08T16:20:08.094Z"
       },
       "instagram": {
@@ -586,10 +609,10 @@
         "source_updated_at": "2026-12-01T00:10:53.173Z"
       },
       "tiktok": {
-        "views": 1885.0,
-        "reactions": 121.0,
-        "reported_posts": 7,
-        "source_updated_at": "2026-12-08T02:33:54.307Z"
+        "views": 1909.0,
+        "reactions": 122.0,
+        "reported_posts": 8,
+        "source_updated_at": "2026-12-09T01:34:38.784Z"
       }
     },
     "scope": "recent 20 published posts",
