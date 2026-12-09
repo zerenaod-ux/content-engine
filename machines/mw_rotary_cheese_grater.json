@@ -1,0 +1,148 @@
+{
+ "key": "mw_rotary_cheese_grater",
+ "module": "studio_lib.mw_rotary_cheese_grater",
+ "family": "mw_rotary_cheese_grater",
+ "pattern": "\\b(cheese\\ grater|grater|handheld\\ grater|rotary\\ grater|shredder)s?\\b",
+ "detect": "cheese\\ grater|grater|handheld\\ grater|rotary\\ grater|shredder",
+ "block": "(?!x)x",
+ "description": "shows a handheld rotary cheese grater with its cylinder, crank, and spring exposed; the grating drum is not shown inside a cover.",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "The rotary cheese grater consists of a cylindrical housing that holds a small gear-driven disc with sharp teeth; the disc rotates when the user turns the crank attached to the housing.",
+  "cutaway": "When the protective cover lifts, the external cylinder becomes visible, exposing the crank arm that the user grips and the compression spring that returns the crank after each turn.",
+  "drive": "Turning the crank rotates the input gear attached to the crank shaft; this gear meshes with a smaller gear on the disc, causing the disc to spin at a higher speed.",
+  "response": "The spinning disc's teeth contact the cheese placed against the grating surface, shaving thin strips that fall into the collection container below.",
+  "hold": "During the hold phase the crank is held steady, the spring is compressed, and the disc continues to spin briefly due to inertia before slowing.",
+  "repeat": "Each additional turn of the crank re\u2011compresses the spring and drives the gears again, producing a steady flow of grated cheese.",
+  "limit": "The spring limits the maximum torque; if the user pushes too hard the spring resists and the crank stops, preventing damage to the gears.",
+  "payoff": "Grated cheese collects in the container, ready to be used, demonstrating how rotary motion converts hand effort into rapid shredding."
+ },
+ "source": "https://www.thespruceeats.com/how-to-use-a-handheld-cheese-grater-4178255",
+ "contract": {
+  "subjects": [
+   "\\b(container|cylinder|disc|gear|handle)",
+   "\\b(container|crank|cylinder|handle|spring)",
+   "\\b(crank|disc|gear|spring)",
+   "\\b(cylinder|disc|gear|handle)",
+   "\\b(container|cylinder|handle)",
+   "\\b(crank|disc|gear|spring)",
+   "\\b(cylinder|disc|gear|handle)",
+   "\\b(container|cylinder|handle)"
+  ],
+  "moves": {
+   "1": {
+    "cut": 1,
+    "spring": 1
+   },
+   "2": {
+    "turn": 1
+   },
+   "4": {
+    "turn": 1
+   },
+   "5": {
+    "turn": 1
+   },
+   "6": {
+    "spring": 1
+   }
+  },
+  "holds": {
+   "0": [
+    "cut",
+    "spring",
+    "turn"
+   ],
+   "1": [
+    "turn"
+   ],
+   "2": [
+    "cut",
+    "spring"
+   ],
+   "3": [
+    "cut",
+    "spring",
+    "turn"
+   ],
+   "4": [
+    "cut",
+    "spring"
+   ],
+   "5": [
+    "cut",
+    "spring"
+   ],
+   "6": [
+    "cut",
+    "turn"
+   ],
+   "7": [
+    "cut",
+    "spring",
+    "turn"
+   ]
+  },
+  "visible": [
+   [
+    2,
+    "cylinder"
+   ],
+   [
+    2,
+    "crank"
+   ],
+   [
+    2,
+    "spring"
+   ],
+   [
+    2,
+    "container"
+   ],
+   [
+    2,
+    "gear"
+   ],
+   [
+    2,
+    "disc"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "crank|cylinder|lift|reveal|spring",
+  "payoff": "cheese|grated|shred|smooth"
+ },
+ "narration_rules": [],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Simplified model \u00b7 illustration"
+ },
+ "title": "rotary cheese grater",
+ "writer": "machine_writer",
+ "code": "import functools\nfrom studio_lib.mesh import ease\nfrom studio_lib.narration_timing import progress\nfrom studio_lib.solid_parts import background as gradient\nfrom studio_lib import parts_rich as P\nFLOOR=.30\n\ndef state(t,tl):\n    beat=0\n    cut=0.0\n    turn=0.0\n    spring=0.0\n    b=tl['beats']\n    # determine current beat index\n    i=0\n    for j,seg in enumerate(b):\n        if t<seg['end']:\n            i=j\n            break\n    beat=i\n    # cutaway motion (beat 1)\n    cut=ease(progress(t,b[1]))\n    # crank rotation (beats 2,4,5,6)\n    turn=3.1416*ease(progress(t,b[2])) + 3.1416*ease(progress(t,b[4])) + 3.1416*ease(progress(t,b[5]))\n    # spring compression (beat 1 and 6)\n    spring=ease(progress(t,b[1]))*0.5 + ease(progress(t,b[6]))*0.3\n    return {'beat':beat,'cut':cut,'turn':turn,'spring':spring}\n\n@functools.lru_cache(maxsize=1)\ndef background():\n    return gradient((15,27,39),(41,60,74))\n\ndef draw(s,t,tl,hidden=()):\n    p=state(t,tl)\n    # base cylinder housing\n    if 'cylinder' not in hidden:\n        P.plate(s,(0,0,2.5),(4.8,0.4,0.6),(120,130,140),tiles=(6,2),bevel=0.07)\n    # handle and crank\n    if 'crank' not in hidden:\n        P.hex_prism(s,(-0.8,0.2,2.6),0.12,0.2,0.6,0,(180,120,80))\n        P.rod=s  # placeholder to keep variable defined\n    # spring\n    if 'spring' not in hidden:\n        P.spring(s,(-0.6,0.0,2.55),( -0.6,0.0,2.9),5,0.04,0.008,(200,210,190),steps=9)\n    # gear attached to crank shaft\n    if 'gear' not in hidden:\n        P.gear(s,(-0.8,0,2.6),0.22,12,p['turn'],0.12,(150,160,170),y=0.0,tip=0.10,root=0.12,hub=0.05,holes=3,hole_r=0.02,mark=False)\n    # disc that does the grating\n    if 'disc' not in hidden:\n        P.disc(s,(0,0,2.3),0.45,0.02,(100,110,120),n=60,angle=p['turn'])\n    # container for grated cheese\n    if 'container' not in hidden:\n        P.chamfer_box(s,(0,-0.3,2.0),(2.0,0.2,1.5),(80,90,100),bevel=0.04)\n    # optional spring visual aid when compressed\n    if p['spring']>0.1 and 'spring' not in hidden:\n        P.spring(s,(-0.6,0.0,2.55),( -0.6,0.0,2.9),5,0.04,0.008,(200,210,190),steps=9,squash=1.0-p['spring'])\n    return p\n\nSHOTS=[((0,0,2.5),1.4,FLOOR),((0,0,2.5),1.5,FLOOR),((-.5,0,2.5),1.6,FLOOR),((0,0,2.5),1.5,FLOOR),((0,0,2.5),1.4,FLOOR),((-.5,0,2.5),1.6,FLOOR),((0,0,2.5),1.5,FLOOR),((0,0,2.5),1.4,FLOOR)]\n\ndef shot(i):\n    return SHOTS[i if i<8 else 7]\n\ndef elevation(t,tl):\n    return 6.0",
+ "picture_check": {
+  "score": 8.1,
+  "zoom": 1.0,
+  "faces": 772,
+  "colours": 174
+ },
+ "writer_tries": 5
+}
