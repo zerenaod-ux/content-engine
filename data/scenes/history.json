@@ -1312,5 +1312,19 @@
     "category": "tested mechanism",
     "record_run": "48211706371",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: director rejected: title: no car, rain or motor is depicted; speak only of the crank, coupler and arm; beat 0: name the actual visible part for this action, not a generic description; beat 0: no car, rain or motor is depicted; speak only of the crank, coupler and arm; beat 1: no car, rain or motor is depicted; speak only of the crank, coupler and arm; beat 2: no car, rain or motor is depicted; speak only of the crank, coupler and arm; beat 4: no car, rain or motor is depicted; speak only of the crank, coupler and arm; beat 5: no car, rain or motor is depicted; speak only of the crank, coupler \n",
+    "date": "2026-12-09",
+    "topic": "Why a windshield wiper only sweeps a limited arc",
+    "title": "",
+    "subject": "wiper_linkage",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48213254539",
+    "record_attempt": "1",
+    "owner": "48213254539"
   }
 ]
