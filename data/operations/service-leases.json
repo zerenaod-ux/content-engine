@@ -5,7 +5,15 @@
       "until": 1796821272.3467386
     }
   },
-  "waiters": [],
+  "waiters": [
+    {
+      "owner": "48303542426-1-ai",
+      "service": "ai",
+      "priority": 0,
+      "seen": 1796821159.7283206,
+      "joined": 1796821159.7283206
+    }
+  ],
   "cooldowns": {
     "api.groq.com": 1796822335.8825524,
     "openrouter.ai": 1796821154.8981879,
