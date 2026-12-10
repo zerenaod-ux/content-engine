@@ -8,7 +8,8 @@
   (`machine_ideas.py`); a failed idea rests 3 days, and only failures under the current writer version count.
   December 10: the judge now asks Google which flash models the key can use before the fixed names, gives a busy
   model (429 or 5xx) one more try after 20 seconds, and names every model's answer when none replies. On December 10
-  at 04:55 UTC a machine that passed every other check was lost because old names answered 404 and the live one was busy.
+  at 04:55 UTC a machine that passed every other check was lost: the judge's last model answered 404, and the same
+  morning the factory's Gemini calls got 404 and 503, so the old error hid which model was busy.
 - **Hand-built machines added:** planetary gears, drum brake, Wankel engine, pumpjack (each with tests).
 - **Builds only use stocked machines.** With none ready a build holds as "Waiting for the machine foundry" and
   starts the foundry, instead of failing and retrying.
