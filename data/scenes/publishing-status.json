@@ -1,28 +1,28 @@
 {
-  "checked_at": "2026-12-10T03:49:48.647351+00:00",
+  "checked_at": "2026-12-10T03:51:12.922369+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
     "youtube": {
-      "returned_posts": 22,
+      "returned_posts": 24,
       "statuses": {
         "error": 4,
-        "scheduled": 1,
+        "scheduled": 3,
         "sent": 17
       }
     },
     "instagram": {
-      "returned_posts": 24,
+      "returned_posts": 26,
       "statuses": {
         "error": 3,
-        "scheduled": 1,
+        "scheduled": 3,
         "sent": 20
       }
     },
     "tiktok": {
-      "returned_posts": 23,
+      "returned_posts": 25,
       "statuses": {
-        "scheduled": 1,
+        "scheduled": 3,
         "sent": 22
       }
     }
@@ -634,20 +634,20 @@
       "platforms": {
         "youtube": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-11T18:30:00.000Z"
           }
         ],
         "instagram": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-12T01:00:00.000Z"
           }
         ],
         "tiktok": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-12T00:00:00.000Z"
           }
         ]
       }
@@ -658,20 +658,20 @@
       "platforms": {
         "youtube": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-10T22:30:00.000Z"
           }
         ],
         "instagram": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-11T03:00:00.000Z"
           }
         ],
         "tiktok": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-11T02:30:00.000Z"
           }
         ]
       }
