@@ -6,14 +6,14 @@
     "11:05",
     "19:05"
   ],
-  "due_slots": 1,
+  "due_slots": 2,
   "ready_today": 1,
   "daily_target": 3,
   "unused_visuals": 2,
-  "should_build": false,
-  "reason": "All currently due slots have output",
+  "should_build": true,
+  "reason": "A due generation slot needs a fresh video",
   "pending_review": 1,
-  "dispatches": 1,
-  "requested_at": 1796893953.9618723,
-  "checked_at": "2026-12-10T17:00:50.480112+00:00"
+  "dispatches": 2,
+  "requested_at": 1796922657.1659205,
+  "checked_at": "2026-12-10T17:10:57.165898+00:00"
 }
