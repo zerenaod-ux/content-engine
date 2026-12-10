@@ -940,14 +940,6 @@
   },
   {
     "topic": "Why a windshield wiper sweeps back and forth while the motor spins continuously",
-    "visual_family": "wiper_linkage",
-    "owner": "48512177585",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "wiper_linkage"
-  },
-  {
-    "topic": "Why a windshield wiper sweeps back and forth while the motor spins continuously",
     "mechanism": "wiper_linkage",
     "visual_family": "wiper_linkage",
     "state": "created",
