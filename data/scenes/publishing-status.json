@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-10T18:48:47.225250+00:00",
+  "checked_at": "2026-12-10T18:49:42.637425+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
     "youtube": {
-      "returned_posts": 25,
+      "returned_posts": 26,
       "statuses": {
         "error": 4,
-        "scheduled": 3,
+        "scheduled": 4,
         "sent": 18
       }
     },
@@ -20,9 +20,9 @@
       }
     },
     "tiktok": {
-      "returned_posts": 26,
+      "returned_posts": 27,
       "statuses": {
-        "scheduled": 4,
+        "scheduled": 5,
         "sent": 22
       }
     }
@@ -690,8 +690,8 @@
       "platforms": {
         "youtube": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-12T18:30:00.000Z"
           }
         ],
         "instagram": [
@@ -702,8 +702,8 @@
         ],
         "tiktok": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-13T00:00:00.000Z"
           }
         ]
       }
