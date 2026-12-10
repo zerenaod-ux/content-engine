@@ -37,17 +37,15 @@
       "state": "awaiting_review"
     },
     "daily-short": {
-      "run_id": "48577966181",
+      "run_id": "48602893427",
       "attempt": 1,
       "kind": "daily-short",
-      "stage": "All currently due slots have output",
-      "label": "All currently due slots have output",
-      "updated_at": "2026-12-10T15:15:56.776776+00:00",
+      "stage": "selection",
+      "label": "Selecting a new topic",
+      "updated_at": "2026-12-10T17:21:52.156427+00:00",
       "source_branch": "main",
       "owner_approved": false,
-      "state": "idle",
-      "reason": "All currently due slots have output",
-      "retryable": false
+      "state": "running"
     }
   }
 }
