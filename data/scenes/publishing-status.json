@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-10T10:41:44.056773+00:00",
+  "checked_at": "2026-12-10T18:48:47.225250+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -7,8 +7,8 @@
       "returned_posts": 25,
       "statuses": {
         "error": 4,
-        "scheduled": 4,
-        "sent": 17
+        "scheduled": 3,
+        "sent": 18
       }
     },
     "instagram": {
@@ -618,7 +618,7 @@
       "platforms": {
         "youtube": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-10T18:30:00.000Z"
           }
         ],
@@ -683,6 +683,30 @@
           }
         ]
       }
+    },
+    {
+      "tag": "ce-20261210-1810",
+      "title": "Why a Flyball Governor Stabilizes Speed \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
     }
   ],
   "timezone": "America/Chicago",
@@ -706,13 +730,13 @@
       "youtube": {
         "views": 682.0,
         "reactions": 8.0,
-        "reported_posts": 6,
+        "reported_posts": 7,
         "source_updated_at": "2026-12-09T18:17:03.284Z"
       },
       "instagram": {
-        "views": 724.0,
+        "views": 586.0,
         "reactions": 3.0,
-        "reported_posts": 6,
+        "reported_posts": 5,
         "source_updated_at": "2026-12-10T03:59:51.988Z"
       },
       "tiktok": {
