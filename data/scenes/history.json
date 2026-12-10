@@ -1516,5 +1516,19 @@
     "record_run": "48448353852",
     "record_attempt": "1",
     "owner": "48448353852"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: director rejected: total narration needs 75-105 words\n",
+    "date": "2026-12-10",
+    "topic": "Why Flyballs Close a Pipe as Speed Rises",
+    "title": "",
+    "subject": "centrifugal_governor",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48450373068",
+    "record_attempt": "1",
+    "owner": "48450373068"
   }
 ]
