@@ -1,6 +1,6 @@
 {
   "state": "awaiting_next_unattended_delivery",
-  "checked_at": "2026-12-10T01:13:38.527616+00:00",
+  "checked_at": "2026-12-10T01:26:51.506514+00:00",
   "verified": false,
   "note": "Manual proof videos and skipped quota slots do not prove a newly generated unattended video.",
   "next_eligible_slot": "2026-12-10T03:05:00-06:00",
