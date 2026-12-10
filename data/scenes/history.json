@@ -1474,5 +1474,19 @@
     "category": "tested mechanism",
     "record_run": "48375669197",
     "record_attempt": "2"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: free request/time budget exhausted; accepted stages remain cached\n",
+    "date": "2026-12-10",
+    "topic": "Why a Pumpjack Converts Rotary Motion into Steady Up\u2011and\u2011Down Oil Flow",
+    "title": "",
+    "subject": "pumpjack",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48425288441",
+    "record_attempt": "1",
+    "owner": "48425288441"
   }
 ]
