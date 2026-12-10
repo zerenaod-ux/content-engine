@@ -10,7 +10,8 @@ KIND={
 HOOKS=('a surprising everyday puzzle about the result',
        'what would go wrong if one key part were missing',
        'a size or number comparison that sounds impossible',
-       'a what-happens-if question about the first moving part')
+       'a what-happens-if question about the first moving part',
+       'build it up: start from the one simple part everyone knows (a wheel, a lever, a spring) and say what adding the next part makes it do')   # vidIQ study 2026-12-10: build-up Shorts got 445K-2.4M views on small channels
 def kind(m):
  for k,v in KIND.items():
   if m in v:return k
