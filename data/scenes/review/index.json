@@ -1007,7 +1007,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261209-0543/48320195242-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261210-0245",
+   "title": "Why Rotor Tips Never Leave the Wall ⚙️",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@6ee6444712fd30e7017100072b73cd259f69e198/videos/ce-20261210-0245.mp4",
+   "folder": "saved",
+   "issue_number": 92,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/92",
+   "reviewed_at": "2026-12-10T03:46:17.765524+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261210-0245/48466830129-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-09T14:08:50.573280+00:00"
+ "updated_at": "2026-12-10T03:46:17.765524+00:00"
 }
