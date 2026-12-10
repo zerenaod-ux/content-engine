@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-10T18:49:42.637425+00:00",
+  "checked_at": "2026-12-10T18:51:14.929015+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -704,6 +704,30 @@
           {
             "status": "scheduled",
             "due": "2026-12-13T00:00:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261210-0925",
+      "title": "How a Tiny Crank Powers a Wide Wiper \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ]
       }
