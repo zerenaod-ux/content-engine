@@ -11,9 +11,9 @@
   "daily_target": 3,
   "unused_visuals": 3,
   "should_build": false,
-  "reason": "A generation run is already active",
+  "reason": "Daily target reached",
   "pending_review": 3,
   "dispatches": 1,
   "requested_at": 1796819163.5735965,
-  "checked_at": "2026-12-10T02:47:45.467277+00:00"
+  "checked_at": "2026-12-10T02:57:51.158856+00:00"
 }
