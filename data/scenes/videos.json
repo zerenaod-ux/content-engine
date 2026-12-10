@@ -1974,5 +1974,38 @@
     },
     "record_run": "48375669197",
     "record_attempt": "2"
+  },
+  {
+    "date": "2026-12-10",
+    "tag": "ce-20261210-0245",
+    "title": "Why Rotor Tips Never Leave the Wall \u2699\ufe0f",
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@6ee6444712fd30e7017100072b73cd259f69e198/videos/ce-20261210-0245.mp4",
+    "topic": "Why the Wankel Engine\u2019s Rotor Tips Stay Pressed to the Housing",
+    "topic_key": "engine housing pressed rotor s stay tips wankel",
+    "generation_origin": {
+      "event": "workflow_dispatch",
+      "automatic_slot": true,
+      "run_id": "48457181014",
+      "attempt": 1,
+      "event_sha": "87328a58397656d7c58f9aa84e79e48749523087",
+      "source_ref": "main",
+      "manual_media_edits": false
+    },
+    "production_evidence": {
+      "policy": "unattended-proof-v1",
+      "novelty_policy": "original-idea-and-visuals-v1",
+      "width": 1080,
+      "height": 1920,
+      "duration": 33.633333,
+      "media_sha256": "485a96f42a5f9e82d43f0f0e36e112c5bc75ca62abd183fad65382f7a1fe8ee1",
+      "alignment_revision": "causal-component-actions-v4",
+      "render_policy": "native-studio-1080-v1",
+      "voice": "af_heart",
+      "voice_policy": "how-it-ticks-narrator-v4-heart-clean",
+      "errors": [],
+      "owner_approved": false
+    },
+    "record_run": "48457181014",
+    "record_attempt": "1"
   }
 ]
