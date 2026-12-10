@@ -1544,5 +1544,17 @@
     "record_run": "48453260960",
     "record_attempt": "1",
     "owner": "48453260960"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-10",
+    "topic": "Why the Wankel Engine\u2019s Rotor Tips Stay Pressed to the Housing",
+    "title": "Why Rotor Tips Never Leave the Wall \u2699\ufe0f",
+    "subject": "wankel_engine",
+    "keywords": [],
+    "category": "tested mechanism",
+    "record_run": "48457181014",
+    "record_attempt": "1"
   }
 ]
