@@ -1568,5 +1568,19 @@
     "category": "tested mechanism",
     "record_run": "48512177585",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: automatic narration repair still contradicts supplied facts\n",
+    "date": "2026-12-10",
+    "topic": "Why a Flyball Governor Lowers Speed When Load Drops",
+    "title": "",
+    "subject": "centrifugal_governor",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48602893427",
+    "record_attempt": "1",
+    "owner": "48602893427"
   }
 ]
