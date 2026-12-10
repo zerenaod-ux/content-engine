@@ -34,3 +34,20 @@ The title tells that story: "How X Becomes Y".
 
 ## Check
 Around Dec 23: compare views and average watched for build-up videos against the others.
+
+## First result (Dec 10, 22:50 UTC): shorter Shorts are winning
+Public numbers via vidIQ, channel UCXjX-Qu_SeFJN-oV4C2JjSQ:
+
+| Short | Posted (UTC) | Length | Views | Likes |
+|---|---|---|---|---|
+| Why Rotor Tips Never Leave the Wall | Dec 10 18:31 | 34 s | 822 in about 4 h (about 205 an hour) | 21 |
+| Why the Orange Carrier Turns Slower | Dec 10 22:30 | 37 s | 101 in about 20 min | 1 |
+| Why Ball Bearings Enable Smooth Shaft Spin | Dec 9 22:30 | 49 s | 847 in a day | 7 |
+| Why a Stapler Bends Staples Only With Paper | Dec 9 18:31 | 51 s | 412 | 2 |
+| Older 52 to 58 s Shorts (Nov 20 to 28) | | 52-58 s | 82 to 343 each | 0-7 |
+
+Rotor Tips is the fastest start the channel has had: about 205 views an hour, 21 likes, and the owner saw a new
+subscriber in the first hours. It is the shortest video so far (34 s) and one of the first made under the Dec 9
+length rule (25 to 45 s, `studio_lib/short_format.py`). The two older hits were also short (39 s and 48 s).
+Title pattern that keeps working: "Why X Never/Only Y", a familiar part plus a surprising rule.
+Keep the 25 to 45 s rule. Check again around Dec 23 with the build-up test.
