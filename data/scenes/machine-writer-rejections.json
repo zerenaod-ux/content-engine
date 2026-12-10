@@ -78,5 +78,11 @@
     "idea": "retractable ballpoint pen",
     "reason": "No acceptable machine after 3 tries. Last problem: director component preflight failed: tip not visibly exposed",
     "prompt_version": "production-preflight-v2"
+  },
+  {
+    "idea": "salad spinner",
+    "reason": "No acceptable machine after 5 tries. Last problem: at least three of beats 1-6 must show a measurable movement in state(); found 2",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-10T13:52:05+00:00"
   }
 ]
