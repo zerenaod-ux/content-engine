@@ -37,18 +37,17 @@
       "state": "awaiting_review"
     },
     "daily-short": {
-      "run_id": "48425288441",
+      "run_id": "48438728063",
       "attempt": 1,
       "kind": "daily-short",
-      "stage": "Stopped",
-      "label": "Stopped",
-      "updated_at": "2026-12-10T00:14:37.661964+00:00",
+      "stage": "All currently due slots have output",
+      "label": "All currently due slots have output",
+      "updated_at": "2026-12-10T00:20:41.715406+00:00",
       "source_branch": "main",
       "owner_approved": false,
-      "retryable": false,
-      "next_retry_at": null,
-      "reason": "Needs a code, content or configuration correction",
-      "state": "needs_attention"
+      "state": "idle",
+      "reason": "All currently due slots have output",
+      "retryable": false
     }
   }
 }
