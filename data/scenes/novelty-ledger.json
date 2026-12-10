@@ -947,5 +947,13 @@
     "encoded_run": "48512177585",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "df56f03b3b802200efccd1fb2fe86cb5856d8d59d2ff94e6d35d443935e36636"
+  },
+  {
+    "topic": "Why a Pumpjack Lifts the Rod Higher Than It Lowers It \u2699\ufe0f",
+    "visual_family": "pumpjack",
+    "owner": "48604837524",
+    "state": "reserved",
+    "policy": "original-idea-and-visuals-v1",
+    "mechanism": "pumpjack"
   }
 ]
