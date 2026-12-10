@@ -88,3 +88,8 @@ It now chooses the earliest-due cross-platform items, respects the observed cap,
 
 The material below was kept as historical evidence. Its dated “current” descriptions predate the December 2 update above and may describe superseded settings or systems. Use current workflow files, latest run logs, and live Studio records for present status.
 
+
+## Dec 10: approved video stuck on its title
+- "Why a Bascule Drawbridge Lifts for Ships" (ce-20261117-0234-p4) was approved but skipped on every publisher run: the title had no emoji at the end.
+- Fix: `ce_publisher.repair_title` adds the house emoji when it is missing (or keeps only the last of several) and posts it. Other title-rule failures are still skipped.
+- Test: tests/test_publisher_title_repair.py.

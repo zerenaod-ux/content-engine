@@ -19,6 +19,13 @@ EMOJI = re.compile('[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2B55\u231A-\u23FF
 def title_ok(t):   # TITLE_RULE: How/Why, 4-8 words, plain, ONE emoji at the end, no question mark/hashtag/link
     t = re.sub(r'\s+', ' ', str(t or '').replace('\ufe0f', '')).strip(); w = EMOJI.sub('', t).split()
     return bool(re.match(r'^(How|Why)\b', t)) and 4 <= len(w) <= 8 and len(EMOJI.findall(t)) == 1 and bool(EMOJI.search(t[-2:])) and '?' not in t and not re.search(r'#|https?:|@', t) and len(t) <= 70
+def repair_title(t):
+    """2026-12-10: an approved title with no emoji ('Why a Bascule Drawbridge Lifts for Ships') was skipped on every run and never posted.
+    Add the house emoji when it is missing; keep only the last emoji when there are several. Everything else in the title rule still applies."""
+    t = re.sub(r'\s+', ' ', str(t or '').replace('\ufe0f', '')).strip()
+    found = EMOJI.findall(t)
+    base = EMOJI.sub('', t).strip(' -:')
+    return (base + ' ' + (found[-1] if found else '\u2699')).strip()
 TAGS = '#howitticks #explained #science #howthingswork'
 
 def api(doc, variables=None):
@@ -134,6 +141,8 @@ def main():
     creates = 0; failed = []
     for plat, item, due in plan:
         title = item.get('title') or ''
+        if not title_ok(title) and title_ok(repair_title(title)):
+            print('    title repaired:', title, '->', repair_title(title)); title = repair_title(title)
         if not title_ok(title):
             print('    SKIPPED (title breaks the title rule):', title); continue
         print('  ', plat, due, title[:50])
