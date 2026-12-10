@@ -19,14 +19,39 @@ def prompt(idea):
   'beauty: rich detail, believable materials, satisfying form, the machine large and well framed. '
   'Give 4 or less for plain flat boxes, tiny parts in an empty frame, or a sparse model. Be strict: 7 means good enough to publish.')
 
-def ask_gemini(text,image_bytes):
- from studio_lib.picture_check import gemini_ask
- if not os.environ.get('GEMINI_API_KEY'):raise RuntimeError('vision judge needs GEMINI_API_KEY')
- last=None
- for model in ('gemini-2.5-flash','gemini-flash-latest','gemini-2.0-flash'):
-  try:return gemini_ask(text,image_bytes,model=model,timeout=60)
-  except Exception as e:last=e
- raise RuntimeError('vision judge unavailable: '+str(last)[:200])
+FIXED_MODELS=('gemini-flash-latest','gemini-2.5-flash','gemini-2.0-flash')
+BUSY_CODES=('429','500','502','503','504')
+
+def candidate_models(listed=None):
+ """2026-12-10: fixed names go stale (gemini-2.5-flash and gemini-2.0-flash answered 404 while gemini-flash-latest answered 503 busy),
+ so ask Google which flash models this key can use first, then the fixed names, without repeats."""
+ if listed is None:
+  try:
+   from scene_lib.quality import _gemini_models
+   listed=_gemini_models(os.environ.get('GEMINI_API_KEY','').strip())
+  except Exception:listed=[]
+ out=[]
+ for m in list(listed or [])+list(FIXED_MODELS):
+  if m and m not in out:out.append(m)
+ return out
+
+def ask_gemini(text,image_bytes,ask=None,models=None,sleep=None):
+ """Tries every candidate model; a busy model (429/5xx) gets one more try after a short wait.
+ The error names every model's answer, so a 404 on an old name no longer hides a busy live model."""
+ import time
+ if ask is None:
+  from studio_lib.picture_check import gemini_ask as ask
+  if not os.environ.get('GEMINI_API_KEY'):raise RuntimeError('vision judge needs GEMINI_API_KEY')
+ sleep=sleep or time.sleep
+ errors=[]
+ for model in (models if models is not None else candidate_models()):
+  for attempt in (1,2):
+   try:return ask(text,image_bytes,model=model,timeout=60)
+   except Exception as e:
+    msg=str(e)[:80];busy=any(c in msg for c in BUSY_CODES)
+    if busy and attempt==1:sleep(20);continue
+    errors.append('%s: %s'%(model,msg));break
+ raise RuntimeError('vision judge unavailable: '+'; '.join(errors)[:400])
 
 def judge(idea,sheet_path,ask=None):
  """Returns {'pass','looks_like','beauty','problems'}. Raises RuntimeError when no judge is reachable (the machine is then not kept)."""

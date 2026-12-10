@@ -6,6 +6,9 @@
   ready. Each AI-written machine must pass the director's own visibility test and an art-director vision judge
   (`beauty_judge.py`, looks-like and beauty at least 7 of 10). Ideas come from a 150+ idea bank
   (`machine_ideas.py`); a failed idea rests 3 days, and only failures under the current writer version count.
+  December 10: the judge now asks Google which flash models the key can use before the fixed names, gives a busy
+  model (429 or 5xx) one more try after 20 seconds, and names every model's answer when none replies. On December 10
+  at 04:55 UTC a machine that passed every other check was lost because old names answered 404 and the live one was busy.
 - **Hand-built machines added:** planetary gears, drum brake, Wankel engine, pumpjack (each with tests).
 - **Builds only use stocked machines.** With none ready a build holds as "Waiting for the machine foundry" and
   starts the foundry, instead of failing and retrying.

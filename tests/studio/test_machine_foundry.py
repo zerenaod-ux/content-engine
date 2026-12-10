@@ -136,6 +136,38 @@ class BeautyJudgeTests(unittest.TestCase):
                 beauty_judge.judge("salad spinner", f.name, ask=lambda p, b: {"problems": []})
 
 
+class VisionJudgeModelTests(unittest.TestCase):
+    def test_listed_models_come_first_without_repeats(self):
+        from studio_lib import beauty_judge
+        models = beauty_judge.candidate_models(listed=["gemini-3-flash", "gemini-flash-latest"])
+        self.assertEqual(models[0], "gemini-3-flash")
+        self.assertEqual(len(models), len(set(models)))
+        self.assertIn("gemini-2.5-flash", models)
+
+    def test_busy_model_gets_a_second_try_and_old_names_are_skipped(self):
+        from studio_lib import beauty_judge
+        calls = []
+        def ask(text, image, model, timeout):
+            calls.append(model)
+            if model == "old":
+                raise RuntimeError("HTTP Error 404: Not Found")
+            if calls.count(model) == 1:
+                raise RuntimeError("HTTP Error 503: Service Unavailable")
+            return {"looks_like": 8, "beauty": 8}
+        answer = beauty_judge.ask_gemini("t", b"x", ask=ask, models=["old", "live"], sleep=lambda s: None)
+        self.assertEqual(answer["beauty"], 8)
+        self.assertEqual(calls, ["old", "live", "live"])
+
+    def test_error_names_every_model(self):
+        from studio_lib import beauty_judge
+        def ask(text, image, model, timeout):
+            raise RuntimeError("HTTP Error 404: Not Found" if model == "a" else "HTTP Error 503: busy")
+        with self.assertRaises(RuntimeError) as e:
+            beauty_judge.ask_gemini("t", b"x", ask=ask, models=["a", "b"], sleep=lambda s: None)
+        self.assertIn("a: HTTP Error 404", str(e.exception))
+        self.assertIn("b: HTTP Error 503", str(e.exception))
+
+
 class SafeTitleTests(unittest.TestCase):
     def test_fallback_title_uses_the_machine_name_and_passes_the_title_rules(self):
         from studio_lib import director, machine_spec
