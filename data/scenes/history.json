@@ -1596,5 +1596,17 @@
     "record_run": "48604837524",
     "record_attempt": "1",
     "owner": "48604837524"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-10",
+    "topic": "Why a Flyball Governor Keeps Engine Speed Stable",
+    "title": "Why a Flyball Governor Stabilizes Speed \u2699\ufe0f",
+    "subject": "centrifugal_governor",
+    "keywords": [],
+    "category": "tested mechanism",
+    "record_run": "48609609184",
+    "record_attempt": "1"
   }
 ]
