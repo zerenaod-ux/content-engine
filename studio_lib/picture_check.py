@@ -52,6 +52,7 @@ def sample_times(tl,per_beat=2):
   w=b.get('motion_window')
   lo,hi=(float(w[0]),float(w[1])) if w and float(w[1])-float(w[0])>.3 else (b['start'],b['end'])
   fr=(.15,.85) if (lo,hi)!=(b['start'],b['end']) else (.35,.80)
+  if i==0 and tl.get('buildup'):fr=(.80,.92)   # build-up opening: look once the machine is complete (studio_lib/buildup.py)
   for k in range(per_beat):out.append((i,lo+(hi-lo)*fr[k]))
  return out
 

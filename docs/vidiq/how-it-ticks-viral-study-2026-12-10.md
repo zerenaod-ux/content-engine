@@ -22,9 +22,15 @@ The title tells that story: "How X Becomes Y".
 2. `studio_lib/director.py`: the title prompt offers the "How Two Simple Wheels Become a Gearbox" style, only when true for the machine and its shown parts.
 3. Test: tests/studio/test_viral_buildup_style.py.
 
-## Next (bigger step, not built yet)
-A true build-up video: parts appear one by one on screen as the narration adds them. The machine models already support hiding parts,
-so this means a new beat plan per machine. Decide after the Dec 23 check shows whether build-up titles and hooks lift views.
+## Built Dec 10: the build-up picture
+4. `studio_lib/buildup.py`: when a video gets the build-up opening style, its opening beat starts with the first part alone and adds
+   one part at a time, in drawing order, until the whole machine stands by 75% of the beat. The rest of the video is unchanged.
+   Part names are read from each machine's own draw() (36 machines, 2 to 8 parts each), so no machine needed new code.
+   Machines with fewer than 3 parts (pin lock) keep the normal opening.
+5. `studio_lib/director.py` marks the plan `buildup` when the hook style is the build-up style; `studio_lib/picture_check.py`
+   looks at the opening beat once the machine is complete (80% and 92%), so partly built frames are never judged as broken.
+6. Checked on real renders: winch crane (frame, drum, gears, crank, rope, crate) and drum brake. Test: tests/studio/test_buildup_opening.py.
+   All 285 studio tests pass.
 
 ## Check
 Around Dec 23: compare views and average watched for build-up videos against the others.

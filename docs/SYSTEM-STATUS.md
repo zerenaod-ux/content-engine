@@ -93,3 +93,6 @@ The material below was kept as historical evidence. Its dated “current” desc
 - "Why a Bascule Drawbridge Lifts for Ships" (ce-20261117-0234-p4) was approved but skipped on every publisher run: the title had no emoji at the end.
 - Fix: `ce_publisher.repair_title` adds the house emoji when it is missing (or keeps only the last of several) and posts it. Other title-rule failures are still skipped.
 - Test: tests/test_publisher_title_repair.py.
+
+## Dec 10: build-up opening
+- Every fifth video (build-up hook style) now assembles its machine part by part in the opening beat. See docs/vidiq/how-it-ticks-viral-study-2026-12-10.md.

@@ -170,7 +170,10 @@ def plan_topic(topic,out,feedback=None,previous=None,mechanism=None):
             if fixed is not None:
                 last=fixed;errors=validate(last)
                 (out/f'director-title-fix-{attempt}.json').write_text(json.dumps({'title':last.get('title'),'errors':errors},indent=2))
-        if not errors:return last
+        if not errors:
+            from studio_lib import buildup
+            if buildup.wanted(os.environ.get('CE_HOOK_STYLE')):last['buildup']=True
+            return last
         if last.get('mechanism') in REGISTRY and isinstance(last.get('beats'),list) and len(last['beats'])==8:
             Checkpoint(topic,validator=validate,namespace='tested-library-spoken-v1').save('needs_repair',last,errors=errors,repair_kind='validation',contract_version=scene_contract_version(last))
         if last.get('mechanism')=='unsupported':break
@@ -310,6 +313,8 @@ def fitted_zoom(module,mechanism,i,tl):
     FIT[key]=best;return best
 def component_picture(t,tl,plan,hidden=(),want_scene=False,zoom_scale=1.0):
     mechanism=plan['mechanism'];module=COMPONENTS[mechanism]
+    if plan.get('buildup'):   # build-up opening: one part first, then one more at a time (studio_lib/buildup.py)
+        from studio_lib import buildup;hidden=tuple(hidden)+buildup.hidden_at(t,tl,buildup.parts_of(module))
     zoom,target,az=component_camera(t,tl,plan);zoom*=float(plan.get('picture_zoom',1.0))*zoom_scale   # picture check can ask for a bigger or smaller view
     scale=visual_quality.SAMPLE_SCALE;look=cinematic_look()
     dark=look or getattr(module,'DARK',mechanism=='camera_iris')
@@ -528,6 +533,7 @@ def run(topic,out,mechanism=None):
     if plan['mechanism']!='bascule_bridge':
         from studio_lib import picture_check
         print('CE_STAGE=picture_check',flush=True)
+        if plan.get('buildup'):tl['buildup']=True   # check the opening once the machine is built (studio_lib/buildup.py)
         picture_verdict=picture_check.run(lambda x,z:(lambda r:(r[0],r[1].faces))(component_picture(x,tl,plan,want_scene=True,zoom_scale=z/float(plan.get('picture_zoom',1.0)))),tl,plan,action_contracts.CONTRACTS[plan['mechanism']],out)
     else:picture_verdict=None
     print('CE_STAGE=render',flush=True)
