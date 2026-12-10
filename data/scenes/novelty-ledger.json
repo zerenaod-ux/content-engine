@@ -947,5 +947,13 @@
     "encoded_run": "48512177585",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "df56f03b3b802200efccd1fb2fe86cb5856d8d59d2ff94e6d35d443935e36636"
+  },
+  {
+    "topic": "Why a Flyball Governor Lowers Speed When Load Drops",
+    "visual_family": "centrifugal_governor",
+    "owner": "48602893427",
+    "state": "reserved",
+    "policy": "original-idea-and-visuals-v1",
+    "mechanism": "centrifugal_governor"
   }
 ]
