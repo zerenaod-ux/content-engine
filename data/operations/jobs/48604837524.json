@@ -2,9 +2,9 @@
   "run_id": "48604837524",
   "attempt": 1,
   "kind": "daily-short",
-  "stage": "planning",
-  "label": "Writing and checking narration",
-  "updated_at": "2026-12-10T17:30:57.617357+00:00",
+  "stage": "selection",
+  "label": "Selecting a new topic",
+  "updated_at": "2026-12-10T17:31:01.480655+00:00",
   "source_branch": "main",
   "owner_approved": false,
   "state": "running"
