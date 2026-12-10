@@ -1582,5 +1582,19 @@
     "record_run": "48602893427",
     "record_attempt": "1",
     "owner": "48602893427"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: Measured audio did not uniquely contain action cue in beat 1; hold before rendering\n",
+    "date": "2026-12-10",
+    "topic": "Why a Pumpjack Lifts the Rod Higher Than It Lowers It \u2699\ufe0f",
+    "title": "",
+    "subject": "pumpjack",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48604837524",
+    "record_attempt": "1",
+    "owner": "48604837524"
   }
 ]
