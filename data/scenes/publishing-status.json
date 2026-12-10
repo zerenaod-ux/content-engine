@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-10T03:51:12.922369+00:00",
+  "checked_at": "2026-12-10T03:52:11.902876+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -716,5 +716,60 @@
     },
     "scope": "recent 20 published posts",
     "note": "Views are supplied separately by the platform and may lag by about a day."
+  },
+  "failure_reasons": {
+    "available": true,
+    "field": "error{message}",
+    "posts": [
+      {
+        "platform": "instagram",
+        "title": "Why Ball Bearings Enable Smooth Shaft Spin \u2699\ufe0f",
+        "due": "2026-12-10T01:00:00.000Z",
+        "reason": "It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.",
+        "message": null
+      },
+      {
+        "platform": "instagram",
+        "title": "Why a Stapler Bends Staples Only With Paper \u2699\ufe0f",
+        "due": "2026-12-09T03:00:00.000Z",
+        "reason": "It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.",
+        "message": null
+      },
+      {
+        "platform": "instagram",
+        "title": "How 10 Everyday Machines Really Work \u2699\ufe0f",
+        "due": "2026-12-09T01:00:00.000Z",
+        "reason": "It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.",
+        "message": null
+      },
+      {
+        "platform": "youtube",
+        "title": "Why a Winch Crank Lifts Only Slightly \u2699\ufe0f",
+        "due": "2026-11-28T18:30:00.000Z",
+        "reason": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.",
+        "message": null
+      },
+      {
+        "platform": "youtube",
+        "title": "How a Pendulum Clock Keeps Time \u2699\ufe0f",
+        "due": "2026-11-22T18:30:00.000Z",
+        "reason": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.",
+        "message": null
+      },
+      {
+        "platform": "youtube",
+        "title": "How a Float Valve Prevents Overfilling \u2699\ufe0f",
+        "due": "2026-11-20T22:30:00.000Z",
+        "reason": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.",
+        "message": null
+      },
+      {
+        "platform": "youtube",
+        "title": "Why a Check Valve Prevents Backflow \ud83d\udca7",
+        "due": "2026-11-19T18:30:00.000Z",
+        "reason": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.",
+        "message": null
+      }
+    ]
   }
 }
