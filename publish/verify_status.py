@@ -67,6 +67,21 @@ def main():
         report['metrics']['available']=True
     except (ValueError,KeyError,TypeError,AttributeError,urllib.error.URLError,TimeoutError):
         report['metrics']['note']='View counts are not available from the connected source yet.'
+    # 2026-12-09: why did a post fail? Optional, separate read so a schema refusal never breaks queue status.
+    report['failure_reasons']={'available':False,'posts':[]}
+    for field in ('error{message}','errorMessage','error'):
+        try:
+            q='query($i:PostsInput!){posts(first:50,input:$i){edges{node{id channelId text dueAt %s}}}}'%field
+            got=[]
+            for org in orgs:
+                response=publisher.api(q,{'i':{'organizationId':org['id'],'filter':{'channelIds':list(publisher.CHANNELS.values()),'status':['error']}}})
+                if response.get('errors'):raise ValueError(str(response['errors'])[:200])
+                got.extend(x['node'] for x in ((response.get('data') or {}).get('posts') or {}).get('edges',[]))
+            names={v:k for k,v in publisher.CHANNELS.items()}
+            report['failure_reasons']={'available':True,'field':field,'posts':[{'platform':names.get(n.get('channelId'),n.get('channelId')),'title':(n.get('text') or '').split('\n')[0][:80],'due':n.get('dueAt'),'reason':n.get('error') if not isinstance(n.get('error'),dict) else n['error'].get('message'),'message':n.get('errorMessage')} for n in got]}
+            break
+        except (ValueError,KeyError,TypeError,AttributeError,urllib.error.URLError,TimeoutError) as e:
+            report['failure_reasons']['last_refusal']=str(e)[:200]
     report['complete']=complete
     Path('publish-status-report.json').write_text(json.dumps(report,indent=2))
     print(json.dumps(report,indent=2))
