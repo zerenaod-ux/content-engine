@@ -930,14 +930,6 @@
   },
   {
     "topic": "Why the Wankel Engine\u2019s Rotor Tips Stay Pressed to the Housing",
-    "visual_family": "wankel_engine",
-    "owner": "48457181014",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "wankel_engine"
-  },
-  {
-    "topic": "Why the Wankel Engine\u2019s Rotor Tips Stay Pressed to the Housing",
     "mechanism": "wankel_engine",
     "visual_family": "wankel_engine",
     "state": "created",
