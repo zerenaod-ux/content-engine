@@ -13,7 +13,7 @@
   "should_build": true,
   "reason": "A due generation slot needs a fresh video",
   "pending_review": 1,
-  "dispatches": 2,
-  "requested_at": 1796922657.1659205,
-  "checked_at": "2026-12-10T17:10:57.165898+00:00"
+  "dispatches": 3,
+  "requested_at": 1796923265.2708564,
+  "checked_at": "2026-12-10T17:21:05.270834+00:00"
 }
