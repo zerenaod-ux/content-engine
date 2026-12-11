@@ -1,0 +1,156 @@
+{
+ "key": "hand_pump",
+ "module": "studio_lib.hand_pump",
+ "family": "hand_pump",
+ "pattern": "\\b(hand\\ pumps?|well\\ pumps?|pitcher\\ pumps?)\\b",
+ "detect": "hand\\ pumps?|water\\ pumps?|well\\ pumps?|pitcher\\ pumps?",
+ "block": "(?!x)x",
+ "description": "A lever hand pump in side view: pushing the handle down lifts the piston through the rod; the piston flap stays shut and lifts water up and out of the spout while the foot valve lets new water in; lifting the handle lowers the piston; no hand shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "A green iron hand pump in side view, cut open: a cylinder full of water, a piston on a rod, a wooden handle on a pivot above, and a spout on the right. Everything is still.",
+  "cutaway": "The handle pivots above the cylinder and connects to the piston rod; the piston has a red flap valve on top.",
+  "drive": "The handle is pushed down about its pivot, so the other end lifts the rod and piston up the cylinder.",
+  "response": "The water above the piston is lifted and spills out of the spout.",
+  "hold": "No part moves for this explanation. On the way up the piston flap stays shut, and a foot valve at the bottom lets new water in below.",
+  "repeat": "The handle is lifted, so the piston slides back down; its flap opens and water passes through it.",
+  "limit": "No part moves for this explanation. Each stroke lifts one cylinder of water, so steady pumping gives a steady stream.",
+  "payoff": "Handle, rod, piston and valves work together: each push of the handle lifts water out of the spout."
+ },
+ "source": "https://en.wikipedia.org/wiki/Hand_pump",
+ "contract": {
+  "subjects": [
+   "\\b(pump|handle|rod|piston|valves?|flap|cylinder|water|spout|pivot|stroke)",
+   "\\b(pump|handle|rod|piston|valves?|flap|cylinder|water|spout|pivot|stroke)",
+   "\\b(pump|handle|rod|piston|valves?|flap|cylinder|water|spout|pivot|stroke)",
+   "\\b(pump|handle|rod|piston|valves?|flap|cylinder|water|spout|pivot|stroke)",
+   "\\b(pump|handle|rod|piston|valves?|flap|cylinder|water|spout|pivot|stroke)",
+   "\\b(pump|handle|rod|piston|valves?|flap|cylinder|water|spout|pivot|stroke)",
+   "\\b(pump|handle|rod|piston|valves?|flap|cylinder|water|spout|pivot|stroke)",
+   "\\b(pump|handle|rod|piston|valves?|flap|cylinder|water|spout|pivot|stroke)"
+  ],
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "7": {
+    "cut": -1
+   },
+   "2": {
+    "handle": -1,
+    "piston": 1
+   },
+   "3": {
+    "flow": 1
+   },
+   "5": {
+    "handle": 1,
+    "piston": -1
+   }
+  },
+  "holds": {
+   "0": [
+    "cut",
+    "flow",
+    "handle",
+    "piston"
+   ],
+   "1": [
+    "flow",
+    "handle",
+    "piston"
+   ],
+   "2": [
+    "cut",
+    "flow"
+   ],
+   "3": [
+    "cut",
+    "handle",
+    "piston"
+   ],
+   "4": [
+    "cut",
+    "flow",
+    "handle",
+    "piston"
+   ],
+   "5": [
+    "cut",
+    "flow"
+   ],
+   "6": [
+    "cut",
+    "flow",
+    "handle",
+    "piston"
+   ],
+   "7": [
+    "flow",
+    "handle",
+    "piston"
+   ]
+  },
+  "visible": [
+   [
+    2,
+    "frame"
+   ],
+   [
+    2,
+    "cylinder"
+   ],
+   [
+    2,
+    "water"
+   ],
+   [
+    2,
+    "piston"
+   ],
+   [
+    2,
+    "handle"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "handle|piston|rod|flap",
+  "payoff": "water|spout|push"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
+   "message": "no number is shown on screen"
+  },
+  {
+   "pattern": "\\b(fingers?|thumbs?|person|people|you)\\b",
+   "message": "no person is shown"
+  },
+  {
+   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  }
+ ],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Cutaway \u00b7 simplified hand pump"
+ },
+ "title": "lever hand pump"
+}

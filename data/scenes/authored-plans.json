@@ -518,5 +518,265 @@
     }
    ]
   }
+ },
+ {
+  "mechanism": "tape_measure",
+  "topic": "How a tape measure pulls its blade back in",
+  "plan": {
+   "title": "How a Tape Measure Winds Itself Back",
+   "hook": "The blade comes back by itself",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How does a tape measure pull its long blade back inside?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "Inside, the blade wraps around a drum joined to a flat coil spring.",
+     "camera": "mechanism",
+     "motion_cue": "a flat coil spring"
+    },
+    {
+     "action": "drive",
+     "say": "Pulling the blade out turns the drum, which winds the spring tighter.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "The lock button then presses down on the blade, so it stays out.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "All the while, the wound spring keeps tugging back on the drum.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Sliding the lock up releases it, and the spring turns the drum back.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "The little hook on the blade stops it right at the case mouth.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "Every pull stores energy in the spring, and the spring winds the blade home.",
+     "camera": "wide",
+     "motion_cue": "the spring winds the blade home"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "hole_punch",
+  "topic": "How a hole punch cuts a clean round hole",
+  "plan": {
+   "title": "How a Hole Punch Cuts Perfect Circles",
+   "hook": "One press, one clean hole",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How does a hole punch cut such a clean round hole?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "A long handle rests on a steel pin held up by a spring.",
+     "camera": "mechanism",
+     "motion_cue": "a steel pin held up by a spring"
+    },
+    {
+     "action": "drive",
+     "say": "Pressing the handle turns it on its hinge and drives the pin down.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "The cut paper circle then drops through the hole into the tray.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "The long handle acts as a lever, so a small push becomes big force.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Letting go, the spring lifts the pin and handle back up.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "The pin edge and the hole edge slice the paper like scissor blades.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "So one firm press cuts a clean circle every single time.",
+     "camera": "wide",
+     "motion_cue": "one firm press cuts a clean circle"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "umbrella_frame",
+  "topic": "How an umbrella opens with one push",
+  "plan": {
+   "title": "How One Push Opens an Umbrella",
+   "hook": "One push opens it all",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How does one short push open an entire umbrella?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "Short stretchers link every rib to a runner that slides on the shaft.",
+     "camera": "mechanism",
+     "motion_cue": "Short stretchers link every rib"
+    },
+    {
+     "action": "drive",
+     "say": "Sliding the runner up makes the stretchers push each rib outward.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "Then a small spring catch pops out right under the runner.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "That catch holds the runner, so the ribs stay locked wide open.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Pressing the catch lets the runner drop, which folds the ribs down.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "Because the stretchers are short, a small slide swings the long ribs far.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "Runner, stretchers and ribs turn one short push into a full canopy.",
+     "camera": "wide",
+     "motion_cue": "a full canopy"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "water_wheel",
+  "topic": "How a water wheel turns falling water into power",
+  "plan": {
+   "title": "How a Water Wheel Turns Water Into Power",
+   "hook": "Falling water turns the wheel",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How can falling water turn a heavy wooden wheel?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "Buckets line the rim, and a gear on the axle meshes with a pinion.",
+     "camera": "mechanism",
+     "motion_cue": "a gear on the axle meshes with a pinion"
+    },
+    {
+     "action": "drive",
+     "say": "Water starts pouring from the trough into the top bucket.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "Full buckets make one side heavier, so the wheel turns and drives the pinion.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "Meanwhile the buckets rising on the other side are empty and light.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "The wheel keeps turning as each new bucket fills, then empties below.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "Because the pinion is smaller, it spins twice for every gear turn.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "So the weight of falling water becomes steady turning power.",
+     "camera": "wide",
+     "motion_cue": "steady turning power"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "hand_pump",
+  "topic": "How a hand pump lifts water with a lever",
+  "plan": {
+   "title": "How a Hand Pump Lifts Water",
+   "hook": "Push down, water comes up",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How does pushing a pump handle down bring water up?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "The handle pivots above the cylinder and connects to the piston rod.",
+     "camera": "mechanism",
+     "motion_cue": "The handle pivots above the cylinder"
+    },
+    {
+     "action": "drive",
+     "say": "Pushing the handle down lifts the other end, which raises the piston.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "The water above the piston rises and spills out of the spout.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "Its flap stays shut going up, while a bottom valve lets new water in.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Lifting the handle lowers the piston, and its flap opens to let water through.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "Each stroke lifts one cylinder of water, so steady pumping makes a stream.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "Every push of the handle lifts fresh water out of the spout.",
+     "camera": "wide",
+     "motion_cue": "fresh water out of the spout"
+    }
+   ]
+  }
  }
 ]

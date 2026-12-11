@@ -1,0 +1,152 @@
+{
+ "key": "water_wheel",
+ "module": "studio_lib.water_wheel",
+ "family": "water_wheel",
+ "pattern": "\\b(water\\ ?wheels?|water\\ ?mills?)\\b",
+ "detect": "water\\ ?wheels?|water\\ mill|watermill",
+ "block": "(?!x)x",
+ "description": "An overshot water wheel in side view: a trough pours water into the buckets at the top; the weight of the full buckets turns the wheel; a gear on the axle turns a small pinion; buckets empty at the bottom; no people shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "A wooden overshot water wheel in side view with buckets around its rim, a wooden trough above it, and a brass gear on its axle meshing a small steel pinion. Everything is still.",
+  "cutaway": "Buckets are fixed all around the rim, and the brass gear on the axle meshes with a small pinion beside it.",
+  "drive": "Water starts pouring from the trough into the bucket at the top of the wheel.",
+  "response": "The full buckets on one side are heavier, so the wheel turns and the brass gear turns the faster pinion.",
+  "hold": "No part moves for this explanation. The water's weight does the work; buckets on the rising side are empty and light.",
+  "repeat": "The wheel keeps turning as each new bucket fills under the trough and empties at the bottom.",
+  "limit": "No part moves for this explanation. The small pinion turns twice for every turn of the big gear.",
+  "payoff": "Trough, buckets, wheel and gears work together: falling water becomes steady turning power."
+ },
+ "source": "https://en.wikipedia.org/wiki/Water_wheel",
+ "contract": {
+  "subjects": [
+   "\\b(water|wheel|buckets?|trough|gears?|pinion|axle|rim|weight)",
+   "\\b(water|wheel|buckets?|trough|gears?|pinion|axle|rim|weight)",
+   "\\b(water|wheel|buckets?|trough|gears?|pinion|axle|rim|weight)",
+   "\\b(water|wheel|buckets?|trough|gears?|pinion|axle|rim|weight)",
+   "\\b(water|wheel|buckets?|trough|gears?|pinion|axle|rim|weight)",
+   "\\b(water|wheel|buckets?|trough|gears?|pinion|axle|rim|weight)",
+   "\\b(water|wheel|buckets?|trough|gears?|pinion|axle|rim|weight)",
+   "\\b(water|wheel|buckets?|trough|gears?|pinion|axle|rim|weight)"
+  ],
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "7": {
+    "cut": -1
+   },
+   "2": {
+    "water": 1
+   },
+   "3": {
+    "wheel": -1,
+    "pinion": 1
+   },
+   "5": {
+    "wheel": -1,
+    "pinion": 1
+   }
+  },
+  "holds": {
+   "0": [
+    "cut",
+    "pinion",
+    "water",
+    "wheel"
+   ],
+   "1": [
+    "pinion",
+    "water",
+    "wheel"
+   ],
+   "2": [
+    "cut",
+    "pinion",
+    "wheel"
+   ],
+   "3": [
+    "cut",
+    "water"
+   ],
+   "4": [
+    "cut",
+    "pinion",
+    "water",
+    "wheel"
+   ],
+   "5": [
+    "cut",
+    "water"
+   ],
+   "6": [
+    "cut",
+    "pinion",
+    "water",
+    "wheel"
+   ],
+   "7": [
+    "pinion",
+    "water",
+    "wheel"
+   ]
+  },
+  "visible": [
+   [
+    2,
+    "frame"
+   ],
+   [
+    2,
+    "trough"
+   ],
+   [
+    2,
+    "wheel"
+   ],
+   [
+    2,
+    "gears"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "buckets?|gear|pinion",
+  "payoff": "water|turning|power"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
+   "message": "no number is shown on screen"
+  },
+  {
+   "pattern": "\\b(people|person|miller|flour|grain|river fish)\\b",
+   "message": "only the wheel, buckets, trough and gears are shown"
+  },
+  {
+   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  }
+ ],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Cutaway \u00b7 simplified water wheel"
+ },
+ "title": "overshot water wheel"
+}

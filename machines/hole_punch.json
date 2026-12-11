@@ -1,0 +1,156 @@
+{
+ "key": "hole_punch",
+ "module": "studio_lib.hole_punch",
+ "family": "hole_punch",
+ "pattern": "\\b(hole\\ punch(es)?|paper\\ punch(es)?)\\b",
+ "detect": "hole\\ punch|paper\\ punch",
+ "block": "(?!x)x",
+ "description": "A paper hole punch in side view: pressing the long red handle about its hinge pushes a round steel pin down through the guide; the pin shears a paper circle against the die and the circle drops into the tray; a spring lifts the handle and pin again; no hand shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "A paper hole punch seen from the side: a base with a sheet of paper in the slot, a long red handle hinged at the left, and a guide holding a round steel pin. Everything is still.",
+  "cutaway": "The handle rests on top of the steel pin, and a spring around the pin holds it up above the paper.",
+  "drive": "The handle is pressed down about its hinge and pushes the pin straight down through the paper.",
+  "response": "The cut paper circle drops out of the die hole into the tray below.",
+  "hold": "No part moves for this explanation. The long handle gives leverage, so a small push makes a big force at the pin.",
+  "repeat": "The spring lifts the pin and the handle back up out of the paper.",
+  "limit": "No part moves for this explanation. The pin edge and the die hole edge shear the paper like scissors.",
+  "payoff": "Handle, pin, spring and die work together: one press cuts a clean round hole."
+ },
+ "source": "https://en.wikipedia.org/wiki/Hole_punch",
+ "contract": {
+  "subjects": [
+   "\\b(punch|handle|pin|spring|paper|die|hole|circle|hinge|tray|lever)",
+   "\\b(punch|handle|pin|spring|paper|die|hole|circle|hinge|tray|lever)",
+   "\\b(punch|handle|pin|spring|paper|die|hole|circle|hinge|tray|lever)",
+   "\\b(punch|handle|pin|spring|paper|die|hole|circle|hinge|tray|lever)",
+   "\\b(punch|handle|pin|spring|paper|die|hole|circle|hinge|tray|lever)",
+   "\\b(punch|handle|pin|spring|paper|die|hole|circle|hinge|tray|lever)",
+   "\\b(punch|handle|pin|spring|paper|die|hole|circle|hinge|tray|lever)",
+   "\\b(punch|handle|pin|spring|paper|die|hole|circle|hinge|tray|lever)"
+  ],
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "7": {
+    "cut": -1
+   },
+   "2": {
+    "press": 1,
+    "pin": 1
+   },
+   "3": {
+    "chad": 1
+   },
+   "5": {
+    "press": -1,
+    "pin": -1
+   }
+  },
+  "holds": {
+   "0": [
+    "chad",
+    "cut",
+    "pin",
+    "press"
+   ],
+   "1": [
+    "chad",
+    "pin",
+    "press"
+   ],
+   "2": [
+    "chad",
+    "cut"
+   ],
+   "3": [
+    "cut",
+    "pin",
+    "press"
+   ],
+   "4": [
+    "chad",
+    "cut",
+    "pin",
+    "press"
+   ],
+   "5": [
+    "chad",
+    "cut"
+   ],
+   "6": [
+    "chad",
+    "cut",
+    "pin",
+    "press"
+   ],
+   "7": [
+    "chad",
+    "pin",
+    "press"
+   ]
+  },
+  "visible": [
+   [
+    2,
+    "frame"
+   ],
+   [
+    2,
+    "base"
+   ],
+   [
+    2,
+    "paper"
+   ],
+   [
+    2,
+    "handle"
+   ],
+   [
+    2,
+    "pin"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "pin|spring|handle",
+  "payoff": "hole|press|cut"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
+   "message": "no number is shown on screen"
+  },
+  {
+   "pattern": "\\b(hands?|fingers?|thumbs?|person|people|you)\\b",
+   "message": "no hand or person is shown"
+  },
+  {
+   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  }
+ ],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Cutaway \u00b7 simplified hole punch"
+ },
+ "title": "paper hole punch"
+}
