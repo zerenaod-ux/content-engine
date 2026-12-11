@@ -2106,5 +2106,38 @@
     },
     "record_run": "48718883281",
     "record_attempt": "1"
+  },
+  {
+    "date": "2026-12-11",
+    "tag": "ce-20261211-1353",
+    "title": "How Turning a Crank Plays a Tune \u2699\ufe0f",
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@545a56a3cf4e90bd728584a8d382ea81cb5205a1/videos/ce-20261211-1353.mp4",
+    "topic": "How a hand-cranked music box plays a tune",
+    "topic_key": "box cranked hand music plays tune",
+    "generation_origin": {
+      "event": "workflow_dispatch",
+      "automatic_slot": false,
+      "run_id": "48793877056",
+      "attempt": 1,
+      "event_sha": "0ac279671bdadc4e5307080205eb044427d79c32",
+      "source_ref": "main",
+      "manual_media_edits": false
+    },
+    "production_evidence": {
+      "policy": "unattended-proof-v1",
+      "novelty_policy": "original-idea-and-visuals-v1",
+      "width": 1080,
+      "height": 1920,
+      "duration": 32.466667,
+      "media_sha256": "b63b0687c1889e670fcaac3e093815316aa0bc193d8cde97cae1ae6843c7e4be",
+      "alignment_revision": "causal-component-actions-v4",
+      "render_policy": "native-studio-1080-v1",
+      "voice": "af_heart",
+      "voice_policy": "how-it-ticks-narrator-v4-heart-clean",
+      "errors": [],
+      "owner_approved": false
+    },
+    "record_run": "48793877056",
+    "record_attempt": "1"
   }
 ]
