@@ -2271,5 +2271,38 @@
     },
     "record_run": "48825023799",
     "record_attempt": "1"
+  },
+  {
+    "date": "2026-12-11",
+    "tag": "ce-20261211-1701",
+    "title": "Why a Light Switch Always Snaps \u2699\ufe0f",
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c3507b8cd50b1c1fa3590d4df39f909fa66b4897/videos/ce-20261211-1701.mp4",
+    "topic": "Why a light switch snaps instead of stopping halfway",
+    "topic_key": "halfway instead light snaps stopping switch",
+    "generation_origin": {
+      "event": "workflow_dispatch",
+      "automatic_slot": false,
+      "run_id": "48829578886",
+      "attempt": 1,
+      "event_sha": "6720f0e2f97eee4ad13da383c2720da798bcdc0a",
+      "source_ref": "main",
+      "manual_media_edits": false
+    },
+    "production_evidence": {
+      "policy": "unattended-proof-v1",
+      "novelty_policy": "original-idea-and-visuals-v1",
+      "width": 1080,
+      "height": 1920,
+      "duration": 36.166667,
+      "media_sha256": "788d38570289bf3eabac14de01663b9adac841cb9603138b6c143295e25aaa16",
+      "alignment_revision": "causal-component-actions-v4",
+      "render_policy": "native-studio-1080-v1",
+      "voice": "af_heart",
+      "voice_policy": "how-it-ticks-narrator-v4-heart-clean",
+      "errors": [],
+      "owner_approved": false
+    },
+    "record_run": "48829578886",
+    "record_attempt": "1"
   }
 ]
