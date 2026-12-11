@@ -67,3 +67,8 @@ The render chain picks them in file order after the first 10, one video about ev
 
 ## Next step
 The owner is testing all 30 videos for 10 days (Dec 11 to Dec 21) before changing the format. See `docs/HOW-IT-TICKS-10-DAY-TEST-2026-12.md`.
+
+## Fixes on Dec 11, 3:00 PM CT
+- The machine foundry's picture check switched off 9 of the new machines (archimedes_screw, bellows, coin_sorter, jack_in_the_box, lawn_sprinkler, nail_clipper, piano_action, typewriter_key, water_tap): 127 to 167 shades, the check needs 170. `authored_kit.frame` now draws brushed back panels in slightly different tones; all 9 pass `machine_foundry.picture_ready`. Their audit was cleared so the foundry checks them again.
+- Two runs (fishing reel) stopped because the speech check could not find the spoken cue word for word ("pinion", "remarkably"). All 20 new scripts now use short, plain cue phrases.
+- A failed run's retry used to hit the daily target of 3; authored plans now skip it (`factory_slots.admit`).
