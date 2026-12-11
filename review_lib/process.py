@@ -1,22 +1,36 @@
 """Reconcile review labels, commit folder records, THEN close filed cards.
 Retrying safely finishes a decision whose commit succeeded before card closing.
 """
+import http.client
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
 from review_lib.decisions import decision_for,video_for,file_decision,save
 
 
+RETRY_SECONDS=5
+
+
 def api(path,method='GET',body=None):
     request=urllib.request.Request('https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+path,
         data=json.dumps(body).encode() if body is not None else None,method=method,
         headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'})
-    with urllib.request.urlopen(request,timeout=30) as r:return json.load(r)
+    # 2026-12-11: a dropped connection while closing a card failed the whole run.
+    # Retry short network drops and GitHub 5xx; every call here is safe to repeat.
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(request,timeout=30) as r:return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code<500 or attempt==3:raise
+        except (urllib.error.URLError,http.client.HTTPException,ConnectionError,TimeoutError):
+            if attempt==3:raise
+        time.sleep(RETRY_SECONDS*(attempt+1))
 
 
 def main():
