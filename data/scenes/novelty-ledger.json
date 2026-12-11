@@ -967,5 +967,13 @@
     "encoded_run": "48718883281",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "8de57552d1c2b5f95f9698f4a06d18af47e3824f7d964e837759146d672455d8"
+  },
+  {
+    "topic": "How a hand-cranked music box plays a tune",
+    "visual_family": "disc_music_box",
+    "owner": "48793877056",
+    "state": "reserved",
+    "policy": "original-idea-and-visuals-v1",
+    "mechanism": "disc_music_box"
   }
 ]
