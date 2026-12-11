@@ -1085,5 +1085,15 @@
     "state": "reserved",
     "policy": "original-idea-and-visuals-v1",
     "mechanism": "hole_punch"
+  },
+  {
+    "topic": "Why a Quick Press Makes a Clean Paper Hole",
+    "mechanism": "hole_punch",
+    "visual_family": "hole_punch",
+    "state": "created",
+    "owner": "48868988576",
+    "encoded_run": "48868988576",
+    "policy": "original-idea-and-visuals-v1",
+    "media_sha256": "b22e889c7a5add4b97707bb14cfb027aac7ab29e400204ca454b74c102ef02dd"
   }
 ]
