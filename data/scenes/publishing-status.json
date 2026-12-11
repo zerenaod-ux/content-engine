@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-11T19:38:12.724966+00:00",
+  "checked_at": "2026-12-11T19:40:04.428200+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
     "youtube": {
-      "returned_posts": 29,
+      "returned_posts": 30,
       "statuses": {
         "error": 4,
-        "scheduled": 5,
+        "scheduled": 6,
         "sent": 20
       }
     },
@@ -951,6 +951,30 @@
     {
       "tag": "ce-20261211-1820",
       "title": "How a Tiny Nudge Snaps a Mousetrap \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "scheduled",
+            "due": "2026-12-14T18:30:00.000Z"
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261211-1807",
+      "title": "How One Little Key Opens a Can \u2699\ufe0f",
       "platforms": {
         "youtube": [
           {
