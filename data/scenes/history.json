@@ -1716,5 +1716,17 @@
     "category": "authored plan",
     "record_run": "48793877056",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-11",
+    "topic": "How a gumball machine drops exactly one gumball per turn",
+    "title": "How One Turn Drops One Gumball \u2699\ufe0f",
+    "subject": "gumball_machine",
+    "keywords": [],
+    "category": "authored plan",
+    "record_run": "48811665474",
+    "record_attempt": "1"
   }
 ]
