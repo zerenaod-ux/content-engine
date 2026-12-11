@@ -12,8 +12,8 @@
   "unused_visuals": 8,
   "should_build": false,
   "reason": "A generation run is already active",
-  "pending_review": 1,
+  "pending_review": 0,
   "dispatches": 0,
   "requested_at": 0,
-  "checked_at": "2026-12-11T22:04:42.845972+00:00"
+  "checked_at": "2026-12-11T22:14:49.890195+00:00"
 }
