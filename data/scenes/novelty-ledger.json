@@ -1077,5 +1077,13 @@
     "encoded_run": "48862861909",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "3c94ed96b62781dda67aa135ad83a431938c3a2b38f211531a08248437ab1778"
+  },
+  {
+    "topic": "How a Small Motor Starts Moving Boxes on a Conveyor Belt",
+    "visual_family": "conveyor_belt",
+    "owner": "48866339217",
+    "state": "reserved",
+    "policy": "original-idea-and-visuals-v1",
+    "mechanism": "conveyor_belt"
   }
 ]
