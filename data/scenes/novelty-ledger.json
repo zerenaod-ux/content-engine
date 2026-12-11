@@ -1030,14 +1030,6 @@
   },
   {
     "topic": "How a salad spinner dries leaves by spinning them",
-    "visual_family": "salad_spinner",
-    "owner": "48832933518",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "salad_spinner"
-  },
-  {
-    "topic": "How a salad spinner dries leaves by spinning them",
     "mechanism": "salad_spinner",
     "visual_family": "salad_spinner",
     "state": "created",
