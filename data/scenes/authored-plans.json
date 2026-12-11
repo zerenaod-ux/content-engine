@@ -728,53 +728,157 @@
   }
  },
  {
-  "mechanism": "hand_pump",
-  "topic": "How a hand pump lifts water with a lever",
+  "mechanism": "archimedes_screw",
+  "topic": "How an Archimedes screw lifts water uphill",
   "plan": {
-   "title": "How a Hand Pump Lifts Water",
-   "hook": "Push down, water comes up",
+   "title": "How a Screw Lifts Water Uphill",
+   "hook": "Water climbs a turning screw",
    "beats": [
     {
      "action": "intro",
-     "say": "How does pushing a pump handle down bring water up?",
+     "say": "How can a turning screw lift water uphill?",
      "camera": "wide"
     },
     {
      "action": "cutaway",
-     "say": "The handle pivots above the cylinder and connects to the piston rod.",
+     "say": "A blade winds around the shaft, trapping little pockets of water.",
      "camera": "mechanism",
-     "motion_cue": "The handle pivots above the cylinder"
+     "motion_cue": "A blade winds around the shaft"
     },
     {
      "action": "drive",
-     "say": "Pushing the handle down lifts the other end, which raises the piston.",
+     "say": "Turning the crank turns the screw, which pushes each pocket up the tube.",
      "camera": "follow"
     },
     {
      "action": "response",
-     "say": "The water above the piston rises and spills out of the spout.",
+     "say": "The top pocket then spills its water into the high trough.",
      "camera": "mechanism"
     },
     {
      "action": "hold",
-     "say": "Its flap stays shut going up, while a bottom valve lets new water in.",
+     "say": "Each pocket sits below a blade turn, so it cannot slide back down.",
      "camera": "mechanism"
     },
     {
      "action": "repeat",
-     "say": "Lifting the handle lowers the piston, and its flap opens to let water through.",
+     "say": "Another turn scoops fresh pockets from the pool at the bottom.",
      "camera": "follow"
     },
     {
      "action": "limit",
-     "say": "Each stroke lifts one cylinder of water, so steady pumping makes a stream.",
+     "say": "The tube must tilt gently, or the water slips over the blade.",
      "camera": "wide"
     },
     {
      "action": "payoff",
-     "say": "Every push of the handle lifts fresh water out of the spout.",
+     "say": "Every turn of the crank lifts water uphill one pocket at a time.",
      "camera": "wide",
-     "motion_cue": "fresh water out of the spout"
+     "motion_cue": "one pocket at a time"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "jack_in_the_box",
+  "topic": "How a jack-in-the-box knows when to pop",
+  "plan": {
+   "title": "How a Jack-in-the-Box Pops Up",
+   "hook": "Turn, turn, then pop",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "Why does a jack-in-the-box pop at a sudden moment?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "A small cam rides on the crank shaft, and a latch holds the lid.",
+     "camera": "mechanism",
+     "motion_cue": "A small cam rides on the crank shaft"
+    },
+    {
+     "action": "drive",
+     "say": "Turning the crank slowly turns the cam on its shaft.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "The cam pushes the latch back, so the spring flings the lid open.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "The squeezed spring stores energy the whole time, waiting for the latch.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Pushing the spring down closes the lid, and the latch hooks again.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "The cam reaches the latch only once per few turns, which makes the surprise.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "So slow turning of the crank ends in one sudden pop.",
+     "camera": "wide",
+     "motion_cue": "one sudden pop"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "typewriter_key",
+  "topic": "How a typewriter key prints a letter",
+  "plan": {
+   "title": "How a Typewriter Key Prints a Letter",
+   "hook": "One press, one letter",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How does pressing one typewriter key print a letter?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "The key lever pivots at the back, joined by a thin wire link.",
+     "camera": "mechanism",
+     "motion_cue": "The key lever pivots at the back"
+    },
+    {
+     "action": "drive",
+     "say": "Pressing the key tips its long lever down about the pivot.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "The link pulls the typebar, which swings up and strikes the paper.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "Because the typebar is long, a short press becomes a fast, wide swing.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Releasing the key lets the typebar fall back into its basket.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "Every key has its own typebar, and all of them hit one spot.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "Each press swings a typebar that stamps one letter on the paper.",
+     "camera": "wide",
+     "motion_cue": "stamps one letter on the paper"
     }
    ]
   }

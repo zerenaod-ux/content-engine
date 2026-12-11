@@ -1,0 +1,172 @@
+{
+ "key": "jack_in_the_box",
+ "module": "studio_lib.jack_in_the_box",
+ "family": "jack_in_the_box",
+ "pattern": "\\b(jack[-\\ ]in[-\\ ]the[-\\ ]box(es)?)\\b",
+ "detect": "jack[-\\ ]in[-\\ ]the[-\\ ]box",
+ "block": "(?!x)x",
+ "description": "A jack-in-the-box toy in side view: turning the crank turns a cam; the cam pushes the latch off the lid, and the compressed spring pushes the lid open and springs up with a plain yellow ball on top; pushing the spring down re-hooks the latch; no character or hand shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "A red toy box in side view with a crank on the left, a lid hooked shut by a steel latch, and a squeezed coil spring inside with a yellow ball on top. Everything is still.",
+  "cutaway": "The crank shaft carries a small cam, and the steel latch holds the lid shut over the squeezed spring.",
+  "drive": "The crank turns, and the cam on its shaft turns with it.",
+  "response": "The cam pushes the latch back, so the lid is free; the spring pushes the lid open and springs up.",
+  "hold": "No part moves for this explanation. The spring was squeezed tight, so it stored energy waiting for the latch.",
+  "repeat": "The spring is pushed back down and the lid closes, so the latch hooks it again.",
+  "limit": "No part moves for this explanation. The cam only reaches the latch once per few turns, so the pop comes as a surprise.",
+  "payoff": "Crank, cam, latch and spring work together: slow turning ends in a sudden pop."
+ },
+ "source": "https://en.wikipedia.org/wiki/Jack-in-the-box",
+ "contract": {
+  "subjects": [
+   "\\b(crank|cam|latch|lid|spring|box|shaft|ball|toy)",
+   "\\b(crank|cam|latch|lid|spring|box|shaft|ball|toy)",
+   "\\b(crank|cam|latch|lid|spring|box|shaft|ball|toy)",
+   "\\b(crank|cam|latch|lid|spring|box|shaft|ball|toy)",
+   "\\b(crank|cam|latch|lid|spring|box|shaft|ball|toy)",
+   "\\b(crank|cam|latch|lid|spring|box|shaft|ball|toy)",
+   "\\b(crank|cam|latch|lid|spring|box|shaft|ball|toy)",
+   "\\b(crank|cam|latch|lid|spring|box|shaft|ball|toy)"
+  ],
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "7": {
+    "cut": -1
+   },
+   "2": {
+    "crank": 1,
+    "cam": 1
+   },
+   "3": {
+    "latch": 1,
+    "pop": 1
+   },
+   "5": {
+    "latch": -1,
+    "pop": -1
+   }
+  },
+  "holds": {
+   "0": [
+    "cam",
+    "crank",
+    "cut",
+    "latch",
+    "pop"
+   ],
+   "1": [
+    "cam",
+    "crank",
+    "latch",
+    "pop"
+   ],
+   "2": [
+    "cut",
+    "latch",
+    "pop"
+   ],
+   "3": [
+    "cam",
+    "crank",
+    "cut"
+   ],
+   "4": [
+    "cam",
+    "crank",
+    "cut",
+    "latch",
+    "pop"
+   ],
+   "5": [
+    "cam",
+    "crank",
+    "cut"
+   ],
+   "6": [
+    "cam",
+    "crank",
+    "cut",
+    "latch",
+    "pop"
+   ],
+   "7": [
+    "cam",
+    "crank",
+    "latch",
+    "pop"
+   ]
+  },
+  "visible": [
+   [
+    2,
+    "frame"
+   ],
+   [
+    2,
+    "box"
+   ],
+   [
+    2,
+    "lid"
+   ],
+   [
+    2,
+    "spring"
+   ],
+   [
+    2,
+    "crank"
+   ],
+   [
+    2,
+    "latch"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "cam|latch|spring",
+  "payoff": "pop|spring|turning"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
+   "message": "no number is shown on screen"
+  },
+  {
+   "pattern": "\\b(hands?|fingers?|thumbs?|person|people|you)\\b",
+   "message": "no hand or person is shown"
+  },
+  {
+   "pattern": "\\b(clown|jack\\ himself|face|doll|puppet|scary)\\b",
+   "message": "a plain ball stands in for the figure"
+  },
+  {
+   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  }
+ ],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Cutaway \u00b7 simplified jack-in-the-box"
+ },
+ "title": "jack-in-the-box"
+}
