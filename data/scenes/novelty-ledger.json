@@ -1000,14 +1000,6 @@
   },
   {
     "topic": "How a trebuchet turns a falling weight into a fast throw",
-    "visual_family": "trebuchet",
-    "owner": "48821171152",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "trebuchet"
-  },
-  {
-    "topic": "How a trebuchet turns a falling weight into a fast throw",
     "mechanism": "trebuchet",
     "visual_family": "trebuchet",
     "state": "created",
