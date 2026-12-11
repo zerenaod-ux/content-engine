@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-11T17:49:54.381374+00:00",
+  "checked_at": "2026-12-11T17:57:43.518126+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -903,6 +903,30 @@
     {
       "tag": "ce-20261211-1701",
       "title": "Why a Light Switch Always Snaps \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261211-1749",
+      "title": "How Two Wings Pull Out a Cork \u2699\ufe0f",
       "platforms": {
         "youtube": [
           {
