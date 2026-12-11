@@ -1100,14 +1100,6 @@
   },
   {
     "topic": "How squeezing a bellows blasts a burst of air",
-    "visual_family": "bellows",
-    "owner": "48877333856",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "bellows"
-  },
-  {
-    "topic": "How squeezing a bellows blasts a burst of air",
     "mechanism": "bellows",
     "visual_family": "bellows",
     "state": "created",
