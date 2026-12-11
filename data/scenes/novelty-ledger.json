@@ -980,14 +980,6 @@
   },
   {
     "topic": "How a gumball machine drops exactly one gumball per turn",
-    "visual_family": "gumball_machine",
-    "owner": "48811665474",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "gumball_machine"
-  },
-  {
-    "topic": "How a gumball machine drops exactly one gumball per turn",
     "mechanism": "gumball_machine",
     "visual_family": "gumball_machine",
     "state": "created",
