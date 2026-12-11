@@ -114,5 +114,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 2: hopper, lid). Not visible: burr, handle, spring. Make those parts large, in front, and skipped by draw() when named in hidden",
     "prompt_version": "foundry-v4",
     "at": "2026-12-11T11:40:50+00:00"
+  },
+  {
+    "idea": "spring-loaded tongs",
+    "reason": "No acceptable machine after 5 tries. Last problem: Picture check failed; nothing was rendered: beat 1 at 10.8s: flat shading (6 tones); parts look like plain boxes; beat 2 at 14.1s: flat shading (6 tones); parts look like plain boxes; beat 2 at 16.8s: flat shading (6 tones); parts look like plain boxes; beat 4 at 26.1s: flat shading (6 tones); parts",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-11T13:43:04+00:00"
   }
 ]
