@@ -34,3 +34,33 @@ Note: `studio_lib/music_box.py` is an older, unregistered cylinder music box dra
 
 ## Back-to-back builds
 - Only one factory run can render at a time. After a successful build, the step "Start the next authored video" in `.github/workflows/how-it-ticks-factory.yml` starts the next run if an authored machine is still unused. The chain stops by itself when every authored machine has a video.
+
+## 20 more machines (owner request, Dec 11 10:07 CT)
+Every one was checked against all past video titles and topics (videos, history, novelty and topic ledgers) so none repeats an earlier video. Dropped while checking: hand pump (a well pump video exists), float valve (made before), balance scale (too close to the seesaw videos), hand dynamo (a crank lamp video exists), windmill (wind turbine videos exist).
+
+All 20 share `studio_lib/authored_kit.py` (display frame, sliding cover, camera shots, beat timing). Each passed the script rules (`director.validate`), the motion contract, part visibility and the whole-object overview check, and a frame review.
+
+| Key | Machine | Topic |
+|---|---|---|
+| tape_measure | tape measure | How a tape measure pulls its blade back in |
+| hole_punch | paper hole punch | How a hole punch cuts a clean round hole |
+| umbrella_frame | umbrella frame | How an umbrella opens with one push |
+| water_wheel | overshot water wheel | How a water wheel turns falling water into power |
+| archimedes_screw | Archimedes screw | How an Archimedes screw lifts water uphill |
+| jack_in_the_box | jack-in-the-box | How a jack-in-the-box knows when to pop |
+| typewriter_key | typewriter key and typebar | How a typewriter key prints a letter |
+| piano_action | piano key action | How a piano key makes a hammer strike a string |
+| clothes_wringer | hand-cranked clothes wringer | How a clothes wringer squeezes water out |
+| fishing_reel | fishing reel | How a fishing reel winds line in so fast |
+| coin_sorter | coin sorter | How a coin sorter separates coins by size |
+| water_tap | compression water tap | How a water tap turns the flow on and off |
+| conveyor_belt | belt conveyor | How a conveyor belt carries boxes along |
+| lawn_sprinkler | rotating lawn sprinkler | How a lawn sprinkler spins itself with water |
+| pinball_flipper | pinball flipper | How a pinball flipper swings so fast |
+| nail_clipper | nail clipper | How a nail clipper multiplies a light press |
+| bellows | fireplace bellows | How bellows push a jet of air |
+| spring_scale | kitchen dial scale | How a kitchen scale turns weight into a dial reading |
+| windup_toy | wind-up toy car | How a wind-up toy car stores energy to roll |
+| pencil_sharpener | crank pencil sharpener | How a crank pencil sharpener cuts a perfect point |
+
+The render chain picks them in file order after the first 10, one video about every 25 minutes.
