@@ -1902,5 +1902,19 @@
     "category": "tested mechanism",
     "record_run": "48872983512",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: Measured audio did not uniquely contain action cue in beat 1; hold before rendering\n",
+    "date": "2026-12-11",
+    "topic": "How an Archimedes screw lifts water uphill",
+    "title": "",
+    "subject": "archimedes_screw",
+    "keywords": [],
+    "category": "authored plan",
+    "failed": true,
+    "record_run": "48876127492",
+    "record_attempt": "1",
+    "owner": "48876127492"
   }
 ]
