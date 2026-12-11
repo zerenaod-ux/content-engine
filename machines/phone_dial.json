@@ -1,0 +1,162 @@
+{
+ "key": "phone_dial",
+ "module": "studio_lib.phone_dial",
+ "family": "phone_dial",
+ "pattern": "\\b(telephone\\ dial|phone\\ dial|dial\\ telephone|rotary\\ dial)s?\\b",
+ "detect": "telephone\\ dial|phone\\ dial|dial\\ telephone|rotary\\ dial",
+ "block": "(?!x)x",
+ "description": "A telephone dial in front view: winding a finger hole to the finger stop stretches a return spring; the spring turns the dial back and a ring gear turns a small three-lobe cam that opens the contacts once per digit; no hand, phone handset or wires shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "Introduce a recognizable telephone dial: a dark dial with ten finger holes, a metal finger stop at the lower right, and a small gear and contacts beside it. Everything is still.",
+  "cutaway": "Behind the dial are a brass ring gear, a return spring, a small steel gear carrying a three-lobe cam, and a pair of springy electrical contacts.",
+  "drive": "Dialling three: the dial is turned clockwise until the third hole reaches the finger stop, stretching the return spring. A one-way clutch keeps the small gear still.",
+  "response": "Let go, and the spring pulls the dial back. The ring gear turns the small gear, and each cam lobe pushes the contacts open: three openings, three pulses.",
+  "hold": "No part moves for this explanation. The ring gear has forty teeth and the small gear ten, so every thirty degrees of return turns one cam lobe past the contacts: one pulse per step.",
+  "repeat": "Dialling two: the dial is turned clockwise again until the second hole meets the finger stop, stretching the spring once more.",
+  "limit": "The spring returns the dial, and the cam opens the contacts twice: two pulses for the digit two.",
+  "payoff": "Finger stop, spring, gears and cam work together: each digit becomes that many clicks of the contacts. No hand or handset is shown."
+ },
+ "source": "https://en.wikipedia.org/wiki/Rotary_dial",
+ "contract": {
+  "subjects": [
+   "\\b(dial|holes?|finger\\ stop|stop|spring|gears?|cam|lobes?|contacts?|pulses?)",
+   "\\b(dial|holes?|finger\\ stop|stop|spring|gears?|cam|lobes?|contacts?|pulses?)",
+   "\\b(dial|holes?|finger\\ stop|stop|spring|gears?|cam|lobes?|contacts?|pulses?)",
+   "\\b(dial|holes?|finger\\ stop|stop|spring|gears?|cam|lobes?|contacts?|pulses?)",
+   "\\b(dial|holes?|finger\\ stop|stop|spring|gears?|cam|lobes?|contacts?|pulses?)",
+   "\\b(dial|holes?|finger\\ stop|stop|spring|gears?|cam|lobes?|contacts?|pulses?)",
+   "\\b(dial|holes?|finger\\ stop|stop|spring|gears?|cam|lobes?|contacts?|pulses?)",
+   "\\b(dial|holes?|finger\\ stop|stop|spring|gears?|cam|lobes?|contacts?|pulses?)"
+  ],
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "2": {
+    "dial": -1
+   },
+   "3": {
+    "dial": 1,
+    "cam": 1,
+    "pulses": 1
+   },
+   "5": {
+    "dial": -1
+   },
+   "6": {
+    "dial": 1,
+    "cam": 1,
+    "pulses": 1
+   },
+   "7": {
+    "cut": -1
+   }
+  },
+  "holds": {
+   "0": [
+    "dial",
+    "cam",
+    "pulses",
+    "cut"
+   ],
+   "1": [
+    "dial",
+    "cam",
+    "pulses"
+   ],
+   "2": [
+    "cam",
+    "pulses",
+    "cut"
+   ],
+   "3": [
+    "cut"
+   ],
+   "4": [
+    "dial",
+    "cam",
+    "pulses",
+    "cut"
+   ],
+   "5": [
+    "cam",
+    "pulses",
+    "cut"
+   ],
+   "6": [
+    "cut"
+   ],
+   "7": [
+    "dial",
+    "cam",
+    "pulses"
+   ]
+  },
+  "visible": [
+   [
+    2,
+    "frame"
+   ],
+   [
+    2,
+    "ring"
+   ],
+   [
+    2,
+    "dial"
+   ],
+   [
+    2,
+    "spring"
+   ],
+   [
+    2,
+    "cam"
+   ],
+   [
+    2,
+    "contacts"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "cam|contacts|ring gear|spring",
+  "payoff": "clicks?|contacts|pulses?|digit"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(hands?|fingers? (?!stop)|person|people|handsets?|wires?|electricity\\ flows|operator|exchange|voice)\\b",
+   "message": "no hand, handset, wire or exchange is depicted; speak only of the dial, finger stop, spring, gears, cam and contacts"
+  },
+  {
+   "pattern": "\\b(motor|battery|digital|button)s?\\b",
+   "message": "no motor, battery or button is shown"
+  },
+  {
+   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  }
+ ],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Cutaway \u00b7 simplified telephone dial \u00b7 turn illustrated"
+ },
+ "title": "telephone dial"
+}

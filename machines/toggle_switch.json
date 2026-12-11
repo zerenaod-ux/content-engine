@@ -1,0 +1,166 @@
+{
+ "key": "toggle_switch",
+ "module": "studio_lib.toggle_switch",
+ "family": "toggle_switch",
+ "pattern": "\\b(toggle\\ switch|light\\ switch|wall\\ switch|toggle\\ light\\ switch)(es)?\\b",
+ "detect": "toggle\\ switch|light\\ switch|wall\\ switch",
+ "block": "(?!x)x",
+ "description": "A toggle light switch in side cutaway: the handle's spring-loaded plunger rides over the pivot of a rocking contact bar and snaps it across, closing or opening the contacts of a lamp circuit; no hand, wall wiring or power plant shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "Introduce a recognizable toggle light switch: a white handle sticking out of a wall plate, a box below it, and a lamp beside it that is off. Everything is still.",
+  "cutaway": "Inside are a spring-loaded plunger fixed to the handle, a brass rocker bar on a pivot, and two contacts under the rocker's ends.",
+  "drive": "A push moves the handle across. The plunger squeezes its spring and slides along the rocker; past the rocker's pivot, the spring snaps the rocker over.",
+  "response": "The rocker's right end now presses on the brass contact, closing the lamp circuit, and the lamp lights up.",
+  "hold": "No part moves for this explanation. The spring stays squeezed, pressing the rocker firmly onto the contact, so the switch cannot rest half-way.",
+  "repeat": "A push moves the handle back. The plunger slides back past the pivot, and the spring snaps the rocker the other way.",
+  "limit": "The rocker lifts off the brass contact, opening the circuit, and the lamp goes dark.",
+  "payoff": "Handle, spring, plunger and rocker work together: a slow push becomes a fast snap, so the contacts open or close in an instant. No hand is shown."
+ },
+ "source": "https://en.wikipedia.org/wiki/Light_switch",
+ "contract": {
+  "subjects": [
+   "\\b(switch|handle|plunger|spring|rocker|contacts?|lamp|circuit|pivot)",
+   "\\b(switch|handle|plunger|spring|rocker|contacts?|lamp|circuit|pivot)",
+   "\\b(switch|handle|plunger|spring|rocker|contacts?|lamp|circuit|pivot)",
+   "\\b(switch|handle|plunger|spring|rocker|contacts?|lamp|circuit|pivot)",
+   "\\b(switch|handle|plunger|spring|rocker|contacts?|lamp|circuit|pivot)",
+   "\\b(switch|handle|plunger|spring|rocker|contacts?|lamp|circuit|pivot)",
+   "\\b(switch|handle|plunger|spring|rocker|contacts?|lamp|circuit|pivot)",
+   "\\b(switch|handle|plunger|spring|rocker|contacts?|lamp|circuit|pivot)"
+  ],
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "2": {
+    "lever": 1,
+    "rocker": 1
+   },
+   "3": {
+    "light": 1
+   },
+   "5": {
+    "lever": -1,
+    "rocker": -1
+   },
+   "6": {
+    "light": -1
+   },
+   "7": {
+    "cut": -1
+   }
+  },
+  "holds": {
+   "0": [
+    "lever",
+    "rocker",
+    "light",
+    "cut"
+   ],
+   "1": [
+    "lever",
+    "rocker",
+    "light"
+   ],
+   "2": [
+    "light",
+    "cut"
+   ],
+   "3": [
+    "lever",
+    "rocker",
+    "cut"
+   ],
+   "4": [
+    "lever",
+    "rocker",
+    "light",
+    "cut"
+   ],
+   "5": [
+    "light",
+    "cut"
+   ],
+   "6": [
+    "lever",
+    "rocker",
+    "cut"
+   ],
+   "7": [
+    "lever",
+    "rocker",
+    "light"
+   ]
+  },
+  "visible": [
+   [
+    2,
+    "frame"
+   ],
+   [
+    2,
+    "housing"
+   ],
+   [
+    2,
+    "handle"
+   ],
+   [
+    2,
+    "plunger"
+   ],
+   [
+    2,
+    "rocker"
+   ],
+   [
+    2,
+    "contacts"
+   ],
+   [
+    2,
+    "lamp"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "plunger|rocker|contacts|spring",
+  "payoff": "contacts|snap|spring|rocker"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(hands?|fingers?|person|people|power\\ plant|grid|outlets?|sockets?|volts?|voltage|amps?|electrons?|shocks?)\\b",
+   "message": "no hand, mains supply or electrical numbers are shown; speak of the handle, spring, plunger, rocker, contacts and lamp circuit"
+  },
+  {
+   "pattern": "\\b(magnets?|motors?|batter(y|ies))\\b",
+   "message": "no magnet, motor or battery is shown"
+  },
+  {
+   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  }
+ ],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Cutaway \u00b7 simplified toggle switch \u00b7 push illustrated"
+ },
+ "title": "toggle light switch"
+}

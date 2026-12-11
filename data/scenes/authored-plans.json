@@ -206,5 +206,213 @@
     }
    ]
   }
+ },
+ {
+  "mechanism": "phone_dial",
+  "topic": "How a telephone dial counts out each digit as clicks",
+  "plan": {
+   "title": "How a Phone Dial Counts Your Number",
+   "hook": "Numbers made of clicks",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How does a spinning phone dial count out a number?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "Behind the dial hide a ring gear, a spring, a cam and contacts.",
+     "camera": "mechanism",
+     "motion_cue": "a ring gear, a spring, a cam"
+    },
+    {
+     "action": "drive",
+     "say": "Dialing three winds the dial to the finger stop, stretching the return spring.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "Let go, and the spring pulls it back while the cam clicks the contacts three times.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "Forty teeth on the ring turn ten on the cam, one click per step.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Dialing two winds the dial again, this time to the second hole.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "The spring returns it, and the contacts click open exactly twice.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "Each digit becomes that many clicks of the contacts, sent down the line.",
+     "camera": "wide",
+     "motion_cue": "that many clicks of the contacts"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "toggle_switch",
+  "topic": "Why a light switch snaps instead of stopping halfway",
+  "plan": {
+   "title": "Why a Light Switch Always Snaps",
+   "hook": "Never stuck halfway",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "Why does a light switch always snap, never stopping halfway?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "Inside, a spring-loaded plunger presses down on a brass rocker.",
+     "camera": "mechanism",
+     "motion_cue": "a spring-loaded plunger"
+    },
+    {
+     "action": "drive",
+     "say": "Pushing the handle squeezes the spring until the plunger passes the rocker's pivot.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "The rocker snaps down onto the brass contact, closing the circuit, and the lamp lights.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "The squeezed spring keeps pressing the rocker hard against that contact.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Push the handle back, and the plunger crosses the pivot the other way.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "The rocker snaps up off the contact, the circuit opens, and the lamp goes dark.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "A slow push becomes a fast snap, so the contacts never linger halfway.",
+     "camera": "wide",
+     "motion_cue": "a fast snap"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "salad_spinner",
+  "topic": "How a salad spinner dries leaves by spinning them",
+  "plan": {
+   "title": "How Spinning Dries Wet Salad",
+   "hook": "Drying without squeezing",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How does spinning a basket dry wet salad leaves?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "Under the lid, a big gear drives a small gear on the slotted basket.",
+     "camera": "mechanism",
+     "motion_cue": "a big gear drives a small gear"
+    },
+    {
+     "action": "drive",
+     "say": "Turning the crank spins the big gear, which whirls the basket of leaves.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "Water drops fly straight out through the slots and splash onto the outer bowl.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "Thirty-six teeth turn twelve, so the basket spins three times per crank turn.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Keep cranking, and more drops shoot through the slots onto the bowl wall.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "The water now sits on the solid bowl, while the basket keeps the leaves.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "Spinning separates water from leaves without squeezing a single leaf.",
+     "camera": "wide",
+     "motion_cue": "separates water from leaves"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "wing_corkscrew",
+  "topic": "How a wing corkscrew pulls a cork with gears",
+  "plan": {
+   "title": "How Two Wings Pull Out a Cork",
+   "hook": "Wings that pull corks",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How do two little wings pull a stubborn cork out?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "Inside the bell, a toothed rack meshes with gears on both wings.",
+     "camera": "mechanism",
+     "motion_cue": "a toothed rack"
+    },
+    {
+     "action": "drive",
+     "say": "Turning the handle screws the worm into the cork, and the rack lifts both wings.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "Pushing the wings down turns the gears, driving the rack and cork upward.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "Long wings around small gears turn a gentle push into a strong pull.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Press the wings all the way down, and the cork slides free.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "The cork now rests up inside the bell, still held on the worm.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "Turning screws the worm in, and pressing the wings pulls the cork out.",
+     "camera": "wide",
+     "motion_cue": "pulls the cork out"
+    }
+   ]
+  }
  }
 ]

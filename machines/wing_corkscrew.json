@@ -1,0 +1,172 @@
+{
+ "key": "wing_corkscrew",
+ "module": "studio_lib.wing_corkscrew",
+ "family": "wing_corkscrew",
+ "pattern": "\\b(wing\\ corkscrew|winged\\ corkscrew|butterfly\\ corkscrew|corkscrews?)\\b",
+ "detect": "wing\\ corkscrew|winged\\ corkscrew|butterfly\\ corkscrew|corkscrew",
+ "block": "(?!x)x",
+ "description": "A wing corkscrew on a bottle, front view: turning the handle screws the worm into the cork while the toothed shaft turns two geared wings up; pushing the wings down pulls the shaft, worm and cork up; no hands, wine or glasses shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "Introduce a recognizable wing corkscrew sitting on a green bottle: a steel bell on the bottle mouth, a red top handle, two steel wings with red tips, and a cork in the neck. Everything is still.",
+  "cutaway": "Inside the bell are the spiral steel worm above the cork and a toothed rack on the shaft. Two brass gears on the wings' pivots mesh with the rack.",
+  "drive": "A turn of the handle screws the worm down into the cork. The rack slides down with it, turning both gears, so the two wings rise up.",
+  "response": "Pushing the raised wings down turns the gears back. They drive the rack up, and the worm drags the cork partly up out of the neck.",
+  "hold": "No part moves for this explanation. The wing tips are far from the gears' centres, so a small push on the wings becomes a strong pull on the rack.",
+  "repeat": "Pushing the wings all the way down lifts the rack further, and the cork comes completely out of the bottle neck.",
+  "limit": "No part moves for this explanation. The cork now sits up in the bell, held on the worm, clear of the bottle.",
+  "payoff": "Handle, worm, rack and geared wings work together: turning screws in, pressing down pulls out. No hand or wine is shown."
+ },
+ "source": "https://en.wikipedia.org/wiki/Corkscrew",
+ "contract": {
+  "subjects": [
+   "\\b(corkscrew|handle|worm|cork|rack|gears?|wings?|bell|bottle|shaft)",
+   "\\b(corkscrew|handle|worm|cork|rack|gears?|wings?|bell|bottle|shaft)",
+   "\\b(corkscrew|handle|worm|cork|rack|gears?|wings?|bell|bottle|shaft)",
+   "\\b(corkscrew|handle|worm|cork|rack|gears?|wings?|bell|bottle|shaft)",
+   "\\b(corkscrew|handle|worm|cork|rack|gears?|wings?|bell|bottle|shaft)",
+   "\\b(corkscrew|handle|worm|cork|rack|gears?|wings?|bell|bottle|shaft)",
+   "\\b(corkscrew|handle|worm|cork|rack|gears?|wings?|bell|bottle|shaft)",
+   "\\b(corkscrew|handle|worm|cork|rack|gears?|wings?|bell|bottle|shaft)"
+  ],
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "2": {
+    "handle": 1,
+    "shaft": -1,
+    "wings": 1
+   },
+   "3": {
+    "shaft": 1,
+    "wings": -1,
+    "cork": 1
+   },
+   "5": {
+    "shaft": 1,
+    "wings": -1,
+    "cork": 1
+   },
+   "7": {
+    "cut": -1
+   }
+  },
+  "holds": {
+   "0": [
+    "handle",
+    "shaft",
+    "wings",
+    "cork",
+    "cut"
+   ],
+   "1": [
+    "handle",
+    "shaft",
+    "wings",
+    "cork"
+   ],
+   "2": [
+    "cork",
+    "cut"
+   ],
+   "3": [
+    "handle",
+    "cut"
+   ],
+   "4": [
+    "handle",
+    "shaft",
+    "wings",
+    "cork",
+    "cut"
+   ],
+   "5": [
+    "handle",
+    "cut"
+   ],
+   "6": [
+    "handle",
+    "shaft",
+    "wings",
+    "cork",
+    "cut"
+   ],
+   "7": [
+    "handle",
+    "shaft",
+    "wings",
+    "cork"
+   ]
+  },
+  "visible": [
+   [
+    2,
+    "frame"
+   ],
+   [
+    2,
+    "bottle"
+   ],
+   [
+    2,
+    "cork"
+   ],
+   [
+    2,
+    "bell"
+   ],
+   [
+    2,
+    "worm"
+   ],
+   [
+    2,
+    "rack"
+   ],
+   [
+    2,
+    "wings"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "rack|worm|gears?",
+  "payoff": "cork|wings|worm|pulls?"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(hands?|arms?|person|people|wine|glass(es)?|drinks?|alcohol|waiter|sommelier)\\b",
+   "message": "no hand, wine or glass is depicted; speak only of the handle, worm, rack, geared wings, bell, cork and bottle"
+  },
+  {
+   "pattern": "\\b(newtons?|kilograms?|pounds?|percent|times\\ stronger)\\b",
+   "message": "no force number is shown"
+  },
+  {
+   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  }
+ ],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Cutaway \u00b7 simplified wing corkscrew \u00b7 push illustrated"
+ },
+ "title": "wing corkscrew"
+}

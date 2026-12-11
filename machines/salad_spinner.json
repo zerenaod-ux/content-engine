@@ -1,0 +1,160 @@
+{
+ "key": "salad_spinner",
+ "module": "studio_lib.salad_spinner",
+ "family": "salad_spinner",
+ "pattern": "\\b(salad\\ spinner|lettuce\\ spinner|salad\\ dryer)s?\\b",
+ "detect": "salad\\ spinner|lettuce\\ spinner|salad\\ dryer",
+ "block": "(?!x)x",
+ "description": "A salad spinner seen from above with the lid cut away: a crank turns a big gear that spins a small gear and the slotted basket three times as fast; water drops fly out through the slots onto the solid outer bowl while the leaves stay inside; no hands or kitchen shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "Introduce a recognizable salad spinner seen from above: a clear outer bowl, a slotted inner basket of wet green leaves, and a red crank on top. Everything is still.",
+  "cutaway": "Under the lid are a big brass gear turned by the crank and a small steel gear on the basket's axle. The basket's wall is full of slots; the outer bowl is solid.",
+  "drive": "A push turns the crank and the big gear. Its teeth spin the small gear, and the slotted basket whirls with the leaves inside.",
+  "response": "As the basket spins, water drops on the leaves fly straight outward through the slots and land on the wall of the solid outer bowl.",
+  "hold": "No part moves for this explanation. The big gear has thirty-six teeth and the small gear twelve, so the basket spins three times for every crank turn.",
+  "repeat": "A second push keeps the crank turning. The basket spins again, and more water flies out through the slots onto the bowl.",
+  "limit": "No part moves for this explanation. The water now sits on the outer bowl, outside the basket, while the leaves stay inside, held back by the basket wall.",
+  "payoff": "Crank, gears, slotted basket and solid bowl work together: spinning separates water from leaves without squeezing them. No hand is shown."
+ },
+ "source": "https://en.wikipedia.org/wiki/Salad_spinner",
+ "contract": {
+  "subjects": [
+   "\\b(salad|crank|gears?|basket|slots?|leaves|water|drops?|bowl|spinner)",
+   "\\b(salad|crank|gears?|basket|slots?|leaves|water|drops?|bowl|spinner)",
+   "\\b(salad|crank|gears?|basket|slots?|leaves|water|drops?|bowl|spinner)",
+   "\\b(salad|crank|gears?|basket|slots?|leaves|water|drops?|bowl|spinner)",
+   "\\b(salad|crank|gears?|basket|slots?|leaves|water|drops?|bowl|spinner)",
+   "\\b(salad|crank|gears?|basket|slots?|leaves|water|drops?|bowl|spinner)",
+   "\\b(salad|crank|gears?|basket|slots?|leaves|water|drops?|bowl|spinner)",
+   "\\b(salad|crank|gears?|basket|slots?|leaves|water|drops?|bowl|spinner)"
+  ],
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "2": {
+    "crank": 1,
+    "basket": -1
+   },
+   "3": {
+    "crank": 1,
+    "basket": -1,
+    "water": 1
+   },
+   "5": {
+    "crank": 1,
+    "basket": -1,
+    "water": 1
+   },
+   "7": {
+    "cut": -1
+   }
+  },
+  "holds": {
+   "0": [
+    "crank",
+    "basket",
+    "water",
+    "cut"
+   ],
+   "1": [
+    "crank",
+    "basket",
+    "water"
+   ],
+   "2": [
+    "water",
+    "cut"
+   ],
+   "3": [
+    "cut"
+   ],
+   "4": [
+    "crank",
+    "basket",
+    "water",
+    "cut"
+   ],
+   "5": [
+    "cut"
+   ],
+   "6": [
+    "crank",
+    "basket",
+    "water",
+    "cut"
+   ],
+   "7": [
+    "crank",
+    "basket",
+    "water"
+   ]
+  },
+  "visible": [
+   [
+    2,
+    "frame"
+   ],
+   [
+    2,
+    "bowl"
+   ],
+   [
+    2,
+    "basket"
+   ],
+   [
+    2,
+    "water"
+   ],
+   [
+    2,
+    "gears"
+   ],
+   [
+    2,
+    "crank"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "gears?|slots?|basket",
+  "payoff": "water|leaves|bowl|spinning"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(hands?|person|people|kitchen|chef|cook|motor|electric|centrifugal\\ force)\\b",
+   "message": "no hand, kitchen or motor is depicted; and say the drops fly straight out once nothing holds them, not a 'centrifugal force'"
+  },
+  {
+   "pattern": "\\b(rpm|g-force|g\\ force|percent)\\b",
+   "message": "no speed or force number is shown; keep to the 3-to-1 gear ratio"
+  },
+  {
+   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  }
+ ],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Cutaway \u00b7 simplified salad spinner \u00b7 input turn illustrated"
+ },
+ "title": "salad spinner"
+}

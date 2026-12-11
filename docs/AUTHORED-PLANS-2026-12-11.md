@@ -19,5 +19,9 @@
 | gumball_machine | Glass globe over a four-pocket feed wheel; a quarter turn of the handle delivers one gumball down the chute | How a gumball machine drops exactly one gumball per turn |
 | bicycle_bell | Rotary bell: thumb lever's 30-tooth gear spins an 8-tooth pinion and a rotor with two clappers; spring return rings again | How a bicycle bell rings twice from one thumb push |
 | trebuchet | Counterweight trebuchet, 4-to-1 arm, sling release, winch rewind | How a trebuchet turns a falling weight into a fast throw |
+| phone_dial | Telephone dial: wind to the finger stop, spring return turns a 40:10 ring gear and a three-lobe cam that opens the contacts once per step | How a telephone dial counts out each digit as clicks |
+| toggle_switch | Toggle light switch: spring plunger passes over the rocker pivot and snaps the contacts; lamp circuit | Why a light switch snaps instead of stopping halfway |
+| salad_spinner | Salad spinner from above: 36:12 gears spin the slotted basket; drops fly out onto the solid bowl | How a salad spinner dries leaves by spinning them |
+| wing_corkscrew | Wing corkscrew: worm screws into the cork while the rack turns two geared wings up; pressing them pulls the cork | How a wing corkscrew pulls a cork with gears |
 
 Note: `studio_lib/music_box.py` is an older, unregistered cylinder music box drawing (no spec). It is kept as it was; the new machine uses the key `disc_music_box`.
