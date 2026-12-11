@@ -284,6 +284,7 @@ def component_camera(t,tl,plan):
     if v:zoom*=float(v['zoom']);az+=float(v['az'])   # a story looks at the same machine from a different side
     return zoom,target,az
 
+SPEECH_CAPTIONS=os.environ.get('CE_SPEECH_CAPTIONS')=='1'   # 2026-12-11 owner: How It Ticks videos carry no subtitles; set CE_SPEECH_CAPTIONS=1 to bring them back
 def cinematic_look():
     """On wherever the renderer is installed. The factory job requires it (CE_REQUIRE_LOOK), so a missing package stops the job instead of quietly making plain videos."""
     if os.environ.get('CE_LOOK')=='plain':return False
@@ -325,7 +326,7 @@ def component_picture(t,tl,plan,hidden=(),want_scene=False,zoom_scale=1.0):
     if look:
         s,bare,clear=cinematic.split_cover(module,make,t,tl,hidden,measure=want_scene);ground,wall=cinematic.theme(mechanism)
         im=cinematic.render(bare,floor,ground,wall,scale,phase=-.35+.7*t/max(1.,tl['duration']),clear=clear)
-        im=Image.composite(im,Image.new('RGB',im.size,(5,8,13)),title_shade(im.size));d=ImageDraw.Draw(im)   # keeps the title readable when a part passes behind it
+        im=Image.composite(im,Image.new('RGB',im.size,tuple(int(c*.30) for c in wall)),title_shade(im.size));d=ImageDraw.Draw(im)   # 2026-12-11: band tinted from the backdrop colour, not black. Keeps the title readable when a part passes behind it
         d.text((42*scale,65*scale),'HOW IT TICKS',font=visual_quality.font(FONT),fill=(214,185,109))
     else:
         base_bg=module.background() if hasattr(module,'background') else BG;base_bg=base_bg.resize((720*scale,1280*scale),Image.Resampling.BICUBIC)
@@ -367,7 +368,7 @@ def component_picture(t,tl,plan,hidden=(),want_scene=False,zoom_scale=1.0):
             d.line((px*scale,py*scale,(x+w/2)*scale,(y+h)*scale),fill=(255,255,255) if dark else (31,77,89),width=2*scale)
             d.rounded_rectangle((x*scale,y*scale,(x+w)*scale,(y+h)*scale),radius=12*scale,fill=(250,244,226) if not dark else (36,48,66),outline=(31,77,89) if not dark else (140,190,220),width=2*scale)
             d.text(((x+13)*scale,(y+7)*scale),text,font=f,fill=(31,57,66) if not dark else (232,240,246))
-    if look or mechanism.startswith('recipe_'):   # big burned-in speech captions, 3 words at a time (what the 1K+ hits had)
+    if SPEECH_CAPTIONS and (look or mechanism.startswith('recipe_')):   # big burned-in speech captions, 3 words at a time; off since 2026-12-11 (owner)
         from studio_lib.camera_direction import clause_starts
         b=tl['beats'][beat];cs=clause_starts(b);bend=float(b['start'])+.08+float(b.get('voice_duration') or 4.)
         parts=[q for q in re.split(r'(?<=[,;:.!?])\s+',str(b.get('say',''))) if q.strip()]

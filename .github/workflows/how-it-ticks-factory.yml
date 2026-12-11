@@ -187,6 +187,26 @@ jobs:
           gh label create "checks-$V" --color $([ "$V" = ok ] && echo 22863a || echo d29922) 2>/dev/null || true
           gh issue create --title "How It Ticks: $TITLE" --label scene-review --label "checks-$V" --body-file body.txt
           [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: How It Ticks: new video" -H "Click: https://zerenaod-ux.github.io/shelfmade-dashboard/app/#review" -d "$TITLE (not posted) is ready to watch in the app." "https://ntfy.sh/$NTFY_TOPIC" > /dev/null || true
+      - name: Start the next authored video (2026-12-11, owner asked for ten hand-written videos)
+        # One factory run at a time (concurrency group), and GitHub keeps only one waiting run, so each successful run starts
+        # the next one while an unused machine with an authored plan remains. A failed run stops the chain for inspection.
+        if: success() && steps.capacity.outputs.should_build == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NEXT=$(python3 - <<'PY'
+          import json
+          from studio_lib import authored, novelty, machine_spec
+          from studio_lib.registry import REGISTRY
+          machine_spec.ensure_loaded()
+          made = json.load(open('auto-scene.json')).get('mechanism') if __import__('os').path.exists('auto-scene.json') else None
+          free = {k for k, s in novelty.available_pairs(REGISTRY, novelty.records()) if s is None} - {made}
+          left = [r['mechanism'] for r in authored.load() if r['mechanism'] in free]
+          print(len(left))
+          PY
+          )
+          echo "authored machines still unused: $NEXT"
+          if [ "${NEXT:-0}" -gt 0 ]; then gh api -X POST repos/${{ github.repository }}/actions/workflows/how-it-ticks-factory.yml/dispatches -f ref=main -f 'inputs[topic]=auto'; echo 'next authored video requested'; fi
       - name: Remember this angle and retain failed-attempt diagnostics
         if: always() && steps.capacity.outputs.should_build == 'true'
         env:

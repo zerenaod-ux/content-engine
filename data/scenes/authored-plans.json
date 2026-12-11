@@ -414,5 +414,109 @@
     }
    ]
   }
+ },
+ {
+  "mechanism": "can_opener",
+  "topic": "How a hand can opener cuts around the lid",
+  "plan": {
+   "title": "How One Little Key Opens a Can",
+   "hook": "A key that opens cans",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How does turning one little key open a whole can?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "Two wheels grip the rim: a sharp cutting wheel and a toothed feed wheel.",
+     "camera": "mechanism",
+     "motion_cue": "a sharp cutting wheel"
+    },
+    {
+     "action": "drive",
+     "say": "Squeezing the handles presses the cutting wheel straight down through the lid.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "Turning the key spins the feed wheel, whose teeth walk the can around.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "The cutting wheel never travels, so the cut follows the rim exactly.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Keep turning the key, and the groove runs all the way around.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "Once the groove closes into a full circle, the lid lifts free.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "One small turning key slices open the whole lid, rim to rim.",
+     "camera": "wide",
+     "motion_cue": "slices open the whole lid"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "mousetrap",
+  "topic": "How a spring mousetrap snaps from a tiny nudge",
+  "plan": {
+   "title": "How a Tiny Nudge Snaps a Mousetrap",
+   "hook": "A nudge sets off a snap",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How does a tiny nudge make a mousetrap snap shut?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "A wound spring pushes the hammer, held back by a thin hold-down bar.",
+     "camera": "mechanism",
+     "motion_cue": "A wound spring pushes the hammer"
+    },
+    {
+     "action": "drive",
+     "say": "A small nudge tips the trigger pedal, and its catch slides off the bar.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "Freed, the hold-down bar flips up, and the spring swings the hammer over.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "The spring stores energy, and one tiny hook holds all of it back.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Resetting pulls the hammer back and hooks the bar under the catch again.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "Now the whole spring force waits on that one small catch.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "A feather-light touch on the trigger unleashes a fast, strong snap.",
+     "camera": "wide",
+     "motion_cue": "a fast, strong snap"
+    }
+   ]
+  }
  }
 ]

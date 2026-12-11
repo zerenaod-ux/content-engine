@@ -1,0 +1,160 @@
+{
+ "key": "mousetrap",
+ "module": "studio_lib.mousetrap",
+ "family": "mousetrap",
+ "pattern": "\\b(mousetraps?|mouse\\ traps?|spring\\ traps?)\\b",
+ "detect": "mousetrap|mouse\\ trap|spring\\ trap",
+ "block": "(?!x)x",
+ "description": "A spring mousetrap in side view: a wound coil spring swings a steel hammer half a turn when a nudge on the trigger pedal frees the hold-down bar; reset pulls the hammer back and re-hooks the bar; no animal, bait or hands shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "Introduce a recognizable wooden mousetrap seen from the side: a wooden base, a steel hammer held flat on the left, a coil spring at its pivot, a thin hold-down bar and a yellow trigger pedal. Everything is still.",
+  "cutaway": "The coil spring is wound tight and pushes on the hammer. The hold-down bar lies across the hammer, and its tip is caught under a small catch on the trigger pedal.",
+  "drive": "A small nudge tips the trigger pedal, and its catch slides off the tip of the hold-down bar.",
+  "response": "Free of the catch, the hold-down bar flips up, and the wound spring swings the hammer half a turn to slam flat on the right.",
+  "hold": "No part moves for this explanation. The spring stores energy when the hammer is pulled back; a tiny nudge on the catch releases all of it at once.",
+  "repeat": "Resetting pulls the hammer back to the left against the spring, and the hold-down bar is hooked under the pedal's catch again.",
+  "limit": "No part moves for this explanation. The bar's tip rests under the catch, so the whole spring force waits on one small hook.",
+  "payoff": "Spring, hammer, hold-down bar and trigger work together: a feather-light touch unleashes a fast, strong snap. No animal or hand is shown."
+ },
+ "source": "https://en.wikipedia.org/wiki/Mousetrap",
+ "contract": {
+  "subjects": [
+   "\\b(trap|mousetrap|spring|hammer|bar|hold-down\\ bar|trigger|pedal|catch|base)",
+   "\\b(trap|mousetrap|spring|hammer|bar|hold-down\\ bar|trigger|pedal|catch|base)",
+   "\\b(trap|mousetrap|spring|hammer|bar|hold-down\\ bar|trigger|pedal|catch|base)",
+   "\\b(trap|mousetrap|spring|hammer|bar|hold-down\\ bar|trigger|pedal|catch|base)",
+   "\\b(trap|mousetrap|spring|hammer|bar|hold-down\\ bar|trigger|pedal|catch|base)",
+   "\\b(trap|mousetrap|spring|hammer|bar|hold-down\\ bar|trigger|pedal|catch|base)",
+   "\\b(trap|mousetrap|spring|hammer|bar|hold-down\\ bar|trigger|pedal|catch|base)",
+   "\\b(trap|mousetrap|spring|hammer|bar|hold-down\\ bar|trigger|pedal|catch|base)"
+  ],
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "2": {
+    "trigger": 1
+   },
+   "3": {
+    "latch": 1,
+    "hammer": 1
+   },
+   "5": {
+    "trigger": -1,
+    "latch": -1,
+    "hammer": -1
+   },
+   "7": {
+    "cut": -1
+   }
+  },
+  "holds": {
+   "0": [
+    "trigger",
+    "latch",
+    "hammer",
+    "cut"
+   ],
+   "1": [
+    "trigger",
+    "latch",
+    "hammer"
+   ],
+   "2": [
+    "latch",
+    "hammer",
+    "cut"
+   ],
+   "3": [
+    "trigger",
+    "cut"
+   ],
+   "4": [
+    "trigger",
+    "latch",
+    "hammer",
+    "cut"
+   ],
+   "5": [
+    "cut"
+   ],
+   "6": [
+    "trigger",
+    "latch",
+    "hammer",
+    "cut"
+   ],
+   "7": [
+    "trigger",
+    "latch",
+    "hammer"
+   ]
+  },
+  "visible": [
+   [
+    2,
+    "frame"
+   ],
+   [
+    2,
+    "base"
+   ],
+   [
+    2,
+    "spring"
+   ],
+   [
+    2,
+    "hammer"
+   ],
+   [
+    2,
+    "holdbar"
+   ],
+   [
+    2,
+    "pedal"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "spring|hold-down\\ bar|catch",
+  "payoff": "snap|spring|trigger|touch"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(mice|mouse(?!\\ ?trap)|rats?|animals?|bait|cheese|kill\\w*|hands?|fingers?|person|people)\\b",
+   "message": "no animal, bait or hand is depicted; speak only of the spring, hammer, hold-down bar, trigger pedal and catch"
+  },
+  {
+   "pattern": "\\b(newtons?|kilograms?|pounds?|mph|milliseconds?)\\b",
+   "message": "no force or speed number is shown"
+  },
+  {
+   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  }
+ ],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Cutaway \u00b7 simplified mousetrap \u00b7 nudge illustrated"
+ },
+ "title": "spring mousetrap"
+}

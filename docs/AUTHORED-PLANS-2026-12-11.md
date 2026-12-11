@@ -23,5 +23,14 @@
 | toggle_switch | Toggle light switch: spring plunger passes over the rocker pivot and snaps the contacts; lamp circuit | Why a light switch snaps instead of stopping halfway |
 | salad_spinner | Salad spinner from above: 36:12 gears spin the slotted basket; drops fly out onto the solid bowl | How a salad spinner dries leaves by spinning them |
 | wing_corkscrew | Wing corkscrew: worm screws into the cork while the rack turns two geared wings up; pressing them pulls the cork | How a wing corkscrew pulls a cork with gears |
+| can_opener | Side-wheel can opener from above: the cutting wheel stays put while the feed wheel walks the can round; the lid lifts at the end | How a hand can opener cuts around the lid |
+| mousetrap | Spring mousetrap from the side: hold-down bar on the pedal catch, coiled spring drives the hammer over when the pedal moves | How a spring mousetrap snaps from a tiny nudge |
 
 Note: `studio_lib/music_box.py` is an older, unregistered cylinder music box drawing (no spec). It is kept as it was; the new machine uses the key `disc_music_box`.
+
+## Look change (owner request, Dec 11)
+- Backdrops are now bright, clear studio colors (sky, mint, peach, lilac, sand) instead of dark rooms. Each machine keeps one color, picked from its name. The edge shadow (vignette) is much lighter. Code: `studio_lib/cinematic.py` THEMES.
+- Speech subtitles are off. Set `CE_SPEECH_CAPTIONS=1` to bring them back. The small "Working model · simplified" label stays. Code: `studio_lib/director.py` SPEECH_CAPTIONS.
+
+## Back-to-back builds
+- Only one factory run can render at a time. After a successful build, the step "Start the next authored video" in `.github/workflows/how-it-ticks-factory.yml` starts the next run if an authored machine is still unused. The chain stops by itself when every authored machine has a video.

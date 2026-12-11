@@ -258,7 +258,7 @@ def _floor(ident,eye,R,k,floor,key,LU,LV,lo,size,SM,center,refl,rk,ground,wall,o
    L=math.sqrt(dx*dx+dy*dy+dz*dz);dx/=L;dy/=L;dz/=L
    vy=(y+.5)/h;vx=(x+.5)/w
    glow=math.exp(-(((vx-.5)/.50)**2+((vy-.47)/.26)**2))
-   br=wall[0]*(.45+1.5*glow);bg=wall[1]*(.45+1.5*glow);bb=wall[2]*(.45+1.5*glow)
+   br=wall[0]*(.80+1.0*glow);bg=wall[1]*(.80+1.0*glow);bb=wall[2]*(.80+1.0*glow)   # 2026-12-11: brighter, even backdrop (was .45+1.5*glow)
    if dz<-1e-4:
     t=(floor-eye[2])/dz;px=eye[0]+t*dx;py=eye[1]+t*dy
     r=math.sqrt((px-center[0])**2+(py-center[1])**2)
@@ -328,11 +328,11 @@ def render(s,floor,ground,wall,scale,phase=0.,clear=(),key=None):
 
 @functools.lru_cache(maxsize=4)
 def vignette(w,h):
- y,x=np.mgrid[0:h,0:w];return (1-.42*np.clip((((x/w-.5)/.72)**2+((y/h-.5)/.66)**2),0,1)**1.5)[...,None].astype(np.float32)
+ y,x=np.mgrid[0:h,0:w];return (1-.16*np.clip((((x/w-.5)/.72)**2+((y/h-.5)/.66)**2),0,1)**1.5)[...,None].astype(np.float32)
 @functools.lru_cache(maxsize=4)
 def dither(w,h):return np.random.default_rng(7).random((h,w,1))*.999   # hides banding in the dark gradient
 
-THEMES={'midnight':((24,31,42),(26,44,72)),'teal':((18,32,34),(18,60,64)),'plum':((32,25,40),(58,36,76)),'ember':((36,27,23),(78,46,30)),'forest':((22,32,27),(30,62,46))}
+THEMES={'sky':((92,112,134),(118,160,206)),'mint':((86,112,104),(112,180,164)),'peach':((128,104,94),(214,152,124)),'lilac':((104,98,128),(160,144,206)),'sand':((120,110,92),(196,176,132))}   # 2026-12-11 owner: clear, bright, attractive backdrops (were dark rooms)
 def theme(mechanism):
  """Floor and wall colours. Fixed per machine, different between machines, so two videos in a row do not share one blue room."""
  import hashlib
