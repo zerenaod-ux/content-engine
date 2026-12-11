@@ -2601,5 +2601,38 @@
     },
     "record_run": "48882502538",
     "record_attempt": "1"
+  },
+  {
+    "date": "2026-12-11",
+    "tag": "ce-20261211-2227",
+    "title": "How a Light Press Clips a Nail \u2699\ufe0f",
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@a6b0babd6b75462561c056b325d8be51d29afd72/videos/ce-20261211-2227.mp4",
+    "topic": "How a Light Press Clips a Nail",
+    "topic_key": "clips light nail press",
+    "generation_origin": {
+      "event": "workflow_dispatch",
+      "automatic_slot": true,
+      "run_id": "48887325272",
+      "attempt": 1,
+      "event_sha": "2867e2381838bcc34b892444963453ea07e40c91",
+      "source_ref": "main",
+      "manual_media_edits": false
+    },
+    "production_evidence": {
+      "policy": "unattended-proof-v1",
+      "novelty_policy": "original-idea-and-visuals-v1",
+      "width": 1080,
+      "height": 1920,
+      "duration": 30.833333,
+      "media_sha256": "5465be6a99f53ae66771003f1c3f1465aa728cf160fc0fadea92a838b9942faf",
+      "alignment_revision": "causal-component-actions-v4",
+      "render_policy": "native-studio-1080-v1",
+      "voice": "af_heart",
+      "voice_policy": "how-it-ticks-narrator-v4-heart-clean",
+      "errors": [],
+      "owner_approved": false
+    },
+    "record_run": "48887325272",
+    "record_attempt": "1"
   }
 ]
