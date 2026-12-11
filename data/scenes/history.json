@@ -1752,5 +1752,17 @@
     "category": "authored plan",
     "record_run": "48821171152",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-11",
+    "topic": "How a telephone dial counts out each digit as clicks",
+    "title": "How a Phone Dial Counts Your Number \u2699\ufe0f",
+    "subject": "phone_dial",
+    "keywords": [],
+    "category": "authored plan",
+    "record_run": "48825023799",
+    "record_attempt": "1"
   }
 ]
