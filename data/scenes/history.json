@@ -1954,5 +1954,19 @@
     "category": "tested mechanism",
     "record_run": "48882502538",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: director rejected: Explain at least three visible cause-and-effect links; do not list parts\n",
+    "date": "2026-12-11",
+    "topic": "How a Lawn Sprinkler Spins When Water Flows \u2699\ufe0f",
+    "title": "",
+    "subject": "lawn_sprinkler",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48885869406",
+    "record_attempt": "1",
+    "owner": "48885869406"
   }
 ]
