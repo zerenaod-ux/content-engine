@@ -2,9 +2,9 @@
   "run_id": "48882502538",
   "attempt": 1,
   "kind": "daily-short",
-  "stage": "planning",
-  "label": "Writing and checking narration",
-  "updated_at": "2026-12-11T21:48:44.356004+00:00",
+  "stage": "voice",
+  "label": "Generating narration",
+  "updated_at": "2026-12-11T21:48:49.393159+00:00",
   "source_branch": "main",
   "owner_approved": false,
   "state": "running"
