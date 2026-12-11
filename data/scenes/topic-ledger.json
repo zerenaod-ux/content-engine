@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "topic": "How a Coin Sorter Directs Coins by Size",
+    "topic_key": "coin coins directs size sorter",
+    "owner": "48881164327",
+    "state": "reserved",
+    "mechanism": "coin_sorter",
+    "visual_family": "coin_sorter"
+  }
+]
