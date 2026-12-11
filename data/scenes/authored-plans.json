@@ -50,5 +50,161 @@
     }
    ]
   }
+ },
+ {
+  "mechanism": "gumball_machine",
+  "topic": "How a gumball machine drops exactly one gumball per turn",
+  "plan": {
+   "title": "How One Turn Drops One Gumball",
+   "hook": "One turn, one gumball",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How does one turn of a handle drop exactly one gumball?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "Inside, a steel wheel with four round pockets sits under the globe.",
+     "camera": "mechanism",
+     "motion_cue": "a steel wheel with four round pockets"
+    },
+    {
+     "action": "drive",
+     "say": "The handle turns the wheel, carrying a gumball in its pocket toward the exit.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "The gumball drops out at the exit and rolls down the chute to the door.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "Each pocket holds just one gumball, so a quarter turn delivers one.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Turn the handle again, and the next pocket brings another gumball around.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "Between turns, the solid wheel rim blocks the globe, so nothing extra falls.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "Every quarter turn of the wheel measures out exactly one gumball.",
+     "camera": "wide",
+     "motion_cue": "Every quarter turn of the wheel"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "bicycle_bell",
+  "topic": "How a bicycle bell rings twice from one thumb push",
+  "plan": {
+   "title": "How One Thumb Push Rings a Bell Twice",
+   "hook": "One push, two rings",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How does one push of a thumb make a bell ring twice?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "Under the dome, a big gear on the lever meets a tiny gear and rotor.",
+     "camera": "mechanism",
+     "motion_cue": "a big gear on the lever"
+    },
+    {
+     "action": "drive",
+     "say": "Pushing the lever turns the big gear, so the rotor whips its clappers around.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "A spring pulls the lever back, spinning the rotor the other way.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "The big gear has thirty teeth and the small one eight, so the rotor races.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Push again, and the spinning clappers fly out and strike the steel dome.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "The spring snaps the lever back, and the clappers strike the dome again.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "One quick thumb push becomes two bright strikes on the dome.",
+     "camera": "wide",
+     "motion_cue": "two bright strikes on the dome"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "trebuchet",
+  "topic": "How a trebuchet turns a falling weight into a fast throw",
+  "plan": {
+   "title": "How a Falling Box Throws a Stone",
+   "hook": "A drop that throws",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How can a falling box throw a stone so far?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "A long arm pivots on an axle, with a heavy counterweight on its short end.",
+     "camera": "mechanism",
+     "motion_cue": "a heavy counterweight"
+    },
+    {
+     "action": "drive",
+     "say": "Released, the heavy box drops and swings the long arm up and over.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "The sling whips around behind the arm, opens, and lets the stone fly.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "The long arm is four times longer, so its tip moves four times faster.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "A winch pulls the long arm back down, lifting the heavy box again.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "Lifted high, the box stores the winch's work, ready for the next drop.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "A slow, heavy fall of the counterweight becomes one fast throw.",
+     "camera": "wide",
+     "motion_cue": "fall of the counterweight"
+    }
+   ]
+  }
  }
 ]

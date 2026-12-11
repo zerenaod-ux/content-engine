@@ -1,0 +1,160 @@
+{
+ "key": "gumball_machine",
+ "module": "studio_lib.gumball_machine",
+ "family": "gumball_machine",
+ "pattern": "\\b(gumball\\ machine|gumball\\ dispenser|candy\\ dispenser)s?\\b",
+ "detect": "gumball\\ machine|gumball\\ dispenser|candy\\ dispenser",
+ "block": "(?!x)x",
+ "description": "A gumball machine with a glass globe over a four-pocket feed wheel: a quarter turn of the handle carries one gumball to the chute and door; coin slot, money and hands not shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "Introduce a recognizable gumball machine: a glass globe full of gumballs on a red cabinet, a red handle, a chute and a small door. Everything is still.",
+  "cutaway": "Inside the cabinet is a steel feed wheel with four round pockets. The top pocket sits under the globe's opening and holds one gumball.",
+  "drive": "A push turns the handle a quarter turn. The wheel turns with it and carries the gumball in its pocket from the top round to the exit.",
+  "response": "At the exit the pocket opens onto the chute. The gumball drops out and rolls down the chute to the door.",
+  "hold": "No part moves for this explanation. Each pocket holds exactly one gumball, and the solid wheel rim between pockets closes the globe opening, so one quarter turn delivers one gumball.",
+  "repeat": "A second push turns the handle another quarter turn. The next pocket, filled from the globe, carries the next gumball round to the exit.",
+  "limit": "No part moves for this explanation. Between turns the wheel rim keeps the globe opening closed, so no extra gumball can fall through.",
+  "payoff": "Handle, wheel, pockets and chute work together: every quarter turn measures out exactly one gumball. No coin or hand is shown."
+ },
+ "source": "https://en.wikipedia.org/wiki/Gumball_machine",
+ "contract": {
+  "subjects": [
+   "\\b(gumballs?|wheel|handle|pockets?|chute|globe|door)",
+   "\\b(gumballs?|wheel|handle|pockets?|chute|globe|door)",
+   "\\b(gumballs?|wheel|handle|pockets?|chute|globe|door)",
+   "\\b(gumballs?|wheel|handle|pockets?|chute|globe|door)",
+   "\\b(gumballs?|wheel|handle|pockets?|chute|globe|door)",
+   "\\b(gumballs?|wheel|handle|pockets?|chute|globe|door)",
+   "\\b(gumballs?|wheel|handle|pockets?|chute|globe|door)",
+   "\\b(gumballs?|wheel|handle|pockets?|chute|globe|door)"
+  ],
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "2": {
+    "handle": 1,
+    "wheel": -1,
+    "ball": 1
+   },
+   "3": {
+    "ball": 1
+   },
+   "5": {
+    "handle": 1,
+    "wheel": -1,
+    "ball": 1
+   },
+   "7": {
+    "cut": -1
+   }
+  },
+  "holds": {
+   "0": [
+    "handle",
+    "wheel",
+    "ball",
+    "cut"
+   ],
+   "1": [
+    "handle",
+    "wheel",
+    "ball"
+   ],
+   "2": [
+    "cut"
+   ],
+   "3": [
+    "handle",
+    "wheel",
+    "cut"
+   ],
+   "4": [
+    "handle",
+    "wheel",
+    "ball",
+    "cut"
+   ],
+   "5": [
+    "cut"
+   ],
+   "6": [
+    "handle",
+    "wheel",
+    "ball",
+    "cut"
+   ],
+   "7": [
+    "handle",
+    "wheel",
+    "ball"
+   ]
+  },
+  "visible": [
+   [
+    2,
+    "frame"
+   ],
+   [
+    2,
+    "globe"
+   ],
+   [
+    2,
+    "wheel"
+   ],
+   [
+    2,
+    "chute"
+   ],
+   [
+    2,
+    "handle"
+   ],
+   [
+    2,
+    "ball"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "pockets?|wheel",
+  "payoff": "gumballs?|wheel|pockets?"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(coins?|money|cents?|pay|hands?|person|kids?|child)\\b",
+   "message": "no coin, money or hand is depicted; speak only of the handle, wheel, pockets, chute and gumballs"
+  },
+  {
+   "pattern": "\\b(spring|motor|electric)\\b",
+   "message": "no spring or motor is shown; the handle turns the wheel directly"
+  },
+  {
+   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  }
+ ],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Cutaway \u00b7 simplified gumball machine \u00b7 input turn illustrated"
+ },
+ "title": "gumball machine"
+}

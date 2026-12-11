@@ -16,5 +16,8 @@
 | Key | Machine | Topic |
 |---|---|---|
 | disc_music_box | Hand-cranked disc music box: crank, 12-tooth pinion, 36-tooth pinned disc, steel comb | How a hand-cranked music box plays a tune |
+| gumball_machine | Glass globe over a four-pocket feed wheel; a quarter turn of the handle delivers one gumball down the chute | How a gumball machine drops exactly one gumball per turn |
+| bicycle_bell | Rotary bell: thumb lever's 30-tooth gear spins an 8-tooth pinion and a rotor with two clappers; spring return rings again | How a bicycle bell rings twice from one thumb push |
+| trebuchet | Counterweight trebuchet, 4-to-1 arm, sling release, winch rewind | How a trebuchet turns a falling weight into a fast throw |
 
 Note: `studio_lib/music_box.py` is an older, unregistered cylinder music box drawing (no spec). It is kept as it was; the new machine uses the key `disc_music_box`.

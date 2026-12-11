@@ -1,0 +1,158 @@
+{
+ "key": "bicycle_bell",
+ "module": "studio_lib.bicycle_bell",
+ "family": "bicycle_bell",
+ "pattern": "\\b(bicycle\\ bell|bike\\ bell|cycle\\ bell)s?\\b",
+ "detect": "bicycle\\ bell|bike\\ bell|cycle\\ bell",
+ "block": "(?!x)x",
+ "description": "A rotary bicycle bell with the dome cut open: a thumb lever turns a big gear that spins a small gear and a rotor whose two clappers strike the dome; a spring returns the lever; no rider, hands or sound waves shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "Introduce a recognizable bicycle bell: a round steel dome, a red thumb lever on a pivot and a clamp for the handlebar. Everything is still.",
+  "cutaway": "Under the dome are a big brass gear fixed to the lever's pivot, a small steel gear at the centre, and a rotor carrying two loose clappers.",
+  "drive": "A push swings the red lever. Its big gear spins the small gear and the rotor fast, and the two clappers sweep around inside the dome.",
+  "response": "A spring pulls the lever back. The gears turn the rotor the opposite way, and the clappers swing around inside the dome again.",
+  "hold": "No part moves for this explanation. The big gear has thirty teeth and the small gear has eight, so the rotor turns almost four times as far as the lever.",
+  "repeat": "A second push swings the lever again. The rotor spins, and the clappers flick out and strike the inside of the steel dome.",
+  "limit": "The spring returns the lever once more. The rotor spins back, and the clappers strike the dome a second time.",
+  "payoff": "Lever, gears, rotor and clappers work together: one short push of a thumb becomes two fast strikes on the dome. No rider or hand is shown."
+ },
+ "source": "https://en.wikipedia.org/wiki/Bicycle_bell",
+ "contract": {
+  "subjects": [
+   "\\b(bell|dome|lever|gears?|rotor|clappers?|spring)",
+   "\\b(bell|dome|lever|gears?|rotor|clappers?|spring)",
+   "\\b(bell|dome|lever|gears?|rotor|clappers?|spring)",
+   "\\b(bell|dome|lever|gears?|rotor|clappers?|spring)",
+   "\\b(bell|dome|lever|gears?|rotor|clappers?|spring)",
+   "\\b(bell|dome|lever|gears?|rotor|clappers?|spring)",
+   "\\b(bell|dome|lever|gears?|rotor|clappers?|spring)",
+   "\\b(bell|dome|lever|gears?|rotor|clappers?|spring)"
+  ],
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "2": {
+    "lever": 1,
+    "rotor": -1,
+    "strikes": 1
+   },
+   "3": {
+    "lever": -1,
+    "rotor": 1,
+    "strikes": 1
+   },
+   "5": {
+    "lever": 1,
+    "rotor": -1,
+    "strikes": 1
+   },
+   "6": {
+    "lever": -1,
+    "rotor": 1,
+    "strikes": 1
+   },
+   "7": {
+    "cut": -1
+   }
+  },
+  "holds": {
+   "0": [
+    "lever",
+    "rotor",
+    "strikes",
+    "cut"
+   ],
+   "1": [
+    "lever",
+    "rotor",
+    "strikes"
+   ],
+   "2": [
+    "cut"
+   ],
+   "3": [
+    "cut"
+   ],
+   "4": [
+    "lever",
+    "rotor",
+    "strikes",
+    "cut"
+   ],
+   "5": [
+    "cut"
+   ],
+   "6": [
+    "cut"
+   ],
+   "7": [
+    "lever",
+    "rotor",
+    "strikes"
+   ]
+  },
+  "visible": [
+   [
+    2,
+    "frame"
+   ],
+   [
+    2,
+    "dome"
+   ],
+   [
+    2,
+    "gears"
+   ],
+   [
+    2,
+    "rotor"
+   ],
+   [
+    2,
+    "lever"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "clappers?|gears?|rotor",
+  "payoff": "clappers?|dome|lever|rotor"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(riders?|cyclists?|hands?|person|people|motor|electric|battery)s?\\b",
+   "message": "no rider, hand or motor is depicted; speak only of the lever, gears, rotor, clappers, spring and dome"
+  },
+  {
+   "pattern": "\\b(hz|hertz|decibels?|db)\\b",
+   "message": "no sound level or pitch number is shown"
+  },
+  {
+   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  }
+ ],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Cutaway \u00b7 simplified bicycle bell \u00b7 push illustrated"
+ },
+ "title": "rotary bicycle bell"
+}

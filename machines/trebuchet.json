@@ -1,0 +1,152 @@
+{
+ "key": "trebuchet",
+ "module": "studio_lib.trebuchet",
+ "family": "trebuchet",
+ "pattern": "\\b(trebuchets?|counterweight\\ catapult)\\b",
+ "detect": "trebuchet",
+ "block": "(?!x)x",
+ "description": "A counterweight trebuchet seen from the side: a heavy box on the short end of a pivoting arm falls and swings the long end, whose sling throws a stone; a winch pulls the arm back down; no soldiers, castle or target shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "Introduce a recognizable counterweight trebuchet: a wooden A-frame, a long throwing arm on an axle, a heavy box on the short end and a stone in a sling on the long end. Everything is still.",
+  "cutaway": "The arm pivots on a steel axle. The heavy counterweight box hangs from the short end, and the sling holding the stone hangs from the long end.",
+  "drive": "Released, the heavy box falls. Pulling down on the short end, it swings the long end of the arm up and over the top of the frame.",
+  "response": "The sling whips around behind the arm, opens, and the stone flies away on a high curved path.",
+  "hold": "No part moves for this explanation. The long arm is four times the short arm, so the sling end moves four times as far and as fast as the falling box.",
+  "repeat": "A small winch pulls the long arm back down, lifting the heavy box high again so it can fall again.",
+  "limit": "No part moves for this explanation. Lifted high, the box stores the energy the winch put in; the next drop turns it back into motion.",
+  "payoff": "Counterweight, arm, axle and sling work together: a slow, heavy fall becomes a fast throw. No soldier, castle or target is shown."
+ },
+ "source": "https://en.wikipedia.org/wiki/Trebuchet",
+ "contract": {
+  "subjects": [
+   "\\b(arm|box|counterweight|sling|stone|axle|weight|winch|frame|trebuchet)",
+   "\\b(arm|box|counterweight|sling|stone|axle|weight|winch|frame|trebuchet)",
+   "\\b(arm|box|counterweight|sling|stone|axle|weight|winch|frame|trebuchet)",
+   "\\b(arm|box|counterweight|sling|stone|axle|weight|winch|frame|trebuchet)",
+   "\\b(arm|box|counterweight|sling|stone|axle|weight|winch|frame|trebuchet)",
+   "\\b(arm|box|counterweight|sling|stone|axle|weight|winch|frame|trebuchet)",
+   "\\b(arm|box|counterweight|sling|stone|axle|weight|winch|frame|trebuchet)",
+   "\\b(arm|box|counterweight|sling|stone|axle|weight|winch|frame|trebuchet)"
+  ],
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "2": {
+    "arm": 1
+   },
+   "3": {
+    "stone": 1
+   },
+   "5": {
+    "arm": -1
+   },
+   "7": {
+    "cut": -1
+   }
+  },
+  "holds": {
+   "0": [
+    "arm",
+    "stone",
+    "cut"
+   ],
+   "1": [
+    "arm",
+    "stone"
+   ],
+   "2": [
+    "stone",
+    "cut"
+   ],
+   "3": [
+    "arm",
+    "cut"
+   ],
+   "4": [
+    "arm",
+    "stone",
+    "cut"
+   ],
+   "5": [
+    "stone",
+    "cut"
+   ],
+   "6": [
+    "arm",
+    "stone",
+    "cut"
+   ],
+   "7": [
+    "arm",
+    "stone"
+   ]
+  },
+  "visible": [
+   [
+    2,
+    "frame"
+   ],
+   [
+    2,
+    "tower"
+   ],
+   [
+    2,
+    "arm"
+   ],
+   [
+    2,
+    "counterweight"
+   ],
+   [
+    2,
+    "sling"
+   ],
+   [
+    2,
+    "stone"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "axle|counterweight|sling",
+  "payoff": "arm|sling|throw|counterweight"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(soldiers?|castles?|walls?|targets?|enemy|enemies|war|battle|siege|people|person|hands?|kill\\w*)\\b",
+   "message": "no soldier, castle, target or person is depicted; speak only of the counterweight, arm, axle, sling, stone and winch"
+  },
+  {
+   "pattern": "\\b(meters?|metres?|feet|miles?|kilograms?|pounds?|tons?|mph|km)\\b",
+   "message": "no distance or weight number is shown; keep to the 4-to-1 arm ratio"
+  },
+  {
+   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  }
+ ],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Cutaway \u00b7 simplified trebuchet \u00b7 release illustrated"
+ },
+ "title": "counterweight trebuchet"
+}
