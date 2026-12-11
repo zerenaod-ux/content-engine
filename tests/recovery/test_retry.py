@@ -66,3 +66,22 @@ class LimitTests(unittest.TestCase):
   err=urllib.error.HTTPError('u',403,'Forbidden',{},None)
   with patch('studio_lib.recovery.retry_candidates',return_value=['data/operations/jobs/1.json']),patch('studio_lib.recovery.read_document',side_effect=err),patch('studio_lib.recovery.github') as api:recovery.watch()
   api.assert_not_called()
+
+class ProgressLabelTests(unittest.TestCase):
+ def test_a_lost_progress_write_does_not_stop_production(self):
+  import sys,urllib.error
+  from unittest.mock import patch
+  from studio_lib import recovery
+  calls=[]
+  def record(kind,stage,**extra):
+   calls.append(stage)
+   if stage=='planning':raise urllib.error.HTTPError('u',409,'Conflict',{},None)
+  with patch('studio_lib.recovery.record',side_effect=record):
+   status=recovery.execute('daily-short',[sys.executable,'-c',"print('CE_STAGE=planning');print('CE_STAGE=voice')"])
+  self.assertEqual(status,0);self.assertEqual(calls,['selection','planning','voice','ready'])
+ def test_other_write_errors_still_stop_the_record(self):
+  import urllib.error
+  from unittest.mock import patch
+  from studio_lib import recovery
+  with patch.dict('os.environ',{'GH_TOKEN':'x','GITHUB_RUN_ID':'1'}),patch('studio_lib.recovery.read_document',return_value=({},'sha')),patch('studio_lib.recovery.write_document',side_effect=urllib.error.HTTPError('u',500,'err',{},None)):
+   with self.assertRaises(urllib.error.HTTPError):recovery.record('daily-short','planning')

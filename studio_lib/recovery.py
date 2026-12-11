@@ -1,5 +1,5 @@
 """Persist readable job stages and retry only known temporary failures."""
-import argparse,datetime,json,os,subprocess,sys,time,urllib.error
+import argparse,datetime,json,os,random,subprocess,sys,time,urllib.error
 from pathlib import Path
 from studio_lib.service_queue import read_document,write_document,github
 LABELS={'selection':'Selecting a new topic','planning':'Writing and checking narration','voice':'Generating narration','render':'Rendering animation','audio':'Checking finished audio','delivery':'Sending to Studio','ready':'Rendered; Studio delivery pending','delivered':'In Studio; owner review required','queued':'Waiting for shared services'}
@@ -27,7 +27,7 @@ def record(kind,stage,**extra):
    try:write_document(path,payload,sha,'Update '+kind+' production stage');break
    except urllib.error.HTTPError as e:
     if e.code not in (409,422) or retry==4:raise
-    time.sleep(1)
+    time.sleep(1+retry*2+random.random()*2)   # 2026-12-11: busy main branch gave 5 conflicts in 5 s and killed run 48696788459
 
 def execute(kind,command,success_stage='ready'):
  record(kind,'selection',state='running');process=subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1)
@@ -35,7 +35,10 @@ def execute(kind,command,success_stage='ready'):
  for line in process.stdout:
   print(line,end='',flush=True);tail=(tail+[line])[-100:]
   if line.startswith('CE_STAGE='):
-   last_stage=line.strip().split('=',1)[1];record(kind,last_stage,state='running')
+   last_stage=line.strip().split('=',1)[1]
+   # A progress label is informational; losing a write race must not kill the production it describes (2026-12-11).
+   try:record(kind,last_stage,state='running')
+   except urllib.error.HTTPError as e:print('Progress label not saved (HTTP %s); production continues'%e.code,flush=True)
  status=process.wait()
  if status:
   info=classify_failure(''.join(tail),int(os.environ.get('GITHUB_RUN_ATTEMPT','1')))
