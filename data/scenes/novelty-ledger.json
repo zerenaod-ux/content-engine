@@ -1077,13 +1077,5 @@
     "encoded_run": "48862861909",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "3c94ed96b62781dda67aa135ad83a431938c3a2b38f211531a08248437ab1778"
-  },
-  {
-    "topic": "How a fishing reel winds line in so fast",
-    "visual_family": "fishing_reel",
-    "owner": "48865091792",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "fishing_reel"
   }
 ]
