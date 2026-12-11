@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-10T18:52:35.963358+00:00",
+  "checked_at": "2026-12-11T04:02:08.260293+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -7,23 +7,23 @@
       "returned_posts": 27,
       "statuses": {
         "error": 4,
-        "scheduled": 5,
-        "sent": 18
+        "scheduled": 4,
+        "sent": 19
       }
     },
     "instagram": {
       "returned_posts": 29,
       "statuses": {
         "error": 3,
-        "scheduled": 6,
-        "sent": 20
+        "scheduled": 4,
+        "sent": 22
       }
     },
     "tiktok": {
       "returned_posts": 28,
       "statuses": {
-        "scheduled": 6,
-        "sent": 22
+        "scheduled": 4,
+        "sent": 24
       }
     }
   },
@@ -624,13 +624,13 @@
         ],
         "instagram": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-11T01:00:00.000Z"
           }
         ],
         "tiktok": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-11T00:00:00.000Z"
           }
         ]
@@ -666,19 +666,19 @@
       "platforms": {
         "youtube": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-10T22:30:00.000Z"
           }
         ],
         "instagram": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-11T03:00:00.000Z"
           }
         ],
         "tiktok": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-11T02:30:00.000Z"
           }
         ]
@@ -752,22 +752,22 @@
     "available": true,
     "platforms": {
       "youtube": {
-        "views": 682.0,
-        "reactions": 8.0,
-        "reported_posts": 7,
-        "source_updated_at": "2026-12-09T18:17:03.284Z"
+        "views": 1905.0,
+        "reactions": 15.0,
+        "reported_posts": 6,
+        "source_updated_at": "2026-12-10T20:58:12.557Z"
       },
       "instagram": {
-        "views": 586.0,
+        "views": 495.0,
         "reactions": 3.0,
         "reported_posts": 5,
-        "source_updated_at": "2026-12-10T03:59:51.988Z"
+        "source_updated_at": "2026-12-10T03:49:57.598Z"
       },
       "tiktok": {
-        "views": 1482.0,
-        "reactions": 88.0,
-        "reported_posts": 8,
-        "source_updated_at": "2026-12-09T14:10:33.346Z"
+        "views": 1865.0,
+        "reactions": 106.0,
+        "reported_posts": 9,
+        "source_updated_at": "2026-12-10T03:47:29.272Z"
       }
     },
     "scope": "recent 20 published posts",
