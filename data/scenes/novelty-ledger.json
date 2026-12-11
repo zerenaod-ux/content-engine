@@ -1017,5 +1017,13 @@
     "encoded_run": "48825023799",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "31fbfe4849ce7012df532f7770c145361d71e66198fbd7343a8263d348f02cae"
+  },
+  {
+    "topic": "Why a light switch snaps instead of stopping halfway",
+    "visual_family": "toggle_switch",
+    "owner": "48829578886",
+    "state": "reserved",
+    "policy": "original-idea-and-visuals-v1",
+    "mechanism": "toggle_switch"
   }
 ]
