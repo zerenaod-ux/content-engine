@@ -168,5 +168,10 @@
     "to": 6,
     "text": "Cutaway \u00b7 simplified jack-in-the-box"
   },
-  "title": "jack-in-the-box"
+  "title": "jack-in-the-box",
+  "picture_audit": {
+    "ok": true,
+    "reason": "",
+    "at": "2026-12-11"
+  }
 }

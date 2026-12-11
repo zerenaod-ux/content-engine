@@ -156,5 +156,10 @@
     "to": 6,
     "text": "Cutaway \u00b7 simplified bellows"
   },
-  "title": "fireplace bellows"
+  "title": "fireplace bellows",
+  "picture_audit": {
+    "ok": true,
+    "reason": "",
+    "at": "2026-12-11"
+  }
 }

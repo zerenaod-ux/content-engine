@@ -148,5 +148,10 @@
     "to": 6,
     "text": "Cutaway \u00b7 simplified coin sorter"
   },
-  "title": "coin sorter"
+  "title": "coin sorter",
+  "picture_audit": {
+    "ok": true,
+    "reason": "",
+    "at": "2026-12-11"
+  }
 }

@@ -156,5 +156,10 @@
     "to": 6,
     "text": "Cutaway \u00b7 simplified Archimedes screw"
   },
-  "title": "Archimedes screw"
+  "title": "Archimedes screw",
+  "picture_audit": {
+    "ok": true,
+    "reason": "",
+    "at": "2026-12-11"
+  }
 }

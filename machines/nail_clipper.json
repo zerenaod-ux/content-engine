@@ -144,5 +144,10 @@
     "to": 6,
     "text": "Cutaway \u00b7 simplified nail clipper"
   },
-  "title": "nail clipper"
+  "title": "nail clipper",
+  "picture_audit": {
+    "ok": true,
+    "reason": "",
+    "at": "2026-12-11"
+  }
 }

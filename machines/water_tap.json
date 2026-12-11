@@ -152,5 +152,10 @@
     "to": 6,
     "text": "Cutaway \u00b7 simplified water tap"
   },
-  "title": "compression water tap"
+  "title": "compression water tap",
+  "picture_audit": {
+    "ok": true,
+    "reason": "",
+    "at": "2026-12-11"
+  }
 }

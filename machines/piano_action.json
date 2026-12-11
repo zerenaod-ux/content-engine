@@ -160,5 +160,10 @@
     "to": 6,
     "text": "Cutaway \u00b7 simplified piano key"
   },
-  "title": "piano key action"
+  "title": "piano key action",
+  "picture_audit": {
+    "ok": true,
+    "reason": "",
+    "at": "2026-12-11"
+  }
 }
