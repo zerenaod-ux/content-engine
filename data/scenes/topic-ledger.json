@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "topic": "Why a light switch snaps instead of stopping halfway",
+    "topic_key": "halfway instead light snaps stopping switch",
+    "owner": "48829578886",
+    "state": "reserved",
+    "mechanism": "toggle_switch",
+    "visual_family": "toggle_switch"
+  }
+]
