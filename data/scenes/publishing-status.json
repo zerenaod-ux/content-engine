@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-11T17:45:49.490112+00:00",
+  "checked_at": "2026-12-11T17:49:38.059465+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -855,6 +855,54 @@
     {
       "tag": "ce-20261211-1724",
       "title": "How Spinning Dries Wet Salad \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261211-1639",
+      "title": "How a Phone Dial Counts Your Number \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261211-1701",
+      "title": "Why a Light Switch Always Snaps \u2699\ufe0f",
       "platforms": {
         "youtube": [
           {
