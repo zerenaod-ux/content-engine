@@ -1111,7 +1111,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261211-1353/48817157369-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261211-1615",
+   "title": "How a Falling Box Throws a Stone ⚙️",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@ef805b1a6aacddd06a8140d892dcfa169ad4c5fc/videos/ce-20261211-1615.mp4",
+   "folder": "saved",
+   "issue_number": 99,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/99",
+   "reviewed_at": "2026-12-11T16:56:36.732712+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261211-1615/48830512726-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-11T15:48:07.661808+00:00"
+ "updated_at": "2026-12-11T16:56:36.732712+00:00"
 }
