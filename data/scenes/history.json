@@ -1692,5 +1692,17 @@
     "record_run": "48713521983",
     "record_attempt": "1",
     "owner": "48713521983"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-11",
+    "topic": "How a Turning Crank Lifts a Rod Straight Up \u2699\ufe0f",
+    "title": "How a Turning Crank Lifts a Rod \u2699\ufe0f",
+    "subject": "pumpjack",
+    "keywords": [],
+    "category": "tested mechanism",
+    "record_run": "48718883281",
+    "record_attempt": "1"
   }
 ]
