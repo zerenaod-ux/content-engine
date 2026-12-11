@@ -1065,5 +1065,15 @@
     "state": "reserved",
     "policy": "original-idea-and-visuals-v1",
     "mechanism": "mousetrap"
+  },
+  {
+    "topic": "How a spring mousetrap snaps from a tiny nudge",
+    "mechanism": "mousetrap",
+    "visual_family": "mousetrap",
+    "state": "created",
+    "owner": "48844623722",
+    "encoded_run": "48844623722",
+    "policy": "original-idea-and-visuals-v1",
+    "media_sha256": "6e950a9eedbc220e158c146c768dd8ae5b4d3856bedbbe946d2cdfd3508e9d9d"
   }
 ]
