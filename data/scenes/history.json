@@ -1764,5 +1764,17 @@
     "category": "authored plan",
     "record_run": "48825023799",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-11",
+    "topic": "Why a light switch snaps instead of stopping halfway",
+    "title": "Why a Light Switch Always Snaps \u2699\ufe0f",
+    "subject": "toggle_switch",
+    "keywords": [],
+    "category": "authored plan",
+    "record_run": "48829578886",
+    "record_attempt": "1"
   }
 ]
