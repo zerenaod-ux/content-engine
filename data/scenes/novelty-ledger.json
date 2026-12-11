@@ -977,5 +977,13 @@
     "encoded_run": "48793877056",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "b63b0687c1889e670fcaac3e093815316aa0bc193d8cde97cae1ae6843c7e4be"
+  },
+  {
+    "topic": "How a gumball machine drops exactly one gumball per turn",
+    "visual_family": "gumball_machine",
+    "owner": "48811665474",
+    "state": "reserved",
+    "policy": "original-idea-and-visuals-v1",
+    "mechanism": "gumball_machine"
   }
 ]
