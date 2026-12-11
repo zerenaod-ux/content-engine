@@ -1788,5 +1788,17 @@
     "category": "authored plan",
     "record_run": "48832933518",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-11",
+    "topic": "How a wing corkscrew pulls a cork with gears",
+    "title": "How Two Wings Pull Out a Cork \u2699\ufe0f",
+    "subject": "wing_corkscrew",
+    "keywords": [],
+    "category": "authored plan",
+    "record_run": "48838060172",
+    "record_attempt": "1"
   }
 ]
