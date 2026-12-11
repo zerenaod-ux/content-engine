@@ -11,9 +11,9 @@
   "daily_target": 3,
   "unused_visuals": 1,
   "should_build": false,
-  "reason": "All currently due slots have output",
+  "reason": "A generation run is already active",
   "pending_review": 0,
   "dispatches": 3,
   "requested_at": 1796923265.2708564,
-  "checked_at": "2026-12-11T00:36:36.470680+00:00"
+  "checked_at": "2026-12-11T00:38:42.897011+00:00"
 }
