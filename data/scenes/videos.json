@@ -2502,5 +2502,38 @@
     },
     "record_run": "48868988576",
     "record_attempt": "1"
+  },
+  {
+    "date": "2026-12-11",
+    "tag": "ce-20261211-2103",
+    "title": "How a Crank Sharpens a Pencil \u2699\ufe0f",
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@1fa3f305594041204c6e7421c417f3899fd4f4b4/videos/ce-20261211-2103.mp4",
+    "topic": "How a Crank Turns Spiral Cutters to Sharpen a Pencil",
+    "topic_key": "crank cutters pencil sharpen spiral turn",
+    "generation_origin": {
+      "event": "workflow_dispatch",
+      "automatic_slot": false,
+      "run_id": "48872983512",
+      "attempt": 1,
+      "event_sha": "7a925ed413b094c390353b64ca620bf8e411f0f4",
+      "source_ref": "main",
+      "manual_media_edits": false
+    },
+    "production_evidence": {
+      "policy": "unattended-proof-v1",
+      "novelty_policy": "original-idea-and-visuals-v1",
+      "width": 1080,
+      "height": 1920,
+      "duration": 36.5,
+      "media_sha256": "a9f03c0b397236ca93e43f65a28d5c545ec11802d28d52e8877aad6330127557",
+      "alignment_revision": "causal-component-actions-v4",
+      "render_policy": "native-studio-1080-v1",
+      "voice": "af_heart",
+      "voice_policy": "how-it-ticks-narrator-v4-heart-clean",
+      "errors": [],
+      "owner_approved": false
+    },
+    "record_run": "48872983512",
+    "record_attempt": "1"
   }
 ]
