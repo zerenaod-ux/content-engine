@@ -2535,5 +2535,38 @@
     },
     "record_run": "48872983512",
     "record_attempt": "1"
+  },
+  {
+    "date": "2026-12-11",
+    "tag": "ce-20261211-2128",
+    "title": "How Squeezing Bellows Fires a Strong Blast \u2699\ufe0f",
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@9fdff2a605703e5fa01ab7e62841028f5e7357c8/videos/ce-20261211-2128.mp4",
+    "topic": "How squeezing a bellows blasts a burst of air",
+    "topic_key": "air bellows blasts burst squeezing",
+    "generation_origin": {
+      "event": "workflow_dispatch",
+      "automatic_slot": true,
+      "run_id": "48877333856",
+      "attempt": 1,
+      "event_sha": "5420cc1721e3a81334efc097cf66bcfd1c1ef4c8",
+      "source_ref": "main",
+      "manual_media_edits": false
+    },
+    "production_evidence": {
+      "policy": "unattended-proof-v1",
+      "novelty_policy": "original-idea-and-visuals-v1",
+      "width": 1080,
+      "height": 1920,
+      "duration": 33.8,
+      "media_sha256": "0058563b492dbd2dd2fdff7daf9ea86e8c1eab83c5b16c67a7ed2ab885d5f73a",
+      "alignment_revision": "causal-component-actions-v4",
+      "render_policy": "native-studio-1080-v1",
+      "voice": "af_heart",
+      "voice_policy": "how-it-ticks-narrator-v4-heart-clean",
+      "errors": [],
+      "owner_approved": false
+    },
+    "record_run": "48877333856",
+    "record_attempt": "1"
   }
 ]
