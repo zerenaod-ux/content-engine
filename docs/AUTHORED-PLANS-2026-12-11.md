@@ -64,3 +64,6 @@ All 20 share `studio_lib/authored_kit.py` (display frame, sliding cover, camera 
 | pencil_sharpener | crank pencil sharpener | How a crank pencil sharpener cuts a perfect point |
 
 The render chain picks them in file order after the first 10, one video about every 25 minutes.
+
+## Next step
+The owner is testing all 30 videos for 10 days (Dec 11 to Dec 21) before changing the format. See `docs/HOW-IT-TICKS-10-DAY-TEST-2026-12.md`.
