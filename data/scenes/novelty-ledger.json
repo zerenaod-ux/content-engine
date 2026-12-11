@@ -987,5 +987,13 @@
     "encoded_run": "48811665474",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "cff5f3e73566019af094da2466a59542fc9042ef4d6a50a1af6c2d6c320087b8"
+  },
+  {
+    "topic": "How a bicycle bell rings twice from one thumb push",
+    "visual_family": "bicycle_bell",
+    "owner": "48816326990",
+    "state": "reserved",
+    "policy": "original-idea-and-visuals-v1",
+    "mechanism": "bicycle_bell"
   }
 ]
