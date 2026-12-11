@@ -1,0 +1,152 @@
+{
+ "key": "coin_sorter",
+ "module": "studio_lib.coin_sorter",
+ "family": "coin_sorter",
+ "pattern": "\\b(coin\\ sorters?|coin\\ sorting)\\b",
+ "detect": "coin\\ sort(er|ing)s?|coin\\ counters?",
+ "block": "(?!x)x",
+ "description": "A coin sorter in front view: coins roll down a sloped steel rail past holes that get bigger along the rail; each coin drops through the first hole wide enough into its own tube; a red gate releases the coins; no hands shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "A coin sorter in front view: a sloped steel rail with three holes of growing size, a tube under each hole, a red gate at the top and three coins of different sizes waiting. Everything is still.",
+  "cutaway": "The holes along the rail get bigger from left to right, and a tube waits under each hole.",
+  "drive": "The red gate swings open and lets the coins onto the rail.",
+  "response": "The coins roll down the rail; each one rolls over holes that are too small and drops through the first hole wide enough into its tube.",
+  "hold": "No part moves for this explanation. A coin can only fall through a hole bigger than itself, so size alone decides where it goes.",
+  "repeat": "A second set of coins rolls down and drops into the same tubes.",
+  "limit": "No part moves for this explanation. The smallest coin always drops first because the smallest hole comes first.",
+  "payoff": "Rail, holes, gate and tubes work together: rolling and gravity sort the coins by size."
+ },
+ "source": "https://en.wikipedia.org/wiki/Coin_sorter",
+ "contract": {
+  "subjects": [
+   "\\b(coins?|rail|holes?|tubes?|gate|slope|size)",
+   "\\b(coins?|rail|holes?|tubes?|gate|slope|size)",
+   "\\b(coins?|rail|holes?|tubes?|gate|slope|size)",
+   "\\b(coins?|rail|holes?|tubes?|gate|slope|size)",
+   "\\b(coins?|rail|holes?|tubes?|gate|slope|size)",
+   "\\b(coins?|rail|holes?|tubes?|gate|slope|size)",
+   "\\b(coins?|rail|holes?|tubes?|gate|slope|size)",
+   "\\b(coins?|rail|holes?|tubes?|gate|slope|size)"
+  ],
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "7": {
+    "cut": -1
+   },
+   "2": {
+    "gate": 1
+   },
+   "3": {
+    "roll": 1
+   },
+   "5": {
+    "roll": 1
+   }
+  },
+  "holds": {
+   "0": [
+    "cut",
+    "gate",
+    "roll"
+   ],
+   "1": [
+    "gate",
+    "roll"
+   ],
+   "2": [
+    "cut",
+    "roll"
+   ],
+   "3": [
+    "cut",
+    "gate"
+   ],
+   "4": [
+    "cut",
+    "gate",
+    "roll"
+   ],
+   "5": [
+    "cut",
+    "gate"
+   ],
+   "6": [
+    "cut",
+    "gate",
+    "roll"
+   ],
+   "7": [
+    "gate",
+    "roll"
+   ]
+  },
+  "visible": [
+   [
+    2,
+    "frame"
+   ],
+   [
+    2,
+    "rail"
+   ],
+   [
+    2,
+    "tubes"
+   ],
+   [
+    2,
+    "gate"
+   ],
+   [
+    2,
+    "coins"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "holes?|tube",
+  "payoff": "coins?|size|sort"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
+   "message": "no number is shown on screen"
+  },
+  {
+   "pattern": "\\b(hands?|fingers?|thumbs?|person|people|you)\\b",
+   "message": "no hand or person is shown"
+  },
+  {
+   "pattern": "\\b(dimes?|pennies|penny|quarters?|nickels?|cents?|dollars?)\\b",
+   "message": "the coins are generic sizes, not named currency"
+  },
+  {
+   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  }
+ ],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Cutaway \u00b7 simplified coin sorter"
+ },
+ "title": "coin sorter"
+}

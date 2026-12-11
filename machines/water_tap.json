@@ -1,0 +1,156 @@
+{
+ "key": "water_tap",
+ "module": "studio_lib.water_tap",
+ "family": "water_tap",
+ "pattern": "\\b(water\\ taps?|faucets?|spigots?)\\b",
+ "detect": "(water\\ )?taps?|faucets?|spigots?",
+ "block": "(?!x)x",
+ "description": "A compression water tap in side view cutaway: turning the red handle turns the threaded spindle, which screws upward and lifts the black rubber washer off the valve seat so water flows from the inlet out of the spout; turning back screws the washer down and stops the flow; no hands shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "A water tap cut open in side view: an inlet pipe full of water on the left, a valve seat inside, a threaded spindle with a black rubber washer, a red handle on top and a spout on the right. Everything is still.",
+  "cutaway": "The spindle is threaded into the tap body, and a rubber washer on its bottom presses down on the valve seat.",
+  "drive": "The handle turns, so the threads screw the spindle upward and lift the washer off the seat.",
+  "response": "Water flows from the inlet up through the seat and pours out of the spout.",
+  "hold": "No part moves for this explanation. The further the washer lifts, the wider the gap and the more water flows.",
+  "repeat": "The handle turns back; the spindle screws down and presses the washer onto the seat, so the flow stops.",
+  "limit": "No part moves for this explanation. The water pressure pushes up on the washer, so the screw threads hold it shut.",
+  "payoff": "Handle, threaded spindle, washer and seat work together: a twist opens or closes the water."
+ },
+ "source": "https://en.wikipedia.org/wiki/Tap_(valve)",
+ "contract": {
+  "subjects": [
+   "\\b(handle|spindle|threads?|washer|seat|water|tap|spout|inlet|screw)",
+   "\\b(handle|spindle|threads?|washer|seat|water|tap|spout|inlet|screw)",
+   "\\b(handle|spindle|threads?|washer|seat|water|tap|spout|inlet|screw)",
+   "\\b(handle|spindle|threads?|washer|seat|water|tap|spout|inlet|screw)",
+   "\\b(handle|spindle|threads?|washer|seat|water|tap|spout|inlet|screw)",
+   "\\b(handle|spindle|threads?|washer|seat|water|tap|spout|inlet|screw)",
+   "\\b(handle|spindle|threads?|washer|seat|water|tap|spout|inlet|screw)",
+   "\\b(handle|spindle|threads?|washer|seat|water|tap|spout|inlet|screw)"
+  ],
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "7": {
+    "cut": -1
+   },
+   "2": {
+    "handle": 1,
+    "spindle": 1
+   },
+   "3": {
+    "flow": 1
+   },
+   "5": {
+    "handle": -1,
+    "spindle": -1,
+    "flow": -1
+   }
+  },
+  "holds": {
+   "0": [
+    "cut",
+    "flow",
+    "handle",
+    "spindle"
+   ],
+   "1": [
+    "flow",
+    "handle",
+    "spindle"
+   ],
+   "2": [
+    "cut",
+    "flow"
+   ],
+   "3": [
+    "cut",
+    "handle",
+    "spindle"
+   ],
+   "4": [
+    "cut",
+    "flow",
+    "handle",
+    "spindle"
+   ],
+   "5": [
+    "cut"
+   ],
+   "6": [
+    "cut",
+    "flow",
+    "handle",
+    "spindle"
+   ],
+   "7": [
+    "flow",
+    "handle",
+    "spindle"
+   ]
+  },
+  "visible": [
+   [
+    2,
+    "frame"
+   ],
+   [
+    2,
+    "body"
+   ],
+   [
+    2,
+    "water"
+   ],
+   [
+    2,
+    "spindle"
+   ],
+   [
+    2,
+    "handle"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "washer|spindle|seat",
+  "payoff": "twist|water|washer"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
+   "message": "no number is shown on screen"
+  },
+  {
+   "pattern": "\\b(hands?|fingers?|thumbs?|person|people|you)\\b",
+   "message": "no hand or person is shown"
+  },
+  {
+   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  }
+ ],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Cutaway \u00b7 simplified water tap"
+ },
+ "title": "compression water tap"
+}

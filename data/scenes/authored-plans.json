@@ -882,5 +882,265 @@
     }
    ]
   }
+ },
+ {
+  "mechanism": "piano_action",
+  "topic": "How a piano key makes a hammer strike a string",
+  "plan": {
+   "title": "How a Piano Key Strikes a String",
+   "hook": "Press a key, a hammer flies",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "What happens inside a piano when one key is pressed?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "Each key is a lever on a pivot, with a hammer waiting behind it.",
+     "camera": "mechanism",
+     "motion_cue": "a hammer waiting behind it"
+    },
+    {
+     "action": "drive",
+     "say": "Pressing the key tips it, which lifts the damper off the string.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "The back of the key throws the felt hammer up to strike the string.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "The hammer bounces straight off, so the string keeps ringing freely.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Releasing the key drops the damper back onto the string, which stops it.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "A harder press throws the hammer faster, so the note sounds louder.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "One press of the key starts a note, and letting go ends it.",
+     "camera": "wide",
+     "motion_cue": "letting go ends it"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "clothes_wringer",
+  "topic": "How a clothes wringer squeezes water out",
+  "plan": {
+   "title": "How a Wringer Squeezes Clothes Dry",
+   "hook": "Two rollers squeeze it dry",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How do two rubber rollers squeeze water out of wet cloth?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "A spring presses the rollers together, and two gears link them.",
+     "camera": "mechanism",
+     "motion_cue": "A spring presses the rollers together"
+    },
+    {
+     "action": "drive",
+     "say": "Turning the crank turns the top roller, so the gears spin the bottom one backward.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "The rollers grip the cloth and pull it through, squeezing water into the tub.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "The spring keeps the gap tight, so the cloth leaves flat and drier.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Each extra turn of the crank pulls more cloth through the gap.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "Because the rollers spin opposite ways, both sides of the cloth move together.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "Every turn of the crank squeezes more water out of the cloth.",
+     "camera": "wide",
+     "motion_cue": "squeezes more water out of the cloth"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "fishing_reel",
+  "topic": "How a fishing reel winds line in so fast",
+  "plan": {
+   "title": "How a Fishing Reel Winds Line Fast",
+   "hook": "Small turns, fast line",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How does a fishing reel pull line in so fast?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "The handle turns a big drive gear meshed with a small spool pinion.",
+     "camera": "mechanism",
+     "motion_cue": "a small spool pinion"
+    },
+    {
+     "action": "drive",
+     "say": "Turning the handle spins the pinion, so the spool turns several times faster.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "The spool winds the line in, which lifts the weight toward the rod.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "Each handle turn spins the spool several times, so line comes in fast.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Pressing the red button frees the spool, and the weight pulls line back out.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "The fuller the spool gets, the more line each turn winds in.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "Small turns of the handle wind the line in remarkably fast.",
+     "camera": "wide",
+     "motion_cue": "wind the line in remarkably fast"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "coin_sorter",
+  "topic": "How a coin sorter separates coins by size",
+  "plan": {
+   "title": "How a Coin Sorter Sorts by Size",
+   "hook": "The coin picks its own hole",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How can a simple rail sort mixed coins by size?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "The holes along the rail get bigger, with a tube under each one.",
+     "camera": "mechanism",
+     "motion_cue": "The holes along the rail get bigger"
+    },
+    {
+     "action": "drive",
+     "say": "The red gate swings open, which lets the coins onto the rail.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "Each coin rolls over small holes and drops through the first wide one.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "Because a coin only fits a bigger hole, its size decides where it lands.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "A second batch rolls down and fills the very same tubes.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "The smallest coin always drops first, because the smallest hole comes first.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "Gravity and growing holes sort every coin by size without any power.",
+     "camera": "wide",
+     "motion_cue": "sort every coin by size"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "water_tap",
+  "topic": "How a water tap turns the flow on and off",
+  "plan": {
+   "title": "How a Twist Turns Water On",
+   "hook": "A twist lifts the washer",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How does a simple twist turn a water tap on?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "A threaded spindle holds a rubber washer pressed down on the seat.",
+     "camera": "mechanism",
+     "motion_cue": "A threaded spindle holds a rubber washer"
+    },
+    {
+     "action": "drive",
+     "say": "Turning the handle screws the spindle up, which lifts the washer.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "Water then rushes through the seat and pours out of the spout.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "The higher the washer lifts, the wider the gap and the faster the flow.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Turning back screws the washer onto the seat, so the water stops.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "The screw threads hold the washer firmly shut against the water pressure.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "A single twist of the handle opens or closes the water.",
+     "camera": "wide",
+     "motion_cue": "A single twist of the handle opens or closes the water"
+    }
+   ]
+  }
  }
 ]
