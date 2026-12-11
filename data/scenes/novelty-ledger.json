@@ -1015,5 +1015,15 @@
     "state": "reserved",
     "policy": "original-idea-and-visuals-v1",
     "mechanism": "phone_dial"
+  },
+  {
+    "topic": "How a telephone dial counts out each digit as clicks",
+    "mechanism": "phone_dial",
+    "visual_family": "phone_dial",
+    "state": "created",
+    "owner": "48825023799",
+    "encoded_run": "48825023799",
+    "policy": "original-idea-and-visuals-v1",
+    "media_sha256": "31fbfe4849ce7012df532f7770c145361d71e66198fbd7343a8263d348f02cae"
   }
 ]
