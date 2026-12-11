@@ -1,10 +1,1 @@
-[
-  {
-    "topic": "How pressing a piano key lifts the damper off the string",
-    "topic_key": "damper key lifts off piano pressing string",
-    "owner": "48889872525",
-    "state": "reserved",
-    "mechanism": "piano_action",
-    "visual_family": "piano_action"
-  }
-]
+[]
