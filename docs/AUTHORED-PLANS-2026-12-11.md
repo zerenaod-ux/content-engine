@@ -1,0 +1,20 @@
+# How It Ticks: authored plans and hand-built machines (2026-12-11)
+
+## Problem
+- Every machine in the library had been used (0 unused pairs), so each new video needed a new machine. The machine foundry asks the free AI to write that machine's 3D code.
+- The free AI also wrote each topic, script, editor pass and fact check. On Dec 10-11 the Groq daily cap (200,000 tokens) ran out; two of three overnight runs made no video.
+
+## Change
+1. **Hand-built machines.** New machines are written by hand in `studio_lib/<key>.py` + `machines/<key>.json`, the same format the foundry uses. Each must pass `tests/studio/test_machine_specs.py` (motion contract, visibility, overview framing) and `tests/studio/test_picture_check.py`.
+2. **Authored plans.** `data/scenes/authored-plans.json` holds a hand-written plan per new machine (`studio_lib/authored.py`).
+   - Topic choice: if an unused machine has an authored plan, the build takes it. No AI topic call.
+   - Director: the authored plan must pass `validate()` (beat lengths, total words, title, hook, motion cues, story rules). No AI script, editor pass or fact check. The fact check is done by hand against the machine's fact sheet and recorded in `narration-critique.json` ("auditor": authored plan).
+   - All picture, motion, voice, timing and audio checks still run. Owner review is unchanged.
+3. Test: `tests/studio/test_authored_plans.py` (every authored plan passes the rules, one per machine, only unused machines are picked).
+
+## Machines added
+| Key | Machine | Topic |
+|---|---|---|
+| disc_music_box | Hand-cranked disc music box: crank, 12-tooth pinion, 36-tooth pinned disc, steel comb | How a hand-cranked music box plays a tune |
+
+Note: `studio_lib/music_box.py` is an older, unregistered cylinder music box drawing (no spec). It is kept as it was; the new machine uses the key `disc_music_box`.

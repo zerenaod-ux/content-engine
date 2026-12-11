@@ -1,0 +1,152 @@
+{
+ "key": "disc_music_box",
+ "module": "studio_lib.disc_music_box",
+ "family": "disc_music_box",
+ "pattern": "\\b(music\\ box|musical\\ box|disc\\ music\\ box)(es)?\\b",
+ "detect": "music\\ box|musical\\ box",
+ "block": "(?!x)x",
+ "description": "A hand-cranked disc music box: a crank turns a small gear that turns a big pinned disc, and each pin plucks a steel comb tooth as it passes; no spring motor, hands or sound waves shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "Introduce a recognizable hand-cranked music box: a red crank, a small steel gear, a big brass disc studded with pins, and a steel comb of teeth at the side. Everything is still.",
+  "cutaway": "Inside are the big brass disc with rows of short steel pins, the small gear whose teeth mesh with the disc's rim, and a steel comb whose teeth have different lengths.",
+  "drive": "A push turns the crank and the small gear. Its teeth turn the big pinned disc the opposite way, slowly, carrying the pins around.",
+  "response": "As the disc turns, a pin reaches the tip of a comb tooth, lifts it, then lets it snap back, and the freed tooth vibrates to make one note.",
+  "hold": "No part moves for this explanation. The disc gear has thirty-six teeth and the small gear has twelve, so three crank turns make one disc turn. Longer comb teeth vibrate slower and sound lower notes; shorter teeth sound higher notes.",
+  "repeat": "A second push turns the crank again. Pins on different rings pluck different teeth one after another, and the order of the pins sets the tune.",
+  "limit": "The crank stops, so the disc stops too. No pin crosses a tooth, so no tooth is plucked and the tune pauses.",
+  "payoff": "Crank, small gear, pinned disc and comb work together: turning a handle becomes a tune, one plucked steel tooth at a time. No spring motor or hand is shown."
+ },
+ "source": "https://en.wikipedia.org/wiki/Music_box",
+ "contract": {
+  "subjects": [
+   "\\b(comb|crank|disc|gears?|pins?|teeth|tooth|pinion)",
+   "\\b(comb|crank|disc|gears?|pins?|teeth|tooth|pinion)",
+   "\\b(comb|crank|disc|gears?|pins?|teeth|tooth|pinion)",
+   "\\b(comb|crank|disc|gears?|pins?|teeth|tooth|pinion)",
+   "\\b(comb|crank|disc|gears?|pins?|teeth|tooth|pinion)",
+   "\\b(comb|crank|disc|gears?|pins?|teeth|tooth|pinion)",
+   "\\b(comb|crank|disc|gears?|pins?|teeth|tooth|pinion)",
+   "\\b(comb|crank|disc|gears?|pins?|teeth|tooth|pinion)"
+  ],
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "2": {
+    "crank": 1,
+    "disc": -1
+   },
+   "3": {
+    "crank": 1,
+    "disc": -1
+   },
+   "5": {
+    "crank": 1,
+    "disc": -1
+   },
+   "7": {
+    "cut": -1
+   }
+  },
+  "holds": {
+   "0": [
+    "crank",
+    "disc",
+    "cut"
+   ],
+   "1": [
+    "crank",
+    "disc"
+   ],
+   "2": [
+    "cut"
+   ],
+   "3": [
+    "cut"
+   ],
+   "4": [
+    "crank",
+    "disc",
+    "cut"
+   ],
+   "5": [
+    "cut"
+   ],
+   "6": [
+    "crank",
+    "disc",
+    "cut"
+   ],
+   "7": [
+    "crank",
+    "disc"
+   ]
+  },
+  "visible": [
+   [
+    2,
+    "frame"
+   ],
+   [
+    2,
+    "disc"
+   ],
+   [
+    2,
+    "pins"
+   ],
+   [
+    2,
+    "comb"
+   ],
+   [
+    2,
+    "pinion"
+   ],
+   [
+    2,
+    "crank"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "comb|disc|pins|teeth",
+  "payoff": "comb|disc|tune|teeth"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(spring\\ motor|wind(ing)?\\ up|key|motor|electric|hands?|person|people|ballerina|dancer)s?\\b",
+   "message": "no spring motor, key, hand or dancer is depicted; speak only of the crank, gears, pinned disc and comb"
+  },
+  {
+   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  },
+  {
+   "pattern": "\\b(hz|hertz|octaves?|cylinder|drum)\\b",
+   "message": "this box uses a flat pinned disc; no cylinder or numeric pitch is shown"
+  }
+ ],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Cutaway \u00b7 simplified disc music box \u00b7 input turn illustrated"
+ },
+ "title": "disc music box"
+}

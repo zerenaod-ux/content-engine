@@ -17,6 +17,7 @@ from studio_lib.mesh import Scene,ease,ramp
 from studio_lib.mechanisms import bridge,boat,APPROACHES
 from studio_lib.render import BG,FONT,TITLE
 from studio_lib.audio import narrate,assemble
+from studio_lib import authored
 from studio_lib.checkpoints import Checkpoint
 from studio_lib import cinematic,editor
 from studio_lib.registry import REGISTRY
@@ -489,6 +490,11 @@ def run(topic,out,mechanism=None):
             prior={k:saved[k] for k in ('timeline','render_signature','silent_path','silent_sha256') if k in saved}
             saved=save('needs_audit',plan,**prior)
         print('resume generated director plan without rewriting its narration',flush=True)
+    elif authored.for_topic(topic) and (mechanism is None or authored.for_topic(topic)['mechanism']==mechanism):
+        plan=authored.plan(authored.for_topic(topic));issues=validate(plan)
+        if issues:raise ValueError('authored plan fails the narration rules (fix data/scenes/authored-plans.json): '+'; '.join(issues))
+        authored.write_audit(out);saved=save('checked_scene',plan)
+        print('authored plan used: no AI call for script, edit or fact check',flush=True)
     else:
         plan=plan_topic(topic,out,mechanism=mechanism)
         if plan['mechanism']!='bascule_bridge':
@@ -497,6 +503,7 @@ def run(topic,out,mechanism=None):
         saved=save('needs_audit',plan)
     if saved['stage']=='needs_repair':
         plan=plan_topic(topic,out,validate(plan) if saved.get('repair_kind')=='validation' else saved['errors'],plan,mechanism=mechanism);saved=save('needs_audit',plan)
+    if authored.for_topic(topic) and saved['scene'].get('authored'):authored.write_audit(out)   # resumed authored plan: same hand check, no AI call
     # A resumed plan has no audit file in this fresh output folder. Audit it here, where it can still be repaired;
     # otherwise the final gate audits it after the full render and a rejection throws the finished video away.
     if saved['stage'] not in ('needs_audit','needs_repair') and not audit_is_clean(out):

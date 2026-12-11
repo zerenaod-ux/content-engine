@@ -1,0 +1,54 @@
+[
+ {
+  "mechanism": "disc_music_box",
+  "topic": "How a hand-cranked music box plays a tune",
+  "plan": {
+   "title": "How Turning a Crank Plays a Tune",
+   "hook": "A crank that plays music",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How does turning a crank make a steel comb play a tune?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "Inside, a brass disc studded with pins faces a steel comb.",
+     "camera": "mechanism",
+     "motion_cue": "a brass disc studded with pins"
+    },
+    {
+     "action": "drive",
+     "say": "The crank turns a small gear, which turns the big disc the other way.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "Each pin lifts a comb tooth, then lets it snap back and ring.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "Longer teeth vibrate slower for low notes, while shorter teeth sing higher.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Keep cranking, and pins on different rings pluck different teeth, one after another.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "Stop the crank and the disc stops too, so the tune pauses.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "Every pin's place on the disc decides which note plays and when.",
+     "camera": "wide",
+     "motion_cue": "Every pin's place on the disc"
+    }
+   ]
+  }
+ }
+]

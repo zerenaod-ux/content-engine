@@ -38,6 +38,16 @@ def _choose_topic(history_path=Path('data/scenes/history.json')):
     from studio_lib import stories,winners
     pairs=novelty.available_pairs(REGISTRY,rows,os.environ.get('GITHUB_RUN_ID'))
     if os.environ.get('CE_FORCE_RECIPE')=='true':return recipe_topic(rows)   # explicit test only; the weaker kit-recipe path stays paused
+    from studio_lib import authored   # 2026-12-11: a hand-written plan for an unused machine needs no AI topic call
+    entry=authored.pick(pairs)
+    if entry:
+        reason=scope_error(entry['topic'],entry['mechanism']) or novelty.reason(entry['topic'],entry['mechanism'],rows,os.environ.get('GITHUB_RUN_ID'))
+        if not reason:
+            os.environ['CE_STORY']=''
+            Path('idea.json').write_text(json.dumps({'topic':entry['topic'],'topic_key':signature(entry['topic']),'category':'authored plan','subject':entry['mechanism'],'story':None,'selected_by_system':True,'selection_owner':os.environ.get('GITHUB_RUN_ID'),'keywords':[]},indent=2))
+            print('authored plan selected:',entry['mechanism'],'-',entry['topic'],flush=True)
+            return entry['topic']
+        print('authored plan skipped:',entry['mechanism'],reason,flush=True)
     if not pairs:
         pairs=expand_visual_pairs(pairs,rows=rows)
     from studio_lib import variety
