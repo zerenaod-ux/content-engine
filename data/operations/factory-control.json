@@ -9,11 +9,11 @@
   "due_slots": 3,
   "ready_today": 2,
   "daily_target": 3,
-  "unused_visuals": 1,
+  "unused_visuals": 0,
   "should_build": false,
   "reason": "A generation run is already active",
   "pending_review": 0,
   "dispatches": 4,
   "requested_at": 1796951220.349956,
-  "checked_at": "2026-12-11T05:10:38.887979+00:00"
+  "checked_at": "2026-12-11T05:20:46.017862+00:00"
 }
