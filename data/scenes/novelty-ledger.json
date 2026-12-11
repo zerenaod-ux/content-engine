@@ -1107,13 +1107,5 @@
     "encoded_run": "48877333856",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "0058563b492dbd2dd2fdff7daf9ea86e8c1eab83c5b16c67a7ed2ab885d5f73a"
-  },
-  {
-    "topic": "How a Coin Sorter Directs Coins by Size",
-    "visual_family": "coin_sorter",
-    "owner": "48881164327",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "coin_sorter"
   }
 ]
