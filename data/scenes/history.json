@@ -1704,5 +1704,17 @@
     "category": "tested mechanism",
     "record_run": "48718883281",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-11",
+    "topic": "How a hand-cranked music box plays a tune",
+    "title": "How Turning a Crank Plays a Tune \u2699\ufe0f",
+    "subject": "disc_music_box",
+    "keywords": [],
+    "category": "authored plan",
+    "record_run": "48793877056",
+    "record_attempt": "1"
   }
 ]
