@@ -9,11 +9,11 @@
   "due_slots": 1,
   "ready_today": 1,
   "daily_target": 3,
-  "unused_visuals": 7,
+  "unused_visuals": 0,
   "should_build": false,
   "reason": "All currently due slots have output",
   "pending_review": 1,
   "dispatches": 0,
   "requested_at": 0,
-  "checked_at": "2026-12-11T14:04:52.708221+00:00"
+  "checked_at": "2026-12-11T14:07:43.859201+00:00"
 }
