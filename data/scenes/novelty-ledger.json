@@ -1010,14 +1010,6 @@
   },
   {
     "topic": "How a telephone dial counts out each digit as clicks",
-    "visual_family": "phone_dial",
-    "owner": "48825023799",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "phone_dial"
-  },
-  {
-    "topic": "How a telephone dial counts out each digit as clicks",
     "mechanism": "phone_dial",
     "visual_family": "phone_dial",
     "state": "created",
