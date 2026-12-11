@@ -2,9 +2,9 @@
   "run_id": "48882502538",
   "attempt": 1,
   "kind": "daily-short",
-  "stage": "render",
-  "label": "Rendering animation",
-  "updated_at": "2026-12-11T21:50:21.170103+00:00",
+  "stage": "audio",
+  "label": "Checking finished audio",
+  "updated_at": "2026-12-11T22:00:30.026957+00:00",
   "source_branch": "main",
   "owner_approved": false,
   "state": "running"
