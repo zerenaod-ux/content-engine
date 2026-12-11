@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-11T16:59:07.362881+00:00",
+  "checked_at": "2026-12-11T17:01:37.859291+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -807,6 +807,30 @@
     {
       "tag": "ce-20261211-1615",
       "title": "How a Falling Box Throws a Stone \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261211-1555",
+      "title": "How One Thumb Push Rings a Bell Twice \u2699\ufe0f",
       "platforms": {
         "youtube": [
           {
