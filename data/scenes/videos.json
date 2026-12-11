@@ -2403,5 +2403,38 @@
     },
     "record_run": "48841314374",
     "record_attempt": "1"
+  },
+  {
+    "date": "2026-12-11",
+    "tag": "ce-20261211-1820",
+    "title": "How a Tiny Nudge Snaps a Mousetrap \u2699\ufe0f",
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@6001fcc892fdba538e3a6ef631b0facf0db8ff71/videos/ce-20261211-1820.mp4",
+    "topic": "How a spring mousetrap snaps from a tiny nudge",
+    "topic_key": "mousetrap nudge snaps spring tiny",
+    "generation_origin": {
+      "event": "workflow_dispatch",
+      "automatic_slot": false,
+      "run_id": "48844623722",
+      "attempt": 1,
+      "event_sha": "55de899e9d6fcabadf9ed6dbacd4acf45936877a",
+      "source_ref": "main",
+      "manual_media_edits": false
+    },
+    "production_evidence": {
+      "policy": "unattended-proof-v1",
+      "novelty_policy": "original-idea-and-visuals-v1",
+      "width": 1080,
+      "height": 1920,
+      "duration": 32.466667,
+      "media_sha256": "6e950a9eedbc220e158c146c768dd8ae5b4d3856bedbbe946d2cdfd3508e9d9d",
+      "alignment_revision": "causal-component-actions-v4",
+      "render_policy": "native-studio-1080-v1",
+      "voice": "af_heart",
+      "voice_policy": "how-it-ticks-narrator-v4-heart-clean",
+      "errors": [],
+      "owner_approved": false
+    },
+    "record_run": "48844623722",
+    "record_attempt": "1"
   }
 ]
