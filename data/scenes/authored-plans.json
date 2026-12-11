@@ -1142,5 +1142,421 @@
     }
    ]
   }
+ },
+ {
+  "mechanism": "conveyor_belt",
+  "topic": "How a conveyor belt carries boxes along",
+  "plan": {
+   "title": "How a Conveyor Belt Moves Boxes",
+   "hook": "One drum moves the line",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How does a conveyor belt carry boxes along by itself?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "A small motor gear drives a brass gear on one drum.",
+     "camera": "mechanism",
+     "motion_cue": "A small motor gear drives a brass gear"
+    },
+    {
+     "action": "drive",
+     "say": "A cardboard box now drops onto the top of the belt.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "The motor turns the drum, which pulls the belt and carries the box.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "Friction between the tight belt and the drum is what pulls it along.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "The moving belt keeps going until the box tips into the bin.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "The far drum only spins freely, because just one drum is powered.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "A single turning drum moves loads along the whole belt.",
+     "camera": "wide",
+     "motion_cue": "moves loads along the whole belt"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "lawn_sprinkler",
+  "topic": "How a lawn sprinkler spins itself with water",
+  "plan": {
+   "title": "How Water Spins a Sprinkler",
+   "hook": "The water spins it",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "What makes a lawn sprinkler spin with no motor at all?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "Its two arms are hollow tubes, and each tip bends sideways.",
+     "camera": "mechanism",
+     "motion_cue": "Its two arms are hollow tubes"
+    },
+    {
+     "action": "drive",
+     "say": "Water flows in through the hose and jets out of both tips.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "Each jet pushes its arm backward, so the arms spin around.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "Water shoots one way and pushes the arm the other way, like a rocket.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "The arms keep spinning, which throws water in a wide circle.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "Longer arms or stronger jets change how fast it turns.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "The bent tips let the water itself spin the whole sprinkler.",
+     "camera": "wide",
+     "motion_cue": "the water itself spin the whole sprinkler"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "pinball_flipper",
+  "topic": "How a pinball flipper swings so fast",
+  "plan": {
+   "title": "How a Pinball Flipper Swings",
+   "hook": "A tap becomes a swing",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How does a tiny button tap swing a pinball flipper so hard?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "A steel plunger in a coil is linked to a crank on the flipper.",
+     "camera": "mechanism",
+     "motion_cue": "A steel plunger in a coil"
+    },
+    {
+     "action": "drive",
+     "say": "Pressing the button turns the coil on, which pulls the plunger in.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "The plunger pulls the link, so the flipper swings up and hits the ball.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "While the button stays down, the coil holds the flipper up.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Releasing the button turns the coil off, and the spring pulls the flipper back.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "The short crank turns a small pull into a big, fast swing.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "Coil, plunger and link turn one tap into a fast flipper swing.",
+     "camera": "wide",
+     "motion_cue": "a fast flipper swing"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "nail_clipper",
+  "topic": "How a nail clipper multiplies a light press",
+  "plan": {
+   "title": "How a Nail Clipper Squeezes So Hard",
+   "hook": "Two levers, one strong bite",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How does a light press make a nail clipper squeeze so hard?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "The jaws spring apart at the heel, and a top lever rests on a pin.",
+     "camera": "mechanism",
+     "motion_cue": "a top lever rests on a pin"
+    },
+    {
+     "action": "drive",
+     "say": "Pressing the top lever pushes down hard on the brass pin.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "The pin drives the upper jaw down, so the sharp edges close.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "Two levers are stacked here, which turns a light press into a strong squeeze.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Releasing the lever lets the springy jaws open again.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "The edges move only a little, so they press very hard.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "Stacked levers turn a light press into a strong, sharp squeeze.",
+     "camera": "wide",
+     "motion_cue": "a strong, sharp squeeze"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "bellows",
+  "topic": "How bellows push a jet of air",
+  "plan": {
+   "title": "How Bellows Push a Jet of Air",
+   "hook": "Squeeze, puff, refill",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How do two hinged boards push out a strong jet of air?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "The boards are hinged at the nozzle and sealed with leather sides.",
+     "camera": "mechanism",
+     "motion_cue": "The boards are hinged at the nozzle"
+    },
+    {
+     "action": "drive",
+     "say": "Squeezing the boards together shrinks the space inside them.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "The trapped air rushes out of the nozzle, while the flap stays shut.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "The flap only opens inward, so air leaves only through the nozzle.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Opening the boards lifts the flap, which lets fresh air rush in.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "The narrow nozzle makes the air leave fast, in a focused jet.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "Every squeeze of the boards pushes out a fast jet of air.",
+     "camera": "wide",
+     "motion_cue": "pushes out a fast jet of air"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "spring_scale",
+  "topic": "How a kitchen scale turns weight into a dial reading",
+  "plan": {
+   "title": "How a Kitchen Scale Reads Weight",
+   "hook": "The spring tells the weight",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How does a kitchen scale turn a weight into a dial reading?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "The pan sits on a spring, and a rack on its plunger meets a pinion.",
+     "camera": "mechanism",
+     "motion_cue": "a rack on its plunger meets a pinion"
+    },
+    {
+     "action": "drive",
+     "say": "A heavy weight now lowers gently onto the pan.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "The plunger squeezes the spring, so the rack turns the pinion and pointer.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "A heavier load squeezes the spring further, which swings the pointer further.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Lifting the weight lets the spring push the pointer back to zero.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "The small pinion turns a tiny plunger drop into a big pointer swing.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "The squeeze of the spring becomes a clear reading on the dial.",
+     "camera": "wide",
+     "motion_cue": "a clear reading on the dial"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "windup_toy",
+  "topic": "How a wind-up toy car stores energy to roll",
+  "plan": {
+   "title": "How a Wind-Up Car Stores Energy",
+   "hook": "Wind it, watch it roll",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How does winding a little key make a toy car roll?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "The key turns a coiled spring that drives a gear and a pinion.",
+     "camera": "mechanism",
+     "motion_cue": "The key turns a coiled spring"
+    },
+    {
+     "action": "drive",
+     "say": "Turning the key winds the spring tighter and tighter.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "The spring unwinds and turns the gears, so the wheels roll the car.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "The big gear spins the small pinion faster, so the wheels outrun the spring.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "Turning the key again winds the spring for another run.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "A tighter spring stores more energy, which drives the car further.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "Every wind of the key stores energy that drives the car.",
+     "camera": "wide",
+     "motion_cue": "stores energy that drives the car"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "pencil_sharpener",
+  "topic": "How a crank pencil sharpener cuts a perfect point",
+  "plan": {
+   "title": "How a Crank Sharpener Makes a Point",
+   "hook": "Two cutters circle the pencil",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "How does turning a crank shave a pencil to a perfect point?",
+     "camera": "wide"
+    },
+    {
+     "action": "cutaway",
+     "say": "Two spiral cutters ride on a carrier that the crank turns.",
+     "camera": "mechanism",
+     "motion_cue": "Two spiral cutters ride on a carrier"
+    },
+    {
+     "action": "drive",
+     "say": "Turning the crank swings the cutters around the pencil as they spin.",
+     "camera": "follow"
+    },
+    {
+     "action": "response",
+     "say": "Their edges shave the wood into a cone, and shavings drop below.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hold",
+     "say": "The cutters are tilted, so they carve a cone instead of a flat end.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "repeat",
+     "say": "The finished pencil then slides back out, sharp and even.",
+     "camera": "follow"
+    },
+    {
+     "action": "limit",
+     "say": "Two cutters share the work, which keeps the point even all round.",
+     "camera": "wide"
+    },
+    {
+     "action": "payoff",
+     "say": "Each turn of the crank shaves the pencil closer to a point.",
+     "camera": "wide",
+     "motion_cue": "shaves the pencil closer to a point"
+    }
+   ]
+  }
  }
 ]

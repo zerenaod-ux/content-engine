@@ -1,0 +1,172 @@
+{
+ "key": "windup_toy",
+ "module": "studio_lib.windup_toy",
+ "family": "windup_toy",
+ "pattern": "\\b(wind[-\\ ]?up\\ (toys?|cars?)|clockwork\\ (toys?|cars?))\\b",
+ "detect": "wind[-\\ ]?up\\ (toy|car)s?|clockwork\\ (toy|car)s?",
+ "block": "(?!x)x",
+ "description": "A wind-up toy car cut open in side view: turning the brass key winds a coiled spring tight; when released the spring unwinds and turns a brass gear and a small pinion, which turn the back wheels so the red car rolls along; winding again stores energy; no hands shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "A red toy car cut open in side view: a brass key at the back, a coiled steel spring inside, a brass gear and a small pinion, and black wheels on a grey road. Everything is still.",
+  "cutaway": "The key turns the coiled spring, and the spring's shaft drives a gear that meshes with a small pinion on the wheel axle.",
+  "drive": "The key turns and winds the spring tighter.",
+  "response": "The spring unwinds and turns the gears, so the wheels spin and the car rolls forward.",
+  "hold": "No part moves for this explanation. The big gear turns the small pinion faster, so the wheels spin faster than the spring.",
+  "repeat": "The key winds the spring tight again, ready for another run.",
+  "limit": "No part moves for this explanation. A tighter wound spring stores more energy and drives the car further.",
+  "payoff": "Key, spring, gears and wheels work together: winding stores energy that drives the car."
+ },
+ "source": "https://en.wikipedia.org/wiki/Clockwork",
+ "contract": {
+  "subjects": [
+   "\\b(key|spring|gears?|pinion|wheels?|car|axle|toy|shaft)",
+   "\\b(key|spring|gears?|pinion|wheels?|car|axle|toy|shaft)",
+   "\\b(key|spring|gears?|pinion|wheels?|car|axle|toy|shaft)",
+   "\\b(key|spring|gears?|pinion|wheels?|car|axle|toy|shaft)",
+   "\\b(key|spring|gears?|pinion|wheels?|car|axle|toy|shaft)",
+   "\\b(key|spring|gears?|pinion|wheels?|car|axle|toy|shaft)",
+   "\\b(key|spring|gears?|pinion|wheels?|car|axle|toy|shaft)",
+   "\\b(key|spring|gears?|pinion|wheels?|car|axle|toy|shaft)"
+  ],
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "7": {
+    "cut": -1
+   },
+   "2": {
+    "key": 1,
+    "spring": 1
+   },
+   "3": {
+    "spring": -1,
+    "wheels": 1,
+    "car": 1
+   },
+   "5": {
+    "key": 1,
+    "spring": 1
+   }
+  },
+  "holds": {
+   "0": [
+    "car",
+    "cut",
+    "key",
+    "spring",
+    "wheels"
+   ],
+   "1": [
+    "car",
+    "key",
+    "spring",
+    "wheels"
+   ],
+   "2": [
+    "car",
+    "cut",
+    "wheels"
+   ],
+   "3": [
+    "cut",
+    "key"
+   ],
+   "4": [
+    "car",
+    "cut",
+    "key",
+    "spring",
+    "wheels"
+   ],
+   "5": [
+    "car",
+    "cut",
+    "wheels"
+   ],
+   "6": [
+    "car",
+    "cut",
+    "key",
+    "spring",
+    "wheels"
+   ],
+   "7": [
+    "car",
+    "key",
+    "spring",
+    "wheels"
+   ]
+  },
+  "visible": [
+   [
+    2,
+    "frame"
+   ],
+   [
+    2,
+    "road"
+   ],
+   [
+    2,
+    "car"
+   ],
+   [
+    2,
+    "wheels"
+   ],
+   [
+    2,
+    "spring"
+   ],
+   [
+    2,
+    "gears"
+   ],
+   [
+    2,
+    "key"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "spring|gear|pinion",
+  "payoff": "winding|energy|spring"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
+   "message": "no number is shown on screen"
+  },
+  {
+   "pattern": "\\b(hands?|fingers?|thumbs?|person|people|you)\\b",
+   "message": "no hand or person is shown"
+  },
+  {
+   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  }
+ ],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Cutaway \u00b7 simplified wind-up car"
+ },
+ "title": "wind-up toy car"
+}

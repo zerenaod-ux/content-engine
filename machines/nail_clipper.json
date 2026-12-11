@@ -1,0 +1,148 @@
+{
+ "key": "nail_clipper",
+ "module": "studio_lib.nail_clipper",
+ "family": "nail_clipper",
+ "pattern": "\\b(nail\\ clippers?|clippers?)\\b",
+ "detect": "nail\\ clippers?|clippers?",
+ "block": "(?!x)x",
+ "description": "A nail clipper in side view: pressing the top lever pushes down on the brass pin through the upper jaw; the lever stacked on the springy jaws closes the sharp jaw edges with a strong squeeze; letting go lets the jaws spring open; no hands shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "A steel nail clipper in side view: two springy jaws joined at the back, a brass pin through the upper jaw, and a long top lever resting on the pin. Everything is still.",
+  "cutaway": "The two jaws are joined at the heel and spring apart; the top lever pivots on the brass pin.",
+  "drive": "The top lever is pressed down and pushes on the pin.",
+  "response": "The pin pushes the upper jaw down, so the sharp jaw edges close.",
+  "hold": "No part moves for this explanation. Two levers are stacked, so a light press makes a strong squeeze at the edges.",
+  "repeat": "The lever is released and the springy jaws open again.",
+  "limit": "No part moves for this explanation. The edges travel only a short way, which is why they press so hard.",
+  "payoff": "Top lever, pin and springy jaws work together: a light press gives a strong, sharp squeeze."
+ },
+ "source": "https://en.wikipedia.org/wiki/Nail_clipper",
+ "contract": {
+  "subjects": [
+   "\\b(lever|pin|jaws?|edges?|heel|clipper|press|squeeze)",
+   "\\b(lever|pin|jaws?|edges?|heel|clipper|press|squeeze)",
+   "\\b(lever|pin|jaws?|edges?|heel|clipper|press|squeeze)",
+   "\\b(lever|pin|jaws?|edges?|heel|clipper|press|squeeze)",
+   "\\b(lever|pin|jaws?|edges?|heel|clipper|press|squeeze)",
+   "\\b(lever|pin|jaws?|edges?|heel|clipper|press|squeeze)",
+   "\\b(lever|pin|jaws?|edges?|heel|clipper|press|squeeze)",
+   "\\b(lever|pin|jaws?|edges?|heel|clipper|press|squeeze)"
+  ],
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "7": {
+    "cut": -1
+   },
+   "2": {
+    "lever": 1
+   },
+   "3": {
+    "jaw": 1
+   },
+   "5": {
+    "lever": -1,
+    "jaw": -1
+   }
+  },
+  "holds": {
+   "0": [
+    "cut",
+    "jaw",
+    "lever"
+   ],
+   "1": [
+    "jaw",
+    "lever"
+   ],
+   "2": [
+    "cut",
+    "jaw"
+   ],
+   "3": [
+    "cut",
+    "lever"
+   ],
+   "4": [
+    "cut",
+    "jaw",
+    "lever"
+   ],
+   "5": [
+    "cut"
+   ],
+   "6": [
+    "cut",
+    "jaw",
+    "lever"
+   ],
+   "7": [
+    "jaw",
+    "lever"
+   ]
+  },
+  "visible": [
+   [
+    2,
+    "frame"
+   ],
+   [
+    2,
+    "jaws"
+   ],
+   [
+    2,
+    "pin"
+   ],
+   [
+    2,
+    "lever"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "jaws?|lever|pin",
+  "payoff": "press|squeeze|lever"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
+   "message": "no number is shown on screen"
+  },
+  {
+   "pattern": "\\b(hands?|fingers?|thumbs?|person|people|you)\\b",
+   "message": "no hand or person is shown"
+  },
+  {
+   "pattern": "\\b(toenails?|fingernails?|skin|cut yourself)\\b",
+   "message": "no body part is shown"
+  },
+  {
+   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  }
+ ],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Cutaway \u00b7 simplified nail clipper"
+ },
+ "title": "nail clipper"
+}

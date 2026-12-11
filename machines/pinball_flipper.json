@@ -1,0 +1,172 @@
+{
+ "key": "pinball_flipper",
+ "module": "studio_lib.pinball_flipper",
+ "family": "pinball_flipper",
+ "pattern": "\\b(pinball(\\ flippers?|\\ machines?)?)\\b",
+ "detect": "pinball(\\ flippers?)?",
+ "block": "(?!x)x",
+ "description": "A pinball flipper from above: pressing the red button switches on the copper coil, which pulls its steel plunger in; the plunger pulls a short crank link that swings the white flipper up to hit the steel ball; releasing the button lets a spring pull the flipper back; no hands shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "A pinball flipper seen from above on a blue table: a white flipper on a red pivot, a copper coil with a steel plunger, a short crank link, a red button and a steel ball. Everything is still.",
+  "cutaway": "The steel plunger sits in the coil and is joined by a short link to a crank on the flipper pivot.",
+  "drive": "The button is pressed, so the coil turns on and pulls the plunger into itself.",
+  "response": "The plunger pulls the crank link, so the flipper swings up and hits the ball away.",
+  "hold": "No part moves for this explanation. While the button stays pressed, the coil holds the flipper up.",
+  "repeat": "The button is released; the coil turns off and the spring pulls the flipper back down.",
+  "limit": "No part moves for this explanation. The short crank turns a short plunger pull into a big, fast flipper swing.",
+  "payoff": "Button, coil, plunger, link and flipper work together: a tap becomes a fast swing."
+ },
+ "source": "https://en.wikipedia.org/wiki/Pinball",
+ "contract": {
+  "subjects": [
+   "\\b(flipper|coil|plunger|link|crank|button|ball|spring|pivot|magnet)",
+   "\\b(flipper|coil|plunger|link|crank|button|ball|spring|pivot|magnet)",
+   "\\b(flipper|coil|plunger|link|crank|button|ball|spring|pivot|magnet)",
+   "\\b(flipper|coil|plunger|link|crank|button|ball|spring|pivot|magnet)",
+   "\\b(flipper|coil|plunger|link|crank|button|ball|spring|pivot|magnet)",
+   "\\b(flipper|coil|plunger|link|crank|button|ball|spring|pivot|magnet)",
+   "\\b(flipper|coil|plunger|link|crank|button|ball|spring|pivot|magnet)",
+   "\\b(flipper|coil|plunger|link|crank|button|ball|spring|pivot|magnet)"
+  ],
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "7": {
+    "cut": -1
+   },
+   "2": {
+    "button": 1,
+    "plunger": 1
+   },
+   "3": {
+    "flip": 1,
+    "ball": 1
+   },
+   "5": {
+    "button": -1,
+    "plunger": -1,
+    "flip": -1
+   }
+  },
+  "holds": {
+   "0": [
+    "ball",
+    "button",
+    "cut",
+    "flip",
+    "plunger"
+   ],
+   "1": [
+    "ball",
+    "button",
+    "flip",
+    "plunger"
+   ],
+   "2": [
+    "ball",
+    "cut",
+    "flip"
+   ],
+   "3": [
+    "button",
+    "cut",
+    "plunger"
+   ],
+   "4": [
+    "ball",
+    "button",
+    "cut",
+    "flip",
+    "plunger"
+   ],
+   "5": [
+    "ball",
+    "cut"
+   ],
+   "6": [
+    "ball",
+    "button",
+    "cut",
+    "flip",
+    "plunger"
+   ],
+   "7": [
+    "ball",
+    "button",
+    "flip",
+    "plunger"
+   ]
+  },
+  "visible": [
+   [
+    2,
+    "frame"
+   ],
+   [
+    2,
+    "table"
+   ],
+   [
+    2,
+    "flipper"
+   ],
+   [
+    2,
+    "link"
+   ],
+   [
+    2,
+    "coil"
+   ],
+   [
+    2,
+    "button"
+   ],
+   [
+    2,
+    "ball"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "plunger|coil|link",
+  "payoff": "swing|tap|flipper"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
+   "message": "no number is shown on screen"
+  },
+  {
+   "pattern": "\\b(hands?|fingers?|thumbs?|person|people|you)\\b",
+   "message": "no hand or person is shown"
+  },
+  {
+   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  }
+ ],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Cutaway \u00b7 simplified pinball flipper"
+ },
+ "title": "pinball flipper"
+}
