@@ -1,164 +1,170 @@
 {
- "key": "piano_action",
- "module": "studio_lib.piano_action",
- "family": "piano_action",
- "pattern": "\\b(pianos?|piano\\ keys?|piano\\ hammers?)\\b",
- "detect": "piano\\ (key|action|hammer)s?|pianos?",
- "block": "(?!x)x",
- "description": "A piano key action in side view: pressing the key tips it on its balance pivot; the back end lifts the damper off the string and throws the felt hammer up to strike the string; releasing the key drops the hammer and lets the damper stop the string; no hands shown",
- "actions": [
-  "intro",
-  "cutaway",
-  "drive",
-  "response",
-  "hold",
-  "repeat",
-  "limit",
-  "payoff"
- ],
- "facts": {
-  "intro": "A piano key mechanism in side view: a long wooden key on a balance pivot, a felt hammer on a thin shank, a steel string above, and a felt damper resting on the string. Everything is still.",
-  "cutaway": "The key is a lever on a middle pivot; a small post at its back end sits under the hammer shank, and the damper rests on the string.",
-  "drive": "The front of the key is pressed down, so the back end rises and lifts the damper off the string.",
-  "response": "The back of the key throws the felt hammer up; it strikes the string and the string rings.",
-  "hold": "No part moves for this explanation. The hammer flies free and bounces off, so the string can keep ringing.",
-  "repeat": "The key rises; the hammer falls back and the damper drops onto the string to stop the sound.",
-  "limit": "No part moves for this explanation. A harder press throws the hammer faster, which makes a louder note.",
-  "payoff": "Key, hammer, string and damper work together: one press makes a note and releasing it ends the note."
- },
- "source": "https://en.wikipedia.org/wiki/Action_(piano)",
- "contract": {
-  "subjects": [
-   "\\b(key|lever|pivot|hammer|string|damper|felt|shank|note|post)",
-   "\\b(key|lever|pivot|hammer|string|damper|felt|shank|note|post)",
-   "\\b(key|lever|pivot|hammer|string|damper|felt|shank|note|post)",
-   "\\b(key|lever|pivot|hammer|string|damper|felt|shank|note|post)",
-   "\\b(key|lever|pivot|hammer|string|damper|felt|shank|note|post)",
-   "\\b(key|lever|pivot|hammer|string|damper|felt|shank|note|post)",
-   "\\b(key|lever|pivot|hammer|string|damper|felt|shank|note|post)",
-   "\\b(key|lever|pivot|hammer|string|damper|felt|shank|note|post)"
+  "key": "piano_action",
+  "module": "studio_lib.piano_action",
+  "family": "piano_action",
+  "pattern": "\\b(pianos?|piano\\ keys?|piano\\ hammers?)\\b",
+  "detect": "piano\\ (key|action|hammer)s?|pianos?",
+  "block": "(?!x)x",
+  "description": "A piano key action in side view: pressing the key tips it on its balance pivot; the back end lifts the damper off the string and throws the felt hammer up to strike the string; releasing the key drops the hammer and lets the damper stop the string; no hands shown",
+  "actions": [
+    "intro",
+    "cutaway",
+    "drive",
+    "response",
+    "hold",
+    "repeat",
+    "limit",
+    "payoff"
   ],
-  "moves": {
-   "1": {
-    "cut": 1
-   },
-   "7": {
-    "cut": -1
-   },
-   "2": {
-    "key": 1,
-    "damper": 1
-   },
-   "3": {
-    "hammer": 1,
-    "ring": 1
-   },
-   "5": {
-    "key": -1,
-    "damper": -1,
-    "hammer": -1,
-    "ring": -1
-   }
+  "facts": {
+    "intro": "A piano key mechanism in side view: a long wooden key on a balance pivot, a felt hammer on a thin shank, a steel string above, and a felt damper resting on the string. Everything is still.",
+    "cutaway": "The key is a lever on a middle pivot; a small post at its back end sits under the hammer shank, and the damper rests on the string.",
+    "drive": "The front of the key is pressed down, so the back end rises and lifts the damper off the string.",
+    "response": "The back of the key throws the felt hammer up; it strikes the string and the string rings.",
+    "hold": "No part moves for this explanation. The hammer flies free and bounces off, so the string can keep ringing.",
+    "repeat": "The key rises; the hammer falls back and the damper drops onto the string to stop the sound.",
+    "limit": "No part moves for this explanation. A harder press throws the hammer faster, which makes a louder note.",
+    "payoff": "Key, hammer, string and damper work together: one press makes a note and releasing it ends the note."
   },
-  "holds": {
-   "0": [
-    "cut",
-    "damper",
-    "hammer",
-    "key",
-    "ring"
-   ],
-   "1": [
-    "damper",
-    "hammer",
-    "key",
-    "ring"
-   ],
-   "2": [
-    "cut",
-    "hammer",
-    "ring"
-   ],
-   "3": [
-    "cut",
-    "damper",
-    "key"
-   ],
-   "4": [
-    "cut",
-    "damper",
-    "hammer",
-    "key",
-    "ring"
-   ],
-   "5": [
-    "cut"
-   ],
-   "6": [
-    "cut",
-    "damper",
-    "hammer",
-    "key",
-    "ring"
-   ],
-   "7": [
-    "damper",
-    "hammer",
-    "key",
-    "ring"
-   ]
+  "source": "https://en.wikipedia.org/wiki/Action_(piano)",
+  "contract": {
+    "subjects": [
+      "\\b(key|lever|pivot|hammer|string|damper|felt|shank|note|post)",
+      "\\b(key|lever|pivot|hammer|string|damper|felt|shank|note|post)",
+      "\\b(key|lever|pivot|hammer|string|damper|felt|shank|note|post)",
+      "\\b(key|lever|pivot|hammer|string|damper|felt|shank|note|post)",
+      "\\b(key|lever|pivot|hammer|string|damper|felt|shank|note|post)",
+      "\\b(key|lever|pivot|hammer|string|damper|felt|shank|note|post)",
+      "\\b(key|lever|pivot|hammer|string|damper|felt|shank|note|post)",
+      "\\b(key|lever|pivot|hammer|string|damper|felt|shank|note|post)"
+    ],
+    "moves": {
+      "1": {
+        "cut": 1
+      },
+      "7": {
+        "cut": -1
+      },
+      "2": {
+        "key": 1,
+        "damper": 1
+      },
+      "3": {
+        "hammer": 1,
+        "ring": 1
+      },
+      "5": {
+        "key": -1,
+        "damper": -1,
+        "hammer": -1,
+        "ring": -1
+      }
+    },
+    "holds": {
+      "0": [
+        "cut",
+        "damper",
+        "hammer",
+        "key",
+        "ring"
+      ],
+      "1": [
+        "damper",
+        "hammer",
+        "key",
+        "ring"
+      ],
+      "2": [
+        "cut",
+        "hammer",
+        "ring"
+      ],
+      "3": [
+        "cut",
+        "damper",
+        "key"
+      ],
+      "4": [
+        "cut",
+        "damper",
+        "hammer",
+        "key",
+        "ring"
+      ],
+      "5": [
+        "cut"
+      ],
+      "6": [
+        "cut",
+        "damper",
+        "hammer",
+        "key",
+        "ring"
+      ],
+      "7": [
+        "damper",
+        "hammer",
+        "key",
+        "ring"
+      ]
+    },
+    "visible": [
+      [
+        2,
+        "frame"
+      ],
+      [
+        2,
+        "key"
+      ],
+      [
+        2,
+        "string"
+      ],
+      [
+        2,
+        "hammer"
+      ],
+      [
+        2,
+        "damper"
+      ]
+    ]
   },
-  "visible": [
-   [
-    2,
-    "frame"
-   ],
-   [
-    2,
-    "key"
-   ],
-   [
-    2,
-    "string"
-   ],
-   [
-    2,
-    "hammer"
-   ],
-   [
-    2,
-    "damper"
-   ]
-  ]
- },
- "transitions": [
-  "cutaway",
-  "payoff"
- ],
- "anchors": {
-  "cutaway": "pivot|hammer|damper",
-  "payoff": "note|press|hammer"
- },
- "narration_rules": [
-  {
-   "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
-   "message": "no number is shown on screen"
+  "transitions": [
+    "cutaway",
+    "payoff"
+  ],
+  "anchors": {
+    "cutaway": "pivot|hammer|damper",
+    "payoff": "note|press|hammer"
   },
-  {
-   "pattern": "\\b(hands?|fingers?|thumbs?|person|people|you)\\b",
-   "message": "no hand or person is shown"
+  "narration_rules": [
+    {
+      "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
+      "message": "no number is shown on screen"
+    },
+    {
+      "pattern": "\\b(hands?|fingers?|thumbs?|person|people|you)\\b",
+      "message": "no hand or person is shown"
+    },
+    {
+      "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+      "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+    }
+  ],
+  "cue_bans": [],
+  "bounds": [],
+  "label": {
+    "from": 1,
+    "to": 6,
+    "text": "Cutaway \u00b7 simplified piano key"
   },
-  {
-   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
-   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
-  }
- ],
- "cue_bans": [],
- "bounds": [],
- "label": {
-  "from": 1,
-  "to": 6,
-  "text": "Cutaway \u00b7 simplified piano key"
- },
- "title": "piano key action"
+  "title": "piano key action",
+  "picture_audit": {
+    "ok": false,
+    "reason": "Picture check failed; nothing was rendered: machine is built from too few facets/shades (565 faces, 167 shades; needs 250/170); use the rich parts library",
+    "at": "2026-12-11"
+  },
+  "production_enabled": false
 }

@@ -1,168 +1,173 @@
 {
- "key": "fishing_reel",
- "module": "studio_lib.fishing_reel",
- "family": "fishing_reel",
- "pattern": "\\b(fishing\\ reels?|baitcast(ing)?\\ reels?)\\b",
- "detect": "fishing\\ reels?|reels?",
- "block": "(?!x)x",
- "description": "A fishing reel in side view: turning the handle turns a big brass drive gear, which spins the small spool pinion several times per turn so the blue spool winds line in and lifts the grey weight; pressing the red free-spool button lets the weight pull line back off; no people or fish shown",
- "actions": [
-  "intro",
-  "cutaway",
-  "drive",
-  "response",
-  "hold",
-  "repeat",
-  "limit",
-  "payoff"
- ],
- "facts": {
-  "intro": "A fishing reel in side view: a handle on a big brass gear, a small steel pinion, a blue spool with white line, and the line running up a rod guide to a grey weight. Everything is still.",
-  "cutaway": "The handle turns a big drive gear that meshes with a small pinion fixed to the spool.",
-  "drive": "The handle turns, so the big gear spins the small pinion and the spool several times faster.",
-  "response": "The spool winds the line in and the weight rises up toward the rod.",
-  "hold": "No part moves for this explanation. The big gear turns the spool several times for each turn of the handle, so the line comes in fast.",
-  "repeat": "The red free-spool button is pressed; the gears let go and the weight pulls line back off the spinning spool.",
-  "limit": "No part moves for this explanation. The more line on the spool, the more line each turn winds in.",
-  "payoff": "Handle, drive gear, pinion and spool work together: small turns of the handle wind line in fast."
- },
- "source": "https://en.wikipedia.org/wiki/Fishing_reel",
- "contract": {
-  "subjects": [
-   "\\b(handle|gears?|pinion|spool|line|weight|button|reel|rod|guide)",
-   "\\b(handle|gears?|pinion|spool|line|weight|button|reel|rod|guide)",
-   "\\b(handle|gears?|pinion|spool|line|weight|button|reel|rod|guide)",
-   "\\b(handle|gears?|pinion|spool|line|weight|button|reel|rod|guide)",
-   "\\b(handle|gears?|pinion|spool|line|weight|button|reel|rod|guide)",
-   "\\b(handle|gears?|pinion|spool|line|weight|button|reel|rod|guide)",
-   "\\b(handle|gears?|pinion|spool|line|weight|button|reel|rod|guide)",
-   "\\b(handle|gears?|pinion|spool|line|weight|button|reel|rod|guide)"
+  "key": "fishing_reel",
+  "module": "studio_lib.fishing_reel",
+  "family": "fishing_reel",
+  "pattern": "\\b(fishing\\ reels?|baitcast(ing)?\\ reels?)\\b",
+  "detect": "fishing\\ reels?|reels?",
+  "block": "(?!x)x",
+  "description": "A fishing reel in side view: turning the handle turns a big brass drive gear, which spins the small spool pinion several times per turn so the blue spool winds line in and lifts the grey weight; pressing the red free-spool button lets the weight pull line back off; no people or fish shown",
+  "actions": [
+    "intro",
+    "cutaway",
+    "drive",
+    "response",
+    "hold",
+    "repeat",
+    "limit",
+    "payoff"
   ],
-  "moves": {
-   "1": {
-    "cut": 1
-   },
-   "7": {
-    "cut": -1
-   },
-   "2": {
-    "handle": 1,
-    "spool": 1
-   },
-   "3": {
-    "handle": 1,
-    "spool": 1,
-    "lift": 1
-   },
-   "5": {
-    "spool": -1,
-    "lift": -1,
-    "button": 1
-   }
+  "facts": {
+    "intro": "A fishing reel in side view: a handle on a big brass gear, a small steel pinion, a blue spool with white line, and the line running up a rod guide to a grey weight. Everything is still.",
+    "cutaway": "The handle turns a big drive gear that meshes with a small pinion fixed to the spool.",
+    "drive": "The handle turns, so the big gear spins the small pinion and the spool several times faster.",
+    "response": "The spool winds the line in and the weight rises up toward the rod.",
+    "hold": "No part moves for this explanation. The big gear turns the spool several times for each turn of the handle, so the line comes in fast.",
+    "repeat": "The red free-spool button is pressed; the gears let go and the weight pulls line back off the spinning spool.",
+    "limit": "No part moves for this explanation. The more line on the spool, the more line each turn winds in.",
+    "payoff": "Handle, drive gear, pinion and spool work together: small turns of the handle wind line in fast."
   },
-  "holds": {
-   "0": [
-    "button",
-    "cut",
-    "handle",
-    "lift",
-    "spool"
-   ],
-   "1": [
-    "button",
-    "handle",
-    "lift",
-    "spool"
-   ],
-   "2": [
-    "button",
-    "cut",
-    "lift"
-   ],
-   "3": [
-    "button",
-    "cut"
-   ],
-   "4": [
-    "button",
-    "cut",
-    "handle",
-    "lift",
-    "spool"
-   ],
-   "5": [
-    "cut",
-    "handle"
-   ],
-   "6": [
-    "button",
-    "cut",
-    "handle",
-    "lift",
-    "spool"
-   ],
-   "7": [
-    "button",
-    "handle",
-    "lift",
-    "spool"
-   ]
+  "source": "https://en.wikipedia.org/wiki/Fishing_reel",
+  "contract": {
+    "subjects": [
+      "\\b(handle|gears?|pinion|spool|line|weight|button|reel|rod|guide)",
+      "\\b(handle|gears?|pinion|spool|line|weight|button|reel|rod|guide)",
+      "\\b(handle|gears?|pinion|spool|line|weight|button|reel|rod|guide)",
+      "\\b(handle|gears?|pinion|spool|line|weight|button|reel|rod|guide)",
+      "\\b(handle|gears?|pinion|spool|line|weight|button|reel|rod|guide)",
+      "\\b(handle|gears?|pinion|spool|line|weight|button|reel|rod|guide)",
+      "\\b(handle|gears?|pinion|spool|line|weight|button|reel|rod|guide)",
+      "\\b(handle|gears?|pinion|spool|line|weight|button|reel|rod|guide)"
+    ],
+    "moves": {
+      "1": {
+        "cut": 1
+      },
+      "7": {
+        "cut": -1
+      },
+      "2": {
+        "handle": 1,
+        "spool": 1
+      },
+      "3": {
+        "handle": 1,
+        "spool": 1,
+        "lift": 1
+      },
+      "5": {
+        "spool": -1,
+        "lift": -1,
+        "button": 1
+      }
+    },
+    "holds": {
+      "0": [
+        "button",
+        "cut",
+        "handle",
+        "lift",
+        "spool"
+      ],
+      "1": [
+        "button",
+        "handle",
+        "lift",
+        "spool"
+      ],
+      "2": [
+        "button",
+        "cut",
+        "lift"
+      ],
+      "3": [
+        "button",
+        "cut"
+      ],
+      "4": [
+        "button",
+        "cut",
+        "handle",
+        "lift",
+        "spool"
+      ],
+      "5": [
+        "cut",
+        "handle"
+      ],
+      "6": [
+        "button",
+        "cut",
+        "handle",
+        "lift",
+        "spool"
+      ],
+      "7": [
+        "button",
+        "handle",
+        "lift",
+        "spool"
+      ]
+    },
+    "visible": [
+      [
+        2,
+        "frame"
+      ],
+      [
+        2,
+        "body"
+      ],
+      [
+        2,
+        "gears"
+      ],
+      [
+        2,
+        "spool"
+      ],
+      [
+        2,
+        "handle"
+      ],
+      [
+        2,
+        "line"
+      ]
+    ]
   },
-  "visible": [
-   [
-    2,
-    "frame"
-   ],
-   [
-    2,
-    "body"
-   ],
-   [
-    2,
-    "gears"
-   ],
-   [
-    2,
-    "spool"
-   ],
-   [
-    2,
-    "handle"
-   ],
-   [
-    2,
-    "line"
-   ]
-  ]
- },
- "transitions": [
-  "cutaway",
-  "payoff"
- ],
- "anchors": {
-  "cutaway": "gear|pinion|spool",
-  "payoff": "line|spool|handle|fast"
- },
- "narration_rules": [
-  {
-   "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
-   "message": "no number is shown on screen"
+  "transitions": [
+    "cutaway",
+    "payoff"
+  ],
+  "anchors": {
+    "cutaway": "gear|pinion|spool",
+    "payoff": "line|spool|handle|fast"
   },
-  {
-   "pattern": "\\b(fish|fishes|hook|bait|worms?|person|people|you)\\b",
-   "message": "only the reel, line and weight are shown"
+  "narration_rules": [
+    {
+      "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
+      "message": "no number is shown on screen"
+    },
+    {
+      "pattern": "\\b(fish|fishes|hook|bait|worms?|person|people|you)\\b",
+      "message": "only the reel, line and weight are shown"
+    },
+    {
+      "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+      "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+    }
+  ],
+  "cue_bans": [],
+  "bounds": [],
+  "label": {
+    "from": 1,
+    "to": 6,
+    "text": "Cutaway \u00b7 simplified fishing reel"
   },
-  {
-   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
-   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  "title": "fishing reel",
+  "picture_audit": {
+    "ok": true,
+    "reason": "",
+    "at": "2026-12-11"
   }
- ],
- "cue_bans": [],
- "bounds": [],
- "label": {
-  "from": 1,
-  "to": 6,
-  "text": "Cutaway \u00b7 simplified fishing reel"
- },
- "title": "fishing reel"
 }

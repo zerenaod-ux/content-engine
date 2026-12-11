@@ -1,160 +1,166 @@
 {
- "key": "typewriter_key",
- "module": "studio_lib.typewriter_key",
- "family": "typewriter_key",
- "pattern": "\\b(typewriters?|typebars?)\\b",
- "detect": "typewriters?|type\\ ?bars?",
- "block": "(?!x)x",
- "description": "A manual typewriter key in side view: pressing the key tips the key lever, and a wire link swings the typebar up so its type slug strikes the paper on the black roller and prints a letter; a spring returns key and typebar; no hands shown",
- "actions": [
-  "intro",
-  "cutaway",
-  "drive",
-  "response",
-  "hold",
-  "repeat",
-  "limit",
-  "payoff"
- ],
- "facts": {
-  "intro": "A manual typewriter mechanism in side view: a key on a long key lever, a wire link, a steel typebar lying back in its basket, and a black roller with paper. Everything is still.",
-  "cutaway": "The key lever pivots at the back, and a thin wire link joins it to the short arm of the typebar.",
-  "drive": "The key is pressed and its lever tips down about the pivot.",
-  "response": "The wire link pulls the typebar, which swings up and strikes the paper on the roller, printing a letter.",
-  "hold": "No part moves for this explanation. The typebar's long arm turns a short key press into a fast, wide swing.",
-  "repeat": "The key rises and the typebar falls back into its basket.",
-  "limit": "No part moves for this explanation. Every key has its own typebar, and all of them aim at the same spot.",
-  "payoff": "Key, lever, link and typebar work together: one press stamps one letter on the paper."
- },
- "source": "https://en.wikipedia.org/wiki/Typewriter",
- "contract": {
-  "subjects": [
-   "\\b(key|lever|link|typebar|type|roller|paper|letter|pivot|basket|slug)",
-   "\\b(key|lever|link|typebar|type|roller|paper|letter|pivot|basket|slug)",
-   "\\b(key|lever|link|typebar|type|roller|paper|letter|pivot|basket|slug)",
-   "\\b(key|lever|link|typebar|type|roller|paper|letter|pivot|basket|slug)",
-   "\\b(key|lever|link|typebar|type|roller|paper|letter|pivot|basket|slug)",
-   "\\b(key|lever|link|typebar|type|roller|paper|letter|pivot|basket|slug)",
-   "\\b(key|lever|link|typebar|type|roller|paper|letter|pivot|basket|slug)",
-   "\\b(key|lever|link|typebar|type|roller|paper|letter|pivot|basket|slug)"
+  "key": "typewriter_key",
+  "module": "studio_lib.typewriter_key",
+  "family": "typewriter_key",
+  "pattern": "\\b(typewriters?|typebars?)\\b",
+  "detect": "typewriters?|type\\ ?bars?",
+  "block": "(?!x)x",
+  "description": "A manual typewriter key in side view: pressing the key tips the key lever, and a wire link swings the typebar up so its type slug strikes the paper on the black roller and prints a letter; a spring returns key and typebar; no hands shown",
+  "actions": [
+    "intro",
+    "cutaway",
+    "drive",
+    "response",
+    "hold",
+    "repeat",
+    "limit",
+    "payoff"
   ],
-  "moves": {
-   "1": {
-    "cut": 1
-   },
-   "7": {
-    "cut": -1
-   },
-   "2": {
-    "key": 1
-   },
-   "3": {
-    "bar": 1,
-    "mark": 1
-   },
-   "5": {
-    "key": -1,
-    "bar": -1
-   }
+  "facts": {
+    "intro": "A manual typewriter mechanism in side view: a key on a long key lever, a wire link, a steel typebar lying back in its basket, and a black roller with paper. Everything is still.",
+    "cutaway": "The key lever pivots at the back, and a thin wire link joins it to the short arm of the typebar.",
+    "drive": "The key is pressed and its lever tips down about the pivot.",
+    "response": "The wire link pulls the typebar, which swings up and strikes the paper on the roller, printing a letter.",
+    "hold": "No part moves for this explanation. The typebar's long arm turns a short key press into a fast, wide swing.",
+    "repeat": "The key rises and the typebar falls back into its basket.",
+    "limit": "No part moves for this explanation. Every key has its own typebar, and all of them aim at the same spot.",
+    "payoff": "Key, lever, link and typebar work together: one press stamps one letter on the paper."
   },
-  "holds": {
-   "0": [
-    "bar",
-    "cut",
-    "key",
-    "mark"
-   ],
-   "1": [
-    "bar",
-    "key",
-    "mark"
-   ],
-   "2": [
-    "bar",
-    "cut",
-    "mark"
-   ],
-   "3": [
-    "cut",
-    "key"
-   ],
-   "4": [
-    "bar",
-    "cut",
-    "key",
-    "mark"
-   ],
-   "5": [
-    "cut",
-    "mark"
-   ],
-   "6": [
-    "bar",
-    "cut",
-    "key",
-    "mark"
-   ],
-   "7": [
-    "bar",
-    "key",
-    "mark"
-   ]
+  "source": "https://en.wikipedia.org/wiki/Typewriter",
+  "contract": {
+    "subjects": [
+      "\\b(key|lever|link|typebar|type|roller|paper|letter|pivot|basket|slug)",
+      "\\b(key|lever|link|typebar|type|roller|paper|letter|pivot|basket|slug)",
+      "\\b(key|lever|link|typebar|type|roller|paper|letter|pivot|basket|slug)",
+      "\\b(key|lever|link|typebar|type|roller|paper|letter|pivot|basket|slug)",
+      "\\b(key|lever|link|typebar|type|roller|paper|letter|pivot|basket|slug)",
+      "\\b(key|lever|link|typebar|type|roller|paper|letter|pivot|basket|slug)",
+      "\\b(key|lever|link|typebar|type|roller|paper|letter|pivot|basket|slug)",
+      "\\b(key|lever|link|typebar|type|roller|paper|letter|pivot|basket|slug)"
+    ],
+    "moves": {
+      "1": {
+        "cut": 1
+      },
+      "7": {
+        "cut": -1
+      },
+      "2": {
+        "key": 1
+      },
+      "3": {
+        "bar": 1,
+        "mark": 1
+      },
+      "5": {
+        "key": -1,
+        "bar": -1
+      }
+    },
+    "holds": {
+      "0": [
+        "bar",
+        "cut",
+        "key",
+        "mark"
+      ],
+      "1": [
+        "bar",
+        "key",
+        "mark"
+      ],
+      "2": [
+        "bar",
+        "cut",
+        "mark"
+      ],
+      "3": [
+        "cut",
+        "key"
+      ],
+      "4": [
+        "bar",
+        "cut",
+        "key",
+        "mark"
+      ],
+      "5": [
+        "cut",
+        "mark"
+      ],
+      "6": [
+        "bar",
+        "cut",
+        "key",
+        "mark"
+      ],
+      "7": [
+        "bar",
+        "key",
+        "mark"
+      ]
+    },
+    "visible": [
+      [
+        2,
+        "frame"
+      ],
+      [
+        2,
+        "body"
+      ],
+      [
+        2,
+        "key"
+      ],
+      [
+        2,
+        "link"
+      ],
+      [
+        2,
+        "typebar"
+      ],
+      [
+        2,
+        "roller"
+      ]
+    ]
   },
-  "visible": [
-   [
-    2,
-    "frame"
-   ],
-   [
-    2,
-    "body"
-   ],
-   [
-    2,
-    "key"
-   ],
-   [
-    2,
-    "link"
-   ],
-   [
-    2,
-    "typebar"
-   ],
-   [
-    2,
-    "roller"
-   ]
-  ]
- },
- "transitions": [
-  "cutaway",
-  "payoff"
- ],
- "anchors": {
-  "cutaway": "lever|link|typebar",
-  "payoff": "letter|press|paper"
- },
- "narration_rules": [
-  {
-   "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
-   "message": "no number is shown on screen"
+  "transitions": [
+    "cutaway",
+    "payoff"
+  ],
+  "anchors": {
+    "cutaway": "lever|link|typebar",
+    "payoff": "letter|press|paper"
   },
-  {
-   "pattern": "\\b(hands?|fingers?|thumbs?|person|people|you)\\b",
-   "message": "no hand or person is shown"
+  "narration_rules": [
+    {
+      "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
+      "message": "no number is shown on screen"
+    },
+    {
+      "pattern": "\\b(hands?|fingers?|thumbs?|person|people|you)\\b",
+      "message": "no hand or person is shown"
+    },
+    {
+      "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+      "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+    }
+  ],
+  "cue_bans": [],
+  "bounds": [],
+  "label": {
+    "from": 1,
+    "to": 6,
+    "text": "Cutaway \u00b7 simplified typewriter key"
   },
-  {
-   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
-   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
-  }
- ],
- "cue_bans": [],
- "bounds": [],
- "label": {
-  "from": 1,
-  "to": 6,
-  "text": "Cutaway \u00b7 simplified typewriter key"
- },
- "title": "typewriter key and typebar"
+  "title": "typewriter key and typebar",
+  "picture_audit": {
+    "ok": false,
+    "reason": "Picture check failed; nothing was rendered: machine is built from too few facets/shades (374 faces, 158 shades; needs 250/170); use the rich parts library",
+    "at": "2026-12-11"
+  },
+  "production_enabled": false
 }

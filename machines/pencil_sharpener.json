@@ -1,172 +1,177 @@
 {
- "key": "pencil_sharpener",
- "module": "studio_lib.pencil_sharpener",
- "family": "pencil_sharpener",
- "pattern": "\\b(pencil\\ sharpeners?|crank\\ sharpeners?)\\b",
- "detect": "pencil\\ sharpeners?",
- "block": "(?!x)x",
- "description": "A crank pencil sharpener from above, cut open: the yellow pencil is held still in the middle; turning the red crank carries two spiral steel cutters round the pencil while they spin, shaving the wood into a sharp cone; shavings fall into the drawer; no hands shown",
- "actions": [
-  "intro",
-  "cutaway",
-  "drive",
-  "response",
-  "hold",
-  "repeat",
-  "limit",
-  "payoff"
- ],
- "facts": {
-  "intro": "A crank pencil sharpener from above, cut open: a grey round housing, a yellow pencil pointing in to the middle, two steel spiral cutters, a red crank and a drawer below. Everything is still.",
-  "cutaway": "The pencil is held still while two spiral cutters sit on a carrier that the crank turns.",
-  "drive": "The crank turns the carrier, and the cutters travel round the pencil while each one spins.",
-  "response": "The spinning cutter edges shave the wood into a sharp cone and the shavings fall into the drawer.",
-  "hold": "No part moves for this explanation. The cutters are tilted, so they cut a cone and not a flat end.",
-  "repeat": "The sharpened pencil slides back out of the sharpener.",
-  "limit": "No part moves for this explanation. Two cutters share the work, so the cone comes out even all round.",
-  "payoff": "Crank, carrier and spiral cutters work together: each turn shaves the pencil to a point."
- },
- "source": "https://en.wikipedia.org/wiki/Pencil_sharpener",
- "contract": {
-  "subjects": [
-   "\\b(crank|carrier|cutters?|pencil|wood|cone|point|shavings|drawer|sharpener)",
-   "\\b(crank|carrier|cutters?|pencil|wood|cone|point|shavings|drawer|sharpener)",
-   "\\b(crank|carrier|cutters?|pencil|wood|cone|point|shavings|drawer|sharpener)",
-   "\\b(crank|carrier|cutters?|pencil|wood|cone|point|shavings|drawer|sharpener)",
-   "\\b(crank|carrier|cutters?|pencil|wood|cone|point|shavings|drawer|sharpener)",
-   "\\b(crank|carrier|cutters?|pencil|wood|cone|point|shavings|drawer|sharpener)",
-   "\\b(crank|carrier|cutters?|pencil|wood|cone|point|shavings|drawer|sharpener)",
-   "\\b(crank|carrier|cutters?|pencil|wood|cone|point|shavings|drawer|sharpener)"
+  "key": "pencil_sharpener",
+  "module": "studio_lib.pencil_sharpener",
+  "family": "pencil_sharpener",
+  "pattern": "\\b(pencil\\ sharpeners?|crank\\ sharpeners?)\\b",
+  "detect": "pencil\\ sharpeners?",
+  "block": "(?!x)x",
+  "description": "A crank pencil sharpener from above, cut open: the yellow pencil is held still in the middle; turning the red crank carries two spiral steel cutters round the pencil while they spin, shaving the wood into a sharp cone; shavings fall into the drawer; no hands shown",
+  "actions": [
+    "intro",
+    "cutaway",
+    "drive",
+    "response",
+    "hold",
+    "repeat",
+    "limit",
+    "payoff"
   ],
-  "moves": {
-   "1": {
-    "cut": 1
-   },
-   "7": {
-    "cut": -1
-   },
-   "2": {
-    "crank": 1,
-    "carrier": 1,
-    "cutters": 1
-   },
-   "3": {
-    "crank": 1,
-    "carrier": 1,
-    "cutters": 1,
-    "sharp": 1
-   },
-   "5": {
-    "out": 1
-   }
+  "facts": {
+    "intro": "A crank pencil sharpener from above, cut open: a grey round housing, a yellow pencil pointing in to the middle, two steel spiral cutters, a red crank and a drawer below. Everything is still.",
+    "cutaway": "The pencil is held still while two spiral cutters sit on a carrier that the crank turns.",
+    "drive": "The crank turns the carrier, and the cutters travel round the pencil while each one spins.",
+    "response": "The spinning cutter edges shave the wood into a sharp cone and the shavings fall into the drawer.",
+    "hold": "No part moves for this explanation. The cutters are tilted, so they cut a cone and not a flat end.",
+    "repeat": "The sharpened pencil slides back out of the sharpener.",
+    "limit": "No part moves for this explanation. Two cutters share the work, so the cone comes out even all round.",
+    "payoff": "Crank, carrier and spiral cutters work together: each turn shaves the pencil to a point."
   },
-  "holds": {
-   "0": [
-    "carrier",
-    "crank",
-    "cut",
-    "cutters",
-    "out",
-    "sharp"
-   ],
-   "1": [
-    "carrier",
-    "crank",
-    "cutters",
-    "out",
-    "sharp"
-   ],
-   "2": [
-    "cut",
-    "out",
-    "sharp"
-   ],
-   "3": [
-    "cut",
-    "out"
-   ],
-   "4": [
-    "carrier",
-    "crank",
-    "cut",
-    "cutters",
-    "out",
-    "sharp"
-   ],
-   "5": [
-    "carrier",
-    "crank",
-    "cut",
-    "cutters",
-    "sharp"
-   ],
-   "6": [
-    "carrier",
-    "crank",
-    "cut",
-    "cutters",
-    "out",
-    "sharp"
-   ],
-   "7": [
-    "carrier",
-    "crank",
-    "cutters",
-    "out",
-    "sharp"
-   ]
+  "source": "https://en.wikipedia.org/wiki/Pencil_sharpener",
+  "contract": {
+    "subjects": [
+      "\\b(crank|carrier|cutters?|pencil|wood|cone|point|shavings|drawer|sharpener)",
+      "\\b(crank|carrier|cutters?|pencil|wood|cone|point|shavings|drawer|sharpener)",
+      "\\b(crank|carrier|cutters?|pencil|wood|cone|point|shavings|drawer|sharpener)",
+      "\\b(crank|carrier|cutters?|pencil|wood|cone|point|shavings|drawer|sharpener)",
+      "\\b(crank|carrier|cutters?|pencil|wood|cone|point|shavings|drawer|sharpener)",
+      "\\b(crank|carrier|cutters?|pencil|wood|cone|point|shavings|drawer|sharpener)",
+      "\\b(crank|carrier|cutters?|pencil|wood|cone|point|shavings|drawer|sharpener)",
+      "\\b(crank|carrier|cutters?|pencil|wood|cone|point|shavings|drawer|sharpener)"
+    ],
+    "moves": {
+      "1": {
+        "cut": 1
+      },
+      "7": {
+        "cut": -1
+      },
+      "2": {
+        "crank": 1,
+        "carrier": 1,
+        "cutters": 1
+      },
+      "3": {
+        "crank": 1,
+        "carrier": 1,
+        "cutters": 1,
+        "sharp": 1
+      },
+      "5": {
+        "out": 1
+      }
+    },
+    "holds": {
+      "0": [
+        "carrier",
+        "crank",
+        "cut",
+        "cutters",
+        "out",
+        "sharp"
+      ],
+      "1": [
+        "carrier",
+        "crank",
+        "cutters",
+        "out",
+        "sharp"
+      ],
+      "2": [
+        "cut",
+        "out",
+        "sharp"
+      ],
+      "3": [
+        "cut",
+        "out"
+      ],
+      "4": [
+        "carrier",
+        "crank",
+        "cut",
+        "cutters",
+        "out",
+        "sharp"
+      ],
+      "5": [
+        "carrier",
+        "crank",
+        "cut",
+        "cutters",
+        "sharp"
+      ],
+      "6": [
+        "carrier",
+        "crank",
+        "cut",
+        "cutters",
+        "out",
+        "sharp"
+      ],
+      "7": [
+        "carrier",
+        "crank",
+        "cutters",
+        "out",
+        "sharp"
+      ]
+    },
+    "visible": [
+      [
+        2,
+        "frame"
+      ],
+      [
+        2,
+        "housing"
+      ],
+      [
+        2,
+        "pencil"
+      ],
+      [
+        2,
+        "cutters"
+      ],
+      [
+        2,
+        "crank"
+      ]
+    ]
   },
-  "visible": [
-   [
-    2,
-    "frame"
-   ],
-   [
-    2,
-    "housing"
-   ],
-   [
-    2,
-    "pencil"
-   ],
-   [
-    2,
-    "cutters"
-   ],
-   [
-    2,
-    "crank"
-   ]
-  ]
- },
- "transitions": [
-  "cutaway",
-  "payoff"
- ],
- "anchors": {
-  "cutaway": "cutters?|carrier|crank",
-  "payoff": "point|pencil|shaves?"
- },
- "narration_rules": [
-  {
-   "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
-   "message": "no number is shown on screen"
+  "transitions": [
+    "cutaway",
+    "payoff"
+  ],
+  "anchors": {
+    "cutaway": "cutters?|carrier|crank",
+    "payoff": "point|pencil|shaves?"
   },
-  {
-   "pattern": "\\b(hands?|fingers?|thumbs?|person|people|you)\\b",
-   "message": "no hand or person is shown"
+  "narration_rules": [
+    {
+      "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
+      "message": "no number is shown on screen"
+    },
+    {
+      "pattern": "\\b(hands?|fingers?|thumbs?|person|people|you)\\b",
+      "message": "no hand or person is shown"
+    },
+    {
+      "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+      "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+    }
+  ],
+  "cue_bans": [],
+  "bounds": [],
+  "label": {
+    "from": 1,
+    "to": 6,
+    "text": "Cutaway \u00b7 simplified pencil sharpener"
   },
-  {
-   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
-   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  "title": "crank pencil sharpener",
+  "picture_audit": {
+    "ok": true,
+    "reason": "",
+    "at": "2026-12-11"
   }
- ],
- "cue_bans": [],
- "bounds": [],
- "label": {
-  "from": 1,
-  "to": 6,
-  "text": "Cutaway \u00b7 simplified pencil sharpener"
- },
- "title": "crank pencil sharpener"
 }

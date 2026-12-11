@@ -1,148 +1,154 @@
 {
- "key": "lawn_sprinkler",
- "module": "studio_lib.lawn_sprinkler",
- "family": "lawn_sprinkler",
- "pattern": "\\b(lawn\\ sprinklers?|rotating\\ sprinklers?|sprinklers?)\\b",
- "detect": "(lawn\\ |garden\\ |rotating\\ |rotary\\ )?sprinklers?",
- "block": "(?!x)x",
- "description": "A rotating lawn sprinkler from above: water flows up the hub into two hollow brass arms with bent tips; each jet pushes its arm backward so the arms spin and spray water all around; no people shown",
- "actions": [
-  "intro",
-  "cutaway",
-  "drive",
-  "response",
-  "hold",
-  "repeat",
-  "limit",
-  "payoff"
- ],
- "facts": {
-  "intro": "A lawn sprinkler seen from above on green grass: a green hose leads to a steel hub with two brass arms whose tips are bent to the side. Everything is still.",
-  "cutaway": "The arms are hollow tubes from the hub, and each tip bends sideways in opposite directions.",
-  "drive": "Water flows in through the hose and jets sideways out of both bent tips.",
-  "response": "Each jet pushes its arm backward, so the arms spin round the hub.",
-  "hold": "No part moves for this explanation. Water shoots one way and the arm is pushed the other way, like a small rocket.",
-  "repeat": "The arms keep spinning and throw water all around in a circle.",
-  "limit": "No part moves for this explanation. Longer arms or stronger jets change how fast the sprinkler spins.",
-  "payoff": "Hub, hollow arms and bent tips work together: the water itself spins the sprinkler."
- },
- "source": "https://en.wikipedia.org/wiki/Irrigation_sprinkler",
- "contract": {
-  "subjects": [
-   "\\b(sprinkler|arms?|tips?|jets?|water|hub|hose|tubes?)",
-   "\\b(sprinkler|arms?|tips?|jets?|water|hub|hose|tubes?)",
-   "\\b(sprinkler|arms?|tips?|jets?|water|hub|hose|tubes?)",
-   "\\b(sprinkler|arms?|tips?|jets?|water|hub|hose|tubes?)",
-   "\\b(sprinkler|arms?|tips?|jets?|water|hub|hose|tubes?)",
-   "\\b(sprinkler|arms?|tips?|jets?|water|hub|hose|tubes?)",
-   "\\b(sprinkler|arms?|tips?|jets?|water|hub|hose|tubes?)",
-   "\\b(sprinkler|arms?|tips?|jets?|water|hub|hose|tubes?)"
+  "key": "lawn_sprinkler",
+  "module": "studio_lib.lawn_sprinkler",
+  "family": "lawn_sprinkler",
+  "pattern": "\\b(lawn\\ sprinklers?|rotating\\ sprinklers?|sprinklers?)\\b",
+  "detect": "(lawn\\ |garden\\ |rotating\\ |rotary\\ )?sprinklers?",
+  "block": "(?!x)x",
+  "description": "A rotating lawn sprinkler from above: water flows up the hub into two hollow brass arms with bent tips; each jet pushes its arm backward so the arms spin and spray water all around; no people shown",
+  "actions": [
+    "intro",
+    "cutaway",
+    "drive",
+    "response",
+    "hold",
+    "repeat",
+    "limit",
+    "payoff"
   ],
-  "moves": {
-   "1": {
-    "cut": 1
-   },
-   "7": {
-    "cut": -1
-   },
-   "2": {
-    "water": 1
-   },
-   "3": {
-    "spin": 1
-   },
-   "5": {
-    "spin": 1
-   }
+  "facts": {
+    "intro": "A lawn sprinkler seen from above on green grass: a green hose leads to a steel hub with two brass arms whose tips are bent to the side. Everything is still.",
+    "cutaway": "The arms are hollow tubes from the hub, and each tip bends sideways in opposite directions.",
+    "drive": "Water flows in through the hose and jets sideways out of both bent tips.",
+    "response": "Each jet pushes its arm backward, so the arms spin round the hub.",
+    "hold": "No part moves for this explanation. Water shoots one way and the arm is pushed the other way, like a small rocket.",
+    "repeat": "The arms keep spinning and throw water all around in a circle.",
+    "limit": "No part moves for this explanation. Longer arms or stronger jets change how fast the sprinkler spins.",
+    "payoff": "Hub, hollow arms and bent tips work together: the water itself spins the sprinkler."
   },
-  "holds": {
-   "0": [
-    "cut",
-    "spin",
-    "water"
-   ],
-   "1": [
-    "spin",
-    "water"
-   ],
-   "2": [
-    "cut",
-    "spin"
-   ],
-   "3": [
-    "cut",
-    "water"
-   ],
-   "4": [
-    "cut",
-    "spin",
-    "water"
-   ],
-   "5": [
-    "cut",
-    "water"
-   ],
-   "6": [
-    "cut",
-    "spin",
-    "water"
-   ],
-   "7": [
-    "spin",
-    "water"
-   ]
+  "source": "https://en.wikipedia.org/wiki/Irrigation_sprinkler",
+  "contract": {
+    "subjects": [
+      "\\b(sprinkler|arms?|tips?|jets?|water|hub|hose|tubes?)",
+      "\\b(sprinkler|arms?|tips?|jets?|water|hub|hose|tubes?)",
+      "\\b(sprinkler|arms?|tips?|jets?|water|hub|hose|tubes?)",
+      "\\b(sprinkler|arms?|tips?|jets?|water|hub|hose|tubes?)",
+      "\\b(sprinkler|arms?|tips?|jets?|water|hub|hose|tubes?)",
+      "\\b(sprinkler|arms?|tips?|jets?|water|hub|hose|tubes?)",
+      "\\b(sprinkler|arms?|tips?|jets?|water|hub|hose|tubes?)",
+      "\\b(sprinkler|arms?|tips?|jets?|water|hub|hose|tubes?)"
+    ],
+    "moves": {
+      "1": {
+        "cut": 1
+      },
+      "7": {
+        "cut": -1
+      },
+      "2": {
+        "water": 1
+      },
+      "3": {
+        "spin": 1
+      },
+      "5": {
+        "spin": 1
+      }
+    },
+    "holds": {
+      "0": [
+        "cut",
+        "spin",
+        "water"
+      ],
+      "1": [
+        "spin",
+        "water"
+      ],
+      "2": [
+        "cut",
+        "spin"
+      ],
+      "3": [
+        "cut",
+        "water"
+      ],
+      "4": [
+        "cut",
+        "spin",
+        "water"
+      ],
+      "5": [
+        "cut",
+        "water"
+      ],
+      "6": [
+        "cut",
+        "spin",
+        "water"
+      ],
+      "7": [
+        "spin",
+        "water"
+      ]
+    },
+    "visible": [
+      [
+        2,
+        "frame"
+      ],
+      [
+        2,
+        "lawn"
+      ],
+      [
+        2,
+        "hose"
+      ],
+      [
+        2,
+        "arms"
+      ],
+      [
+        2,
+        "hub"
+      ]
+    ]
   },
-  "visible": [
-   [
-    2,
-    "frame"
-   ],
-   [
-    2,
-    "lawn"
-   ],
-   [
-    2,
-    "hose"
-   ],
-   [
-    2,
-    "arms"
-   ],
-   [
-    2,
-    "hub"
-   ]
-  ]
- },
- "transitions": [
-  "cutaway",
-  "payoff"
- ],
- "anchors": {
-  "cutaway": "arms?|tips?|tubes?",
-  "payoff": "water|spins?|sprinkler"
- },
- "narration_rules": [
-  {
-   "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
-   "message": "no number is shown on screen"
+  "transitions": [
+    "cutaway",
+    "payoff"
+  ],
+  "anchors": {
+    "cutaway": "arms?|tips?|tubes?",
+    "payoff": "water|spins?|sprinkler"
   },
-  {
-   "pattern": "\\b(fingers?|thumbs?|person|people|you)\\b",
-   "message": "no person is shown"
+  "narration_rules": [
+    {
+      "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
+      "message": "no number is shown on screen"
+    },
+    {
+      "pattern": "\\b(fingers?|thumbs?|person|people|you)\\b",
+      "message": "no person is shown"
+    },
+    {
+      "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+      "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+    }
+  ],
+  "cue_bans": [],
+  "bounds": [],
+  "label": {
+    "from": 1,
+    "to": 6,
+    "text": "Cutaway \u00b7 simplified sprinkler"
   },
-  {
-   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
-   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
-  }
- ],
- "cue_bans": [],
- "bounds": [],
- "label": {
-  "from": 1,
-  "to": 6,
-  "text": "Cutaway \u00b7 simplified sprinkler"
- },
- "title": "rotating lawn sprinkler"
+  "title": "rotating lawn sprinkler",
+  "picture_audit": {
+    "ok": false,
+    "reason": "Picture check failed; nothing was rendered: machine is built from too few facets/shades (415 faces, 141 shades; needs 250/170); use the rich parts library",
+    "at": "2026-12-11"
+  },
+  "production_enabled": false
 }

@@ -1,160 +1,165 @@
 {
- "key": "spring_scale",
- "module": "studio_lib.spring_scale",
- "family": "spring_scale",
- "pattern": "\\b(kitchen\\ scales?|dial\\ scales?|spring\\ scales?)\\b",
- "detect": "(kitchen\\ |dial\\ |spring\\ )scales?",
- "block": "(?!x)x",
- "description": "A kitchen dial scale cut open in side view: a weight on the pan pushes the plunger down against a coil spring; a brass rack on the plunger turns a small pinion, which turns the red pointer across the dial; removing the weight lets the spring push it all back; no hands shown",
- "actions": [
-  "intro",
-  "cutaway",
-  "drive",
-  "response",
-  "hold",
-  "repeat",
-  "limit",
-  "payoff"
- ],
- "facts": {
-  "intro": "A kitchen dial scale cut open in side view: a steel pan on a plunger, a coil spring below it, a brass rack on the plunger, a small pinion, and a white dial with a red pointer. Everything is still.",
-  "cutaway": "The pan sits on a plunger held up by a coil spring, and a rack on the plunger meshes with a small pinion linked to the pointer.",
-  "drive": "A grey weight lowers onto the pan.",
-  "response": "The weight pushes the plunger down and squeezes the spring; the rack turns the pinion and the pointer swings across the dial.",
-  "hold": "No part moves for this explanation. The spring squeezes further for a heavier load, so the pointer always shows the weight.",
-  "repeat": "The weight lifts off; the spring pushes the plunger back up and the pointer returns to zero.",
-  "limit": "No part moves for this explanation. A small pinion turns the pointer a long way for a small plunger drop.",
-  "payoff": "Pan, spring, rack, pinion and pointer work together: the spring's squeeze becomes a reading on the dial."
- },
- "source": "https://en.wikipedia.org/wiki/Spring_scale",
- "contract": {
-  "subjects": [
-   "\\b(pan|plunger|spring|rack|pinion|pointer|dial|weight|scale)",
-   "\\b(pan|plunger|spring|rack|pinion|pointer|dial|weight|scale)",
-   "\\b(pan|plunger|spring|rack|pinion|pointer|dial|weight|scale)",
-   "\\b(pan|plunger|spring|rack|pinion|pointer|dial|weight|scale)",
-   "\\b(pan|plunger|spring|rack|pinion|pointer|dial|weight|scale)",
-   "\\b(pan|plunger|spring|rack|pinion|pointer|dial|weight|scale)",
-   "\\b(pan|plunger|spring|rack|pinion|pointer|dial|weight|scale)",
-   "\\b(pan|plunger|spring|rack|pinion|pointer|dial|weight|scale)"
+  "key": "spring_scale",
+  "module": "studio_lib.spring_scale",
+  "family": "spring_scale",
+  "pattern": "\\b(kitchen\\ scales?|dial\\ scales?|spring\\ scales?)\\b",
+  "detect": "(kitchen\\ |dial\\ |spring\\ )scales?",
+  "block": "(?!x)x",
+  "description": "A kitchen dial scale cut open in side view: a weight on the pan pushes the plunger down against a coil spring; a brass rack on the plunger turns a small pinion, which turns the red pointer across the dial; removing the weight lets the spring push it all back; no hands shown",
+  "actions": [
+    "intro",
+    "cutaway",
+    "drive",
+    "response",
+    "hold",
+    "repeat",
+    "limit",
+    "payoff"
   ],
-  "moves": {
-   "1": {
-    "cut": 1
-   },
-   "7": {
-    "cut": -1
-   },
-   "2": {
-    "load": 1
-   },
-   "3": {
-    "press": 1,
-    "needle": 1
-   },
-   "5": {
-    "load": -1,
-    "press": -1,
-    "needle": -1
-   }
+  "facts": {
+    "intro": "A kitchen dial scale cut open in side view: a steel pan on a plunger, a coil spring below it, a brass rack on the plunger, a small pinion, and a white dial with a red pointer. Everything is still.",
+    "cutaway": "The pan sits on a plunger held up by a coil spring, and a rack on the plunger meshes with a small pinion linked to the pointer.",
+    "drive": "A grey weight lowers onto the pan.",
+    "response": "The weight pushes the plunger down and squeezes the spring; the rack turns the pinion and the pointer swings across the dial.",
+    "hold": "No part moves for this explanation. The spring squeezes further for a heavier load, so the pointer always shows the weight.",
+    "repeat": "The weight lifts off; the spring pushes the plunger back up and the pointer returns to zero.",
+    "limit": "No part moves for this explanation. A small pinion turns the pointer a long way for a small plunger drop.",
+    "payoff": "Pan, spring, rack, pinion and pointer work together: the spring's squeeze becomes a reading on the dial."
   },
-  "holds": {
-   "0": [
-    "cut",
-    "load",
-    "needle",
-    "press"
-   ],
-   "1": [
-    "load",
-    "needle",
-    "press"
-   ],
-   "2": [
-    "cut",
-    "needle",
-    "press"
-   ],
-   "3": [
-    "cut",
-    "load"
-   ],
-   "4": [
-    "cut",
-    "load",
-    "needle",
-    "press"
-   ],
-   "5": [
-    "cut"
-   ],
-   "6": [
-    "cut",
-    "load",
-    "needle",
-    "press"
-   ],
-   "7": [
-    "load",
-    "needle",
-    "press"
-   ]
+  "source": "https://en.wikipedia.org/wiki/Spring_scale",
+  "contract": {
+    "subjects": [
+      "\\b(pan|plunger|spring|rack|pinion|pointer|dial|weight|scale)",
+      "\\b(pan|plunger|spring|rack|pinion|pointer|dial|weight|scale)",
+      "\\b(pan|plunger|spring|rack|pinion|pointer|dial|weight|scale)",
+      "\\b(pan|plunger|spring|rack|pinion|pointer|dial|weight|scale)",
+      "\\b(pan|plunger|spring|rack|pinion|pointer|dial|weight|scale)",
+      "\\b(pan|plunger|spring|rack|pinion|pointer|dial|weight|scale)",
+      "\\b(pan|plunger|spring|rack|pinion|pointer|dial|weight|scale)",
+      "\\b(pan|plunger|spring|rack|pinion|pointer|dial|weight|scale)"
+    ],
+    "moves": {
+      "1": {
+        "cut": 1
+      },
+      "7": {
+        "cut": -1
+      },
+      "2": {
+        "load": 1
+      },
+      "3": {
+        "press": 1,
+        "needle": 1
+      },
+      "5": {
+        "load": -1,
+        "press": -1,
+        "needle": -1
+      }
+    },
+    "holds": {
+      "0": [
+        "cut",
+        "load",
+        "needle",
+        "press"
+      ],
+      "1": [
+        "load",
+        "needle",
+        "press"
+      ],
+      "2": [
+        "cut",
+        "needle",
+        "press"
+      ],
+      "3": [
+        "cut",
+        "load"
+      ],
+      "4": [
+        "cut",
+        "load",
+        "needle",
+        "press"
+      ],
+      "5": [
+        "cut"
+      ],
+      "6": [
+        "cut",
+        "load",
+        "needle",
+        "press"
+      ],
+      "7": [
+        "load",
+        "needle",
+        "press"
+      ]
+    },
+    "visible": [
+      [
+        2,
+        "frame"
+      ],
+      [
+        2,
+        "body"
+      ],
+      [
+        2,
+        "spring"
+      ],
+      [
+        2,
+        "plunger"
+      ],
+      [
+        2,
+        "pinion"
+      ],
+      [
+        2,
+        "dial"
+      ]
+    ]
   },
-  "visible": [
-   [
-    2,
-    "frame"
-   ],
-   [
-    2,
-    "body"
-   ],
-   [
-    2,
-    "spring"
-   ],
-   [
-    2,
-    "plunger"
-   ],
-   [
-    2,
-    "pinion"
-   ],
-   [
-    2,
-    "dial"
-   ]
-  ]
- },
- "transitions": [
-  "cutaway",
-  "payoff"
- ],
- "anchors": {
-  "cutaway": "spring|rack|pinion|plunger",
-  "payoff": "dial|spring|reading"
- },
- "narration_rules": [
-  {
-   "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
-   "message": "no number is shown on screen"
+  "transitions": [
+    "cutaway",
+    "payoff"
+  ],
+  "anchors": {
+    "cutaway": "spring|rack|pinion|plunger",
+    "payoff": "dial|spring|reading"
   },
-  {
-   "pattern": "\\b(hands?|fingers?|thumbs?|person|people|you)\\b",
-   "message": "no hand or person is shown"
+  "narration_rules": [
+    {
+      "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
+      "message": "no number is shown on screen"
+    },
+    {
+      "pattern": "\\b(hands?|fingers?|thumbs?|person|people|you)\\b",
+      "message": "no hand or person is shown"
+    },
+    {
+      "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+      "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+    }
+  ],
+  "cue_bans": [],
+  "bounds": [],
+  "label": {
+    "from": 1,
+    "to": 6,
+    "text": "Cutaway \u00b7 simplified dial scale"
   },
-  {
-   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
-   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  "title": "kitchen dial scale",
+  "picture_audit": {
+    "ok": true,
+    "reason": "",
+    "at": "2026-12-11"
   }
- ],
- "cue_bans": [],
- "bounds": [],
- "label": {
-  "from": 1,
-  "to": 6,
-  "text": "Cutaway \u00b7 simplified dial scale"
- },
- "title": "kitchen dial scale"
 }

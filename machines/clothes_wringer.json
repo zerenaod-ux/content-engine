@@ -1,176 +1,181 @@
 {
- "key": "clothes_wringer",
- "module": "studio_lib.clothes_wringer",
- "family": "clothes_wringer",
- "pattern": "\\b((clothes\\ )?wringers?|mangles?)\\b",
- "detect": "(clothes\\ )?wringers?|mangles?",
- "block": "(?!x)x",
- "description": "A hand-cranked clothes wringer in front view: the crank turns the top rubber roller and a pair of gears turns the bottom roller the other way; the rollers pull the wet blue cloth through the narrow gap and squeeze the water into the tub; a spring presses the rollers together; no hands shown",
- "actions": [
-  "intro",
-  "cutaway",
-  "drive",
-  "response",
-  "hold",
-  "repeat",
-  "limit",
-  "payoff"
- ],
- "facts": {
-  "intro": "A clothes wringer in front view: two white rubber rollers stacked in a green stand, a crank on the left, a spring on top, a wet blue cloth waiting on the left and a tub below. Everything is still.",
-  "cutaway": "A spring presses the top roller down onto the bottom roller, and two brass gears link the rollers.",
-  "drive": "The crank turns the top roller, and the gears turn the bottom roller the opposite way.",
-  "response": "The turning rollers grip the wet cloth and pull it through the gap; water squeezes out and drips into the tub.",
-  "hold": "No part moves for this explanation. The spring keeps the gap tight, so the cloth comes out flat and much drier.",
-  "repeat": "The crank keeps turning and the rollers pull the rest of the cloth through.",
-  "limit": "No part moves for this explanation. Because the rollers turn opposite ways, both sides of the cloth move the same direction.",
-  "payoff": "Crank, gears, rollers and spring work together: turning squeezes the water out of the cloth."
- },
- "source": "https://en.wikipedia.org/wiki/Mangle_(machine)",
- "contract": {
-  "subjects": [
-   "\\b(crank|rollers?|gears?|spring|cloth|water|tub|gap|wringer)",
-   "\\b(crank|rollers?|gears?|spring|cloth|water|tub|gap|wringer)",
-   "\\b(crank|rollers?|gears?|spring|cloth|water|tub|gap|wringer)",
-   "\\b(crank|rollers?|gears?|spring|cloth|water|tub|gap|wringer)",
-   "\\b(crank|rollers?|gears?|spring|cloth|water|tub|gap|wringer)",
-   "\\b(crank|rollers?|gears?|spring|cloth|water|tub|gap|wringer)",
-   "\\b(crank|rollers?|gears?|spring|cloth|water|tub|gap|wringer)",
-   "\\b(crank|rollers?|gears?|spring|cloth|water|tub|gap|wringer)"
+  "key": "clothes_wringer",
+  "module": "studio_lib.clothes_wringer",
+  "family": "clothes_wringer",
+  "pattern": "\\b((clothes\\ )?wringers?|mangles?)\\b",
+  "detect": "(clothes\\ )?wringers?|mangles?",
+  "block": "(?!x)x",
+  "description": "A hand-cranked clothes wringer in front view: the crank turns the top rubber roller and a pair of gears turns the bottom roller the other way; the rollers pull the wet blue cloth through the narrow gap and squeeze the water into the tub; a spring presses the rollers together; no hands shown",
+  "actions": [
+    "intro",
+    "cutaway",
+    "drive",
+    "response",
+    "hold",
+    "repeat",
+    "limit",
+    "payoff"
   ],
-  "moves": {
-   "1": {
-    "cut": 1
-   },
-   "7": {
-    "cut": -1
-   },
-   "2": {
-    "crank": 1,
-    "top": 1,
-    "bottom": -1
-   },
-   "3": {
-    "crank": 1,
-    "top": 1,
-    "bottom": -1,
-    "cloth": 1,
-    "drip": 1
-   },
-   "5": {
-    "crank": 1,
-    "top": 1,
-    "bottom": -1,
-    "cloth": 1,
-    "drip": 1
-   }
+  "facts": {
+    "intro": "A clothes wringer in front view: two white rubber rollers stacked in a green stand, a crank on the left, a spring on top, a wet blue cloth waiting on the left and a tub below. Everything is still.",
+    "cutaway": "A spring presses the top roller down onto the bottom roller, and two brass gears link the rollers.",
+    "drive": "The crank turns the top roller, and the gears turn the bottom roller the opposite way.",
+    "response": "The turning rollers grip the wet cloth and pull it through the gap; water squeezes out and drips into the tub.",
+    "hold": "No part moves for this explanation. The spring keeps the gap tight, so the cloth comes out flat and much drier.",
+    "repeat": "The crank keeps turning and the rollers pull the rest of the cloth through.",
+    "limit": "No part moves for this explanation. Because the rollers turn opposite ways, both sides of the cloth move the same direction.",
+    "payoff": "Crank, gears, rollers and spring work together: turning squeezes the water out of the cloth."
   },
-  "holds": {
-   "0": [
-    "bottom",
-    "cloth",
-    "crank",
-    "cut",
-    "drip",
-    "top"
-   ],
-   "1": [
-    "bottom",
-    "cloth",
-    "crank",
-    "drip",
-    "top"
-   ],
-   "2": [
-    "cloth",
-    "cut",
-    "drip"
-   ],
-   "3": [
-    "cut"
-   ],
-   "4": [
-    "bottom",
-    "cloth",
-    "crank",
-    "cut",
-    "drip",
-    "top"
-   ],
-   "5": [
-    "cut"
-   ],
-   "6": [
-    "bottom",
-    "cloth",
-    "crank",
-    "cut",
-    "drip",
-    "top"
-   ],
-   "7": [
-    "bottom",
-    "cloth",
-    "crank",
-    "drip",
-    "top"
-   ]
+  "source": "https://en.wikipedia.org/wiki/Mangle_(machine)",
+  "contract": {
+    "subjects": [
+      "\\b(crank|rollers?|gears?|spring|cloth|water|tub|gap|wringer)",
+      "\\b(crank|rollers?|gears?|spring|cloth|water|tub|gap|wringer)",
+      "\\b(crank|rollers?|gears?|spring|cloth|water|tub|gap|wringer)",
+      "\\b(crank|rollers?|gears?|spring|cloth|water|tub|gap|wringer)",
+      "\\b(crank|rollers?|gears?|spring|cloth|water|tub|gap|wringer)",
+      "\\b(crank|rollers?|gears?|spring|cloth|water|tub|gap|wringer)",
+      "\\b(crank|rollers?|gears?|spring|cloth|water|tub|gap|wringer)",
+      "\\b(crank|rollers?|gears?|spring|cloth|water|tub|gap|wringer)"
+    ],
+    "moves": {
+      "1": {
+        "cut": 1
+      },
+      "7": {
+        "cut": -1
+      },
+      "2": {
+        "crank": 1,
+        "top": 1,
+        "bottom": -1
+      },
+      "3": {
+        "crank": 1,
+        "top": 1,
+        "bottom": -1,
+        "cloth": 1,
+        "drip": 1
+      },
+      "5": {
+        "crank": 1,
+        "top": 1,
+        "bottom": -1,
+        "cloth": 1,
+        "drip": 1
+      }
+    },
+    "holds": {
+      "0": [
+        "bottom",
+        "cloth",
+        "crank",
+        "cut",
+        "drip",
+        "top"
+      ],
+      "1": [
+        "bottom",
+        "cloth",
+        "crank",
+        "drip",
+        "top"
+      ],
+      "2": [
+        "cloth",
+        "cut",
+        "drip"
+      ],
+      "3": [
+        "cut"
+      ],
+      "4": [
+        "bottom",
+        "cloth",
+        "crank",
+        "cut",
+        "drip",
+        "top"
+      ],
+      "5": [
+        "cut"
+      ],
+      "6": [
+        "bottom",
+        "cloth",
+        "crank",
+        "cut",
+        "drip",
+        "top"
+      ],
+      "7": [
+        "bottom",
+        "cloth",
+        "crank",
+        "drip",
+        "top"
+      ]
+    },
+    "visible": [
+      [
+        2,
+        "frame"
+      ],
+      [
+        2,
+        "stand"
+      ],
+      [
+        2,
+        "tub"
+      ],
+      [
+        2,
+        "rollers"
+      ],
+      [
+        2,
+        "crank"
+      ],
+      [
+        2,
+        "cloth"
+      ]
+    ]
   },
-  "visible": [
-   [
-    2,
-    "frame"
-   ],
-   [
-    2,
-    "stand"
-   ],
-   [
-    2,
-    "tub"
-   ],
-   [
-    2,
-    "rollers"
-   ],
-   [
-    2,
-    "crank"
-   ],
-   [
-    2,
-    "cloth"
-   ]
-  ]
- },
- "transitions": [
-  "cutaway",
-  "payoff"
- ],
- "anchors": {
-  "cutaway": "spring|rollers?|gears",
-  "payoff": "water|cloth|squeez\\w*"
- },
- "narration_rules": [
-  {
-   "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
-   "message": "no number is shown on screen"
+  "transitions": [
+    "cutaway",
+    "payoff"
+  ],
+  "anchors": {
+    "cutaway": "spring|rollers?|gears",
+    "payoff": "water|cloth|squeez\\w*"
   },
-  {
-   "pattern": "\\b(hands?|fingers?|thumbs?|person|people|you)\\b",
-   "message": "no hand or person is shown"
+  "narration_rules": [
+    {
+      "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
+      "message": "no number is shown on screen"
+    },
+    {
+      "pattern": "\\b(hands?|fingers?|thumbs?|person|people|you)\\b",
+      "message": "no hand or person is shown"
+    },
+    {
+      "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+      "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+    }
+  ],
+  "cue_bans": [],
+  "bounds": [],
+  "label": {
+    "from": 1,
+    "to": 6,
+    "text": "Cutaway \u00b7 simplified clothes wringer"
   },
-  {
-   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
-   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  "title": "hand-cranked clothes wringer",
+  "picture_audit": {
+    "ok": true,
+    "reason": "",
+    "at": "2026-12-11"
   }
- ],
- "cue_bans": [],
- "bounds": [],
- "label": {
-  "from": 1,
-  "to": 6,
-  "text": "Cutaway \u00b7 simplified clothes wringer"
- },
- "title": "hand-cranked clothes wringer"
 }

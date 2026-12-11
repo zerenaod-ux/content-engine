@@ -1,164 +1,169 @@
 {
- "key": "conveyor_belt",
- "module": "studio_lib.conveyor_belt",
- "family": "conveyor_belt",
- "pattern": "\\b(conveyor\\ belts?|conveyors?|belt\\ conveyors?)\\b",
- "detect": "conveyor(\\ belts?)?s?",
- "block": "(?!x)x",
- "description": "A belt conveyor in side view: a blue motor turns a small gear and the brass gear on the drive drum, which pulls the dark rubber belt round two drums; a cardboard box dropped on the top run rides along and tips off the far end into a bin; no people shown",
- "actions": [
-  "intro",
-  "cutaway",
-  "drive",
-  "response",
-  "hold",
-  "repeat",
-  "limit",
-  "payoff"
- ],
- "facts": {
-  "intro": "A belt conveyor in side view: a dark rubber belt looped round two steel drums on green legs, a small blue motor with gears at the left end, and a grey bin at the right end. Everything is still.",
-  "cutaway": "The motor gear meshes with a brass gear on the left drum, and the belt is stretched tight round both drums.",
-  "drive": "A cardboard box drops onto the top of the belt.",
-  "response": "The motor turns the drive drum, the drum pulls the belt round, and the box rides along on top.",
-  "hold": "No part moves for this explanation. Friction between the tight belt and the drum is what pulls the belt.",
-  "repeat": "The belt keeps moving and the box tips off the far end into the bin.",
-  "limit": "No part moves for this explanation. The far drum just turns freely; only the drive drum is powered.",
-  "payoff": "Motor, gears, drums and belt work together: one turning drum carries loads along a whole line."
- },
- "source": "https://en.wikipedia.org/wiki/Conveyor_belt",
- "contract": {
-  "subjects": [
-   "\\b(conveyor|belt|drums?|motor|gears?|box|bin|load)",
-   "\\b(conveyor|belt|drums?|motor|gears?|box|bin|load)",
-   "\\b(conveyor|belt|drums?|motor|gears?|box|bin|load)",
-   "\\b(conveyor|belt|drums?|motor|gears?|box|bin|load)",
-   "\\b(conveyor|belt|drums?|motor|gears?|box|bin|load)",
-   "\\b(conveyor|belt|drums?|motor|gears?|box|bin|load)",
-   "\\b(conveyor|belt|drums?|motor|gears?|box|bin|load)",
-   "\\b(conveyor|belt|drums?|motor|gears?|box|bin|load)"
+  "key": "conveyor_belt",
+  "module": "studio_lib.conveyor_belt",
+  "family": "conveyor_belt",
+  "pattern": "\\b(conveyor\\ belts?|conveyors?|belt\\ conveyors?)\\b",
+  "detect": "conveyor(\\ belts?)?s?",
+  "block": "(?!x)x",
+  "description": "A belt conveyor in side view: a blue motor turns a small gear and the brass gear on the drive drum, which pulls the dark rubber belt round two drums; a cardboard box dropped on the top run rides along and tips off the far end into a bin; no people shown",
+  "actions": [
+    "intro",
+    "cutaway",
+    "drive",
+    "response",
+    "hold",
+    "repeat",
+    "limit",
+    "payoff"
   ],
-  "moves": {
-   "1": {
-    "cut": 1
-   },
-   "7": {
-    "cut": -1
-   },
-   "2": {
-    "load": 1
-   },
-   "3": {
-    "drum": 1,
-    "belt": 1,
-    "box": 1
-   },
-   "5": {
-    "drum": 1,
-    "belt": 1,
-    "box": 1
-   }
+  "facts": {
+    "intro": "A belt conveyor in side view: a dark rubber belt looped round two steel drums on green legs, a small blue motor with gears at the left end, and a grey bin at the right end. Everything is still.",
+    "cutaway": "The motor gear meshes with a brass gear on the left drum, and the belt is stretched tight round both drums.",
+    "drive": "A cardboard box drops onto the top of the belt.",
+    "response": "The motor turns the drive drum, the drum pulls the belt round, and the box rides along on top.",
+    "hold": "No part moves for this explanation. Friction between the tight belt and the drum is what pulls the belt.",
+    "repeat": "The belt keeps moving and the box tips off the far end into the bin.",
+    "limit": "No part moves for this explanation. The far drum just turns freely; only the drive drum is powered.",
+    "payoff": "Motor, gears, drums and belt work together: one turning drum carries loads along a whole line."
   },
-  "holds": {
-   "0": [
-    "belt",
-    "box",
-    "cut",
-    "drum",
-    "load"
-   ],
-   "1": [
-    "belt",
-    "box",
-    "drum",
-    "load"
-   ],
-   "2": [
-    "belt",
-    "box",
-    "cut",
-    "drum"
-   ],
-   "3": [
-    "cut",
-    "load"
-   ],
-   "4": [
-    "belt",
-    "box",
-    "cut",
-    "drum",
-    "load"
-   ],
-   "5": [
-    "cut",
-    "load"
-   ],
-   "6": [
-    "belt",
-    "box",
-    "cut",
-    "drum",
-    "load"
-   ],
-   "7": [
-    "belt",
-    "box",
-    "drum",
-    "load"
-   ]
+  "source": "https://en.wikipedia.org/wiki/Conveyor_belt",
+  "contract": {
+    "subjects": [
+      "\\b(conveyor|belt|drums?|motor|gears?|box|bin|load)",
+      "\\b(conveyor|belt|drums?|motor|gears?|box|bin|load)",
+      "\\b(conveyor|belt|drums?|motor|gears?|box|bin|load)",
+      "\\b(conveyor|belt|drums?|motor|gears?|box|bin|load)",
+      "\\b(conveyor|belt|drums?|motor|gears?|box|bin|load)",
+      "\\b(conveyor|belt|drums?|motor|gears?|box|bin|load)",
+      "\\b(conveyor|belt|drums?|motor|gears?|box|bin|load)",
+      "\\b(conveyor|belt|drums?|motor|gears?|box|bin|load)"
+    ],
+    "moves": {
+      "1": {
+        "cut": 1
+      },
+      "7": {
+        "cut": -1
+      },
+      "2": {
+        "load": 1
+      },
+      "3": {
+        "drum": 1,
+        "belt": 1,
+        "box": 1
+      },
+      "5": {
+        "drum": 1,
+        "belt": 1,
+        "box": 1
+      }
+    },
+    "holds": {
+      "0": [
+        "belt",
+        "box",
+        "cut",
+        "drum",
+        "load"
+      ],
+      "1": [
+        "belt",
+        "box",
+        "drum",
+        "load"
+      ],
+      "2": [
+        "belt",
+        "box",
+        "cut",
+        "drum"
+      ],
+      "3": [
+        "cut",
+        "load"
+      ],
+      "4": [
+        "belt",
+        "box",
+        "cut",
+        "drum",
+        "load"
+      ],
+      "5": [
+        "cut",
+        "load"
+      ],
+      "6": [
+        "belt",
+        "box",
+        "cut",
+        "drum",
+        "load"
+      ],
+      "7": [
+        "belt",
+        "box",
+        "drum",
+        "load"
+      ]
+    },
+    "visible": [
+      [
+        2,
+        "frame"
+      ],
+      [
+        2,
+        "stand"
+      ],
+      [
+        2,
+        "drums"
+      ],
+      [
+        2,
+        "belt"
+      ],
+      [
+        2,
+        "box"
+      ]
+    ]
   },
-  "visible": [
-   [
-    2,
-    "frame"
-   ],
-   [
-    2,
-    "stand"
-   ],
-   [
-    2,
-    "drums"
-   ],
-   [
-    2,
-    "belt"
-   ],
-   [
-    2,
-    "box"
-   ]
-  ]
- },
- "transitions": [
-  "cutaway",
-  "payoff"
- ],
- "anchors": {
-  "cutaway": "motor|gear|belt|drums?",
-  "payoff": "drum|loads?|belt"
- },
- "narration_rules": [
-  {
-   "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
-   "message": "no number is shown on screen"
+  "transitions": [
+    "cutaway",
+    "payoff"
+  ],
+  "anchors": {
+    "cutaway": "motor|gear|belt|drums?",
+    "payoff": "drum|loads?|belt"
   },
-  {
-   "pattern": "\\b(fingers?|thumbs?|person|people|you)\\b",
-   "message": "no person is shown"
+  "narration_rules": [
+    {
+      "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
+      "message": "no number is shown on screen"
+    },
+    {
+      "pattern": "\\b(fingers?|thumbs?|person|people|you)\\b",
+      "message": "no person is shown"
+    },
+    {
+      "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+      "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+    }
+  ],
+  "cue_bans": [],
+  "bounds": [],
+  "label": {
+    "from": 1,
+    "to": 6,
+    "text": "Cutaway \u00b7 simplified conveyor"
   },
-  {
-   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
-   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  "title": "belt conveyor",
+  "picture_audit": {
+    "ok": true,
+    "reason": "",
+    "at": "2026-12-11"
   }
- ],
- "cue_bans": [],
- "bounds": [],
- "label": {
-  "from": 1,
-  "to": 6,
-  "text": "Cutaway \u00b7 simplified conveyor"
- },
- "title": "belt conveyor"
 }

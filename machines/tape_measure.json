@@ -1,156 +1,161 @@
 {
- "key": "tape_measure",
- "module": "studio_lib.tape_measure",
- "family": "tape_measure",
- "pattern": "\\b(tape\\ measures?|measuring\\ tapes?)\\b",
- "detect": "tape\\ measure|measuring\\ tape",
- "block": "(?!x)x",
- "description": "A retractable tape measure in side view: pulling the yellow steel blade out turns the drum and winds its flat coil spring; the lock button clamps the blade; releasing the lock lets the spring turn the drum and pull the blade back in; no hand shown",
- "actions": [
-  "intro",
-  "cutaway",
-  "drive",
-  "response",
-  "hold",
-  "repeat",
-  "limit",
-  "payoff"
- ],
- "facts": {
-  "intro": "A red round tape measure case in side view, with a yellow steel blade poking out at the bottom and a lock button on the front. Everything is still.",
-  "cutaway": "Inside the case the blade is wound on a drum, and a flat coil spring is fixed between the drum and the case.",
-  "drive": "The blade is pulled out of the case; the drum turns as the blade unwinds and the coil spring winds tighter.",
-  "response": "The lock button slides down and presses a shoe onto the blade, so the blade stays out.",
-  "hold": "No part moves for this explanation. The wound spring is pulling back on the drum the whole time, but the lock holds the blade.",
-  "repeat": "The lock slides up; the wound spring turns the drum back and the blade winds home into the case.",
-  "limit": "No part moves for this explanation. The hook on the end of the blade stops it at the case mouth.",
-  "payoff": "Blade, drum, coil spring and lock work together: pulling winds the spring, and the spring brings the blade back."
- },
- "source": "https://en.wikipedia.org/wiki/Tape_measure",
- "contract": {
-  "subjects": [
-   "\\b(tape|blade|drum|spring|coil|lock|case|hook|measure)",
-   "\\b(tape|blade|drum|spring|coil|lock|case|hook|measure)",
-   "\\b(tape|blade|drum|spring|coil|lock|case|hook|measure)",
-   "\\b(tape|blade|drum|spring|coil|lock|case|hook|measure)",
-   "\\b(tape|blade|drum|spring|coil|lock|case|hook|measure)",
-   "\\b(tape|blade|drum|spring|coil|lock|case|hook|measure)",
-   "\\b(tape|blade|drum|spring|coil|lock|case|hook|measure)",
-   "\\b(tape|blade|drum|spring|coil|lock|case|hook|measure)"
+  "key": "tape_measure",
+  "module": "studio_lib.tape_measure",
+  "family": "tape_measure",
+  "pattern": "\\b(tape\\ measures?|measuring\\ tapes?)\\b",
+  "detect": "tape\\ measure|measuring\\ tape",
+  "block": "(?!x)x",
+  "description": "A retractable tape measure in side view: pulling the yellow steel blade out turns the drum and winds its flat coil spring; the lock button clamps the blade; releasing the lock lets the spring turn the drum and pull the blade back in; no hand shown",
+  "actions": [
+    "intro",
+    "cutaway",
+    "drive",
+    "response",
+    "hold",
+    "repeat",
+    "limit",
+    "payoff"
   ],
-  "moves": {
-   "1": {
-    "cut": 1
-   },
-   "7": {
-    "cut": -1
-   },
-   "2": {
-    "blade": 1,
-    "drum": 1
-   },
-   "3": {
-    "lock": 1
-   },
-   "5": {
-    "lock": -1,
-    "blade": -1,
-    "drum": -1
-   }
+  "facts": {
+    "intro": "A red round tape measure case in side view, with a yellow steel blade poking out at the bottom and a lock button on the front. Everything is still.",
+    "cutaway": "Inside the case the blade is wound on a drum, and a flat coil spring is fixed between the drum and the case.",
+    "drive": "The blade is pulled out of the case; the drum turns as the blade unwinds and the coil spring winds tighter.",
+    "response": "The lock button slides down and presses a shoe onto the blade, so the blade stays out.",
+    "hold": "No part moves for this explanation. The wound spring is pulling back on the drum the whole time, but the lock holds the blade.",
+    "repeat": "The lock slides up; the wound spring turns the drum back and the blade winds home into the case.",
+    "limit": "No part moves for this explanation. The hook on the end of the blade stops it at the case mouth.",
+    "payoff": "Blade, drum, coil spring and lock work together: pulling winds the spring, and the spring brings the blade back."
   },
-  "holds": {
-   "0": [
-    "blade",
-    "cut",
-    "drum",
-    "lock"
-   ],
-   "1": [
-    "blade",
-    "drum",
-    "lock"
-   ],
-   "2": [
-    "cut",
-    "lock"
-   ],
-   "3": [
-    "blade",
-    "cut",
-    "drum"
-   ],
-   "4": [
-    "blade",
-    "cut",
-    "drum",
-    "lock"
-   ],
-   "5": [
-    "cut"
-   ],
-   "6": [
-    "blade",
-    "cut",
-    "drum",
-    "lock"
-   ],
-   "7": [
-    "blade",
-    "drum",
-    "lock"
-   ]
+  "source": "https://en.wikipedia.org/wiki/Tape_measure",
+  "contract": {
+    "subjects": [
+      "\\b(tape|blade|drum|spring|coil|lock|case|hook|measure)",
+      "\\b(tape|blade|drum|spring|coil|lock|case|hook|measure)",
+      "\\b(tape|blade|drum|spring|coil|lock|case|hook|measure)",
+      "\\b(tape|blade|drum|spring|coil|lock|case|hook|measure)",
+      "\\b(tape|blade|drum|spring|coil|lock|case|hook|measure)",
+      "\\b(tape|blade|drum|spring|coil|lock|case|hook|measure)",
+      "\\b(tape|blade|drum|spring|coil|lock|case|hook|measure)",
+      "\\b(tape|blade|drum|spring|coil|lock|case|hook|measure)"
+    ],
+    "moves": {
+      "1": {
+        "cut": 1
+      },
+      "7": {
+        "cut": -1
+      },
+      "2": {
+        "blade": 1,
+        "drum": 1
+      },
+      "3": {
+        "lock": 1
+      },
+      "5": {
+        "lock": -1,
+        "blade": -1,
+        "drum": -1
+      }
+    },
+    "holds": {
+      "0": [
+        "blade",
+        "cut",
+        "drum",
+        "lock"
+      ],
+      "1": [
+        "blade",
+        "drum",
+        "lock"
+      ],
+      "2": [
+        "cut",
+        "lock"
+      ],
+      "3": [
+        "blade",
+        "cut",
+        "drum"
+      ],
+      "4": [
+        "blade",
+        "cut",
+        "drum",
+        "lock"
+      ],
+      "5": [
+        "cut"
+      ],
+      "6": [
+        "blade",
+        "cut",
+        "drum",
+        "lock"
+      ],
+      "7": [
+        "blade",
+        "drum",
+        "lock"
+      ]
+    },
+    "visible": [
+      [
+        2,
+        "frame"
+      ],
+      [
+        2,
+        "case"
+      ],
+      [
+        2,
+        "drum"
+      ],
+      [
+        2,
+        "blade"
+      ],
+      [
+        2,
+        "lock"
+      ]
+    ]
   },
-  "visible": [
-   [
-    2,
-    "frame"
-   ],
-   [
-    2,
-    "case"
-   ],
-   [
-    2,
-    "drum"
-   ],
-   [
-    2,
-    "blade"
-   ],
-   [
-    2,
-    "lock"
-   ]
-  ]
- },
- "transitions": [
-  "cutaway",
-  "payoff"
- ],
- "anchors": {
-  "cutaway": "spring|drum|coil",
-  "payoff": "spring|blade|winds?|back"
- },
- "narration_rules": [
-  {
-   "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
-   "message": "no number is shown on screen"
+  "transitions": [
+    "cutaway",
+    "payoff"
+  ],
+  "anchors": {
+    "cutaway": "spring|drum|coil",
+    "payoff": "spring|blade|winds?|back"
   },
-  {
-   "pattern": "\\b(hands?|fingers?|thumbs?|person|people|you)\\b",
-   "message": "no hand or person is shown"
+  "narration_rules": [
+    {
+      "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
+      "message": "no number is shown on screen"
+    },
+    {
+      "pattern": "\\b(hands?|fingers?|thumbs?|person|people|you)\\b",
+      "message": "no hand or person is shown"
+    },
+    {
+      "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+      "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+    }
+  ],
+  "cue_bans": [],
+  "bounds": [],
+  "label": {
+    "from": 1,
+    "to": 6,
+    "text": "Cutaway \u00b7 simplified tape measure"
   },
-  {
-   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
-   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  "title": "tape measure",
+  "picture_audit": {
+    "ok": true,
+    "reason": "",
+    "at": "2026-12-11"
   }
- ],
- "cue_bans": [],
- "bounds": [],
- "label": {
-  "from": 1,
-  "to": 6,
-  "text": "Cutaway \u00b7 simplified tape measure"
- },
- "title": "tape measure"
 }

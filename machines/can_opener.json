@@ -1,178 +1,183 @@
 {
- "key": "can_opener",
- "module": "studio_lib.can_opener",
- "family": "can_opener",
- "pattern": "\\b(can\\ opener|tin\\ opener)s?\\b",
- "detect": "can\\ opener|tin\\ opener",
- "block": "(?!x)x",
- "description": "A hand can opener on a can seen from above: squeezing the handles presses a cutting wheel through the lid; turning the key spins a toothed feed wheel that walks the can around so the fixed cutter slices a groove all the way round until the lid lifts free; no hands or food shown",
- "actions": [
-  "intro",
-  "cutaway",
-  "drive",
-  "response",
-  "hold",
-  "repeat",
-  "limit",
-  "payoff"
- ],
- "facts": {
-  "intro": "Introduce a recognizable hand can opener seen from above on a closed can: two red handles, a brass key, a sharp steel cutting wheel and a toothed feed wheel at the rim. Everything is still.",
-  "cutaway": "At the rim are two wheels: a sharp steel cutting wheel just inside the rim, on the lid, and a toothed brass feed wheel just outside the rim, under it.",
-  "drive": "Squeezing the handles together presses the sharp cutting wheel down through the lid, just inside the rim.",
-  "response": "Turning the key spins the toothed feed wheel. Its teeth grip the rim and walk the can around, while the cutting wheel stays put and slices a groove in the lid.",
-  "hold": "No part moves for this explanation. The cutting wheel never travels; the feed wheel turns the can underneath it, so the cut follows the rim exactly.",
-  "repeat": "Turning the key further walks the can the rest of the way round, and the groove meets itself: a full circle.",
-  "limit": "With the groove closed all the way round, the lid comes free and lifts away from the can.",
-  "payoff": "Handles, cutting wheel, feed wheel and key work together: one turning key opens the whole lid. No hand or food is shown."
- },
- "source": "https://en.wikipedia.org/wiki/Can_opener",
- "contract": {
-  "subjects": [
-   "\\b(can|opener|lid|handles?|key|wheels?|feed\\ wheel|cutting\\ wheel|rim|groove|teeth)",
-   "\\b(can|opener|lid|handles?|key|wheels?|feed\\ wheel|cutting\\ wheel|rim|groove|teeth)",
-   "\\b(can|opener|lid|handles?|key|wheels?|feed\\ wheel|cutting\\ wheel|rim|groove|teeth)",
-   "\\b(can|opener|lid|handles?|key|wheels?|feed\\ wheel|cutting\\ wheel|rim|groove|teeth)",
-   "\\b(can|opener|lid|handles?|key|wheels?|feed\\ wheel|cutting\\ wheel|rim|groove|teeth)",
-   "\\b(can|opener|lid|handles?|key|wheels?|feed\\ wheel|cutting\\ wheel|rim|groove|teeth)",
-   "\\b(can|opener|lid|handles?|key|wheels?|feed\\ wheel|cutting\\ wheel|rim|groove|teeth)",
-   "\\b(can|opener|lid|handles?|key|wheels?|feed\\ wheel|cutting\\ wheel|rim|groove|teeth)"
+  "key": "can_opener",
+  "module": "studio_lib.can_opener",
+  "family": "can_opener",
+  "pattern": "\\b(can\\ opener|tin\\ opener)s?\\b",
+  "detect": "can\\ opener|tin\\ opener",
+  "block": "(?!x)x",
+  "description": "A hand can opener on a can seen from above: squeezing the handles presses a cutting wheel through the lid; turning the key spins a toothed feed wheel that walks the can around so the fixed cutter slices a groove all the way round until the lid lifts free; no hands or food shown",
+  "actions": [
+    "intro",
+    "cutaway",
+    "drive",
+    "response",
+    "hold",
+    "repeat",
+    "limit",
+    "payoff"
   ],
-  "moves": {
-   "1": {
-    "cut": 1
-   },
-   "2": {
-    "squeeze": 1
-   },
-   "3": {
-    "key": 1,
-    "can": 1,
-    "groove": 1
-   },
-   "5": {
-    "key": 1,
-    "can": 1,
-    "groove": 1
-   },
-   "6": {
-    "lid": 1
-   },
-   "7": {
-    "cut": -1
-   }
+  "facts": {
+    "intro": "Introduce a recognizable hand can opener seen from above on a closed can: two red handles, a brass key, a sharp steel cutting wheel and a toothed feed wheel at the rim. Everything is still.",
+    "cutaway": "At the rim are two wheels: a sharp steel cutting wheel just inside the rim, on the lid, and a toothed brass feed wheel just outside the rim, under it.",
+    "drive": "Squeezing the handles together presses the sharp cutting wheel down through the lid, just inside the rim.",
+    "response": "Turning the key spins the toothed feed wheel. Its teeth grip the rim and walk the can around, while the cutting wheel stays put and slices a groove in the lid.",
+    "hold": "No part moves for this explanation. The cutting wheel never travels; the feed wheel turns the can underneath it, so the cut follows the rim exactly.",
+    "repeat": "Turning the key further walks the can the rest of the way round, and the groove meets itself: a full circle.",
+    "limit": "With the groove closed all the way round, the lid comes free and lifts away from the can.",
+    "payoff": "Handles, cutting wheel, feed wheel and key work together: one turning key opens the whole lid. No hand or food is shown."
   },
-  "holds": {
-   "0": [
-    "squeeze",
-    "key",
-    "can",
-    "groove",
-    "lid",
-    "cut"
-   ],
-   "1": [
-    "squeeze",
-    "key",
-    "can",
-    "groove",
-    "lid"
-   ],
-   "2": [
-    "key",
-    "can",
-    "groove",
-    "lid",
-    "cut"
-   ],
-   "3": [
-    "squeeze",
-    "lid",
-    "cut"
-   ],
-   "4": [
-    "squeeze",
-    "key",
-    "can",
-    "groove",
-    "lid",
-    "cut"
-   ],
-   "5": [
-    "squeeze",
-    "lid",
-    "cut"
-   ],
-   "6": [
-    "squeeze",
-    "key",
-    "can",
-    "groove",
-    "cut"
-   ],
-   "7": [
-    "squeeze",
-    "key",
-    "can",
-    "groove",
-    "lid"
-   ]
+  "source": "https://en.wikipedia.org/wiki/Can_opener",
+  "contract": {
+    "subjects": [
+      "\\b(can|opener|lid|handles?|key|wheels?|feed\\ wheel|cutting\\ wheel|rim|groove|teeth)",
+      "\\b(can|opener|lid|handles?|key|wheels?|feed\\ wheel|cutting\\ wheel|rim|groove|teeth)",
+      "\\b(can|opener|lid|handles?|key|wheels?|feed\\ wheel|cutting\\ wheel|rim|groove|teeth)",
+      "\\b(can|opener|lid|handles?|key|wheels?|feed\\ wheel|cutting\\ wheel|rim|groove|teeth)",
+      "\\b(can|opener|lid|handles?|key|wheels?|feed\\ wheel|cutting\\ wheel|rim|groove|teeth)",
+      "\\b(can|opener|lid|handles?|key|wheels?|feed\\ wheel|cutting\\ wheel|rim|groove|teeth)",
+      "\\b(can|opener|lid|handles?|key|wheels?|feed\\ wheel|cutting\\ wheel|rim|groove|teeth)",
+      "\\b(can|opener|lid|handles?|key|wheels?|feed\\ wheel|cutting\\ wheel|rim|groove|teeth)"
+    ],
+    "moves": {
+      "1": {
+        "cut": 1
+      },
+      "2": {
+        "squeeze": 1
+      },
+      "3": {
+        "key": 1,
+        "can": 1,
+        "groove": 1
+      },
+      "5": {
+        "key": 1,
+        "can": 1,
+        "groove": 1
+      },
+      "6": {
+        "lid": 1
+      },
+      "7": {
+        "cut": -1
+      }
+    },
+    "holds": {
+      "0": [
+        "squeeze",
+        "key",
+        "can",
+        "groove",
+        "lid",
+        "cut"
+      ],
+      "1": [
+        "squeeze",
+        "key",
+        "can",
+        "groove",
+        "lid"
+      ],
+      "2": [
+        "key",
+        "can",
+        "groove",
+        "lid",
+        "cut"
+      ],
+      "3": [
+        "squeeze",
+        "lid",
+        "cut"
+      ],
+      "4": [
+        "squeeze",
+        "key",
+        "can",
+        "groove",
+        "lid",
+        "cut"
+      ],
+      "5": [
+        "squeeze",
+        "lid",
+        "cut"
+      ],
+      "6": [
+        "squeeze",
+        "key",
+        "can",
+        "groove",
+        "cut"
+      ],
+      "7": [
+        "squeeze",
+        "key",
+        "can",
+        "groove",
+        "lid"
+      ]
+    },
+    "visible": [
+      [
+        2,
+        "frame"
+      ],
+      [
+        2,
+        "can"
+      ],
+      [
+        2,
+        "lid"
+      ],
+      [
+        2,
+        "wheels"
+      ],
+      [
+        2,
+        "handles"
+      ],
+      [
+        2,
+        "key"
+      ]
+    ]
   },
-  "visible": [
-   [
-    2,
-    "frame"
-   ],
-   [
-    2,
-    "can"
-   ],
-   [
-    2,
-    "lid"
-   ],
-   [
-    2,
-    "wheels"
-   ],
-   [
-    2,
-    "handles"
-   ],
-   [
-    2,
-    "key"
-   ]
-  ]
- },
- "transitions": [
-  "cutaway",
-  "payoff"
- ],
- "anchors": {
-  "cutaway": "wheels?|cutting\\ wheel|feed\\ wheel",
-  "payoff": "lid|key|wheels?"
- },
- "narration_rules": [
-  {
-   "pattern": "\\b(hands?|fingers?|person|people|food|soup|beans|kitchen|motor|electric)\\b",
-   "message": "no hand, food or motor is depicted; speak only of the handles, key, cutting wheel, feed wheel, rim, groove and lid"
+  "transitions": [
+    "cutaway",
+    "payoff"
+  ],
+  "anchors": {
+    "cutaway": "wheels?|cutting\\ wheel|feed\\ wheel",
+    "payoff": "lid|key|wheels?"
   },
-  {
-   "pattern": "\\b(seconds?|minutes?|millimet\\w*|inch\\w*)\\b",
-   "message": "no time or size number is shown"
+  "narration_rules": [
+    {
+      "pattern": "\\b(hands?|fingers?|person|people|food|soup|beans|kitchen|motor|electric)\\b",
+      "message": "no hand, food or motor is depicted; speak only of the handles, key, cutting wheel, feed wheel, rim, groove and lid"
+    },
+    {
+      "pattern": "\\b(seconds?|minutes?|millimet\\w*|inch\\w*)\\b",
+      "message": "no time or size number is shown"
+    },
+    {
+      "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+      "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+    }
+  ],
+  "cue_bans": [],
+  "bounds": [],
+  "label": {
+    "from": 1,
+    "to": 6,
+    "text": "Cutaway \u00b7 simplified can opener \u00b7 turn illustrated"
   },
-  {
-   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
-   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
+  "title": "hand can opener",
+  "picture_audit": {
+    "ok": true,
+    "reason": "",
+    "at": "2026-12-11"
   }
- ],
- "cue_bans": [],
- "bounds": [],
- "label": {
-  "from": 1,
-  "to": 6,
-  "text": "Cutaway \u00b7 simplified can opener \u00b7 turn illustrated"
- },
- "title": "hand can opener"
 }
