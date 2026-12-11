@@ -995,5 +995,15 @@
     "state": "reserved",
     "policy": "original-idea-and-visuals-v1",
     "mechanism": "bicycle_bell"
+  },
+  {
+    "topic": "How a bicycle bell rings twice from one thumb push",
+    "mechanism": "bicycle_bell",
+    "visual_family": "bicycle_bell",
+    "state": "created",
+    "owner": "48816326990",
+    "encoded_run": "48816326990",
+    "policy": "original-idea-and-visuals-v1",
+    "media_sha256": "2cf331e154bb878df9ae1d91b6dd8d9037dbd95bbc7c942037e9d25ead596f1d"
   }
 ]
