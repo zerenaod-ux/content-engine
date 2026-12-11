@@ -1608,5 +1608,19 @@
     "category": "tested mechanism",
     "record_run": "48609609184",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: free request/time budget exhausted; accepted stages remain cached\n",
+    "date": "2026-12-11",
+    "topic": "Why the Counterweight Balances the Pumpjack Motion \u2699\ufe0f",
+    "title": "",
+    "subject": "pumpjack",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48687461399",
+    "record_attempt": "1",
+    "owner": "48687461399"
   }
 ]
