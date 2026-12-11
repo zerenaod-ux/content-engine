@@ -1040,14 +1040,6 @@
   },
   {
     "topic": "How a wing corkscrew pulls a cork with gears",
-    "visual_family": "wing_corkscrew",
-    "owner": "48838060172",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "wing_corkscrew"
-  },
-  {
-    "topic": "How a wing corkscrew pulls a cork with gears",
     "mechanism": "wing_corkscrew",
     "visual_family": "wing_corkscrew",
     "state": "created",
