@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "topic": "Why a Quick Tap Sends the Ball Far",
+    "topic_key": "ball far quick sends tap",
+    "owner": "48899780765",
+    "state": "reserved",
+    "mechanism": "pinball_flipper",
+    "visual_family": "pinball_flipper"
+  }
+]
