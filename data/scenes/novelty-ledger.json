@@ -1125,5 +1125,15 @@
     "state": "reserved",
     "policy": "original-idea-and-visuals-v1",
     "mechanism": "nail_clipper"
+  },
+  {
+    "topic": "How a Light Press Clips a Nail",
+    "mechanism": "nail_clipper",
+    "visual_family": "nail_clipper",
+    "state": "created",
+    "owner": "48887325272",
+    "encoded_run": "48887325272",
+    "policy": "original-idea-and-visuals-v1",
+    "media_sha256": "5465be6a99f53ae66771003f1c3f1465aa728cf160fc0fadea92a838b9942faf"
   }
 ]
