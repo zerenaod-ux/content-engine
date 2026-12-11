@@ -40,12 +40,12 @@
       "run_id": "48862861909",
       "attempt": 1,
       "kind": "daily-short",
-      "stage": "ready",
-      "label": "Rendered; Studio delivery pending",
-      "updated_at": "2026-12-11T20:01:54.643356+00:00",
+      "stage": "delivered",
+      "label": "In Studio; owner review required",
+      "updated_at": "2026-12-11T20:05:39.766245+00:00",
       "source_branch": "main",
       "owner_approved": false,
-      "state": "rendered"
+      "state": "awaiting_review"
     }
   }
 }
