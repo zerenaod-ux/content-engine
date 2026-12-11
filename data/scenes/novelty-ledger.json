@@ -1007,5 +1007,13 @@
     "encoded_run": "48821171152",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "dda7d4a6493cd3b9ca64e825c5eda10736c231dd11765e1eec3b29cf8cf252fc"
+  },
+  {
+    "topic": "How a telephone dial counts out each digit as clicks",
+    "visual_family": "phone_dial",
+    "owner": "48825023799",
+    "state": "reserved",
+    "policy": "original-idea-and-visuals-v1",
+    "mechanism": "phone_dial"
   }
 ]
