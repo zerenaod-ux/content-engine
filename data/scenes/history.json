@@ -1636,5 +1636,19 @@
     "record_run": "48696788459",
     "record_attempt": "1",
     "owner": "48696788459"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: director rejected: total narration needs 75-105 words\n",
+    "date": "2026-12-11",
+    "topic": "Why the Pitman Arm Turns Crank Rotation into the Walking Beam\u2019s Up\u2011and\u2011Down Motion",
+    "title": "",
+    "subject": "pumpjack",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48698668976",
+    "record_attempt": "1",
+    "owner": "48698668976"
   }
 ]
