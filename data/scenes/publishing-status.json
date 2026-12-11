@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-11T05:57:43.577178+00:00",
+  "checked_at": "2026-12-11T13:10:57.370735+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -731,6 +731,30 @@
           }
         ]
       }
+    },
+    {
+      "tag": "ce-20261211-0526",
+      "title": "How a Turning Crank Lifts a Rod \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
     }
   ],
   "timezone": "America/Chicago",
@@ -764,10 +788,10 @@
         "source_updated_at": "2026-12-10T03:49:57.598Z"
       },
       "tiktok": {
-        "views": 1865.0,
-        "reactions": 106.0,
+        "views": 2085.0,
+        "reactions": 110.0,
         "reported_posts": 9,
-        "source_updated_at": "2026-12-10T03:47:29.272Z"
+        "source_updated_at": "2026-12-11T07:09:06.946Z"
       }
     },
     "scope": "recent 20 published posts",
