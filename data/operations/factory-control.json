@@ -6,14 +6,14 @@
     "11:05",
     "19:05"
   ],
-  "due_slots": 0,
+  "due_slots": 1,
   "ready_today": 0,
   "daily_target": 3,
   "unused_visuals": 0,
   "should_build": false,
-  "reason": "Waiting for the next scheduled slot",
+  "reason": "No unused supported visuals remain",
   "pending_review": 1,
   "dispatches": 0,
   "requested_at": 0,
-  "checked_at": "2026-12-11T09:04:00.862321+00:00"
+  "checked_at": "2026-12-11T09:14:08.775191+00:00"
 }
