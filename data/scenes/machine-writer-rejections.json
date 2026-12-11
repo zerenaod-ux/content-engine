@@ -90,5 +90,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 1: base). Not visible: frame, cone, rack, pinion, lever, cup. Make those parts large, in front, and skipped by draw() when named in hidden",
     "prompt_version": "foundry-v4",
     "at": "2026-12-10T19:55:29+00:00"
+  },
+  {
+    "idea": "rotary cheese grater",
+    "reason": "No acceptable machine after 5 tries. Last problem: at least three of beats 1-6 must show a measurable movement in state(); found 2",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-11T01:25:23+00:00"
   }
 ]
