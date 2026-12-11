@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "topic": "How a Light Press Clips a Nail",
+    "topic_key": "clips light nail press",
+    "owner": "48887325272",
+    "state": "reserved",
+    "mechanism": "nail_clipper",
+    "visual_family": "nail_clipper"
+  }
+]
