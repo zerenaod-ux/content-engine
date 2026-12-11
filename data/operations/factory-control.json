@@ -1,19 +1,19 @@
 {
-  "business_day": "2026-12-10",
+  "business_day": "2026-12-11",
   "timezone": "America/Chicago",
   "slots": [
     "03:05",
     "11:05",
     "19:05"
   ],
-  "due_slots": 3,
-  "ready_today": 3,
+  "due_slots": 0,
+  "ready_today": 0,
   "daily_target": 3,
   "unused_visuals": 0,
   "should_build": false,
-  "reason": "Daily target reached",
+  "reason": "Waiting for the next scheduled slot",
   "pending_review": 1,
-  "dispatches": 4,
-  "requested_at": 1796951220.349956,
-  "checked_at": "2026-12-11T05:51:08.350692+00:00"
+  "dispatches": 0,
+  "requested_at": 0,
+  "checked_at": "2026-12-11T06:01:15.837243+00:00"
 }
