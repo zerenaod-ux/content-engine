@@ -1127,13 +1127,5 @@
     "encoded_run": "48887325272",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "5465be6a99f53ae66771003f1c3f1465aa728cf160fc0fadea92a838b9942faf"
-  },
-  {
-    "topic": "How pressing a piano key lifts the damper off the string",
-    "visual_family": "piano_action",
-    "owner": "48889872525",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "piano_action"
   }
 ]
