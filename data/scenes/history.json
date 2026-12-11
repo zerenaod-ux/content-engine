@@ -1838,5 +1838,17 @@
     "record_run": "48847032823",
     "record_attempt": "1",
     "owner": "48847032823"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-11",
+    "topic": "How a clothes wringer squeezes water out",
+    "title": "How a Wringer Squeezes Clothes Dry \u2699\ufe0f",
+    "subject": "clothes_wringer",
+    "keywords": [],
+    "category": "authored plan",
+    "record_run": "48862861909",
+    "record_attempt": "1"
   }
 ]
