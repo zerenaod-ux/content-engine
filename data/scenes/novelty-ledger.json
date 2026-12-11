@@ -1070,14 +1070,6 @@
   },
   {
     "topic": "How a clothes wringer squeezes water out",
-    "visual_family": "clothes_wringer",
-    "owner": "48862861909",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "clothes_wringer"
-  },
-  {
-    "topic": "How a clothes wringer squeezes water out",
     "mechanism": "clothes_wringer",
     "visual_family": "clothes_wringer",
     "state": "created",
