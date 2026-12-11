@@ -37,12 +37,12 @@
       "state": "awaiting_review"
     },
     "daily-short": {
-      "run_id": "48696788459",
+      "run_id": "48698668976",
       "attempt": 1,
       "kind": "daily-short",
-      "stage": "planning",
-      "label": "Writing and checking narration",
-      "updated_at": "2026-12-11T02:17:57.841135+00:00",
+      "stage": "selection",
+      "label": "Selecting a new topic",
+      "updated_at": "2026-12-11T02:31:25.787765+00:00",
       "source_branch": "main",
       "owner_approved": false,
       "state": "running"
