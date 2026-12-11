@@ -1105,5 +1105,15 @@
     "state": "reserved",
     "policy": "original-idea-and-visuals-v1",
     "mechanism": "bellows"
+  },
+  {
+    "topic": "How squeezing a bellows blasts a burst of air",
+    "mechanism": "bellows",
+    "visual_family": "bellows",
+    "state": "created",
+    "owner": "48877333856",
+    "encoded_run": "48877333856",
+    "policy": "original-idea-and-visuals-v1",
+    "media_sha256": "0058563b492dbd2dd2fdff7daf9ea86e8c1eab83c5b16c67a7ed2ab885d5f73a"
   }
 ]
