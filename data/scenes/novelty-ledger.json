@@ -1117,5 +1117,13 @@
     "encoded_run": "48882502538",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "3337c3fd84a182e3b419f7f63e5a5ebff4178c5309f188d318b1c8a5b86785b6"
+  },
+  {
+    "topic": "How a Lawn Sprinkler Spins When Water Flows \u2699\ufe0f",
+    "visual_family": "lawn_sprinkler",
+    "owner": "48885869406",
+    "state": "reserved",
+    "policy": "original-idea-and-visuals-v1",
+    "mechanism": "lawn_sprinkler"
   }
 ]
