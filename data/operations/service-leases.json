@@ -1,13 +1,11 @@
 {
-  "leases": {},
-  "waiters": [
-    {
+  "leases": {
+    "ai": {
       "owner": "48687461399-1-ai",
-      "service": "ai",
-      "priority": 0,
-      "seen": 1796952318.7074244,
-      "joined": 1796952318.7074244
-    },
+      "until": 1796952512.5002606
+    }
+  },
+  "waiters": [
     {
       "owner": "48688863519-1-ai",
       "service": "ai",
