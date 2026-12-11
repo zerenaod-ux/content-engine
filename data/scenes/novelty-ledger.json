@@ -1067,13 +1067,5 @@
     "encoded_run": "48844623722",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "6e950a9eedbc220e158c146c768dd8ae5b4d3856bedbbe946d2cdfd3508e9d9d"
-  },
-  {
-    "topic": "How a tape measure pulls its blade back in",
-    "visual_family": "tape_measure",
-    "owner": "48847032823",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "tape_measure"
   }
 ]
