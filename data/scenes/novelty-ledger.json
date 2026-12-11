@@ -1055,5 +1055,15 @@
     "state": "reserved",
     "policy": "original-idea-and-visuals-v1",
     "mechanism": "can_opener"
+  },
+  {
+    "topic": "How a hand can opener cuts around the lid",
+    "mechanism": "can_opener",
+    "visual_family": "can_opener",
+    "state": "created",
+    "owner": "48841314374",
+    "encoded_run": "48841314374",
+    "policy": "original-idea-and-visuals-v1",
+    "media_sha256": "981ba5ea22a756028e2be30c5df38506da5e38fa55ab38ce018bde2af5de9965"
   }
 ]
