@@ -37,18 +37,17 @@
       "state": "awaiting_review"
     },
     "daily-short": {
-      "run_id": "48847032823",
+      "run_id": "48848302783",
       "attempt": 1,
       "kind": "daily-short",
-      "stage": "Stopped",
-      "label": "Stopped",
-      "updated_at": "2026-12-11T18:26:50.850607+00:00",
+      "stage": "Daily target reached",
+      "label": "Daily target reached",
+      "updated_at": "2026-12-11T18:32:35.686059+00:00",
       "source_branch": "main",
       "owner_approved": false,
-      "retryable": false,
-      "next_retry_at": null,
-      "reason": "Needs a code, content or configuration correction",
-      "state": "needs_attention"
+      "state": "idle",
+      "reason": "Daily target reached",
+      "retryable": false
     }
   }
 }
