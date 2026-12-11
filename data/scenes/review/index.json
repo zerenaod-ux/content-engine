@@ -1189,7 +1189,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261211-1749/48841472035-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261211-1820",
+   "title": "How a Tiny Nudge Snaps a Mousetrap ⚙️",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@6001fcc892fdba538e3a6ef631b0facf0db8ff71/videos/ce-20261211-1820.mp4",
+   "folder": "saved",
+   "issue_number": 105,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/105",
+   "reviewed_at": "2026-12-11T19:36:07.682508+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261211-1820/48859805503-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-11T17:55:22.866632+00:00"
+ "updated_at": "2026-12-11T19:36:07.682508+00:00"
 }
