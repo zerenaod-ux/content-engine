@@ -1,0 +1,13 @@
+{
+  "run_id": "48848302783",
+  "attempt": 1,
+  "kind": "daily-short",
+  "stage": "Daily target reached",
+  "label": "Daily target reached",
+  "updated_at": "2026-12-11T18:32:35.686059+00:00",
+  "source_branch": "main",
+  "owner_approved": false,
+  "state": "idle",
+  "reason": "Daily target reached",
+  "retryable": false
+}
