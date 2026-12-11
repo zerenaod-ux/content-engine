@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-11T17:57:57.981815+00:00",
+  "checked_at": "2026-12-11T19:38:12.724966+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -7,8 +7,8 @@
       "returned_posts": 29,
       "statuses": {
         "error": 4,
-        "scheduled": 6,
-        "sent": 19
+        "scheduled": 5,
+        "sent": 20
       }
     },
     "instagram": {
@@ -642,7 +642,7 @@
       "platforms": {
         "youtube": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-11T18:30:00.000Z"
           }
         ],
@@ -947,6 +947,30 @@
           }
         ]
       }
+    },
+    {
+      "tag": "ce-20261211-1820",
+      "title": "How a Tiny Nudge Snaps a Mousetrap \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
     }
   ],
   "timezone": "America/Chicago",
@@ -970,7 +994,7 @@
       "youtube": {
         "views": 1905.0,
         "reactions": 15.0,
-        "reported_posts": 6,
+        "reported_posts": 7,
         "source_updated_at": "2026-12-10T20:58:12.557Z"
       },
       "instagram": {
@@ -980,9 +1004,9 @@
         "source_updated_at": "2026-12-10T03:49:57.598Z"
       },
       "tiktok": {
-        "views": 2085.0,
-        "reactions": 110.0,
-        "reported_posts": 9,
+        "views": 1576.0,
+        "reactions": 77.0,
+        "reported_posts": 8,
         "source_updated_at": "2026-12-11T07:09:06.946Z"
       }
     },
