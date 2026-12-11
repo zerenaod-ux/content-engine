@@ -1864,5 +1864,19 @@
     "record_run": "48865091792",
     "record_attempt": "1",
     "owner": "48865091792"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: Measured audio did not uniquely contain action cue in beat 7; hold before rendering\n",
+    "date": "2026-12-11",
+    "topic": "How a Small Motor Starts Moving Boxes on a Conveyor Belt",
+    "title": "",
+    "subject": "conveyor_belt",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48866339217",
+    "record_attempt": "1",
+    "owner": "48866339217"
   }
 ]
