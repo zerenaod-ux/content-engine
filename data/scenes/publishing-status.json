@@ -1,14 +1,14 @@
 {
-  "checked_at": "2026-12-11T22:14:05.829870+00:00",
+  "checked_at": "2026-12-11T23:09:55.773114+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
     "youtube": {
-      "returned_posts": 30,
+      "returned_posts": 31,
       "statuses": {
         "error": 4,
         "scheduled": 6,
-        "sent": 20
+        "sent": 21
       }
     },
     "instagram": {
@@ -130,7 +130,7 @@
       "platforms": {
         "youtube": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-11T22:30:00.000Z"
           }
         ],
@@ -1115,6 +1115,30 @@
           }
         ]
       }
+    },
+    {
+      "tag": "ce-20261211-2227",
+      "title": "How a Light Press Clips a Nail \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "scheduled",
+            "due": "2026-12-14T22:30:00.000Z"
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
     }
   ],
   "timezone": "America/Chicago",
@@ -1136,10 +1160,10 @@
     "available": true,
     "platforms": {
       "youtube": {
-        "views": 1905.0,
-        "reactions": 15.0,
+        "views": 4590.0,
+        "reactions": 44.0,
         "reported_posts": 7,
-        "source_updated_at": "2026-12-10T20:58:12.557Z"
+        "source_updated_at": "2026-12-11T22:32:07.740Z"
       },
       "instagram": {
         "views": 495.0,
@@ -1148,10 +1172,10 @@
         "source_updated_at": "2026-12-10T03:49:57.598Z"
       },
       "tiktok": {
-        "views": 1576.0,
-        "reactions": 77.0,
+        "views": 1749.0,
+        "reactions": 96.0,
         "reported_posts": 8,
-        "source_updated_at": "2026-12-11T07:09:06.946Z"
+        "source_updated_at": "2026-12-11T22:38:21.584Z"
       }
     },
     "scope": "recent 20 published posts",
