@@ -2073,5 +2073,38 @@
     },
     "record_run": "48609609184",
     "record_attempt": "1"
+  },
+  {
+    "date": "2026-12-11",
+    "tag": "ce-20261211-0526",
+    "title": "How a Turning Crank Lifts a Rod \u2699\ufe0f",
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@f8df2dca281433b78705ada5adda8e098cc80221/videos/ce-20261211-0526.mp4",
+    "topic": "How a Turning Crank Lifts a Rod Straight Up \u2699\ufe0f",
+    "topic_key": "crank lifts rod straight turn",
+    "generation_origin": {
+      "event": "workflow_dispatch",
+      "automatic_slot": true,
+      "run_id": "48718883281",
+      "attempt": 1,
+      "event_sha": "387d6af8bb9af10166a6b49c176ac7062b071923",
+      "source_ref": "main",
+      "manual_media_edits": false
+    },
+    "production_evidence": {
+      "policy": "unattended-proof-v1",
+      "novelty_policy": "original-idea-and-visuals-v1",
+      "width": 1080,
+      "height": 1920,
+      "duration": 31.633333,
+      "media_sha256": "8de57552d1c2b5f95f9698f4a06d18af47e3824f7d964e837759146d672455d8",
+      "alignment_revision": "causal-component-actions-v4",
+      "render_policy": "native-studio-1080-v1",
+      "voice": "af_heart",
+      "voice_policy": "how-it-ticks-narrator-v4-heart-clean",
+      "errors": [],
+      "owner_approved": false
+    },
+    "record_run": "48718883281",
+    "record_attempt": "1"
   }
 ]
