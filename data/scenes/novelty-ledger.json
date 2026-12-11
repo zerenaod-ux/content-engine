@@ -1035,5 +1035,15 @@
     "state": "reserved",
     "policy": "original-idea-and-visuals-v1",
     "mechanism": "salad_spinner"
+  },
+  {
+    "topic": "How a salad spinner dries leaves by spinning them",
+    "mechanism": "salad_spinner",
+    "visual_family": "salad_spinner",
+    "state": "created",
+    "owner": "48832933518",
+    "encoded_run": "48832933518",
+    "policy": "original-idea-and-visuals-v1",
+    "media_sha256": "7b1399b6cc4234fa1949d542ed115d91cee6dd21cae36549621526c89da3d2a4"
   }
 ]
