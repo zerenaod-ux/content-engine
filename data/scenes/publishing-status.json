@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-11T17:02:06.760941+00:00",
+  "checked_at": "2026-12-11T17:44:36.246723+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -831,6 +831,30 @@
     {
       "tag": "ce-20261211-1555",
       "title": "How One Thumb Push Rings a Bell Twice \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261211-1724",
+      "title": "How Spinning Dries Wet Salad \u2699\ufe0f",
       "platforms": {
         "youtube": [
           {
