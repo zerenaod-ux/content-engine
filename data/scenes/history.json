@@ -1664,5 +1664,19 @@
     "record_run": "48701664571",
     "record_attempt": "1",
     "owner": "48701664571"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: automatic narration repair still contradicts supplied facts\n",
+    "date": "2026-12-11",
+    "topic": "Why the Counterweight Balances the Crank to Reduce Effort \u2699\ufe0f",
+    "title": "",
+    "subject": "pumpjack",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48705279624",
+    "record_attempt": "1",
+    "owner": "48705279624"
   }
 ]
