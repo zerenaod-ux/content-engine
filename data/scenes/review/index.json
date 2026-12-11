@@ -1098,7 +1098,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261211-1531/48817042206-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261211-1353",
+   "title": "How Turning a Crank Plays a Tune ⚙️",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@545a56a3cf4e90bd728584a8d382ea81cb5205a1/videos/ce-20261211-1353.mp4",
+   "folder": "saved",
+   "issue_number": 96,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/96",
+   "reviewed_at": "2026-12-11T15:48:07.661808+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261211-1353/48817157369-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-11T15:45:31.546744+00:00"
+ "updated_at": "2026-12-11T15:48:07.661808+00:00"
 }
