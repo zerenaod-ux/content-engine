@@ -970,14 +970,6 @@
   },
   {
     "topic": "How a hand-cranked music box plays a tune",
-    "visual_family": "disc_music_box",
-    "owner": "48793877056",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "disc_music_box"
-  },
-  {
-    "topic": "How a hand-cranked music box plays a tune",
     "mechanism": "disc_music_box",
     "visual_family": "disc_music_box",
     "state": "created",
