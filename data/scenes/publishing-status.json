@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-11T20:55:15.104291+00:00",
+  "checked_at": "2026-12-11T20:57:52.912645+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -999,6 +999,30 @@
     {
       "tag": "ce-20261211-2046",
       "title": "Why a Quick Press Makes Clean Holes \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261211-2001",
+      "title": "How a Wringer Squeezes Clothes Dry \u2699\ufe0f",
       "platforms": {
         "youtube": [
           {
