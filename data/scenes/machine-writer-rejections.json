@@ -96,5 +96,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: at least three of beats 1-6 must show a measurable movement in state(); found 2",
     "prompt_version": "foundry-v4",
     "at": "2026-12-11T01:25:23+00:00"
+  },
+  {
+    "idea": "garlic press",
+    "reason": "No acceptable machine after 5 tries. Last problem: ValueError: operands could not be broadcast together with shapes (2,) (3,)  [in your code, line 50 (function draw): P.tube(s,(end_x,1.8,end_z),(end_x+0.5*c,end_z+0.5*s_val),0.25,hb.sh(hb.MID,0.7),n=16,chamfer=0.05)]",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-11T07:43:38+00:00"
   }
 ]
