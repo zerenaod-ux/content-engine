@@ -68,6 +68,15 @@ def snapshot(exclude_run=None):
 def admit():
  scheduled=os.environ.get('GITHUB_EVENT_NAME')=='schedule' or os.environ.get('CE_AUTOMATIC_SLOT')=='true'
  result=snapshot(os.environ.get('GITHUB_RUN_ID')) if scheduled else {'should_build':True,'reason':'Explicitly requested system-generated sample or unfinished recovery'}
+ if scheduled and not result.get('should_build') and result.get('reason','').startswith(('Daily target reached','All currently due slots','Waiting for the next scheduled slot','Waiting for owner review')):
+  # 2026-12-11: the owner asked for 30 hand-written videos in one day. The daily target (3) stopped the chain after a
+  # failed run's retry came back as an automatic slot. While an unused machine still has an authored plan, keep building.
+  try:
+   from studio_lib import authored
+   from studio_lib.registry import REGISTRY as _R
+   if authored.pick(novelty.available_pairs(_R,novelty.records())):
+    result=dict(result,should_build=True,reason='Owner-requested authored plans remain; the daily target does not apply to them')
+  except Exception as e:print('authored check skipped:',e,flush=True)
  from studio_lib import machine_spec
  machine_spec.ensure_loaded()
  if machine_spec._STATE.get('problems'):print('machine files that did not load:',json.dumps(machine_spec._STATE['problems'])[:600],flush=True)

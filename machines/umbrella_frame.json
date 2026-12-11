@@ -1,173 +1,168 @@
 {
-  "key": "umbrella_frame",
-  "module": "studio_lib.umbrella_frame",
-  "family": "umbrella_frame",
-  "pattern": "\\b(umbrellas?)\\b",
-  "detect": "umbrellas?",
-  "block": "(?!x)x",
-  "description": "An umbrella frame in side view: ribs hang from the top notch and stretchers join each rib to the runner on the shaft; pushing the runner up makes the stretchers spread the ribs and canopy; a spring catch holds the runner; releasing it folds the ribs; no hand shown",
-  "actions": [
-    "intro",
-    "cutaway",
-    "drive",
-    "response",
-    "hold",
-    "repeat",
-    "limit",
-    "payoff"
+ "key": "umbrella_frame",
+ "module": "studio_lib.umbrella_frame",
+ "family": "umbrella_frame",
+ "pattern": "\\b(umbrellas?)\\b",
+ "detect": "umbrellas?",
+ "block": "(?!x)x",
+ "description": "An umbrella frame in side view: ribs hang from the top notch and stretchers join each rib to the runner on the shaft; pushing the runner up makes the stretchers spread the ribs and canopy; a spring catch holds the runner; releasing it folds the ribs; no hand shown",
+ "actions": [
+  "intro",
+  "cutaway",
+  "drive",
+  "response",
+  "hold",
+  "repeat",
+  "limit",
+  "payoff"
+ ],
+ "facts": {
+  "intro": "A closed umbrella seen from the side: a straight shaft with a curved handle, ribs folded down from the top notch, short stretchers to a brass runner, and a blue canopy. Everything is still.",
+  "cutaway": "Each rib hangs from the top notch, and a short stretcher joins the middle of each rib to the runner that slides on the shaft.",
+  "drive": "The runner slides up the shaft; the stretchers push the middle of each rib outward, so the ribs and canopy spread open.",
+  "response": "A small spring catch pops out under the runner.",
+  "hold": "No part moves for this explanation. The catch holds the runner up, so the stretchers keep the ribs locked open.",
+  "repeat": "The catch is pressed in; the runner slides down and the stretchers pull the ribs back to fold the canopy.",
+  "limit": "No part moves for this explanation. Because the stretchers are short, a short runner slide swings the long ribs a long way.",
+  "payoff": "Runner, stretchers, ribs and catch work together: one short push opens the whole canopy."
+ },
+ "source": "https://en.wikipedia.org/wiki/Umbrella",
+ "contract": {
+  "subjects": [
+   "\\b(umbrella|runner|stretchers?|ribs?|canopy|catch|shaft|notch|spring)",
+   "\\b(umbrella|runner|stretchers?|ribs?|canopy|catch|shaft|notch|spring)",
+   "\\b(umbrella|runner|stretchers?|ribs?|canopy|catch|shaft|notch|spring)",
+   "\\b(umbrella|runner|stretchers?|ribs?|canopy|catch|shaft|notch|spring)",
+   "\\b(umbrella|runner|stretchers?|ribs?|canopy|catch|shaft|notch|spring)",
+   "\\b(umbrella|runner|stretchers?|ribs?|canopy|catch|shaft|notch|spring)",
+   "\\b(umbrella|runner|stretchers?|ribs?|canopy|catch|shaft|notch|spring)",
+   "\\b(umbrella|runner|stretchers?|ribs?|canopy|catch|shaft|notch|spring)"
   ],
-  "facts": {
-    "intro": "A closed umbrella seen from the side: a straight shaft with a curved handle, ribs folded down from the top notch, short stretchers to a brass runner, and a blue canopy. Everything is still.",
-    "cutaway": "Each rib hangs from the top notch, and a short stretcher joins the middle of each rib to the runner that slides on the shaft.",
-    "drive": "The runner slides up the shaft; the stretchers push the middle of each rib outward, so the ribs and canopy spread open.",
-    "response": "A small spring catch pops out under the runner.",
-    "hold": "No part moves for this explanation. The catch holds the runner up, so the stretchers keep the ribs locked open.",
-    "repeat": "The catch is pressed in; the runner slides down and the stretchers pull the ribs back to fold the canopy.",
-    "limit": "No part moves for this explanation. Because the stretchers are short, a short runner slide swings the long ribs a long way.",
-    "payoff": "Runner, stretchers, ribs and catch work together: one short push opens the whole canopy."
+  "moves": {
+   "1": {
+    "cut": 1
+   },
+   "7": {
+    "cut": -1
+   },
+   "2": {
+    "runner": 1,
+    "ribs": 1
+   },
+   "3": {
+    "catch": 1
+   },
+   "5": {
+    "catch": -1,
+    "runner": -1,
+    "ribs": -1
+   }
   },
-  "source": "https://en.wikipedia.org/wiki/Umbrella",
-  "contract": {
-    "subjects": [
-      "\\b(umbrella|runner|stretchers?|ribs?|canopy|catch|shaft|notch|spring)",
-      "\\b(umbrella|runner|stretchers?|ribs?|canopy|catch|shaft|notch|spring)",
-      "\\b(umbrella|runner|stretchers?|ribs?|canopy|catch|shaft|notch|spring)",
-      "\\b(umbrella|runner|stretchers?|ribs?|canopy|catch|shaft|notch|spring)",
-      "\\b(umbrella|runner|stretchers?|ribs?|canopy|catch|shaft|notch|spring)",
-      "\\b(umbrella|runner|stretchers?|ribs?|canopy|catch|shaft|notch|spring)",
-      "\\b(umbrella|runner|stretchers?|ribs?|canopy|catch|shaft|notch|spring)",
-      "\\b(umbrella|runner|stretchers?|ribs?|canopy|catch|shaft|notch|spring)"
-    ],
-    "moves": {
-      "1": {
-        "cut": 1
-      },
-      "7": {
-        "cut": -1
-      },
-      "2": {
-        "runner": 1,
-        "ribs": 1
-      },
-      "3": {
-        "catch": 1
-      },
-      "5": {
-        "catch": -1,
-        "runner": -1,
-        "ribs": -1
-      }
-    },
-    "holds": {
-      "0": [
-        "catch",
-        "cut",
-        "ribs",
-        "runner"
-      ],
-      "1": [
-        "catch",
-        "ribs",
-        "runner"
-      ],
-      "2": [
-        "catch",
-        "cut"
-      ],
-      "3": [
-        "cut",
-        "ribs",
-        "runner"
-      ],
-      "4": [
-        "catch",
-        "cut",
-        "ribs",
-        "runner"
-      ],
-      "5": [
-        "cut"
-      ],
-      "6": [
-        "catch",
-        "cut",
-        "ribs",
-        "runner"
-      ],
-      "7": [
-        "catch",
-        "ribs",
-        "runner"
-      ]
-    },
-    "visible": [
-      [
-        2,
-        "frame"
-      ],
-      [
-        2,
-        "shaft"
-      ],
-      [
-        2,
-        "runner"
-      ],
-      [
-        2,
-        "ribs"
-      ],
-      [
-        2,
-        "stretchers"
-      ],
-      [
-        2,
-        "canopy"
-      ],
-      [
-        2,
-        "catch"
-      ]
-    ]
+  "holds": {
+   "0": [
+    "catch",
+    "cut",
+    "ribs",
+    "runner"
+   ],
+   "1": [
+    "catch",
+    "ribs",
+    "runner"
+   ],
+   "2": [
+    "catch",
+    "cut"
+   ],
+   "3": [
+    "cut",
+    "ribs",
+    "runner"
+   ],
+   "4": [
+    "catch",
+    "cut",
+    "ribs",
+    "runner"
+   ],
+   "5": [
+    "cut"
+   ],
+   "6": [
+    "catch",
+    "cut",
+    "ribs",
+    "runner"
+   ],
+   "7": [
+    "catch",
+    "ribs",
+    "runner"
+   ]
   },
-  "transitions": [
-    "cutaway",
-    "payoff"
-  ],
-  "anchors": {
-    "cutaway": "stretchers?|runner|ribs?",
-    "payoff": "canopy|push|opens?"
+  "visible": [
+   [
+    2,
+    "frame"
+   ],
+   [
+    2,
+    "shaft"
+   ],
+   [
+    2,
+    "runner"
+   ],
+   [
+    2,
+    "ribs"
+   ],
+   [
+    2,
+    "stretchers"
+   ],
+   [
+    2,
+    "canopy"
+   ],
+   [
+    2,
+    "catch"
+   ]
+  ]
+ },
+ "transitions": [
+  "cutaway",
+  "payoff"
+ ],
+ "anchors": {
+  "cutaway": "stretchers?|runner|ribs?",
+  "payoff": "canopy|push|opens?"
+ },
+ "narration_rules": [
+  {
+   "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
+   "message": "no number is shown on screen"
   },
-  "narration_rules": [
-    {
-      "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent)\\b",
-      "message": "no number is shown on screen"
-    },
-    {
-      "pattern": "\\b(hands?|fingers?|thumbs?|person|people|you)\\b",
-      "message": "no hand or person is shown"
-    },
-    {
-      "pattern": "\\b(rain|wet|storm|wind)\\b",
-      "message": "no weather is shown"
-    },
-    {
-      "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
-      "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
-    }
-  ],
-  "cue_bans": [],
-  "bounds": [],
-  "label": {
-    "from": 1,
-    "to": 6,
-    "text": "Cutaway \u00b7 simplified umbrella frame"
+  {
+   "pattern": "\\b(hands?|fingers?|thumbs?|person|people|you)\\b",
+   "message": "no hand or person is shown"
   },
-  "title": "umbrella frame",
-  "picture_audit": {
-    "ok": true,
-    "reason": "",
-    "at": "2026-12-11"
+  {
+   "pattern": "\\b(rain|wet|storm|wind)\\b",
+   "message": "no weather is shown"
+  },
+  {
+   "pattern": "\\b(cutaway|covers?|illustrated|simplified)\\b",
+   "message": "do not narrate the cover, cutaway or illustration; say what the real parts do"
   }
+ ],
+ "cue_bans": [],
+ "bounds": [],
+ "label": {
+  "from": 1,
+  "to": 6,
+  "text": "Cutaway \u00b7 simplified umbrella frame"
+ },
+ "title": "umbrella frame"
 }
