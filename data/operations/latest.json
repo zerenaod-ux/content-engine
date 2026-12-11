@@ -37,12 +37,12 @@
       "state": "awaiting_review"
     },
     "daily-short": {
-      "run_id": "48602893427",
+      "run_id": "48604837524",
       "attempt": 2,
       "kind": "daily-short",
       "stage": "All currently due slots have output",
       "label": "All currently due slots have output",
-      "updated_at": "2026-12-11T00:39:09.611555+00:00",
+      "updated_at": "2026-12-11T00:39:43.276570+00:00",
       "source_branch": "main",
       "owner_approved": false,
       "state": "idle",
