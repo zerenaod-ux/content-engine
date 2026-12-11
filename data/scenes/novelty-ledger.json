@@ -1087,5 +1087,13 @@
     "encoded_run": "48868988576",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "b22e889c7a5add4b97707bb14cfb027aac7ab29e400204ca454b74c102ef02dd"
+  },
+  {
+    "topic": "How a Crank Turns Spiral Cutters to Sharpen a Pencil",
+    "visual_family": "pencil_sharpener",
+    "owner": "48872983512",
+    "state": "reserved",
+    "policy": "original-idea-and-visuals-v1",
+    "mechanism": "pencil_sharpener"
   }
 ]
