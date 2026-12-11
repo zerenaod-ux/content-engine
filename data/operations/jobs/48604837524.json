@@ -1,14 +1,13 @@
 {
   "run_id": "48604837524",
-  "attempt": 1,
+  "attempt": 2,
   "kind": "daily-short",
-  "stage": "Stopped",
-  "label": "Stopped",
-  "updated_at": "2026-12-10T17:41:13.854819+00:00",
+  "stage": "All currently due slots have output",
+  "label": "All currently due slots have output",
+  "updated_at": "2026-12-11T00:39:43.276570+00:00",
   "source_branch": "main",
   "owner_approved": false,
-  "retryable": true,
-  "next_retry_at": 1796927173.8547902,
-  "reason": "Temporary service or capacity failure",
-  "state": "waiting_to_resume"
+  "state": "idle",
+  "reason": "All currently due slots have output",
+  "retryable": false
 }
