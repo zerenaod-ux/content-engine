@@ -37,17 +37,15 @@
       "state": "awaiting_review"
     },
     "daily-short": {
-      "run_id": "48713521983",
-      "attempt": 2,
+      "run_id": "48793877056",
+      "attempt": 1,
       "kind": "daily-short",
-      "stage": "Waiting for the next scheduled slot",
-      "label": "Waiting for the next scheduled slot",
-      "updated_at": "2026-12-11T08:27:57.696146+00:00",
+      "stage": "selection",
+      "label": "Selecting a new topic",
+      "updated_at": "2026-12-11T13:38:17.039149+00:00",
       "source_branch": "main",
       "owner_approved": false,
-      "state": "waiting_for_machine",
-      "reason": "Waiting for the next scheduled slot",
-      "retryable": false
+      "state": "running"
     }
   }
 }
