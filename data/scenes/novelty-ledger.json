@@ -950,14 +950,6 @@
   },
   {
     "topic": "Why a Flyball Governor Keeps Engine Speed Stable",
-    "visual_family": "centrifugal_governor",
-    "owner": "48609609184",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "centrifugal_governor"
-  },
-  {
-    "topic": "Why a Flyball Governor Keeps Engine Speed Stable",
     "mechanism": "centrifugal_governor",
     "visual_family": "centrifugal_governor",
     "state": "created",
