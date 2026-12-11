@@ -1,14 +1,11 @@
 {
-  "leases": {},
-  "waiters": [
-    {
+  "leases": {
+    "ai": {
       "owner": "48688863519-1-ai",
-      "service": "ai",
-      "priority": 1,
-      "seen": 1796951918.623213,
-      "joined": 1796951918.623213
+      "until": 1796952110.0299652
     }
-  ],
+  },
+  "waiters": [],
   "cooldowns": {
     "api.groq.com": 1796951915.3788545,
     "openrouter.ai": 1796952310.7610517,
