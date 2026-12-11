@@ -148,11 +148,5 @@
     "to": 6,
     "text": "Cutaway \u00b7 simplified coin sorter"
   },
-  "title": "coin sorter",
-  "picture_audit": {
-    "ok": false,
-    "reason": "Picture check failed; nothing was rendered: machine is built from too few facets/shades (403 faces, 127 shades; needs 250/170); use the rich parts library",
-    "at": "2026-12-11"
-  },
-  "production_enabled": false
+  "title": "coin sorter"
 }

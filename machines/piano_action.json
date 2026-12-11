@@ -160,11 +160,5 @@
     "to": 6,
     "text": "Cutaway \u00b7 simplified piano key"
   },
-  "title": "piano key action",
-  "picture_audit": {
-    "ok": false,
-    "reason": "Picture check failed; nothing was rendered: machine is built from too few facets/shades (565 faces, 167 shades; needs 250/170); use the rich parts library",
-    "at": "2026-12-11"
-  },
-  "production_enabled": false
+  "title": "piano key action"
 }

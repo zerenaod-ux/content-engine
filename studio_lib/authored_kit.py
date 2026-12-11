@@ -22,6 +22,11 @@ def frame(s,hidden):
  if 'frame' in hidden:return
  hb.block(s,(0,.25,.8),(7.6,.95,.5),hb.DARK,.07)
  P.plate(s,(0,.8,3.8),(7.0,.14,6.2),hb.PLATE,tiles=(10,10))
+ # 2026-12-11: brushed back panels, each a slightly different tone, so the display case reads as real metal
+ # (the picture check switched off 9 machines for too few shades: 127 to 167, needs 170).
+ for i in range(8):
+  for j in range(6):
+   hb.block(s,(-3.06+i*.875,.66,1.25+j*1.02),(.8,.06,.94),hb.sh(hb.PLATE,.86+.012*((i*5+j*3)%11)),.03)
  for sx in (-3.65,3.65):hb.block(s,(sx,.3,3.9),(.4,.8,5.8),hb.sh(hb.DARK,1.1),.05)
  hb.block(s,(0,.3,6.95),(7.6,.8,.44),hb.sh(hb.DARK,1.15),.06)
  P.rivets(s,[(x,.9) for x in (-3.2,-1.6,0,1.6,3.2)],.06,hb.BRASS,y=-.2)

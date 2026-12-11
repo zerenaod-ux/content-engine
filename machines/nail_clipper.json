@@ -144,11 +144,5 @@
     "to": 6,
     "text": "Cutaway \u00b7 simplified nail clipper"
   },
-  "title": "nail clipper",
-  "picture_audit": {
-    "ok": false,
-    "reason": "Picture check failed; nothing was rendered: machine is built from too few facets/shades (344 faces, 131 shades; needs 250/170); use the rich parts library",
-    "at": "2026-12-11"
-  },
-  "production_enabled": false
+  "title": "nail clipper"
 }

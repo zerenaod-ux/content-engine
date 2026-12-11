@@ -535,7 +535,7 @@
      "action": "cutaway",
      "say": "A blade winds around the shaft, trapping little pockets of water.",
      "camera": "mechanism",
-     "motion_cue": "A blade winds around the shaft"
+     "motion_cue": "little pockets"
     },
     {
      "action": "drive",
@@ -566,7 +566,7 @@
      "action": "payoff",
      "say": "Every turn of the crank lifts water uphill one pocket at a time.",
      "camera": "wide",
-     "motion_cue": "one pocket at a time"
+     "motion_cue": "lifts water"
     }
    ]
   }
@@ -587,7 +587,7 @@
      "action": "cutaway",
      "say": "A small cam rides on the crank shaft, and a latch holds the lid.",
      "camera": "mechanism",
-     "motion_cue": "A small cam rides on the crank shaft"
+     "motion_cue": "latch holds"
     },
     {
      "action": "drive",
@@ -618,7 +618,7 @@
      "action": "payoff",
      "say": "So slow turning of the crank ends in one sudden pop.",
      "camera": "wide",
-     "motion_cue": "one sudden pop"
+     "motion_cue": "sudden pop"
     }
    ]
   }
@@ -639,7 +639,7 @@
      "action": "cutaway",
      "say": "The key lever pivots at the back, joined by a thin wire link.",
      "camera": "mechanism",
-     "motion_cue": "The key lever pivots at the back"
+     "motion_cue": "wire link"
     },
     {
      "action": "drive",
@@ -670,7 +670,7 @@
      "action": "payoff",
      "say": "Each press swings a typebar that stamps one letter on the paper.",
      "camera": "wide",
-     "motion_cue": "stamps one letter on the paper"
+     "motion_cue": "one letter"
     }
    ]
   }
@@ -691,7 +691,7 @@
      "action": "cutaway",
      "say": "Each key is a lever on a pivot, with a hammer waiting behind it.",
      "camera": "mechanism",
-     "motion_cue": "a hammer waiting behind it"
+     "motion_cue": "hammer waiting"
     },
     {
      "action": "drive",
@@ -722,7 +722,7 @@
      "action": "payoff",
      "say": "One press of the key starts a note, and letting go ends it.",
      "camera": "wide",
-     "motion_cue": "letting go ends it"
+     "motion_cue": "starts a note"
     }
    ]
   }
@@ -743,7 +743,7 @@
      "action": "cutaway",
      "say": "A spring presses the rollers together, and two gears link them.",
      "camera": "mechanism",
-     "motion_cue": "A spring presses the rollers together"
+     "motion_cue": "two gears"
     },
     {
      "action": "drive",
@@ -774,7 +774,7 @@
      "action": "payoff",
      "say": "Every turn of the crank squeezes more water out of the cloth.",
      "camera": "wide",
-     "motion_cue": "squeezes more water out of the cloth"
+     "motion_cue": "of the cloth"
     }
    ]
   }
@@ -795,7 +795,7 @@
      "action": "cutaway",
      "say": "The handle turns a big drive gear meshed with a small spool pinion.",
      "camera": "mechanism",
-     "motion_cue": "a small spool pinion"
+     "motion_cue": "big drive gear"
     },
     {
      "action": "drive",
@@ -826,7 +826,7 @@
      "action": "payoff",
      "say": "Small turns of the handle wind the line in remarkably fast.",
      "camera": "wide",
-     "motion_cue": "wind the line in remarkably fast"
+     "motion_cue": "wind the line"
     }
    ]
   }
@@ -847,7 +847,7 @@
      "action": "cutaway",
      "say": "The holes along the rail get bigger, with a tube under each one.",
      "camera": "mechanism",
-     "motion_cue": "The holes along the rail get bigger"
+     "motion_cue": "The holes"
     },
     {
      "action": "drive",
@@ -878,7 +878,7 @@
      "action": "payoff",
      "say": "Gravity and growing holes sort every coin by size without any power.",
      "camera": "wide",
-     "motion_cue": "sort every coin by size"
+     "motion_cue": "by size"
     }
    ]
   }
@@ -899,7 +899,7 @@
      "action": "cutaway",
      "say": "A threaded spindle holds a rubber washer pressed down on the seat.",
      "camera": "mechanism",
-     "motion_cue": "A threaded spindle holds a rubber washer"
+     "motion_cue": "rubber washer"
     },
     {
      "action": "drive",
@@ -930,7 +930,7 @@
      "action": "payoff",
      "say": "A single twist of the handle opens or closes the water.",
      "camera": "wide",
-     "motion_cue": "A single twist of the handle opens or closes the water"
+     "motion_cue": "single twist"
     }
    ]
   }
@@ -951,7 +951,7 @@
      "action": "cutaway",
      "say": "A small motor gear drives a brass gear on one drum.",
      "camera": "mechanism",
-     "motion_cue": "A small motor gear drives a brass gear"
+     "motion_cue": "small motor"
     },
     {
      "action": "drive",
@@ -982,7 +982,7 @@
      "action": "payoff",
      "say": "A single turning drum moves loads along the whole belt.",
      "camera": "wide",
-     "motion_cue": "moves loads along the whole belt"
+     "motion_cue": "whole belt"
     }
    ]
   }
@@ -1003,7 +1003,7 @@
      "action": "cutaway",
      "say": "Its two arms are hollow tubes, and each tip bends sideways.",
      "camera": "mechanism",
-     "motion_cue": "Its two arms are hollow tubes"
+     "motion_cue": "hollow tubes"
     },
     {
      "action": "drive",
@@ -1034,7 +1034,7 @@
      "action": "payoff",
      "say": "The bent tips let the water itself spin the whole sprinkler.",
      "camera": "wide",
-     "motion_cue": "the water itself spin the whole sprinkler"
+     "motion_cue": "whole sprinkler"
     }
    ]
   }
@@ -1055,7 +1055,7 @@
      "action": "cutaway",
      "say": "A steel plunger in a coil is linked to a crank on the flipper.",
      "camera": "mechanism",
-     "motion_cue": "A steel plunger in a coil"
+     "motion_cue": "steel plunger"
     },
     {
      "action": "drive",
@@ -1086,7 +1086,7 @@
      "action": "payoff",
      "say": "Coil, plunger and link turn one tap into a fast flipper swing.",
      "camera": "wide",
-     "motion_cue": "a fast flipper swing"
+     "motion_cue": "flipper swing"
     }
    ]
   }
@@ -1107,7 +1107,7 @@
      "action": "cutaway",
      "say": "The jaws spring apart at the heel, and a top lever rests on a pin.",
      "camera": "mechanism",
-     "motion_cue": "a top lever rests on a pin"
+     "motion_cue": "top lever"
     },
     {
      "action": "drive",
@@ -1138,7 +1138,7 @@
      "action": "payoff",
      "say": "Stacked levers turn a light press into a strong, sharp squeeze.",
      "camera": "wide",
-     "motion_cue": "a strong, sharp squeeze"
+     "motion_cue": "light press"
     }
    ]
   }
@@ -1159,7 +1159,7 @@
      "action": "cutaway",
      "say": "The boards are hinged at the nozzle and sealed with leather sides.",
      "camera": "mechanism",
-     "motion_cue": "The boards are hinged at the nozzle"
+     "motion_cue": "leather sides"
     },
     {
      "action": "drive",
@@ -1190,7 +1190,7 @@
      "action": "payoff",
      "say": "Every squeeze of the boards pushes out a fast jet of air.",
      "camera": "wide",
-     "motion_cue": "pushes out a fast jet of air"
+     "motion_cue": "jet of air"
     }
    ]
   }
@@ -1211,7 +1211,7 @@
      "action": "cutaway",
      "say": "The pan sits on a spring, and a rack on its plunger meets a pinion.",
      "camera": "mechanism",
-     "motion_cue": "a rack on its plunger meets a pinion"
+     "motion_cue": "on a spring"
     },
     {
      "action": "drive",
@@ -1242,7 +1242,7 @@
      "action": "payoff",
      "say": "The squeeze of the spring becomes a clear reading on the dial.",
      "camera": "wide",
-     "motion_cue": "a clear reading on the dial"
+     "motion_cue": "clear reading"
     }
    ]
   }
@@ -1263,7 +1263,7 @@
      "action": "cutaway",
      "say": "The key turns a coiled spring that drives a gear and a pinion.",
      "camera": "mechanism",
-     "motion_cue": "The key turns a coiled spring"
+     "motion_cue": "coiled spring"
     },
     {
      "action": "drive",
@@ -1294,7 +1294,7 @@
      "action": "payoff",
      "say": "Every wind of the key stores energy that drives the car.",
      "camera": "wide",
-     "motion_cue": "stores energy that drives the car"
+     "motion_cue": "stores energy"
     }
    ]
   }
@@ -1315,7 +1315,7 @@
      "action": "cutaway",
      "say": "Two spiral cutters ride on a carrier that the crank turns.",
      "camera": "mechanism",
-     "motion_cue": "Two spiral cutters ride on a carrier"
+     "motion_cue": "spiral cutters"
     },
     {
      "action": "drive",
@@ -1346,7 +1346,7 @@
      "action": "payoff",
      "say": "Each turn of the crank shaves the pencil closer to a point.",
      "camera": "wide",
-     "motion_cue": "shaves the pencil closer to a point"
+     "motion_cue": "to a point"
     }
    ]
   }
@@ -1367,7 +1367,7 @@
      "action": "cutaway",
      "say": "Inside, the blade wraps around a drum joined to a strong spring.",
      "camera": "mechanism",
-     "motion_cue": "a strong spring"
+     "motion_cue": "strong spring"
     },
     {
      "action": "drive",
@@ -1398,7 +1398,7 @@
      "action": "payoff",
      "say": "Every pull stores energy in the spring, and the spring winds the blade home.",
      "camera": "wide",
-     "motion_cue": "the spring winds the blade home"
+     "motion_cue": "blade home"
     }
    ]
   }
@@ -1419,7 +1419,7 @@
      "action": "cutaway",
      "say": "A long handle rests on a steel pin held up by a spring.",
      "camera": "mechanism",
-     "motion_cue": "a steel pin held up by a spring"
+     "motion_cue": "steel pin"
     },
     {
      "action": "drive",
@@ -1450,7 +1450,7 @@
      "action": "payoff",
      "say": "So one firm press cuts a clean circle every single time.",
      "camera": "wide",
-     "motion_cue": "one firm press cuts a clean circle"
+     "motion_cue": "firm press"
     }
    ]
   }
@@ -1471,7 +1471,7 @@
      "action": "cutaway",
      "say": "Short stretchers link every rib to a runner that slides on the shaft.",
      "camera": "mechanism",
-     "motion_cue": "Short stretchers link every rib"
+     "motion_cue": "every rib"
     },
     {
      "action": "drive",
@@ -1502,7 +1502,7 @@
      "action": "payoff",
      "say": "Runner, stretchers and ribs turn one short push into a full canopy.",
      "camera": "wide",
-     "motion_cue": "a full canopy"
+     "motion_cue": "full canopy"
     }
    ]
   }
@@ -1523,7 +1523,7 @@
      "action": "cutaway",
      "say": "Buckets line the rim, and a gear on the axle meshes with a pinion.",
      "camera": "mechanism",
-     "motion_cue": "a gear on the axle meshes with a pinion"
+     "motion_cue": "Buckets line"
     },
     {
      "action": "drive",
@@ -1554,7 +1554,7 @@
      "action": "payoff",
      "say": "So the weight of falling water becomes steady turning power.",
      "camera": "wide",
-     "motion_cue": "steady turning power"
+     "motion_cue": "falling water"
     }
    ]
   }

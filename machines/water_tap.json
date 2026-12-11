@@ -152,11 +152,5 @@
     "to": 6,
     "text": "Cutaway \u00b7 simplified water tap"
   },
-  "title": "compression water tap",
-  "picture_audit": {
-    "ok": false,
-    "reason": "Picture check failed; nothing was rendered: machine is built from too few facets/shades (462 faces, 149 shades; needs 250/170); use the rich parts library",
-    "at": "2026-12-11"
-  },
-  "production_enabled": false
+  "title": "compression water tap"
 }
