@@ -1650,5 +1650,19 @@
     "record_run": "48698668976",
     "record_attempt": "1",
     "owner": "48698668976"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: director rejected: total narration needs 75-105 words\n",
+    "date": "2026-12-11",
+    "topic": "Why the Horse Head Keeps the Rod Vertical",
+    "title": "",
+    "subject": "pumpjack",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48701664571",
+    "record_attempt": "1",
+    "owner": "48701664571"
   }
 ]
