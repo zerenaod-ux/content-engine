@@ -2205,5 +2205,38 @@
     },
     "record_run": "48816326990",
     "record_attempt": "1"
+  },
+  {
+    "date": "2026-12-11",
+    "tag": "ce-20261211-1615",
+    "title": "How a Falling Box Throws a Stone \u2699\ufe0f",
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@ef805b1a6aacddd06a8140d892dcfa169ad4c5fc/videos/ce-20261211-1615.mp4",
+    "topic": "How a trebuchet turns a falling weight into a fast throw",
+    "topic_key": "falling fast throw trebuchet turn weight",
+    "generation_origin": {
+      "event": "workflow_dispatch",
+      "automatic_slot": false,
+      "run_id": "48821171152",
+      "attempt": 1,
+      "event_sha": "2daa4a4e18e566cbeadcd706c543764c624f6507",
+      "source_ref": "main",
+      "manual_media_edits": false
+    },
+    "production_evidence": {
+      "policy": "unattended-proof-v1",
+      "novelty_policy": "original-idea-and-visuals-v1",
+      "width": 1080,
+      "height": 1920,
+      "duration": 33.633333,
+      "media_sha256": "dda7d4a6493cd3b9ca64e825c5eda10736c231dd11765e1eec3b29cf8cf252fc",
+      "alignment_revision": "causal-component-actions-v4",
+      "render_policy": "native-studio-1080-v1",
+      "voice": "af_heart",
+      "voice_policy": "how-it-ticks-narrator-v4-heart-clean",
+      "errors": [],
+      "owner_approved": false
+    },
+    "record_run": "48821171152",
+    "record_attempt": "1"
   }
 ]
