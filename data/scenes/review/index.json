@@ -1072,7 +1072,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261210-0925/48620289869-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261211-0526",
+   "title": "How a Turning Crank Lifts a Rod ⚙️",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@f8df2dca281433b78705ada5adda8e098cc80221/videos/ce-20261211-0526.mp4",
+   "folder": "saved",
+   "issue_number": 95,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/95",
+   "reviewed_at": "2026-12-11T13:09:20.746675+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261211-0526/48789111331-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-10T18:49:19.978179+00:00"
+ "updated_at": "2026-12-11T13:09:20.746675+00:00"
 }
