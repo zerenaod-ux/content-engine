@@ -2210,5 +2210,17 @@
     "category": "tested mechanism",
     "record_run": "48949838089",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-12",
+    "topic": "How a Steady Water Flow Keeps an Overshoot Wheel Turning",
+    "title": "How Falling Water Spins a Wooden Wheel \u2699\ufe0f",
+    "subject": "water_wheel",
+    "keywords": [],
+    "category": "tested mechanism",
+    "record_run": "48951113581",
+    "record_attempt": "1"
   }
 ]
