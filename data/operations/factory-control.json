@@ -7,13 +7,13 @@
     "19:05"
   ],
   "due_slots": 3,
-  "ready_today": 17,
+  "ready_today": 18,
   "daily_target": 3,
-  "unused_visuals": 12,
+  "unused_visuals": 11,
   "should_build": false,
   "reason": "A generation run is already active",
-  "pending_review": 1,
+  "pending_review": 2,
   "dispatches": 0,
   "requested_at": 0,
-  "checked_at": "2026-12-12T03:08:35.193590+00:00"
+  "checked_at": "2026-12-12T03:18:42.375358+00:00"
 }
