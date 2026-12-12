@@ -2086,5 +2086,17 @@
     "category": "tested mechanism",
     "record_run": "48929958544",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-12",
+    "topic": "How a Tilted Screw Lifts Water One Pocket at a Time",
+    "title": "How a Tilted Screw Lifts Water \u2699\ufe0f",
+    "subject": "archimedes_screw",
+    "keywords": [],
+    "category": "tested mechanism",
+    "record_run": "48931937995",
+    "record_attempt": "1"
   }
 ]
