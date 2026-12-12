@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-12T05:06:34.819160+00:00",
+  "checked_at": "2026-12-12T05:09:19.196598+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -1191,6 +1191,30 @@
     {
       "tag": "ce-20261212-0452",
       "title": "How a Tilted Screw Lifts Water \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261212-0435",
+      "title": "How a Key Twist Powers the Car \u2699\ufe0f",
       "platforms": {
         "youtube": [
           {
