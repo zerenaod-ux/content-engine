@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-11T23:41:44.010323+00:00",
+  "checked_at": "2026-12-12T03:22:59.080169+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -15,15 +15,15 @@
       "returned_posts": 31,
       "statuses": {
         "error": 3,
-        "scheduled": 6,
-        "sent": 22
+        "scheduled": 4,
+        "sent": 24
       }
     },
     "tiktok": {
       "returned_posts": 30,
       "statuses": {
-        "scheduled": 6,
-        "sent": 24
+        "scheduled": 4,
+        "sent": 26
       }
     }
   },
@@ -142,7 +142,7 @@
         ],
         "tiktok": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-12T02:30:00.000Z"
           }
         ]
@@ -596,7 +596,7 @@
         ],
         "instagram": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-12T03:00:00.000Z"
           },
           {
@@ -648,13 +648,13 @@
         ],
         "instagram": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-12T01:00:00.000Z"
           }
         ],
         "tiktok": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-12T00:00:00.000Z"
           }
         ]
@@ -1139,6 +1139,30 @@
           }
         ]
       }
+    },
+    {
+      "tag": "ce-20261212-0308",
+      "title": "How Twisting a Handle Starts Water \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
     }
   ],
   "timezone": "America/Chicago",
@@ -1166,16 +1190,16 @@
         "source_updated_at": "2026-12-11T22:32:07.740Z"
       },
       "instagram": {
-        "views": 495.0,
+        "views": 509.0,
         "reactions": 3.0,
         "reported_posts": 5,
-        "source_updated_at": "2026-12-10T03:49:57.598Z"
+        "source_updated_at": "2026-12-10T04:00:39.769Z"
       },
       "tiktok": {
-        "views": 1749.0,
-        "reactions": 96.0,
+        "views": 1384.0,
+        "reactions": 75.0,
         "reported_posts": 8,
-        "source_updated_at": "2026-12-11T22:38:21.584Z"
+        "source_updated_at": "2026-12-10T03:50:19.243Z"
       }
     },
     "scope": "recent 20 published posts",
