@@ -2174,5 +2174,17 @@
     "record_run": "48940312309",
     "record_attempt": "1",
     "owner": "48940312309"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-12",
+    "topic": "How a Button Press Launches the Pinball Flipper",
+    "title": "How One Tap Launches a Pinball \u2699\ufe0f",
+    "subject": "pinball_flipper",
+    "keywords": [],
+    "category": "tested mechanism",
+    "record_run": "48946746837",
+    "record_attempt": "1"
   }
 ]
