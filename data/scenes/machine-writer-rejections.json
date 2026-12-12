@@ -144,5 +144,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 1: base). Not visible: housing, barrel, spring, dial, pointer, winding_key. Make those parts large, in front, and skipped by draw() when named in hidden",
     "prompt_version": "foundry-v4",
     "at": "2026-12-12T15:30:54+00:00"
+  },
+  {
+    "idea": "pop-up toaster latch",
+    "reason": "No acceptable machine after 5 tries. Last problem: Picture check failed; nothing was rendered: machine is built from too few facets/shades (787 faces, 164 shades; needs 250/170); use the rich parts library",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-12T17:33:32+00:00"
   }
 ]
