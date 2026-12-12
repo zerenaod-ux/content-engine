@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox
-      - run: pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu && pip install --quiet qwen-tts soundfile numpy opencv-python-headless gradio_client
+      - run: pip install --quiet qwen-tts soundfile numpy opencv-python-headless gradio_client && pip install --quiet --force-reinstall --no-deps torch torchaudio --index-url https://download.pytorch.org/whl/cpu && python -c "import torch,torchaudio;print(torch.__version__,torchaudio.__version__)"
       - run: python doodles_full_test/make.py sm
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
