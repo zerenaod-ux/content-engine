@@ -2248,5 +2248,19 @@
     "category": "tested mechanism",
     "record_run": "48953149636",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: director rejected: unsupported mechanism; no generic substitute permitted\n",
+    "date": "2026-12-12",
+    "topic": "How turning the handle rapidly winds line onto the spool",
+    "title": "",
+    "subject": "fishing_reel",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48954590430",
+    "record_attempt": "1",
+    "owner": "48954590430"
   }
 ]
