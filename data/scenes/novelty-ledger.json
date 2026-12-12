@@ -1230,14 +1230,6 @@
   },
   {
     "topic": "How pulling the tape measure releases the lock and lets it extend",
-    "visual_family": "tape_measure",
-    "owner": "48949838089",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "tape_measure"
-  },
-  {
-    "topic": "How pulling the tape measure releases the lock and lets it extend",
     "mechanism": "tape_measure",
     "visual_family": "tape_measure",
     "state": "created",
