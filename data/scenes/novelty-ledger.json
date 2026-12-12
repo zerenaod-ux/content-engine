@@ -1145,5 +1145,15 @@
     "state": "reserved",
     "policy": "original-idea-and-visuals-v1",
     "mechanism": "water_tap"
+  },
+  {
+    "topic": "How Turning a Faucet Handle Starts Water Flow",
+    "mechanism": "water_tap",
+    "visual_family": "water_tap",
+    "state": "created",
+    "owner": "48922253253",
+    "encoded_run": "48922253253",
+    "policy": "original-idea-and-visuals-v1",
+    "media_sha256": "fad42f861370db55446d5e50fd6dda9ef84762b5b4e1ab34a2580cc92d1653ed"
   }
 ]
