@@ -132,5 +132,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: Picture check failed; nothing was rendered: beat 1 at 8.1s: flat shading (6 tones); parts look like plain boxes; beat 1 at 10.8s: flat shading (5 tones); parts look like plain boxes; beat 2 at 14.1s: flat shading (5 tones); parts look like plain boxes; beat 2 at 14.1s: too little visible detail (1.5",
     "prompt_version": "foundry-v4",
     "at": "2026-12-12T11:29:04+00:00"
+  },
+  {
+    "idea": "ice cream scoop release",
+    "reason": "No acceptable machine after 5 tries. Last problem: The art director rejected the look (looks like a ice cream scoop release: 1/10, detail and beauty: 2/10; 7 needed). Their notes: [\"Model shows an abstract sphere in a box frame rather than an ice cream scoop release mechanism\", \"Missing signature scoop components including the metal bowl, sweeping blade, gear segment, handle, and trigger lever\", \"Replace flat gray/blue shaders with realistic stainless steel metal materials\"]. Rebuild the model s",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-12T13:29:56+00:00"
   }
 ]
