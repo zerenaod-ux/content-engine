@@ -1217,5 +1217,13 @@
     "encoded_run": "48946746837",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "9c812eafa561fcc4fbda23f6768238d81cd14d3239ceae86dfbe0f5115bca70f"
+  },
+  {
+    "topic": "How a Dial Scale Weights Load \u2699\ufe0f",
+    "visual_family": "spring_scale",
+    "owner": "48948439764",
+    "state": "reserved",
+    "policy": "original-idea-and-visuals-v1",
+    "mechanism": "spring_scale"
   }
 ]
