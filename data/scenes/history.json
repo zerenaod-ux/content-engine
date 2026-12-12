@@ -2262,5 +2262,17 @@
     "record_run": "48954590430",
     "record_attempt": "1",
     "owner": "48954590430"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-12",
+    "topic": "How a Button Press Lets the Weight Pull Line Off \u2699\ufe0f",
+    "title": "How One Button Frees the Spool \u2699\ufe0f",
+    "subject": "fishing_reel",
+    "keywords": [],
+    "category": "tested mechanism",
+    "record_run": "48956498359",
+    "record_attempt": "1"
   }
 ]
