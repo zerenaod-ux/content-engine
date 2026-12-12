@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "topic": "How a Tilted Screw Lifts Water One Pocket at a Time",
+    "topic_key": "lifts one pocket screw tilted time water",
+    "owner": "48931937995",
+    "state": "reserved",
+    "mechanism": "archimedes_screw",
+    "visual_family": "archimedes_screw"
+  }
+]
