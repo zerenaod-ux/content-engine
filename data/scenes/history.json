@@ -2122,5 +2122,17 @@
     "category": "authored plan",
     "record_run": "48935094032",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-12",
+    "topic": "How a Tiny Coin Finds Its Matching Hole",
+    "title": "How Coin Size Picks Its Slot \u2699\ufe0f",
+    "subject": "coin_sorter",
+    "keywords": [],
+    "category": "tested mechanism",
+    "record_run": "48936420968",
+    "record_attempt": "1"
   }
 ]
