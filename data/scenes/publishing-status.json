@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-12T03:24:27.631540+00:00",
+  "checked_at": "2026-12-12T03:28:18.748706+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -1160,6 +1160,30 @@
           {
             "status": "scheduled",
             "due": "2026-12-15T00:00:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261212-0253",
+      "title": "How One Push Opens Umbrella \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ]
       }
