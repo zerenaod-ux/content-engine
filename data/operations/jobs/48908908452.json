@@ -2,10 +2,13 @@
   "run_id": "48908908452",
   "attempt": 1,
   "kind": "daily-short",
-  "stage": "voice",
-  "label": "Generating narration",
-  "updated_at": "2026-12-12T00:54:22.281899+00:00",
+  "stage": "Stopped",
+  "label": "Stopped",
+  "updated_at": "2026-12-12T00:54:44.695464+00:00",
   "source_branch": "main",
   "owner_approved": false,
-  "state": "running"
+  "retryable": true,
+  "next_retry_at": 1797039584.6954396,
+  "reason": "Temporary service or capacity failure",
+  "state": "waiting_to_resume"
 }
