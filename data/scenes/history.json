@@ -2060,5 +2060,19 @@
     "category": "tested mechanism",
     "record_run": "48922253253",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: GEMINI no usable model | Shared provider cooldown active | Shared provider cooldown active\n",
+    "date": "2026-12-12",
+    "topic": "How a Falling Water Stream Turns an Overshoot Water Wheel",
+    "title": "",
+    "subject": "water_wheel",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48923803540",
+    "record_attempt": "1",
+    "owner": "48923803540"
   }
 ]
