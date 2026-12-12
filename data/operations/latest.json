@@ -40,9 +40,9 @@
       "run_id": "48938216348",
       "attempt": 1,
       "kind": "daily-short",
-      "stage": "render",
-      "label": "Rendering animation",
-      "updated_at": "2026-12-12T05:52:36.660868+00:00",
+      "stage": "audio",
+      "label": "Checking finished audio",
+      "updated_at": "2026-12-12T05:59:15.452678+00:00",
       "source_branch": "main",
       "owner_approved": false,
       "state": "running"
