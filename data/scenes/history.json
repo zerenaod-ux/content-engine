@@ -2036,5 +2036,17 @@
     "record_run": "48911393457",
     "record_attempt": "1",
     "owner": "48911393457"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-12",
+    "topic": "How a Small Push Opens an Umbrella",
+    "title": "How One Push Opens Umbrella \u2699\ufe0f",
+    "subject": "umbrella_frame",
+    "keywords": [],
+    "category": "tested mechanism",
+    "record_run": "48920547155",
+    "record_attempt": "1"
   }
 ]
