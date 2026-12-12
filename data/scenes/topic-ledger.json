@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "topic": "How Adding More Weight Increases a Scale Reading",
+    "topic_key": "adding increases more reading scale weight",
+    "owner": "48908908452",
+    "state": "reserved",
+    "mechanism": "spring_scale",
+    "visual_family": "spring_scale"
+  }
+]
