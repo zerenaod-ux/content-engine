@@ -2198,5 +2198,17 @@
     "category": "tested mechanism",
     "record_run": "48948439764",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-12",
+    "topic": "How pulling the tape measure releases the lock and lets it extend",
+    "title": "How Pulling the Tape Releases the Lock \u2699\ufe0f",
+    "subject": "tape_measure",
+    "keywords": [],
+    "category": "tested mechanism",
+    "record_run": "48949838089",
+    "record_attempt": "1"
   }
 ]
