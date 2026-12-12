@@ -1167,5 +1167,13 @@
     "encoded_run": "48931937995",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "2ad5519b4371ad08bb481e8cd7898566852a9add12f27d3913388514574f50ef"
+  },
+  {
+    "topic": "How a typewriter key prints a letter",
+    "visual_family": "typewriter_key",
+    "owner": "48933472734",
+    "state": "reserved",
+    "policy": "original-idea-and-visuals-v1",
+    "mechanism": "typewriter_key"
   }
 ]
