@@ -1170,14 +1170,6 @@
   },
   {
     "topic": "How a typewriter key prints a letter",
-    "visual_family": "typewriter_key",
-    "owner": "48933472734",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "typewriter_key"
-  },
-  {
-    "topic": "How a typewriter key prints a letter",
     "mechanism": "typewriter_key",
     "visual_family": "typewriter_key",
     "state": "created",
