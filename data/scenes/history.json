@@ -2160,5 +2160,19 @@
     "record_run": "48939539899",
     "record_attempt": "1",
     "owner": "48939539899"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: GEMINI no usable model | Shared provider cooldown active | Shared provider cooldown active\n",
+    "date": "2026-12-12",
+    "topic": "How Bent Tips Spin Sprinkler Arms \u2699\ufe0f",
+    "title": "",
+    "subject": "lawn_sprinkler",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48940312309",
+    "record_attempt": "1",
+    "owner": "48940312309"
   }
 ]
