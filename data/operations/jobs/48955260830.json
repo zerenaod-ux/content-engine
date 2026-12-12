@@ -1,14 +1,13 @@
 {
   "run_id": "48955260830",
-  "attempt": 1,
+  "attempt": 2,
   "kind": "daily-short",
-  "stage": "Stopped",
-  "label": "Stopped",
-  "updated_at": "2026-12-12T09:01:33.699565+00:00",
+  "stage": "Daily target reached",
+  "label": "Daily target reached",
+  "updated_at": "2026-12-12T23:27:19.555267+00:00",
   "source_branch": "main",
   "owner_approved": false,
-  "retryable": true,
-  "next_retry_at": 1797068793.6995327,
-  "reason": "Temporary service or capacity failure",
-  "state": "waiting_to_resume"
+  "state": "waiting_for_machine",
+  "reason": "Daily target reached",
+  "retryable": false
 }
