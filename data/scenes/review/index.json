@@ -1306,7 +1306,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261212-0308/48924472515-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261212-0253",
+   "title": "How One Push Opens Umbrella ⚙️",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@2a5459a6ab0dc62bacaa17b180b90be279b7686f/videos/ce-20261212-0253.mp4",
+   "folder": "saved",
+   "issue_number": 112,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/112",
+   "reviewed_at": "2026-12-12T03:23:30.164269+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261212-0253/48924606892-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-12T03:20:34.398297+00:00"
+ "updated_at": "2026-12-12T03:23:30.164269+00:00"
 }
