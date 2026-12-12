@@ -2236,5 +2236,17 @@
     "record_run": "48952503924",
     "record_attempt": "1",
     "owner": "48952503924"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-12",
+    "topic": "How Water Jets Push the Arms Backward \ud83d\udca6",
+    "title": "How Water Jets Spin a Sprinkler \u2699\ufe0f",
+    "subject": "lawn_sprinkler",
+    "keywords": [],
+    "category": "tested mechanism",
+    "record_run": "48953149636",
+    "record_attempt": "1"
   }
 ]
