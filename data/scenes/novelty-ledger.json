@@ -1147,5 +1147,13 @@
     "encoded_run": "48922253253",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "fad42f861370db55446d5e50fd6dda9ef84762b5b4e1ab34a2580cc92d1653ed"
+  },
+  {
+    "topic": "How a Falling Water Stream Turns an Overshoot Water Wheel",
+    "visual_family": "water_wheel",
+    "owner": "48923803540",
+    "state": "reserved",
+    "policy": "original-idea-and-visuals-v1",
+    "mechanism": "water_wheel"
   }
 ]
