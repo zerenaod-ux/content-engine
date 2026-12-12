@@ -7,7 +7,7 @@
   },
   "waiters": [],
   "cooldowns": {
-    "api.groq.com": 1797082061.0609262,
+    "api.groq.com": 1797083101.2658617,
     "openrouter.ai": 1797076122.7249544,
     "generativelanguage.googleapis.com": 1796842330.3819165,
     "oai.endpoints.kepler.ai.cloud.ovh.net": 1797078840.7001007,
