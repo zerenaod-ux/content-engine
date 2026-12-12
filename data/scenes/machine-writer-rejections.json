@@ -126,5 +126,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: cues.cutaway must be a JSON list of lowercase words spoken at that moment, e.g. {\"cutaway\":[\"cover\",\"lifts\"],\"payoff\":[\"finally\",\"released\"]}",
     "prompt_version": "foundry-v4",
     "at": "2026-12-12T10:16:39+00:00"
+  },
+  {
+    "idea": "apple peeler corer",
+    "reason": "No acceptable machine after 5 tries. Last problem: Picture check failed; nothing was rendered: beat 1 at 8.1s: flat shading (6 tones); parts look like plain boxes; beat 1 at 10.8s: flat shading (5 tones); parts look like plain boxes; beat 2 at 14.1s: flat shading (5 tones); parts look like plain boxes; beat 2 at 14.1s: too little visible detail (1.5",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-12T11:29:04+00:00"
   }
 ]
