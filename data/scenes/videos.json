@@ -2898,5 +2898,38 @@
     },
     "record_run": "48938216348",
     "record_attempt": "1"
+  },
+  {
+    "date": "2026-12-12",
+    "tag": "ce-20261212-0740",
+    "title": "How One Tap Launches a Pinball \u2699\ufe0f",
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@87e7d1467892c5245c487ccd19bafe0a93cc0bb5/videos/ce-20261212-0740.mp4",
+    "topic": "How a Button Press Launches the Pinball Flipper",
+    "topic_key": "button flipper launches pinball press",
+    "generation_origin": {
+      "event": "workflow_dispatch",
+      "automatic_slot": true,
+      "run_id": "48946746837",
+      "attempt": 1,
+      "event_sha": "a82b7c995048058cae99290eed9a6031f2aa1bf1",
+      "source_ref": "main",
+      "manual_media_edits": false
+    },
+    "production_evidence": {
+      "policy": "unattended-proof-v1",
+      "novelty_policy": "original-idea-and-visuals-v1",
+      "width": 1080,
+      "height": 1920,
+      "duration": 34.733333,
+      "media_sha256": "9c812eafa561fcc4fbda23f6768238d81cd14d3239ceae86dfbe0f5115bca70f",
+      "alignment_revision": "causal-component-actions-v4",
+      "render_policy": "native-studio-1080-v1",
+      "voice": "af_heart",
+      "voice_policy": "how-it-ticks-narrator-v4-heart-clean",
+      "errors": [],
+      "owner_approved": false
+    },
+    "record_run": "48946746837",
+    "record_attempt": "1"
   }
 ]
