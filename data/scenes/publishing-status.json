@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-12T05:43:21.866751+00:00",
+  "checked_at": "2026-12-12T05:46:11.652451+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -1239,6 +1239,30 @@
     {
       "tag": "ce-20261212-0524",
       "title": "How a Piano Key Strikes a String \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261212-0509",
+      "title": "How a Typewriter Key Prints a Letter \u2699\ufe0f",
       "platforms": {
         "youtube": [
           {
