@@ -2048,5 +2048,17 @@
     "category": "tested mechanism",
     "record_run": "48920547155",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-12",
+    "topic": "How Turning a Faucet Handle Starts Water Flow",
+    "title": "How Twisting a Handle Starts Water \u2699\ufe0f",
+    "subject": "water_tap",
+    "keywords": [],
+    "category": "tested mechanism",
+    "record_run": "48922253253",
+    "record_attempt": "1"
   }
 ]
