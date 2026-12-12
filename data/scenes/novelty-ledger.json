@@ -1247,13 +1247,5 @@
     "encoded_run": "48951113581",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "f5d3c3410fc08bde206254ac79514842624c533247bee2ab894d23a161677d0e"
-  },
-  {
-    "topic": "How Turning the Reel Pulls the Line In",
-    "visual_family": "fishing_reel",
-    "owner": "48952503924",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "fishing_reel"
   }
 ]
