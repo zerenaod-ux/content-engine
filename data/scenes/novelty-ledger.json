@@ -1220,14 +1220,6 @@
   },
   {
     "topic": "How a Dial Scale Weights Load \u2699\ufe0f",
-    "visual_family": "spring_scale",
-    "owner": "48948439764",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "spring_scale"
-  },
-  {
-    "topic": "How a Dial Scale Weights Load \u2699\ufe0f",
     "mechanism": "spring_scale",
     "visual_family": "spring_scale",
     "state": "created",
