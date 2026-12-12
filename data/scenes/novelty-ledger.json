@@ -1245,5 +1245,15 @@
     "state": "reserved",
     "policy": "original-idea-and-visuals-v1",
     "mechanism": "water_wheel"
+  },
+  {
+    "topic": "How a Steady Water Flow Keeps an Overshoot Wheel Turning",
+    "mechanism": "water_wheel",
+    "visual_family": "water_wheel",
+    "state": "created",
+    "owner": "48951113581",
+    "encoded_run": "48951113581",
+    "policy": "original-idea-and-visuals-v1",
+    "media_sha256": "f5d3c3410fc08bde206254ac79514842624c533247bee2ab894d23a161677d0e"
   }
 ]
