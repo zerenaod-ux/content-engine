@@ -1157,5 +1157,13 @@
     "encoded_run": "48929958544",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "ae0a19b5f35fe21c5286da8ab9248e6a910c12534408186d4ada63f85aa093de"
+  },
+  {
+    "topic": "How a Tilted Screw Lifts Water One Pocket at a Time",
+    "visual_family": "archimedes_screw",
+    "owner": "48931937995",
+    "state": "reserved",
+    "policy": "original-idea-and-visuals-v1",
+    "mechanism": "archimedes_screw"
   }
 ]
