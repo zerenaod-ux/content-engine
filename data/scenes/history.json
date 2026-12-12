@@ -2098,5 +2098,17 @@
     "category": "tested mechanism",
     "record_run": "48931937995",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-12",
+    "topic": "How a typewriter key prints a letter",
+    "title": "How a Typewriter Key Prints a Letter \u2699\ufe0f",
+    "subject": "typewriter_key",
+    "keywords": [],
+    "category": "authored plan",
+    "record_run": "48933472734",
+    "record_attempt": "1"
   }
 ]
