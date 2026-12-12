@@ -1319,7 +1319,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261212-0253/48924606892-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261212-0452",
+   "title": "How a Tilted Screw Lifts Water ⚙️",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@211f7fbe6411ce6a866790b94dba1ac125b4eca2/videos/ce-20261212-0452.mp4",
+   "folder": "saved",
+   "issue_number": 115,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/115",
+   "reviewed_at": "2026-12-12T05:04:02.015948+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261212-0452/48934102421-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-12T03:23:30.164269+00:00"
+ "updated_at": "2026-12-12T05:04:02.015948+00:00"
 }
