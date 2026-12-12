@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "topic": "How Turning a Faucet Handle Starts Water Flow",
+    "topic_key": "faucet flow handle starts turn water",
+    "owner": "48922253253",
+    "state": "reserved",
+    "mechanism": "water_tap",
+    "visual_family": "water_tap"
+  }
+]
