@@ -10,13 +10,13 @@ NEG = 'melting, warping, deformed, blurry, low quality, text, watermark, morphin
 QUOTA_GONE = []
 
 
-def animate(image_path, move, out, log=print, seconds=3.5):
+def animate(image_path, move, out, log=print, seconds=3.5, raw=False, neg=None):
     if QUOTA_GONE: return None   # free daily GPU time already used up: do not ask again today
     tok = os.environ.get('HF_TOKEN', '').strip()
     if not tok: log('real motion skipped: no HF_TOKEN'); return None
     try: from gradio_client import Client, handle_file
     except Exception as e: log('real motion skipped: gradio_client missing (%s)' % e); return None
-    prompt = move + '. Smooth, realistic, physically correct mechanical motion, rigid metal parts keep their shape, steady camera, cinematic macro.'
+    prompt = move if raw else move + '. Smooth, realistic, physically correct mechanical motion, rigid metal parts keep their shape, steady camera, cinematic macro.'   # raw: caller's own prompt (Doodles characters)
     for sp in SPACES:
         t0 = time.time()
         try:
@@ -30,7 +30,7 @@ def animate(image_path, move, out, log=print, seconds=3.5):
             kw = {}
             for prm in eps[name].get('parameters', []):
                 pn = prm.get('parameter_name') or prm.get('label', ''); low = pn.lower()
-                if 'neg' in low: kw[pn] = NEG
+                if 'neg' in low: kw[pn] = neg or NEG
                 elif 'image' in low and 'url' not in low: kw[pn] = handle_file(image_path)
                 elif 'prompt' in low: kw[pn] = prompt
                 elif 'duration' in low or 'second' in low: kw[pn] = seconds
