@@ -2008,5 +2008,19 @@
     "record_run": "48899780765",
     "record_attempt": "1",
     "owner": "48899780765"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: Measured audio did not uniquely contain action cue in beat 7; hold before rendering\n",
+    "date": "2026-12-12",
+    "topic": "How Adding More Weight Increases a Scale Reading",
+    "title": "",
+    "subject": "spring_scale",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48908908452",
+    "record_attempt": "1",
+    "owner": "48908908452"
   }
 ]
