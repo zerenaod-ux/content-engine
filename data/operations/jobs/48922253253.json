@@ -2,9 +2,9 @@
   "run_id": "48922253253",
   "attempt": 1,
   "kind": "daily-short",
-  "stage": "picture_check",
-  "label": "picture_check",
-  "updated_at": "2026-12-12T03:00:28.671266+00:00",
+  "stage": "render",
+  "label": "Rendering animation",
+  "updated_at": "2026-12-12T03:01:13.008880+00:00",
   "source_branch": "main",
   "owner_approved": false,
   "state": "running"
