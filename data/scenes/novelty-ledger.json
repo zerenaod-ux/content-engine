@@ -1215,5 +1215,15 @@
     "state": "reserved",
     "policy": "original-idea-and-visuals-v1",
     "mechanism": "pinball_flipper"
+  },
+  {
+    "topic": "How a Button Press Launches the Pinball Flipper",
+    "mechanism": "pinball_flipper",
+    "visual_family": "pinball_flipper",
+    "state": "created",
+    "owner": "48946746837",
+    "encoded_run": "48946746837",
+    "policy": "original-idea-and-visuals-v1",
+    "media_sha256": "9c812eafa561fcc4fbda23f6768238d81cd14d3239ceae86dfbe0f5115bca70f"
   }
 ]
