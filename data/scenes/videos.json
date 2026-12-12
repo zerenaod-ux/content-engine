@@ -2733,5 +2733,38 @@
     },
     "record_run": "48929958544",
     "record_attempt": "1"
+  },
+  {
+    "date": "2026-12-12",
+    "tag": "ce-20261212-0452",
+    "title": "How a Tilted Screw Lifts Water \u2699\ufe0f",
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@211f7fbe6411ce6a866790b94dba1ac125b4eca2/videos/ce-20261212-0452.mp4",
+    "topic": "How a Tilted Screw Lifts Water One Pocket at a Time",
+    "topic_key": "lifts one pocket screw tilted time water",
+    "generation_origin": {
+      "event": "workflow_dispatch",
+      "automatic_slot": false,
+      "run_id": "48931937995",
+      "attempt": 1,
+      "event_sha": "0bbd225dd0e09325b8a51af6e087ca92ae5c6068",
+      "source_ref": "main",
+      "manual_media_edits": false
+    },
+    "production_evidence": {
+      "policy": "unattended-proof-v1",
+      "novelty_policy": "original-idea-and-visuals-v1",
+      "width": 1080,
+      "height": 1920,
+      "duration": 35.333333,
+      "media_sha256": "2ad5519b4371ad08bb481e8cd7898566852a9add12f27d3913388514574f50ef",
+      "alignment_revision": "causal-component-actions-v4",
+      "render_policy": "native-studio-1080-v1",
+      "voice": "af_heart",
+      "voice_policy": "how-it-ticks-narrator-v4-heart-clean",
+      "errors": [],
+      "owner_approved": false
+    },
+    "record_run": "48931937995",
+    "record_attempt": "1"
   }
 ]
