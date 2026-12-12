@@ -2146,5 +2146,19 @@
     "category": "tested mechanism",
     "record_run": "48938216348",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: director rejected: last beat: no sign-off; end on the real payoff fact; beat 0: only the reel, line and weight are shown\n",
+    "date": "2026-12-12",
+    "topic": "How turning the reel handle lifts the weight",
+    "title": "",
+    "subject": "fishing_reel",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48939539899",
+    "record_attempt": "1",
+    "owner": "48939539899"
   }
 ]
