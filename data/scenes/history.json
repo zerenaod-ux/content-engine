@@ -2222,5 +2222,19 @@
     "category": "tested mechanism",
     "record_run": "48951113581",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: director rejected: unsupported mechanism; no generic substitute permitted\n",
+    "date": "2026-12-12",
+    "topic": "How Turning the Reel Pulls the Line In",
+    "title": "",
+    "subject": "fishing_reel",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48952503924",
+    "record_attempt": "1",
+    "owner": "48952503924"
   }
 ]
