@@ -2022,5 +2022,19 @@
     "record_run": "48908908452",
     "record_attempt": "1",
     "owner": "48908908452"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: GEMINI no usable model | Shared provider cooldown active | Shared provider cooldown active\n",
+    "date": "2026-12-12",
+    "topic": "How a keystroke prints a character on a typewriter",
+    "title": "",
+    "subject": "typewriter_key",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "48911393457",
+    "record_attempt": "1",
+    "owner": "48911393457"
   }
 ]
