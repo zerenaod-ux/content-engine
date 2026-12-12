@@ -1247,5 +1247,13 @@
     "encoded_run": "48951113581",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "f5d3c3410fc08bde206254ac79514842624c533247bee2ab894d23a161677d0e"
+  },
+  {
+    "topic": "How Water Jets Push the Arms Backward \ud83d\udca6",
+    "visual_family": "lawn_sprinkler",
+    "owner": "48953149636",
+    "state": "reserved",
+    "policy": "original-idea-and-visuals-v1",
+    "mechanism": "lawn_sprinkler"
   }
 ]
