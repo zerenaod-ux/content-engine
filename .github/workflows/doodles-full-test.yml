@@ -1,0 +1,30 @@
+name: doodles-full-test
+# Owner 2026-12-12: one full one-minute Doodles video with movement, voices and talking mouths, for owner review only.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {repository: zerenaod-ux/shelfmade-dashboard, path: sm, sparse-checkout: "data/production/reference-v1\ndata/engines/yunet\ndoodles_engine"}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox
+      - run: pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu && pip install --quiet qwen-tts soundfile numpy opencv-python-headless gradio_client
+      - run: python doodles_full_test/make.py sm
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: doodles-full-test, path: doodles_full_test/out, retention-days: 3}
+      - name: Save the video for review
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f doodles_full_test/result || true
+          git commit -m "doodles full moving test: video for owner review [skip ci]" && git pull --rebase -q && git push -q || true
