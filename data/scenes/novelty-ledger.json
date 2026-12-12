@@ -1180,14 +1180,6 @@
   },
   {
     "topic": "How a piano key makes a hammer strike a string",
-    "visual_family": "piano_action",
-    "owner": "48935094032",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "piano_action"
-  },
-  {
-    "topic": "How a piano key makes a hammer strike a string",
     "mechanism": "piano_action",
     "visual_family": "piano_action",
     "state": "created",
