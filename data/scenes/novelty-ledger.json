@@ -1150,14 +1150,6 @@
   },
   {
     "topic": "How a Small Twist of the Key Sends the Toy Car Zooming",
-    "visual_family": "windup_toy",
-    "owner": "48929958544",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "windup_toy"
-  },
-  {
-    "topic": "How a Small Twist of the Key Sends the Toy Car Zooming",
     "mechanism": "windup_toy",
     "visual_family": "windup_toy",
     "state": "created",
