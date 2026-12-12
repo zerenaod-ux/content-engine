@@ -2964,5 +2964,38 @@
     },
     "record_run": "48948439764",
     "record_attempt": "1"
+  },
+  {
+    "date": "2026-12-12",
+    "tag": "ce-20261212-0811",
+    "title": "How Pulling the Tape Releases the Lock \u2699\ufe0f",
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c9990274aa32d5f697f26500a76815ca31da3e8e/videos/ce-20261212-0811.mp4",
+    "topic": "How pulling the tape measure releases the lock and lets it extend",
+    "topic_key": "extend lets lock measure pulling releases tape",
+    "generation_origin": {
+      "event": "workflow_dispatch",
+      "automatic_slot": false,
+      "run_id": "48949838089",
+      "attempt": 1,
+      "event_sha": "ac72f4fb83e33b8589b65448c92470f1d6c7539e",
+      "source_ref": "main",
+      "manual_media_edits": false
+    },
+    "production_evidence": {
+      "policy": "unattended-proof-v1",
+      "novelty_policy": "original-idea-and-visuals-v1",
+      "width": 1080,
+      "height": 1920,
+      "duration": 29.3,
+      "media_sha256": "875da9d252a9a7f4dc4e2f1355fa07e6f1823e462854e592fd5c3dd30a05f590",
+      "alignment_revision": "causal-component-actions-v4",
+      "render_policy": "native-studio-1080-v1",
+      "voice": "af_heart",
+      "voice_policy": "how-it-ticks-narrator-v4-heart-clean",
+      "errors": [],
+      "owner_approved": false
+    },
+    "record_run": "48949838089",
+    "record_attempt": "1"
   }
 ]
