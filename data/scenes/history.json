@@ -2186,5 +2186,17 @@
     "category": "tested mechanism",
     "record_run": "48946746837",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-12",
+    "topic": "How a Dial Scale Weights Load \u2699\ufe0f",
+    "title": "How One Weight Moves A Dial \u2699\ufe0f",
+    "subject": "spring_scale",
+    "keywords": [],
+    "category": "tested mechanism",
+    "record_run": "48948439764",
+    "record_attempt": "1"
   }
 ]
