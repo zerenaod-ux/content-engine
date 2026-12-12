@@ -1187,5 +1187,13 @@
     "encoded_run": "48935094032",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "866315277b5ac2734e6c45ff514d100b21313ded6e300646b555d3c63c757d1e"
+  },
+  {
+    "topic": "How a Tiny Coin Finds Its Matching Hole",
+    "visual_family": "coin_sorter",
+    "owner": "48936420968",
+    "state": "reserved",
+    "policy": "original-idea-and-visuals-v1",
+    "mechanism": "coin_sorter"
   }
 ]
