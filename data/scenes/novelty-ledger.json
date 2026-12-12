@@ -1190,14 +1190,6 @@
   },
   {
     "topic": "How a Tiny Coin Finds Its Matching Hole",
-    "visual_family": "coin_sorter",
-    "owner": "48936420968",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "coin_sorter"
-  },
-  {
-    "topic": "How a Tiny Coin Finds Its Matching Hole",
     "mechanism": "coin_sorter",
     "visual_family": "coin_sorter",
     "state": "created",
