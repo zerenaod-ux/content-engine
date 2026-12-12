@@ -2865,5 +2865,38 @@
     },
     "record_run": "48936420968",
     "record_attempt": "1"
+  },
+  {
+    "date": "2026-12-12",
+    "tag": "ce-20261212-0559",
+    "title": "How One Drum Moves a Box \u2699\ufe0f",
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@7c30a5bc5bb241f114204032bd3c95c67743164d/videos/ce-20261212-0559.mp4",
+    "topic": "How a Motor Starts the Conveyor Belt",
+    "topic_key": "belt conveyor motor starts",
+    "generation_origin": {
+      "event": "workflow_dispatch",
+      "automatic_slot": false,
+      "run_id": "48938216348",
+      "attempt": 1,
+      "event_sha": "ecbf5e17a1c692d86a3236823f0bd5a427693339",
+      "source_ref": "main",
+      "manual_media_edits": false
+    },
+    "production_evidence": {
+      "policy": "unattended-proof-v1",
+      "novelty_policy": "original-idea-and-visuals-v1",
+      "width": 1080,
+      "height": 1920,
+      "duration": 30.266667,
+      "media_sha256": "7ec0d6c9ba389a9b6cdbea372a9230983c6b843d6db9cb3ae8415023fed8e754",
+      "alignment_revision": "causal-component-actions-v4",
+      "render_policy": "native-studio-1080-v1",
+      "voice": "af_heart",
+      "voice_policy": "how-it-ticks-narrator-v4-heart-clean",
+      "errors": [],
+      "owner_approved": false
+    },
+    "record_run": "48938216348",
+    "record_attempt": "1"
   }
 ]
