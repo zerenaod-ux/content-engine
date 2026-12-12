@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "topic": "How a typewriter key prints a letter",
+    "topic_key": "key letter prints typewriter",
+    "owner": "48933472734",
+    "state": "reserved",
+    "mechanism": "typewriter_key",
+    "visual_family": "typewriter_key"
+  }
+]
