@@ -2074,5 +2074,17 @@
     "record_run": "48923803540",
     "record_attempt": "1",
     "owner": "48923803540"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-12",
+    "topic": "How a Small Twist of the Key Sends the Toy Car Zooming",
+    "title": "How a Key Twist Powers the Car \u2699\ufe0f",
+    "subject": "windup_toy",
+    "keywords": [],
+    "category": "tested mechanism",
+    "record_run": "48929958544",
+    "record_attempt": "1"
   }
 ]
