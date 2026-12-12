@@ -1371,7 +1371,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261212-0509/48937468672-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261212-0927",
+   "title": "How One Button Frees the Spool ⚙️",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@47b21b689120e9a1c40699a4d3aa0fa714dcaeac/videos/ce-20261212-0927.mp4",
+   "folder": "saved",
+   "issue_number": 125,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/125",
+   "reviewed_at": "2026-12-12T14:15:22.689887+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261212-0927/48984262452-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-12T05:43:37.227406+00:00"
+ "updated_at": "2026-12-12T14:15:22.689887+00:00"
 }
