@@ -1200,14 +1200,6 @@
   },
   {
     "topic": "How a Motor Starts the Conveyor Belt",
-    "visual_family": "conveyor_belt",
-    "owner": "48938216348",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "conveyor_belt"
-  },
-  {
-    "topic": "How a Motor Starts the Conveyor Belt",
     "mechanism": "conveyor_belt",
     "visual_family": "conveyor_belt",
     "state": "created",
