@@ -2110,5 +2110,17 @@
     "category": "authored plan",
     "record_run": "48933472734",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-12",
+    "topic": "How a piano key makes a hammer strike a string",
+    "title": "How a Piano Key Strikes a String \u2699\ufe0f",
+    "subject": "piano_action",
+    "keywords": [],
+    "category": "authored plan",
+    "record_run": "48935094032",
+    "record_attempt": "1"
   }
 ]
