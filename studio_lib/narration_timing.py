@@ -103,7 +103,23 @@ def measured_matches(words,cue):
         if hit<0:break
         if hit in starts and hit+len(needle) in ends:matches.append((starts[hit],ends[hit+len(needle)]))
         offset=hit+1
-    return matches
+    if matches:return matches
+    return fuzzy_matches(words,cue)
+
+def fuzzy_matches(words,cue,word_min=.72,window_min=.82):
+    """2026-12-11: the tiny.en recognizer misheard rare cue words ('pinion', 'remarkably', 'pockets') and 6 How It
+    Ticks runs stopped. Accept a window of heard words whose letters closely match the cue (each word at least
+    word_min alike, the whole window at least window_min), but only when exactly one window is the best match."""
+    from difflib import SequenceMatcher
+    n=len(cue)
+    if not n or len(words)<n:return []
+    scored=[]
+    for i in range(len(words)-n+1):
+        r=[SequenceMatcher(None,words[i+k],cue[k]).ratio() for k in range(n)]
+        if min(r)>=word_min and sum(r)/n>=window_min:scored.append((sum(r)/n,i))
+    if not scored:return []
+    best=max(scored)[0];top=[i for sc,i in scored if sc>=best-1e-9]
+    return [(top[0],top[0]+n-1)] if len(top)==1 else []
 
 def writing_rules():
     return ('For each transition action listed below, add motion_cue to that beat: '
