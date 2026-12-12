@@ -2931,5 +2931,38 @@
     },
     "record_run": "48946746837",
     "record_attempt": "1"
+  },
+  {
+    "date": "2026-12-12",
+    "tag": "ce-20261212-0757",
+    "title": "How One Weight Moves A Dial \u2699\ufe0f",
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@b86d490f241be03e53ccdf2042d62221cea705bf/videos/ce-20261212-0757.mp4",
+    "topic": "How a Dial Scale Weights Load \u2699\ufe0f",
+    "topic_key": "dial load scale weights",
+    "generation_origin": {
+      "event": "workflow_dispatch",
+      "automatic_slot": false,
+      "run_id": "48948439764",
+      "attempt": 1,
+      "event_sha": "ec4297018be4190a748a9082248c8a567c7c9d2e",
+      "source_ref": "main",
+      "manual_media_edits": false
+    },
+    "production_evidence": {
+      "policy": "unattended-proof-v1",
+      "novelty_policy": "original-idea-and-visuals-v1",
+      "width": 1080,
+      "height": 1920,
+      "duration": 32.366667,
+      "media_sha256": "f6f8db8e03a4315857b715f100cd944629adcbe4a5297113ada5a5108130a510",
+      "alignment_revision": "causal-component-actions-v4",
+      "render_policy": "native-studio-1080-v1",
+      "voice": "af_heart",
+      "voice_policy": "how-it-ticks-narrator-v4-heart-clean",
+      "errors": [],
+      "owner_approved": false
+    },
+    "record_run": "48948439764",
+    "record_attempt": "1"
   }
 ]
