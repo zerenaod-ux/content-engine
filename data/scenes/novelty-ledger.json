@@ -1130,14 +1130,6 @@
   },
   {
     "topic": "How a Small Push Opens an Umbrella",
-    "visual_family": "umbrella_frame",
-    "owner": "48920547155",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "umbrella_frame"
-  },
-  {
-    "topic": "How a Small Push Opens an Umbrella",
     "mechanism": "umbrella_frame",
     "visual_family": "umbrella_frame",
     "state": "created",
