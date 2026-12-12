@@ -1177,5 +1177,13 @@
     "encoded_run": "48933472734",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "e2b4964f88b5669e4b6cf0325328b8ef4027a8a1378270d573d3bac854010f9b"
+  },
+  {
+    "topic": "How a piano key makes a hammer strike a string",
+    "visual_family": "piano_action",
+    "owner": "48935094032",
+    "state": "reserved",
+    "policy": "original-idea-and-visuals-v1",
+    "mechanism": "piano_action"
   }
 ]
