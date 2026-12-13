@@ -1,5 +1,57 @@
 [
  {
+  "mechanism": "canal_lock",
+  "topic": "How a canal lock lifts a boat up a waterfall",
+  "plan": {
+   "title": "How a Boat Climbs a Waterfall",
+   "hook": "A boat that climbs a waterfall",
+   "beats": [
+    {
+     "action": "problem",
+     "say": "This little boat wants to go up the waterfall. How can it climb?",
+     "camera": "wide"
+    },
+    {
+     "action": "box",
+     "say": "So we build a big box with a gate at each end.",
+     "camera": "wide"
+    },
+    {
+     "action": "fill",
+     "say": "Now water pours in from the high river, and the boat floats up with it.",
+     "camera": "mechanism",
+     "motion_cue": "water pours in"
+    },
+    {
+     "action": "top_gate",
+     "say": "When the water inside matches the high river, the top gate opens.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "exit",
+     "say": "The boat just sails out onto the high river. No climbing needed at all!",
+     "camera": "follow",
+     "motion_cue": "sails out"
+    },
+    {
+     "action": "drain",
+     "say": "Going back down? We close the top gate and let the water drain out.",
+     "camera": "wide"
+    },
+    {
+     "action": "bottom_gate",
+     "say": "Now the bottom gate opens again, ready for the next boat.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "next_boat",
+     "say": "Then the next boat sails in. That is how a canal lock works!",
+     "camera": "wide"
+    }
+   ]
+  }
+ },
+ {
   "mechanism": "bicycle_drive",
   "format": "long",
   "topic": "How a bicycle turns each pedal push into speed",

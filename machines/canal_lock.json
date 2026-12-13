@@ -1,0 +1,178 @@
+{
+  "key": "canal_lock",
+  "module": "studio_lib.canal_lock",
+  "family": "canal_lock",
+  "pattern": "\\b(canal\\ locks?|boat\\ locks?|ship\\ locks?|navigation\\ locks?|lock\\ chambers?)\\b",
+  "detect": "canal\\ locks?|boat\\ locks?|ship\\ locks?|lock\\ chambers?",
+  "block": "\\b(padlock|door\\ lock|key)\\b",
+  "description": "A canal lock in side view told as a problem and its fix: a small boat with a waving rider cannot climb a waterfall; a stone box with a sliding gate at each end is built around it, water flows in from the high river so the boat floats up, the top gate opens and it sails out, then the water drains and the next boat comes in",
+  "actions": [
+    "problem",
+    "box",
+    "fill",
+    "top_gate",
+    "exit",
+    "drain",
+    "bottom_gate",
+    "next_boat"
+  ],
+  "facts": {
+    "problem": "A small boat with a rider sails along the low river and bumps against a waterfall where the river steps up to a higher level. The boat cannot climb it.",
+    "box": "A stone box (the lock chamber) with a gate at each end appears around the boat; the bottom gate rises and shuts the boat in.",
+    "fill": "Water flows into the box from the high river. The water in the box rises and the boat floats up with it. No pump is used: water runs downhill into the box.",
+    "top_gate": "When the water in the box is as high as the high river, the top gate slides down into its slot so the way is open.",
+    "exit": "The boat sails out of the box onto the high river.",
+    "drain": "The top gate closes again and the water in the box drains out to the low river, so the level drops back down.",
+    "bottom_gate": "With the water low again, the bottom gate slides down into its slot and opens the box to the low river.",
+    "next_boat": "The next boat sails into the box, ready to be lifted the same way."
+  },
+  "source": "https://en.wikipedia.org/wiki/Lock_(water_navigation)",
+  "contract": {
+    "subjects": [
+      "\\b(boat|water|gates?|box|river|waterfall|lock|canal)",
+      "\\b(boat|water|gates?|box|river|waterfall|lock|canal)",
+      "\\b(boat|water|gates?|box|river|waterfall|lock|canal)",
+      "\\b(boat|water|gates?|box|river|waterfall|lock|canal)",
+      "\\b(boat|water|gates?|box|river|waterfall|lock|canal)",
+      "\\b(boat|water|gates?|box|river|waterfall|lock|canal)",
+      "\\b(boat|water|gates?|box|river|waterfall|lock|canal)",
+      "\\b(boat|water|gates?|box|river|waterfall|lock|canal)"
+    ],
+    "moves": {
+      "0": {
+        "boat": 1
+      },
+      "1": {
+        "low": -1
+      },
+      "2": {
+        "lift": 1
+      },
+      "3": {
+        "high": 1
+      },
+      "4": {
+        "boat": 1
+      },
+      "5": {
+        "high": -1,
+        "lift": -1
+      },
+      "6": {
+        "low": 1
+      },
+      "7": {
+        "boat2": 1
+      }
+    },
+    "holds": {
+      "0": [
+        "lift",
+        "low",
+        "high",
+        "boat2"
+      ],
+      "1": [
+        "boat",
+        "lift",
+        "high",
+        "boat2"
+      ],
+      "2": [
+        "boat",
+        "low",
+        "high",
+        "boat2"
+      ],
+      "3": [
+        "boat",
+        "lift",
+        "low",
+        "boat2"
+      ],
+      "4": [
+        "lift",
+        "low",
+        "high",
+        "boat2"
+      ],
+      "5": [
+        "boat",
+        "low",
+        "boat2"
+      ],
+      "6": [
+        "boat",
+        "lift",
+        "high",
+        "boat2"
+      ],
+      "7": [
+        "boat",
+        "lift",
+        "low",
+        "high"
+      ]
+    },
+    "visible": [
+      [
+        0,
+        "boat"
+      ],
+      [
+        0,
+        "waterfall"
+      ],
+      [
+        0,
+        "water"
+      ],
+      [
+        1,
+        "gates"
+      ],
+      [
+        1,
+        "walls"
+      ],
+      [
+        4,
+        "boat"
+      ],
+      [
+        7,
+        "boat2"
+      ]
+    ]
+  },
+  "transitions": [
+    "fill",
+    "exit"
+  ],
+  "anchors": {
+    "fill": "water|pours|flows|floats",
+    "exit": "sails|boat|out"
+  },
+  "narration_rules": [
+    {
+      "pattern": "\\b(pumps?|motors?|engines?|electric\\w*)\\b",
+      "message": "no pump or motor is used: water runs downhill into the lock"
+    },
+    {
+      "pattern": "\\b(meters?|feet|foot|gallons?|liters?|litres?|tons?|percent)\\b",
+      "message": "no number is shown on screen"
+    },
+    {
+      "pattern": "\\b(cutaway|illustrated|simplified|animation)\\b",
+      "message": "say what the real parts do"
+    }
+  ],
+  "cue_bans": [],
+  "bounds": [],
+  "label": {
+    "from": 1,
+    "to": 6,
+    "text": "Working model · simplified canal lock"
+  },
+  "title": "canal lock"
+}
