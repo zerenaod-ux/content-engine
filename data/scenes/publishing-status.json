@@ -1,28 +1,28 @@
 {
-  "checked_at": "2026-12-13T02:34:07.500747+00:00",
+  "checked_at": "2026-12-13T06:00:22.233148+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
     "youtube": {
-      "returned_posts": 31,
+      "returned_posts": 33,
       "statuses": {
         "error": 5,
-        "scheduled": 4,
+        "scheduled": 6,
         "sent": 22
       }
     },
     "instagram": {
-      "returned_posts": 33,
+      "returned_posts": 35,
       "statuses": {
-        "error": 3,
-        "scheduled": 5,
+        "error": 4,
+        "scheduled": 6,
         "sent": 25
       }
     },
     "tiktok": {
-      "returned_posts": 32,
+      "returned_posts": 34,
       "statuses": {
-        "scheduled": 4,
+        "scheduled": 6,
         "sent": 28
       }
     }
@@ -136,7 +136,7 @@
         ],
         "instagram": [
           {
-            "status": "scheduled",
+            "status": "error",
             "due": "2026-12-13T03:00:00.000Z"
           }
         ],
@@ -1434,20 +1434,20 @@
       "platforms": {
         "youtube": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-15T22:30:00.000Z"
           }
         ],
         "instagram": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-16T03:00:00.000Z"
           }
         ],
         "tiktok": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-16T02:30:00.000Z"
           }
         ]
       }
@@ -1458,20 +1458,20 @@
       "platforms": {
         "youtube": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-15T18:30:00.000Z"
           }
         ],
         "instagram": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-16T01:00:00.000Z"
           }
         ],
         "tiktok": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-16T00:00:00.000Z"
           }
         ]
       }
@@ -1502,10 +1502,10 @@
         "source_updated_at": "2026-12-11T22:32:19.550Z"
       },
       "instagram": {
-        "views": 527.0,
+        "views": 665.0,
         "reactions": 2.0,
         "reported_posts": 5,
-        "source_updated_at": "2026-12-10T04:00:40.255Z"
+        "source_updated_at": "2026-12-13T03:00:43.864Z"
       },
       "tiktok": {
         "views": 1313.0,
@@ -1526,6 +1526,13 @@
         "title": "Why a Flyball Governor Stabilizes Speed \u2699\ufe0f",
         "due": "2026-12-12T18:30:00.000Z",
         "reason": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.",
+        "message": null
+      },
+      {
+        "platform": "instagram",
+        "title": "Why a Bascule Drawbridge Lifts for Ships \u2699",
+        "due": "2026-12-13T03:00:00.000Z",
+        "reason": "It looks like there was an issue with the media attached to this post. Please check to ensure the media meets all specifications.",
         "message": null
       },
       {
