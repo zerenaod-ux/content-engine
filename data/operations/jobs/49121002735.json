@@ -1,0 +1,13 @@
+{
+  "run_id": "49121002735",
+  "attempt": 1,
+  "kind": "daily-short",
+  "stage": "No unused supported visuals remain",
+  "label": "No unused supported visuals remain",
+  "updated_at": "2026-12-13T14:22:59.743790+00:00",
+  "source_branch": "main",
+  "owner_approved": false,
+  "state": "waiting_for_machine",
+  "reason": "No unused supported visuals remain",
+  "retryable": false
+}
