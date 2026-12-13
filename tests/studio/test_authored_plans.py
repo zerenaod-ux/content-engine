@@ -2,6 +2,7 @@
 import unittest
 from studio_lib import machine_spec as ms,authored
 from studio_lib.director import COMPONENTS,validate
+from studio_lib import short_format as SF
 
 class AuthoredPlans(unittest.TestCase):
  def test_every_authored_plan_passes_the_narration_rules(self):
@@ -9,7 +10,9 @@ class AuthoredPlans(unittest.TestCase):
   rows=authored.load();self.assertTrue(rows)
   for r in rows:
    with self.subTest(mechanism=r['mechanism']):
-    self.assertEqual(validate(authored.plan(r)),[])
+    SF.use(r.get('format','short'))   # 2026-12-13: a "long" plan uses the one-minute rules
+    try:self.assertEqual(validate(authored.plan(r)),[])
+    finally:SF.use('short')
  def test_one_plan_per_machine_and_topic(self):
   rows=authored.load()
   self.assertEqual(len({r['mechanism'] for r in rows}),len(rows))

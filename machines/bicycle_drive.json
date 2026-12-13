@@ -1,0 +1,172 @@
+{
+  "key": "bicycle_drive",
+  "module": "studio_lib.bicycle_drive",
+  "family": "bicycle_drive",
+  "pattern": "^(?!.*\\bbells?\\b).*\\b(bicycles?|bikes?)\\b",
+  "detect": "bicycles?|bikes?",
+  "block": "\\b(bicycle|bike|cycle)\\ bells?\\b",
+  "description": "A bicycle in side view built up part by part: the pedal and crank arm, then the toothed chainring, then the chain and the small rear cog, then the back wheel, then the frame and front wheel, and the whole bike rolls along a road; no rider shown",
+  "actions": [
+    "intro",
+    "pedal",
+    "chainring",
+    "chain",
+    "cog",
+    "rear_wheel",
+    "ride",
+    "payoff"
+  ],
+  "facts": {
+    "intro": "A whole bicycle stands still in side view: frame, saddle, handlebar, two wheels, pedals, crank, chainring, chain and a small rear cog. Nothing moves.",
+    "pedal": "Only the pedal, the crank arm and the center axle are shown. The pedal turns the crank arm in a circle around the axle.",
+    "chainring": "The big toothed chainring appears, bolted to the crank arm, and turns once for every pedal turn.",
+    "chain": "The chain appears around the chainring teeth and runs back to a small toothed cog. The turning chainring pulls the chain, and the chain turns the cog.",
+    "cog": "The chainring has about three times the teeth of the rear cog (44 and 15 on a typical bike), so one pedal turn spins the cog about three times.",
+    "rear_wheel": "The back wheel appears. The cog is fixed to its hub, so the wheel turns as many times as the cog: about three turns per pedal turn.",
+    "ride": "The frame, saddle, handlebar and front wheel appear. All parts turn together and the road slides back as the bike rolls forward.",
+    "payoff": "The whole bike keeps rolling: each slow pedal turn becomes about three fast turns of the big back wheel."
+  },
+  "source": "https://en.wikipedia.org/wiki/Bicycle_gearing",
+  "contract": {
+    "subjects": [
+      "\\b(bike|bicycle|pedals?|push)",
+      "\\b(pedals?|crank|axle)",
+      "\\b(chainring|crank|toothed)",
+      "\\b(chain|cog|chainring)",
+      "\\b(cog|teeth|chainring)",
+      "\\b(wheel|cog)",
+      "\\b(frame|wheels?|bike|together)",
+      "\\b(wheel|pedal|bike|speed)"
+    ],
+    "moves": {
+      "1": {
+        "crank": 1,
+        "cog": 1,
+        "wheel": 1
+      },
+      "2": {
+        "crank": 1,
+        "cog": 1,
+        "wheel": 1
+      },
+      "3": {
+        "crank": 1,
+        "cog": 1,
+        "wheel": 1
+      },
+      "4": {
+        "crank": 1,
+        "cog": 1,
+        "wheel": 1
+      },
+      "5": {
+        "crank": 1,
+        "cog": 1,
+        "wheel": 1
+      },
+      "6": {
+        "crank": 1,
+        "cog": 1,
+        "wheel": 1,
+        "road": 1
+      },
+      "7": {
+        "crank": 1,
+        "cog": 1,
+        "wheel": 1,
+        "road": 1
+      }
+    },
+    "holds": {
+      "0": [
+        "crank",
+        "cog",
+        "wheel",
+        "road"
+      ],
+      "1": [
+        "road"
+      ],
+      "2": [
+        "road"
+      ],
+      "3": [
+        "road"
+      ],
+      "4": [
+        "road"
+      ],
+      "5": [
+        "road"
+      ]
+    },
+    "visible": [
+      [
+        1,
+        "pedal"
+      ],
+      [
+        1,
+        "crank"
+      ],
+      [
+        2,
+        "chainring"
+      ],
+      [
+        3,
+        "chain"
+      ],
+      [
+        3,
+        "cog"
+      ],
+      [
+        5,
+        "rear_wheel"
+      ],
+      [
+        6,
+        "bikeframe"
+      ],
+      [
+        6,
+        "front_wheel"
+      ],
+      [
+        6,
+        "road"
+      ]
+    ]
+  },
+  "transitions": [
+    "pedal",
+    "ride"
+  ],
+  "anchors": {
+    "pedal": "pedal|crank",
+    "ride": "frame|wheel|together"
+  },
+  "narration_rules": [
+    {
+      "pattern": "\\b(newtons?|kilograms?|pounds?|mph|psi|watts?|volts?|rpm|percent|gears? shift\\w*|derailleurs?)\\b",
+      "message": "no unit or gear shifting is shown on screen"
+    },
+    {
+      "pattern": "\\b(rider|cyclist|person|people|hands?|feet|foot)\\b",
+      "message": "no rider is shown"
+    },
+    {
+      "pattern": "\\b(cutaway|illustrated|simplified|animation)\\b",
+      "message": "say what the real parts do"
+    }
+  ],
+  "cue_bans": [],
+  "bounds": [],
+  "label": {
+    "from": 1,
+    "to": 5,
+    "text": "Built up part by part · simplified bicycle"
+  },
+  "title": "bicycle drive"
+}

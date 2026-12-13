@@ -61,6 +61,22 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CE_AUTOMATIC_SLOT: ${{ github.event.inputs.automatic_slot }}
         run: python -m studio_lib.factory_slots admit
+      # 2026-12-13 owner: one-minute "build it part by part" videos. When the next authored plan says "format": "long",
+      # every later step runs with the long length rules (studio_lib/short_format.py).
+      - name: Pick the video format (long for build-up authored plans)
+        if: steps.capacity.outputs.should_build == 'true'
+        run: |
+          python - <<'PY'
+          import os
+          from studio_lib import machine_spec as ms,director,authored,novelty
+          from studio_lib.registry import REGISTRY
+          ms.load_all(director.COMPONENTS)
+          e=authored.pick(novelty.available_pairs(REGISTRY,novelty.records()))
+          fmt='long' if e and e.get('format')=='long' else 'short'
+          print('Video format:',fmt,'|',(e or {}).get('topic',''))
+          if fmt=='long':
+              with open(os.environ['GITHUB_ENV'],'a') as f:f.write('CE_FORMAT=long\n')
+          PY
       - name: Verify runner media tools and font before any generation
         if: steps.capacity.outputs.should_build == 'true'
         run: |

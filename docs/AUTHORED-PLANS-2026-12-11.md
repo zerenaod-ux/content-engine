@@ -75,3 +75,19 @@ The owner is testing all 30 videos for 10 days (Dec 11 to Dec 21) before changin
 
 ## Fix on Dec 11, 7:40 PM CT: spoken cue matching
 Six more runs stopped with "Measured audio did not uniquely contain action cue": the tiny.en speech recognizer mishears words ("pinion", "pockets"). `narration_timing.measured_matches` now falls back to `fuzzy_matches`: a window of heard words that closely matches the cue letters (each word at least 0.72 alike, the window at least 0.82), accepted only when exactly one window is best. Tests: `tests/studio/test_cue_fuzzy_match.py`. Status then: 17 of 30 authored machines have videos, 13 remain.
+
+## One-minute build-up format (owner request, Dec 13, 3:48 PM CT)
+The owner said each video explains one small part, and what is said does not always show on screen. He asked for a
+one-minute video that starts from the smallest part and builds up to the whole machine, with the script written by hand.
+
+- New machine `bicycle_drive` (`studio_lib/bicycle_drive.py`, `machines/bicycle_drive.json`). Beat 0 shows the whole bike.
+  Beats 1 to 5 strip it back and add one part per beat, each with an arrow on it while it is explained: pedal and crank arm,
+  chainring, chain and rear cog, the cog ratio (about 3 to 1), the back wheel. Beat 6 adds the frame and front wheel and
+  the bike rolls; beat 7 keeps it rolling for the payoff.
+- Authored plan with `"format": "long"`: 163 words, about one minute. It is first in `authored-plans.json`.
+- `studio_lib/short_format.py`: `CE_FORMAT=long` switches the length rules to 8-26 words per beat, 130-170 words in all and
+  a 45-66 second video. The factory step "Pick the video format" sets it when the next authored plan is long. Every other
+  video keeps the short rules.
+- Checks passed: spec install, motion and visibility preflight, picture check, authored plan rules (`SF.use('long')`).
+- Note: the channel's data (Dec 9) found 57-58 s Shorts kept fewer viewers than 39-48 s ones. This one-minute video is the
+  owner's test of the new style; compare its retention with the short ones before making more.

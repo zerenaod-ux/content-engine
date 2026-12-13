@@ -1,5 +1,58 @@
 [
  {
+  "mechanism": "bicycle_drive",
+  "format": "long",
+  "topic": "How a bicycle turns each pedal push into speed",
+  "plan": {
+   "title": "How a Bicycle Turns Each Push Into Speed",
+   "hook": "From one pedal to a whole bike",
+   "beats": [
+    {
+     "action": "intro",
+     "say": "Every bike ride starts with one push on a pedal. So how does that one push turn into real speed?",
+     "camera": "wide"
+    },
+    {
+     "action": "pedal",
+     "say": "First, the pedal. Pushing it down turns the crank arm, which swings in a circle around the center axle.",
+     "camera": "mechanism",
+     "motion_cue": "crank arm"
+    },
+    {
+     "action": "chainring",
+     "say": "The crank arm is bolted to a big toothed wheel, the chainring, so each pedal turn spins it once.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "chain",
+     "say": "A chain wraps around its teeth. As the chainring turns, it pulls the chain, and the chain drags a small cog at the back.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "cog",
+     "say": "The chainring has about three times more teeth, so one pedal turn spins the little cog about three times.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "rear_wheel",
+     "say": "The cog is locked to the back wheel, so the wheel spins three times for every single pedal turn.",
+     "camera": "follow"
+    },
+    {
+     "action": "ride",
+     "say": "Add the frame and front wheel. Pedal, crank, chainring, chain, cog and wheel now turn together, and the bike rolls.",
+     "camera": "wide",
+     "motion_cue": "turn together"
+    },
+    {
+     "action": "payoff",
+     "say": "So each slow push on the pedal becomes three fast turns of a big wheel. That is how a bike turns legs into speed.",
+     "camera": "wide"
+    }
+   ]
+  }
+ },
+ {
   "mechanism": "disc_music_box",
   "topic": "How a hand-cranked music box plays a tune",
   "plan": {
