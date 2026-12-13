@@ -37,16 +37,16 @@
       "state": "awaiting_review"
     },
     "daily-short": {
-      "run_id": "49049117492",
+      "run_id": "49121002735",
       "attempt": 1,
       "kind": "daily-short",
-      "stage": "Daily target reached",
-      "label": "Daily target reached",
-      "updated_at": "2026-12-13T01:05:15.772879+00:00",
+      "stage": "No unused supported visuals remain",
+      "label": "No unused supported visuals remain",
+      "updated_at": "2026-12-13T14:22:59.743790+00:00",
       "source_branch": "main",
       "owner_approved": false,
       "state": "waiting_for_machine",
-      "reason": "Daily target reached",
+      "reason": "No unused supported visuals remain",
       "retryable": false
     }
   }
