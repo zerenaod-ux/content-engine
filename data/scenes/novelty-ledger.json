@@ -1270,14 +1270,6 @@
   },
   {
     "topic": "How a Big Chainring Spins a Small Cog Faster \u2699\ufe0f",
-    "visual_family": "bicycle_drive",
-    "owner": "49172568482",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "bicycle_drive"
-  },
-  {
-    "topic": "How a Big Chainring Spins a Small Cog Faster \u2699\ufe0f",
     "mechanism": "bicycle_drive",
     "visual_family": "bicycle_drive",
     "state": "created",
