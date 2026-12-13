@@ -2288,5 +2288,19 @@
     "record_run": "49170279211",
     "record_attempt": "1",
     "owner": "49170279211"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: director rejected: total narration needs 130-170 words\n",
+    "date": "2026-12-13",
+    "topic": "How a Pedal Turn Propels a Bicycle Forward",
+    "title": "",
+    "subject": "bicycle_drive",
+    "keywords": [],
+    "category": "tested mechanism",
+    "failed": true,
+    "record_run": "49171043527",
+    "record_attempt": "1",
+    "owner": "49171043527"
   }
 ]
