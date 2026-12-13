@@ -45,7 +45,7 @@
     },
     {
      "action": "next_boat",
-     "say": "Then the next boat sails in. That is how a canal lock works!",
+     "say": "Then the next boat sails in, and the water lifts it the same way.",
      "camera": "wide"
     }
    ]
@@ -97,7 +97,59 @@
     },
     {
      "action": "back",
-     "say": "Then it sails back, ready to dive again. That is how a submarine works!",
+     "say": "Then it sails back, ready to fill its tanks and dive again.",
+     "camera": "wide"
+    }
+   ]
+  }
+ },
+ {
+  "mechanism": "tower_crane",
+  "topic": "Why a tower crane does not tip over",
+  "plan": {
+   "title": "Why a Tower Crane Doesn't Tip Over",
+   "hook": "A crane that tips over",
+   "beats": [
+    {
+     "action": "tip_over",
+     "say": "This crane lifts a heavy box, and the whole crane tips over! Why?",
+     "camera": "wide"
+    },
+    {
+     "action": "rewind",
+     "say": "Let's rewind. The crane stands back up, but it needs some help.",
+     "camera": "wide"
+    },
+    {
+     "action": "counterweight",
+     "say": "So we stack heavy concrete blocks on the short back arm.",
+     "camera": "mechanism",
+     "motion_cue": "concrete blocks"
+    },
+    {
+     "action": "lift",
+     "say": "Now when it lifts the box, the blocks pull back, and the crane stays straight.",
+     "camera": "follow",
+     "motion_cue": "stays straight"
+    },
+    {
+     "action": "roll_out",
+     "say": "The trolley rolls the box out along the arm, so it reaches the roof.",
+     "camera": "follow"
+    },
+    {
+     "action": "set_down",
+     "say": "Then it gently sets the box down on the roof of the building.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "hook_back",
+     "say": "The empty hook rides back along the arm and goes up again.",
+     "camera": "follow"
+    },
+    {
+     "action": "next_box",
+     "say": "Then it drops down for the next box, because the blocks keep it balanced.",
      "camera": "wide"
     }
    ]
