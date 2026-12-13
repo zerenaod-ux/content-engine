@@ -210,5 +210,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: code does not parse: positional argument follows keyword argument (line 66)",
     "prompt_version": "foundry-v4",
     "at": "2026-12-13T16:14:16+00:00"
+  },
+  {
+    "idea": "spring hinge",
+    "reason": "No acceptable machine after 5 tries. Last problem: The art director rejected the look (looks like a spring hinge: 4/10, detail and beauty: 5/10; 7 needed). Their notes: [\"Replace abstract plates with recognisable hinge leaves and coiled spring\", \"Improve framing to focus directly on the main hinge action\"]. Rebuild the model so it is instantly recognisable as a real spring hinge: true proportions, its signature shapes, many detailed parts with distinct materials, large in frame.",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-13T18:14:40+00:00"
   }
 ]
