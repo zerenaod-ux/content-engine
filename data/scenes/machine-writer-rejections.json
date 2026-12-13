@@ -162,5 +162,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 1: housing). Not visible: gears, beaters, hinges, pins, cover. Make those parts large, in front, and skipped by draw() when named in hidden",
     "prompt_version": "foundry-v4",
     "at": "2026-12-13T00:01:13+00:00"
+  },
+  {
+    "idea": "pie crimper wheel",
+    "reason": "No acceptable machine after 5 tries. Last problem: The art director rejected the look (looks like a pie crimper wheel: 2/10, detail and beauty: 6/10; 7 needed). Their notes: [\"Replace generic gear assembly with recognizable pie crimper wheel geometry\", \"Add handle or frame appropriate for a pastry crimper tool\", \"Show interaction with pie crust dough to clarify machine function\"]. Rebuild the model so it is instantly recognisable as a real pie crimper wheel: true proportions, its signature shape",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-13T02:02:10+00:00"
   }
 ]
