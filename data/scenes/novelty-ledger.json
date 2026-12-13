@@ -1280,14 +1280,6 @@
   },
   {
     "topic": "How a canal lock lifts a boat up a waterfall",
-    "visual_family": "canal_lock",
-    "owner": "49176540749",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "canal_lock"
-  },
-  {
-    "topic": "How a canal lock lifts a boat up a waterfall",
     "mechanism": "canal_lock",
     "visual_family": "canal_lock",
     "state": "created",
