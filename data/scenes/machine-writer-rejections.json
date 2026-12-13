@@ -156,5 +156,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: The art director rejected the look (looks like a french press plunger: 3/10, detail and beauty: 4/10; 7 needed). Their notes: [\"Replace red disc and scissor linkage with standard mesh filter disc, spring, and lid\", \"Adjust proportions to match a real French press plunger mechanism\", \"Improve metallic and glass material realism\"]. Rebuild the model so it is instantly recognisable as a real french press plunger: true proportions, its signature sha",
     "prompt_version": "foundry-v4",
     "at": "2026-12-12T19:38:12+00:00"
+  },
+  {
+    "idea": "hand mixer gears",
+    "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 1: housing). Not visible: gears, beaters, hinges, pins, cover. Make those parts large, in front, and skipped by draw() when named in hidden",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-13T00:01:13+00:00"
   }
 ]
