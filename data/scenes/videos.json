@@ -3096,5 +3096,38 @@
     },
     "record_run": "48956498359",
     "record_attempt": "1"
+  },
+  {
+    "date": "2026-12-13",
+    "tag": "ce-20261213-2253",
+    "title": "How One Pedal Spins a Fast Wheel \u2699\ufe0f",
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@a3354c4c906024b0fd98f30355eae76df2a3c6c4/videos/ce-20261213-2253.mp4",
+    "topic": "How a Big Chainring Spins a Small Cog Faster \u2699\ufe0f",
+    "topic_key": "big chainring cog faster small spins",
+    "generation_origin": {
+      "event": "workflow_dispatch",
+      "automatic_slot": true,
+      "run_id": "49172568482",
+      "attempt": 1,
+      "event_sha": "da39d79ad79da2629e44e53e7f451663e98cd401",
+      "source_ref": "main",
+      "manual_media_edits": false
+    },
+    "production_evidence": {
+      "policy": "unattended-proof-v1",
+      "novelty_policy": "original-idea-and-visuals-v1",
+      "width": 1080,
+      "height": 1920,
+      "duration": 45.833333,
+      "media_sha256": "561588027a5a63e8fecf2f8d39a97c4cd2845fb51182de842e507a0d33597139",
+      "alignment_revision": "causal-component-actions-v4",
+      "render_policy": "native-studio-1080-v1",
+      "voice": "af_heart",
+      "voice_policy": "how-it-ticks-narrator-v4-heart-clean",
+      "errors": [],
+      "owner_approved": false
+    },
+    "record_run": "49172568482",
+    "record_attempt": "1"
   }
 ]
