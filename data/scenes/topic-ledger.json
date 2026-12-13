@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "topic": "How a bicycle turns each pedal push into speed",
+    "topic_key": "bicycle each pedal push speed turn",
+    "owner": "49170279211",
+    "state": "reserved",
+    "mechanism": "bicycle_drive",
+    "visual_family": "bicycle_drive"
+  }
+]
