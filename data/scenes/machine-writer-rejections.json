@@ -192,5 +192,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 1: housing). Not visible: spring, tube, cap_top, cap_bottom, plastic, rivets. Make those parts large, in front, and skipped by draw() when named in hidden",
     "prompt_version": "foundry-v4",
     "at": "2026-12-13T10:10:05+00:00"
+  },
+  {
+    "idea": "toilet flush valve",
+    "reason": "No acceptable machine after 5 tries. Last problem: The art director rejected the look (looks like a toilet flush valve: 1/10, detail and beauty: 3/10; 7 needed). Their notes: [\"Model depicts an abstract red button/lens instead of a recognizable toilet flush valve or flushometer\", \"Replace abstract geometric shapes with realistic valve components (overflow tube, flapper/seal, lever chain, or dual-flush tower)\", \"Add realistic plastic, rubber, and metal materials with proper surface detail and lig",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-13T12:10:23+00:00"
   }
 ]
