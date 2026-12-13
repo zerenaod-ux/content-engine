@@ -198,5 +198,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: The art director rejected the look (looks like a toilet flush valve: 1/10, detail and beauty: 3/10; 7 needed). Their notes: [\"Model depicts an abstract red button/lens instead of a recognizable toilet flush valve or flushometer\", \"Replace abstract geometric shapes with realistic valve components (overflow tube, flapper/seal, lever chain, or dual-flush tower)\", \"Add realistic plastic, rubber, and metal materials with proper surface detail and lig",
     "prompt_version": "foundry-v4",
     "at": "2026-12-13T12:10:23+00:00"
+  },
+  {
+    "idea": "door latch and strike",
+    "reason": "No acceptable machine after 5 tries. Last problem: Picture check failed; nothing was rendered: machine is built from too few facets/shades (214 faces, 131 shades; needs 250/170); use the rich parts library; machine is small in most shots (median fill 14%); frame it bigger",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-13T14:13:14+00:00"
   }
 ]
