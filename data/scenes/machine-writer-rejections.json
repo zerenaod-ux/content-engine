@@ -204,5 +204,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: Picture check failed; nothing was rendered: machine is built from too few facets/shades (214 faces, 131 shades; needs 250/170); use the rich parts library; machine is small in most shots (median fill 14%); frame it bigger",
     "prompt_version": "foundry-v4",
     "at": "2026-12-13T14:13:14+00:00"
+  },
+  {
+    "idea": "deadbolt cylinder throw",
+    "reason": "No acceptable machine after 5 tries. Last problem: code does not parse: positional argument follows keyword argument (line 66)",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-13T16:14:16+00:00"
   }
 ]
