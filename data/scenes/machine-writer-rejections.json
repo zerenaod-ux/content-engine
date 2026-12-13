@@ -180,5 +180,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: The art director rejected the look (looks like a mechanical pencil: 3/10, detail and beauty: 4/10; 7 needed). Their notes: [\"Model consists of abstract cylinders rather than recognizable mechanical pencil parts\", \"Missing core components such as the lead, clutch jaw, sleeve, and outer casing\", \"Geometry and materials are overly simplified with minimal realistic detail\"]. Rebuild the model so it is instantly recognisable as a real mechanical penc",
     "prompt_version": "foundry-v4",
     "at": "2026-12-13T06:04:13+00:00"
+  },
+  {
+    "idea": "window blind cord lock",
+    "reason": "No acceptable machine after 5 tries. Last problem: IndexError: index 2 is out of bounds for axis 0 with size 2 [in your code, line 65 (function draw): P.disc(s, (0.85, Z + 0.3), 0.48, 0.49, hb.sh(BRASS_COL, 1.15), n=24)]",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-13T08:29:02+00:00"
   }
 ]
