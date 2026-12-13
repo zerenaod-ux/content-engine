@@ -1,0 +1,178 @@
+{
+  "key": "submarine",
+  "module": "studio_lib.submarine",
+  "family": "submarine_ballast",
+  "pattern": "\\b(submarines?|ballast\\ tanks?)\\b",
+  "detect": "submarines?|ballast\\ tanks?",
+  "block": "(?!x)x",
+  "description": "A yellow submarine in side view told as a problem and its fix: it floats above a treasure chest and cannot go down; its two ballast tanks are shown full of air, the vents open and sea water rushes in so it sinks to the treasure, then air from a strong bottle blows the water out and it floats back up, the captain waves from the hatch and it sails back to the start",
+  "actions": [
+    "problem",
+    "tanks",
+    "dive",
+    "glide",
+    "blow",
+    "rise",
+    "hatch",
+    "back"
+  ],
+  "facts": {
+    "problem": "A yellow submarine floats on the waves. A treasure chest sits on the sea floor far below. Floating, the submarine cannot go down.",
+    "tanks": "Inside the submarine are ballast tanks. Empty of water and full of air, they make the submarine light enough to float. Vents on top of the tanks open.",
+    "dive": "With the vents open, sea water rushes into the tanks and pushes the air out. The submarine gets heavier than the water around it and sinks.",
+    "glide": "Down near the sea floor, the submarine moves along to the treasure chest.",
+    "blow": "Air from a strong high-pressure bottle is blown into the tanks and pushes the water back out into the sea.",
+    "rise": "With air in the tanks again, the submarine is lighter than the water it pushes aside, so it floats back up to the top.",
+    "hatch": "At the top, the hatch on the tower opens and the captain waves.",
+    "back": "The submarine sails back to where it started, ready for the next dive."
+  },
+  "source": "https://en.wikipedia.org/wiki/Ballast_tank",
+  "contract": {
+    "subjects": [
+      "\\b(submarine|sub|tanks?|water|air|treasure|hatch|captain|vents?|floats?|sinks?|bottom|top)",
+      "\\b(submarine|sub|tanks?|water|air|treasure|hatch|captain|vents?|floats?|sinks?|bottom|top)",
+      "\\b(submarine|sub|tanks?|water|air|treasure|hatch|captain|vents?|floats?|sinks?|bottom|top)",
+      "\\b(submarine|sub|tanks?|water|air|treasure|hatch|captain|vents?|floats?|sinks?|bottom|top)",
+      "\\b(submarine|sub|tanks?|water|air|treasure|hatch|captain|vents?|floats?|sinks?|bottom|top)",
+      "\\b(submarine|sub|tanks?|water|air|treasure|hatch|captain|vents?|floats?|sinks?|bottom|top)",
+      "\\b(submarine|sub|tanks?|water|air|treasure|hatch|captain|vents?|floats?|sinks?|bottom|top)",
+      "\\b(submarine|sub|tanks?|water|air|treasure|hatch|captain|vents?|floats?|sinks?|bottom|top)"
+    ],
+    "moves": {
+      "0": {
+        "drift": 1
+      },
+      "1": {
+        "vents": 1
+      },
+      "2": {
+        "fill": 1,
+        "sink": 1
+      },
+      "3": {
+        "glide": 1
+      },
+      "4": {
+        "fill": -1
+      },
+      "5": {
+        "sink": -1
+      },
+      "6": {
+        "hatch": 1
+      },
+      "7": {
+        "glide": -1
+      }
+    },
+    "holds": {
+      "0": [
+        "vents",
+        "fill",
+        "sink",
+        "glide",
+        "hatch"
+      ],
+      "1": [
+        "drift",
+        "fill",
+        "sink",
+        "glide",
+        "hatch"
+      ],
+      "2": [
+        "drift",
+        "vents",
+        "glide",
+        "hatch"
+      ],
+      "3": [
+        "drift",
+        "vents",
+        "fill",
+        "sink",
+        "hatch"
+      ],
+      "4": [
+        "drift",
+        "vents",
+        "sink",
+        "glide",
+        "hatch"
+      ],
+      "5": [
+        "drift",
+        "vents",
+        "fill",
+        "glide",
+        "hatch"
+      ],
+      "6": [
+        "drift",
+        "vents",
+        "fill",
+        "sink",
+        "glide"
+      ],
+      "7": [
+        "drift",
+        "vents",
+        "fill",
+        "sink",
+        "hatch"
+      ]
+    },
+    "visible": [
+      [
+        0,
+        "hull"
+      ],
+      [
+        0,
+        "treasure"
+      ],
+      [
+        0,
+        "sea"
+      ],
+      [
+        1,
+        "tanks"
+      ],
+      [
+        6,
+        "hatch"
+      ]
+    ]
+  },
+  "transitions": [
+    "dive",
+    "rise"
+  ],
+  "anchors": {
+    "dive": "water|rushes|sinks|heavy",
+    "rise": "floats|up|lighter"
+  },
+  "narration_rules": [
+    {
+      "pattern": "\\b(motors?|engines?|propellers?\\s+push\\w*\\s+(it\\s+)?(down|up))\\b",
+      "message": "the tanks, not the propeller, make it sink and rise here"
+    },
+    {
+      "pattern": "\\b(meters?|feet|foot|gallons?|liters?|litres?|tons?|percent|psi)\\b",
+      "message": "no number is shown on screen"
+    },
+    {
+      "pattern": "\\b(cutaway|illustrated|simplified|animation)\\b",
+      "message": "say what the real parts do"
+    }
+  ],
+  "cue_bans": [],
+  "bounds": [],
+  "label": {
+    "from": 1,
+    "to": 6,
+    "text": "Working model · simplified submarine"
+  },
+  "title": "submarine"
+}

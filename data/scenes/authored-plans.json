@@ -52,6 +52,58 @@
   }
  },
  {
+  "mechanism": "submarine",
+  "topic": "How a submarine sinks and floats back up",
+  "plan": {
+   "title": "How a Submarine Sinks and Floats Up",
+   "hook": "A submarine that can't sink",
+   "beats": [
+    {
+     "action": "problem",
+     "say": "This submarine wants the treasure down there, but it just floats. How can it sink?",
+     "camera": "wide"
+    },
+    {
+     "action": "tanks",
+     "say": "Inside are big tanks full of air. Air makes the submarine float.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "dive",
+     "say": "Open the vents, and water rushes in. Now it is heavy, so it sinks!",
+     "camera": "follow",
+     "motion_cue": "water rushes in"
+    },
+    {
+     "action": "glide",
+     "say": "Down at the bottom, it glides right over to the treasure chest.",
+     "camera": "follow"
+    },
+    {
+     "action": "blow",
+     "say": "Coming back up? Air from a strong bottle blows the water out.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "rise",
+     "say": "Lighter again, the submarine floats back up to the top.",
+     "camera": "follow",
+     "motion_cue": "floats back up"
+    },
+    {
+     "action": "hatch",
+     "say": "The hatch pops open, and the captain waves hello to everyone!",
+     "camera": "mechanism"
+    },
+    {
+     "action": "back",
+     "say": "Then it sails back, ready to dive again. That is how a submarine works!",
+     "camera": "wide"
+    }
+   ]
+  }
+ },
+ {
   "mechanism": "bicycle_drive",
   "format": "long",
   "topic": "How a bicycle turns each pedal push into speed",
