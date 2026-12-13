@@ -37,17 +37,15 @@
       "state": "awaiting_review"
     },
     "daily-short": {
-      "run_id": "49121002735",
+      "run_id": "49170279211",
       "attempt": 1,
       "kind": "daily-short",
-      "stage": "No unused supported visuals remain",
-      "label": "No unused supported visuals remain",
-      "updated_at": "2026-12-13T14:22:59.743790+00:00",
+      "stage": "selection",
+      "label": "Selecting a new topic",
+      "updated_at": "2026-12-13T22:07:16.156825+00:00",
       "source_branch": "main",
       "owner_approved": false,
-      "state": "waiting_for_machine",
-      "reason": "No unused supported visuals remain",
-      "retryable": false
+      "state": "running"
     }
   }
 }
