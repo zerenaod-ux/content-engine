@@ -68,12 +68,12 @@ jobs:
         run: |
           python - <<'PY'
           import os
-          from studio_lib import machine_spec as ms,director,authored,novelty
-          from studio_lib.registry import REGISTRY
+          from studio_lib import machine_spec as ms,director
           ms.load_all(director.COMPONENTS)
-          e=authored.pick(novelty.available_pairs(REGISTRY,novelty.records()))
-          fmt='long' if e and e.get('format')=='long' else 'short'
-          print('Video format:',fmt,'|',(e or {}).get('topic',''))
+          from studio_lib.production import authored_choice
+          e,why=authored_choice()   # the same check the build uses: long only if the long plan will really be built
+          fmt='long' if e and not why and e.get('format')=='long' else 'short'
+          print('Video format:',fmt,'|',(e or {}).get('topic',''),'|',why)
           if fmt=='long':
               with open(os.environ['GITHUB_ENV'],'a') as f:f.write('CE_FORMAT=long\n')
           PY

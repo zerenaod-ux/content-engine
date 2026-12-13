@@ -32,16 +32,24 @@ def expand_visual_pairs(pairs, rows=None):
     machine_foundry.kick()
     raise NoMachineReady('No unused machine is ready yet; the machine foundry was asked to make one')
 
+def authored_choice(pairs=None,rows=None):
+    """The next hand-written plan and the reason it cannot be used ('' when it can).
+    The factory's format step calls this too, so CE_FORMAT=long is set only when the long plan is really the one built."""
+    from studio_lib import authored
+    if rows is None:rows=history(Path('data/scenes'),os.environ.get('GITHUB_RUN_ID'))+novelty.records()
+    if pairs is None:pairs=novelty.available_pairs(REGISTRY,rows,os.environ.get('GITHUB_RUN_ID'))
+    entry=authored.pick(pairs)
+    if not entry:return None,''
+    return entry,scope_error(entry['topic'],entry['mechanism']) or novelty.reason(entry['topic'],entry['mechanism'],rows,os.environ.get('GITHUB_RUN_ID'))
+
 def _choose_topic(history_path=Path('data/scenes/history.json')):
     rows=history(Path(history_path).parent,os.environ.get('GITHUB_RUN_ID'))
     rows+=novelty.records()
     from studio_lib import stories,winners
     pairs=novelty.available_pairs(REGISTRY,rows,os.environ.get('GITHUB_RUN_ID'))
     if os.environ.get('CE_FORCE_RECIPE')=='true':return recipe_topic(rows)   # explicit test only; the weaker kit-recipe path stays paused
-    from studio_lib import authored   # 2026-12-11: a hand-written plan for an unused machine needs no AI topic call
-    entry=authored.pick(pairs)
+    entry,reason=authored_choice(pairs,rows)   # 2026-12-11: a hand-written plan for an unused machine needs no AI topic call
     if entry:
-        reason=scope_error(entry['topic'],entry['mechanism']) or novelty.reason(entry['topic'],entry['mechanism'],rows,os.environ.get('GITHUB_RUN_ID'))
         if not reason:
             os.environ['CE_STORY']=''
             Path('idea.json').write_text(json.dumps({'topic':entry['topic'],'topic_key':signature(entry['topic']),'category':'authored plan','subject':entry['mechanism'],'story':None,'selected_by_system':True,'selection_owner':os.environ.get('GITHUB_RUN_ID'),'keywords':[]},indent=2))

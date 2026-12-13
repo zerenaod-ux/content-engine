@@ -93,3 +93,8 @@ one-minute video that starts from the smallest part and builds up to the whole m
   owner's test of the new style; compare its retention with the short ones before making more.
 - Dec 13, 4:08 PM: the first run stopped before rendering: the speech check did not hear the beat 6 cue "turn together"
   word for word. The cue is now "front wheel". Nothing was published; the machine was given back automatically.
+- Dec 13, 4:13 PM: the automatic retry skipped the plan ("Topic repeats an existing or reserved explanation"): the novelty
+  check counted the failed run's topic, although a failed build without a video gives its machine back. It now gives the
+  topic back too (`novelty.reason`), the same as `topic_guard.history`. The retry then let the free AI write a short script
+  for the bicycle while the run had the long rules on, and it failed. The format step now uses the build's own check
+  (`production.authored_choice`), so the long rules are on only when the long plan is really built.

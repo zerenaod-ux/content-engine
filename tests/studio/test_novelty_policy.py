@@ -6,6 +6,12 @@ from studio_lib.registry import REGISTRY
 from studio_lib.production import choose_topic
 
 class NoveltyPolicyTests(unittest.TestCase):
+ def test_failed_build_without_video_gives_its_topic_back(self):
+  # 2026-12-13: the bicycle plan's first run failed before rendering; its retry was skipped as a repeated topic.
+  failed=[{'topic':'How a drawbridge counterweight works','subject':'bascule_bridge','failed':True,'failure_cause':'cue not heard'}]
+  self.assertEqual(novelty.reason('How a drawbridge counterweight works','bascule_bridge',failed),'')
+  made=[{'topic':'How a drawbridge counterweight works','mechanism':'bascule_bridge','state':'published'}]
+  self.assertTrue(novelty.reason('How a drawbridge counterweight works','bascule_bridge',made))
  def test_new_title_cannot_reuse_the_same_machine_scene(self):
   for status in ('created','scheduled','published','skipped','deleted','saved'):
    with self.subTest(status=status):

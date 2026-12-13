@@ -103,8 +103,10 @@ def reason(topic,mechanism,rows,owner=None):
  try:family=identity(topic,mechanism)
  except ValueError as e:return str(e)
  prior=[row for row in rows if not pending_owner(row,owner)]
- repeated=duplicate(topic,prior)
  prior=[row for row in prior if not wasted(row)]   # a failed build without a video does not use up its machine
+ # 2026-12-13: nor its topic. topic_guard.history already drops failed rows; this check did not, so a hand-written plan
+ # whose first run failed before rendering was skipped forever ("Topic repeats an existing or reserved explanation").
+ repeated=duplicate(topic,prior)
  if repeated:return repeated+'; no reworded or corrected copy is allowed'
  if any(family in families(row) for row in prior):
   return 'Visual setup already used or reserved: '+family+'; a new title, format or camera angle is not a new video'
