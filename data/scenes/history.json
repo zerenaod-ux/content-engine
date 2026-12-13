@@ -2314,5 +2314,17 @@
     "category": "tested mechanism",
     "record_run": "49172568482",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-13",
+    "topic": "How a canal lock lifts a boat up a waterfall",
+    "title": "How a Boat Climbs a Waterfall \u2699\ufe0f",
+    "subject": "canal_lock",
+    "keywords": [],
+    "category": "authored plan",
+    "record_run": "49176540749",
+    "record_attempt": "1"
   }
 ]
