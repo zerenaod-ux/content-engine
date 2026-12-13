@@ -1,29 +1,29 @@
 {
-  "checked_at": "2026-12-12T14:53:59.135548+00:00",
+  "checked_at": "2026-12-13T02:34:07.500747+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
     "youtube": {
       "returned_posts": 31,
       "statuses": {
-        "error": 4,
-        "scheduled": 6,
-        "sent": 21
+        "error": 5,
+        "scheduled": 4,
+        "sent": 22
       }
     },
     "instagram": {
       "returned_posts": 33,
       "statuses": {
         "error": 3,
-        "scheduled": 6,
-        "sent": 24
+        "scheduled": 5,
+        "sent": 25
       }
     },
     "tiktok": {
       "returned_posts": 32,
       "statuses": {
-        "scheduled": 6,
-        "sent": 26
+        "scheduled": 4,
+        "sent": 28
       }
     }
   },
@@ -568,7 +568,7 @@
         ],
         "instagram": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-13T01:00:00.000Z"
           },
           {
@@ -690,7 +690,7 @@
       "platforms": {
         "youtube": [
           {
-            "status": "scheduled",
+            "status": "error",
             "due": "2026-12-12T18:30:00.000Z"
           }
         ],
@@ -702,7 +702,7 @@
         ],
         "tiktok": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-13T00:00:00.000Z"
           }
         ]
@@ -714,7 +714,7 @@
       "platforms": {
         "youtube": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-12T22:30:00.000Z"
           }
         ],
@@ -726,7 +726,7 @@
         ],
         "tiktok": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-13T02:30:00.000Z"
           }
         ]
@@ -1496,22 +1496,22 @@
     "available": true,
     "platforms": {
       "youtube": {
-        "views": 4590.0,
-        "reactions": 44.0,
+        "views": 6119.0,
+        "reactions": 65.0,
         "reported_posts": 7,
-        "source_updated_at": "2026-12-11T22:32:07.740Z"
+        "source_updated_at": "2026-12-11T22:32:19.550Z"
       },
       "instagram": {
-        "views": 509.0,
-        "reactions": 3.0,
+        "views": 527.0,
+        "reactions": 2.0,
         "reported_posts": 5,
-        "source_updated_at": "2026-12-10T04:00:39.769Z"
+        "source_updated_at": "2026-12-10T04:00:40.255Z"
       },
       "tiktok": {
-        "views": 1384.0,
-        "reactions": 75.0,
+        "views": 1313.0,
+        "reactions": 64.0,
         "reported_posts": 8,
-        "source_updated_at": "2026-12-10T03:50:19.243Z"
+        "source_updated_at": "2026-12-10T18:48:52.902Z"
       }
     },
     "scope": "recent 20 published posts",
@@ -1521,6 +1521,13 @@
     "available": true,
     "field": "error{message}",
     "posts": [
+      {
+        "platform": "youtube",
+        "title": "Why a Flyball Governor Stabilizes Speed \u2699\ufe0f",
+        "due": "2026-12-12T18:30:00.000Z",
+        "reason": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.",
+        "message": null
+      },
       {
         "platform": "instagram",
         "title": "Why Ball Bearings Enable Smooth Shaft Spin \u2699\ufe0f",
