@@ -42,7 +42,7 @@
      "action": "ride",
      "say": "Add the frame and front wheel. Pedal, crank, chainring, chain, cog and wheel now turn together, and the bike rolls.",
      "camera": "wide",
-     "motion_cue": "turn together"
+     "motion_cue": "front wheel"
     },
     {
      "action": "payoff",

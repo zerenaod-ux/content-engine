@@ -91,3 +91,5 @@ one-minute video that starts from the smallest part and builds up to the whole m
 - Checks passed: spec install, motion and visibility preflight, picture check, authored plan rules (`SF.use('long')`).
 - Note: the channel's data (Dec 9) found 57-58 s Shorts kept fewer viewers than 39-48 s ones. This one-minute video is the
   owner's test of the new style; compare its retention with the short ones before making more.
+- Dec 13, 4:08 PM: the first run stopped before rendering: the speech check did not hear the beat 6 cue "turn together"
+  word for word. The cue is now "front wheel". Nothing was published; the machine was given back automatically.
