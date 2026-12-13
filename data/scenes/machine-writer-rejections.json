@@ -186,5 +186,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: IndexError: index 2 is out of bounds for axis 0 with size 2 [in your code, line 65 (function draw): P.disc(s, (0.85, Z + 0.3), 0.48, 0.49, hb.sh(BRASS_COL, 1.15), n=24)]",
     "prompt_version": "foundry-v4",
     "at": "2026-12-13T08:29:02+00:00"
+  },
+  {
+    "idea": "roller blind spring",
+    "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 1: housing). Not visible: spring, tube, cap_top, cap_bottom, plastic, rivets. Make those parts large, in front, and skipped by draw() when named in hidden",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-13T10:10:05+00:00"
   }
 ]
