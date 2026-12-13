@@ -2274,5 +2274,19 @@
     "category": "tested mechanism",
     "record_run": "48956498359",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: Measured audio did not uniquely contain action cue in beat 6; hold before rendering\n",
+    "date": "2026-12-13",
+    "topic": "How a bicycle turns each pedal push into speed",
+    "title": "",
+    "subject": "bicycle_drive",
+    "keywords": [],
+    "category": "authored plan",
+    "failed": true,
+    "record_run": "49170279211",
+    "record_attempt": "1",
+    "owner": "49170279211"
   }
 ]
