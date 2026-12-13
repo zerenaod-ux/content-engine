@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-13T21:52:19.978385+00:00",
+  "checked_at": "2026-12-13T23:08:59.291325+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -7,8 +7,8 @@
       "returned_posts": 34,
       "statuses": {
         "error": 5,
-        "scheduled": 6,
-        "sent": 23
+        "scheduled": 5,
+        "sent": 24
       }
     },
     "instagram": {
@@ -762,7 +762,7 @@
       "platforms": {
         "youtube": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-13T22:30:00.000Z"
           }
         ],
@@ -1475,6 +1475,30 @@
           }
         ]
       }
+    },
+    {
+      "tag": "ce-20261213-2253",
+      "title": "How One Pedal Spins a Fast Wheel \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
     }
   ],
   "timezone": "America/Chicago",
@@ -1498,7 +1522,7 @@
       "youtube": {
         "views": 5621.0,
         "reactions": 63.0,
-        "reported_posts": 7,
+        "reported_posts": 8,
         "source_updated_at": "2026-12-11T22:32:19.550Z"
       },
       "instagram": {
@@ -1508,9 +1532,9 @@
         "source_updated_at": "2026-12-13T03:00:43.864Z"
       },
       "tiktok": {
-        "views": 1688.0,
-        "reactions": 77.0,
-        "reported_posts": 8,
+        "views": 1407.0,
+        "reactions": 67.0,
+        "reported_posts": 7,
         "source_updated_at": "2026-12-13T20:39:49.839Z"
       }
     },
