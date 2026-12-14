@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-14T22:28:47.712129+00:00",
+  "checked_at": "2026-12-14T22:38:15.306665+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
     "youtube": {
-      "returned_posts": 36,
+      "returned_posts": 37,
       "statuses": {
-        "error": 5,
+        "error": 6,
         "scheduled": 6,
         "sent": 25
       }
@@ -1602,7 +1602,7 @@
       "platforms": {
         "youtube": [
           {
-            "status": "scheduled",
+            "status": "error",
             "due": "2026-12-14T22:30:00.000Z"
           }
         ],
@@ -1842,8 +1842,8 @@
       "platforms": {
         "youtube": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-17T22:30:00.000Z"
           }
         ],
         "instagram": [
@@ -1905,6 +1905,13 @@
     "available": true,
     "field": "error{message}",
     "posts": [
+      {
+        "platform": "youtube",
+        "title": "How a Tiny Ball Makes Your Pen Write \u2699\ufe0f",
+        "due": "2026-12-14T22:30:00.000Z",
+        "reason": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.",
+        "message": null
+      },
       {
         "platform": "youtube",
         "title": "Why a Flyball Governor Stabilizes Speed \u2699\ufe0f",
