@@ -2492,5 +2492,17 @@
     "category": "authored plan",
     "record_run": "49202195387",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-14",
+    "topic": "Why a tower crane does not tip over",
+    "title": "Why a Tower Crane Doesn't Tip Over \u2699\ufe0f",
+    "subject": "tower_crane",
+    "keywords": [],
+    "category": "authored plan",
+    "record_run": "49203654363",
+    "record_attempt": "1"
   }
 ]
