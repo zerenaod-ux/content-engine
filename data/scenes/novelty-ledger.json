@@ -1307,5 +1307,13 @@
     "encoded_run": "49203654363",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "3d1cc3eb8ae5b1e5559bc51094fcc7ac4a9390f4d47b441cc1a1f496d08dbb5e"
+  },
+  {
+    "topic": "How a seatbelt knows when to lock",
+    "visual_family": "seatbelt_retractor",
+    "owner": "49209688920",
+    "state": "reserved",
+    "policy": "original-idea-and-visuals-v1",
+    "mechanism": "seatbelt"
   }
 ]
