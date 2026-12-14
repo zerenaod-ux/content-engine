@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-14T20:28:03.745573+00:00",
+  "checked_at": "2026-12-14T21:21:13.296863+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -1410,8 +1410,8 @@
       "platforms": {
         "youtube": [
           {
-            "status": "scheduled",
-            "due": "2026-12-16T18:30:00.000Z"
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ],
         "instagram": [
@@ -1434,20 +1434,20 @@
       "platforms": {
         "youtube": [
           {
-            "status": "scheduled",
-            "due": "2026-12-15T22:30:00.000Z"
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ],
         "instagram": [
           {
-            "status": "scheduled",
-            "due": "2026-12-16T03:00:00.000Z"
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ],
         "tiktok": [
           {
-            "status": "scheduled",
-            "due": "2026-12-16T02:30:00.000Z"
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ]
       }
@@ -1458,20 +1458,20 @@
       "platforms": {
         "youtube": [
           {
-            "status": "scheduled",
-            "due": "2026-12-15T18:30:00.000Z"
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ],
         "instagram": [
           {
-            "status": "scheduled",
-            "due": "2026-12-16T01:00:00.000Z"
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ],
         "tiktok": [
           {
-            "status": "scheduled",
-            "due": "2026-12-16T00:00:00.000Z"
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ]
       }
@@ -1482,8 +1482,8 @@
       "platforms": {
         "youtube": [
           {
-            "status": "scheduled",
-            "due": "2026-12-16T22:30:00.000Z"
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ],
         "instagram": [
@@ -1512,14 +1512,14 @@
         ],
         "instagram": [
           {
-            "status": "scheduled",
-            "due": "2026-12-17T03:00:00.000Z"
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ],
         "tiktok": [
           {
-            "status": "scheduled",
-            "due": "2026-12-17T00:00:00.000Z"
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ]
       }
@@ -1536,14 +1536,14 @@
         ],
         "instagram": [
           {
-            "status": "scheduled",
-            "due": "2026-12-17T01:00:00.000Z"
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ],
         "tiktok": [
           {
-            "status": "scheduled",
-            "due": "2026-12-17T02:30:00.000Z"
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ]
       }
@@ -1554,8 +1554,8 @@
       "platforms": {
         "youtube": [
           {
-            "status": "scheduled",
-            "due": "2026-12-17T18:30:00.000Z"
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ],
         "instagram": [
@@ -1674,20 +1674,20 @@
       "platforms": {
         "youtube": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-16T22:30:00.000Z"
           }
         ],
         "instagram": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-17T03:00:00.000Z"
           }
         ],
         "tiktok": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-17T02:30:00.000Z"
           }
         ]
       }
@@ -1698,8 +1698,8 @@
       "platforms": {
         "youtube": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-17T18:30:00.000Z"
           }
         ],
         "instagram": [
@@ -1722,20 +1722,20 @@
       "platforms": {
         "youtube": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-15T18:30:00.000Z"
           }
         ],
         "instagram": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-16T01:00:00.000Z"
           }
         ],
         "tiktok": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-16T00:00:00.000Z"
           }
         ]
       }
@@ -1794,20 +1794,20 @@
       "platforms": {
         "youtube": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-15T22:30:00.000Z"
           }
         ],
         "instagram": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-16T03:00:00.000Z"
           }
         ],
         "tiktok": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-16T02:30:00.000Z"
           }
         ]
       }
@@ -1818,20 +1818,20 @@
       "platforms": {
         "youtube": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-16T18:30:00.000Z"
           }
         ],
         "instagram": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-17T01:00:00.000Z"
           }
         ],
         "tiktok": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-17T00:00:00.000Z"
           }
         ]
       }
