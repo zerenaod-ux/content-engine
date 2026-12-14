@@ -2410,5 +2410,19 @@
     "record_run": "49189113845",
     "record_attempt": "1",
     "owner": "49189113845"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: Measured audio did not uniquely contain action cue in beat 5; hold before rendering\n",
+    "date": "2026-12-14",
+    "topic": "How a submarine sinks and floats back up",
+    "title": "",
+    "subject": "submarine",
+    "keywords": [],
+    "category": "authored plan",
+    "failed": true,
+    "record_run": "49193783439",
+    "record_attempt": "1",
+    "owner": "49193783439"
   }
 ]
