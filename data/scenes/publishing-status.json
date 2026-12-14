@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-14T19:30:30.293323+00:00",
+  "checked_at": "2026-12-14T19:30:54.988824+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -1623,6 +1623,30 @@
     {
       "tag": "ce-20261214-1840",
       "title": "Why a Water Tower Needs No Pump",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261214-1826",
+      "title": "Why a Heavy Door Never Slams Shut",
       "platforms": {
         "youtube": [
           {
