@@ -1553,7 +1553,20 @@
    "ready_for_future_publish": false,
    "record": "delete/ce-long-20261214-0508/49243030087-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261214-0905",
+   "title": "The Secret Ball Inside Your Seatbelt",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@dd4aec686c1d66e0ae0cfd01878d5448dc75b3c2/videos/ce-20261214-0905.mp4",
+   "folder": "saved",
+   "issue_number": 132,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/132",
+   "reviewed_at": "2026-12-14T09:26:19.542227+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261214-0905/49253981556-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-14T08:20:05.450526+00:00"
+ "updated_at": "2026-12-14T09:26:19.542227+00:00"
 }
