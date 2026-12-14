@@ -1310,14 +1310,6 @@
   },
   {
     "topic": "How a seatbelt knows when to lock",
-    "visual_family": "seatbelt_retractor",
-    "owner": "49209688920",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "seatbelt"
-  },
-  {
-    "topic": "How a seatbelt knows when to lock",
     "mechanism": "seatbelt",
     "visual_family": "seatbelt_retractor",
     "state": "created",
