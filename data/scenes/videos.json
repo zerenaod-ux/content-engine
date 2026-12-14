@@ -3287,5 +3287,15 @@
   "source_run": "49217182101",
   "media_commit": "2c7ccb9e78d7ef399eab7a3636c13c27e24004ba",
   "owner_approved": false
+ },
+ {
+  "date": "2026-12-14",
+  "tag": "ce-20261214-0905",
+  "title": "The Secret Ball Inside Your Seatbelt",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@dd4aec686c1d66e0ae0cfd01878d5448dc75b3c2/videos/ce-20261214-0905.mp4",
+  "topic": "How a seatbelt knows when to lock (3D)",
+  "topic_key": "seatbelt-3d",
+  "generation_origin": "claude-3d-blender-test",
+  "production_evidence": null
  }
 ]
