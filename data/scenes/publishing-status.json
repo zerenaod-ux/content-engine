@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-14T19:35:41.309186+00:00",
+  "checked_at": "2026-12-14T19:56:35.919239+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -1739,6 +1739,30 @@
           }
         ]
       }
+    },
+    {
+      "tag": "ce-20261214-2005",
+      "title": "Why Roller Coasters Clack Uphill",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
     }
   ],
   "timezone": "America/Chicago",
@@ -1772,10 +1796,10 @@
         "source_updated_at": "2026-12-11T05:56:54.012Z"
       },
       "tiktok": {
-        "views": 908.0,
-        "reactions": 43.0,
+        "views": 1186.0,
+        "reactions": 49.0,
         "reported_posts": 7,
-        "source_updated_at": "2026-12-11T13:10:59.928Z"
+        "source_updated_at": "2026-12-14T19:42:39.563Z"
       }
     },
     "scope": "recent 20 published posts",
