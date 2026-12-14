@@ -3347,5 +3347,15 @@
   "topic_key": "automatic-watch-3d",
   "generation_origin": "claude-3d-blender",
   "production_evidence": null
+ },
+ {
+  "date": "2026-12-14",
+  "tag": "ce-20261214-1906",
+  "title": "How a Sewing Machine Ties Every Stitch",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@0f1d53011e8b9d00d7f6e67726c9da9d47c26ada/videos/ce-20261214-1906.mp4",
+  "topic": "How a sewing machine hook makes a lock stitch (3D)",
+  "topic_key": "sewing-machine-3d",
+  "generation_origin": "claude-3d-blender",
+  "production_evidence": null
  }
 ]
