@@ -252,5 +252,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: Picture check failed; nothing was rendered: beat 1 at 8.1s: too little visible detail (0.4% edges); beat 1 at 10.8s: too little visible detail (0.6% edges); beat 2 at 14.1s: flat shading (5 tones); parts look like plain boxes; beat 2 at 14.1s: too little visible detail (0.1% edges)",
     "prompt_version": "foundry-v4",
     "at": "2026-12-14T11:39:12+00:00"
+  },
+  {
+    "idea": "pepper grinder burr",
+    "reason": "No acceptable machine after 5 tries. Last problem: AttributeError: module 'studio_lib.hb' has no attribute 'head' [in your code, line 73 (function draw): hb.head(s,0,0,Z+Screw_HEIGHT+0.02,0.06,0.02, hb.sh(hb.BRASS,1.2))]",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-14T19:45:15+00:00"
   }
 ]
