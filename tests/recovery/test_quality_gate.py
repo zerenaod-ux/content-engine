@@ -1,6 +1,17 @@
 import json,tempfile,unittest
 from pathlib import Path
 from studio_lib.quality_gate import seal,require_seal
+# 2026-12-14: these fixtures were written for the pre Dec 13 length rules (6-16 words a beat, 75-105 in total,
+# 25-45 s). Dec 13 made the longer "short" profile the default, so run this module under the "legacy" profile,
+# which is still the profile for hand-written plans from before Dec 13 (studio_lib/short_format.py).
+from studio_lib import short_format as _SF
+_SAVED_RULES=None
+def setUpModule():
+    global _SAVED_RULES
+    _SAVED_RULES={k:getattr(_SF,k) for k in _SF.LEGACY_RULES}
+    _SF.use('legacy')
+def tearDownModule():
+    for k,v in (_SAVED_RULES or {}).items():setattr(_SF,k,v)
 class OutputGateTests(unittest.TestCase):
  def prepare(self,p):
   (p/'video.mp4').write_bytes(b'encoded-test-placeholder')

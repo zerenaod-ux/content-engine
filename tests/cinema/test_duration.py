@@ -1,14 +1,15 @@
 import unittest
 from unittest.mock import patch
 from types import SimpleNamespace
-from studio_lib.duration import require_duration, require_video_duration
+from studio_lib.duration import require_duration, require_video_duration, MIN_SECONDS, MAX_SECONDS
 
 
 class DurationTests(unittest.TestCase):
     def test_owner_range_is_inclusive_and_rejects_bad_measurements(self):
-        for value in (25, 32.5, 45):   # short_format.SECONDS (2026-12-09)
+        # 2026-12-14: read the bounds from short_format.SECONDS so this test follows the owner's current length rule.
+        for value in (MIN_SECONDS, (MIN_SECONDS + MAX_SECONDS) / 2, MAX_SECONDS):
             self.assertEqual(require_duration(value), value)
-        for value in (24.99, 45.01, float('nan'), float('inf'), 0):
+        for value in (MIN_SECONDS - 0.01, MAX_SECONDS + 0.01, float('nan'), float('inf'), 0):
             with self.assertRaises(ValueError):
                 require_duration(value)
 

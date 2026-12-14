@@ -3,6 +3,17 @@ from pathlib import Path
 from unittest.mock import patch
 from studio_lib.audio import _cpu_narrate,duration_speed_scale
 from studio_lib.voice_policy import VOICE,PROVIDER,VERSION
+# 2026-12-14: these fixtures were written for the pre Dec 13 length rules (6-16 words a beat, 75-105 in total,
+# 25-45 s). Dec 13 made the longer "short" profile the default, so run this module under the "legacy" profile,
+# which is still the profile for hand-written plans from before Dec 13 (studio_lib/short_format.py).
+from studio_lib import short_format as _SF
+_SAVED_RULES=None
+def setUpModule():
+    global _SAVED_RULES
+    _SAVED_RULES={k:getattr(_SF,k) for k in _SF.LEGACY_RULES}
+    _SF.use('legacy')
+def tearDownModule():
+    for k,v in (_SAVED_RULES or {}).items():setattr(_SF,k,v)
 class MeasuredPacingTests(unittest.TestCase):
  def test_natural_speed_feedback_has_hard_bounds(self):
   self.assertIsNone(duration_speed_scale(50,(40,70)))

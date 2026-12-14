@@ -6,6 +6,18 @@ import numpy as np
 from studio_lib.director import ACTIONS,validate,pose,verify
 from studio_lib.checkpoints import Checkpoint
 from studio_lib.providers import call,_UNAVAILABLE
+
+# 2026-12-14: these fixtures were written for the pre Dec 13 length rules (6-16 words a beat, 75-105 in total,
+# 25-45 s). Dec 13 made the longer "short" profile the default, so run this module under the "legacy" profile,
+# which is still the profile for hand-written plans from before Dec 13 (studio_lib/short_format.py).
+from studio_lib import short_format as _SF
+_SAVED_RULES=None
+def setUpModule():
+    global _SAVED_RULES
+    _SAVED_RULES={k:getattr(_SF,k) for k in _SF.LEGACY_RULES}
+    _SF.use('legacy')
+def tearDownModule():
+    for k,v in (_SAVED_RULES or {}).items():setattr(_SF,k,v)
 # 2026-12-09 short format: 6 to 16 words a beat, 75 to 105 words in total (studio_lib/short_format.py).
 _WORDS='This authored engineering fixture checks visible component behavior inside one controlled test stage today'.split()
 def short_say(n_beats):
