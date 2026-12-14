@@ -3377,5 +3377,15 @@
   "topic_key": "escalator-3d",
   "generation_origin": "claude-3d-blender",
   "production_evidence": null
+ },
+ {
+  "date": "2026-12-14",
+  "tag": "ce-20261214-1936",
+  "title": "Why an Elevator Can't Fall",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c01c8ed1068409c9414bf44c9146e3d2afc8d290/videos/ce-20261214-1936.mp4",
+  "topic": "How elevator safety brakes stop a fall (3D)",
+  "topic_key": "elevator-brake-3d",
+  "generation_origin": "claude-3d-blender",
+  "production_evidence": null
  }
 ]
