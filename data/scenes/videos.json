@@ -3307,5 +3307,25 @@
   "topic_key": "ballpoint-pen-3d",
   "generation_origin": "ht3d-film",
   "production_evidence": null
+ },
+ {
+  "date": "2026-12-14",
+  "tag": "ce-20261214-1825",
+  "title": "How a Wind-Up Car Stores Your Twists",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@56e268b346d8d8ac2769a2c80c5928fc09e5a523/videos/ce-20261214-1825.mp4",
+  "topic": "How a wind-up toy car stores energy (3D)",
+  "topic_key": "windup-car-3d",
+  "generation_origin": "claude-3d-blender",
+  "production_evidence": null
+ },
+ {
+  "date": "2026-12-14",
+  "tag": "ce-20261214-1826",
+  "title": "Why a Heavy Door Never Slams Shut",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@56e268b346d8d8ac2769a2c80c5928fc09e5a523/videos/ce-20261214-1826.mp4",
+  "topic": "How a hydraulic door closer works (3D)",
+  "topic_key": "door-closer-3d",
+  "generation_origin": "claude-3d-blender",
+  "production_evidence": null
  }
 ]
