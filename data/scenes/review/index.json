@@ -1501,7 +1501,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261213-2315/49182737655-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261214-0320",
+   "title": "Why a Tower Crane Doesn't Tip Over ⚙️",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@f9ac2c3fedd690b20736677a4323322f65197b7a/videos/ce-20261214-0320.mp4",
+   "folder": "saved",
+   "issue_number": 129,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/129",
+   "reviewed_at": "2026-12-14T04:19:33.825493+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261214-0320/49211395552-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-14T00:06:49.221468+00:00"
+ "updated_at": "2026-12-14T04:19:33.825493+00:00"
 }
