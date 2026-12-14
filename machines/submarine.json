@@ -172,7 +172,12 @@
   "label": {
     "from": 1,
     "to": 6,
-    "text": "Working model · simplified submarine"
+    "text": "Working model \u00b7 simplified submarine"
   },
-  "title": "submarine"
+  "title": "submarine",
+  "picture_audit": {
+    "ok": true,
+    "reason": "",
+    "at": "2026-12-13"
+  }
 }

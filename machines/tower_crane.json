@@ -168,7 +168,12 @@
   "label": {
     "from": 1,
     "to": 6,
-    "text": "Working model · simplified tower crane"
+    "text": "Working model \u00b7 simplified tower crane"
   },
-  "title": "tower crane"
+  "title": "tower crane",
+  "picture_audit": {
+    "ok": true,
+    "reason": "",
+    "at": "2026-12-13"
+  }
 }
