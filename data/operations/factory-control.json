@@ -9,11 +9,11 @@
   "due_slots": 3,
   "ready_today": 2,
   "daily_target": 3,
-  "unused_visuals": 0,
-  "should_build": false,
-  "reason": "A generation run is already active",
+  "unused_visuals": 2,
+  "should_build": true,
+  "reason": "A due generation slot needs a fresh video",
   "pending_review": 0,
-  "dispatches": 0,
-  "requested_at": 0,
-  "checked_at": "2026-12-14T01:46:31.672257+00:00"
+  "dispatches": 1,
+  "requested_at": 1797213053.1261966,
+  "checked_at": "2026-12-14T01:50:53.126170+00:00"
 }
