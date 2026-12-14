@@ -3397,5 +3397,15 @@
   "topic_key": "bike-freewheel-3d",
   "generation_origin": "claude-3d-blender",
   "production_evidence": null
+ },
+ {
+  "date": "2026-12-14",
+  "tag": "ce-20261214-2005",
+  "title": "Why Roller Coasters Clack Uphill",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@fb13dbd72ac393328854c5fcbd828bb863472a45/videos/ce-20261214-2005.mp4",
+  "topic": "Why roller coasters clack on the lift hill: the anti-rollback dog (3D)",
+  "topic_key": "coaster-clack-3d",
+  "generation_origin": "claude-3d-blender",
+  "production_evidence": null
  }
 ]
