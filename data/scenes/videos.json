@@ -3357,5 +3357,15 @@
   "topic_key": "sewing-machine-3d",
   "generation_origin": "claude-3d-blender",
   "production_evidence": null
+ },
+ {
+  "date": "2026-12-14",
+  "tag": "ce-20261214-1925",
+  "title": "How Velcro Grabs Without Glue",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@e16294450d9d0c4cf9ef1a3c9e3cc6aae44a5087/videos/ce-20261214-1925.mp4",
+  "topic": "How velcro hooks and loops grab (3D)",
+  "topic_key": "velcro-3d",
+  "generation_origin": "claude-3d-blender",
+  "production_evidence": null
  }
 ]
