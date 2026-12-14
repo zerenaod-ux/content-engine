@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "topic": "Why a tower crane does not tip over",
+    "topic_key": "crane not over tip tower",
+    "owner": "49203654363",
+    "state": "reserved",
+    "mechanism": "tower_crane",
+    "visual_family": "tower_crane_counterweight"
+  }
+]
