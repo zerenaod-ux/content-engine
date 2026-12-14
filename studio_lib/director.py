@@ -324,7 +324,7 @@ def component_picture(t,tl,plan,hidden=(),want_scene=False,zoom_scale=1.0):
     floor=getattr(module,'FLOOR',.35 if mechanism=='camera_iris' else -.1)
     def make():return Scene(t,zoom,target,az,elevation=height,raster_scale=scale,lighting=True)
     if look:
-        s,bare,clear=cinematic.split_cover(module,make,t,tl,hidden,measure=want_scene);ground,wall=cinematic.theme(mechanism)
+        s,bare,clear=cinematic.split_cover(module,make,t,tl,hidden,measure=want_scene);ground,wall=getattr(module,'THEME',None) or cinematic.theme(mechanism)   # 2026-12-13 owner: a machine may set its own world (sky, sea) instead of a studio colour
         im=cinematic.render(bare,floor,ground,wall,scale,phase=-.35+.7*t/max(1.,tl['duration']),clear=clear)
         im=Image.composite(im,Image.new('RGB',im.size,tuple(int(c*.30) for c in wall)),title_shade(im.size));d=ImageDraw.Draw(im)   # 2026-12-11: band tinted from the backdrop colour, not black. Keeps the title readable when a part passes behind it
         d.text((42*scale,65*scale),'HOW IT TICKS',font=visual_quality.font(FONT),fill=(214,185,109))
