@@ -1,0 +1,30 @@
+name: ht3d-cpu-deliver
+# 2026-12-14 (owner yes): How It Ticks 3D films render free on GitHub CPU in zerenaod-ux/shelfmade-dashboard
+# (ht3d-film-cpu). Every 30 minutes this moves each finished film to the review app: gh-pages video, videos.json
+# entry (topic_key -3d, so it posts first) and a scene-review card. The owner approves in the app himself.
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: ht3d-cpu-deliver
+  cancel-in-progress: false
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 1}
+      - uses: actions/checkout@v4
+        with: {ref: gh-pages, path: pages, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo rm -f /var/lib/man-db/auto-update; timeout 300 sudo apt-get update -qq; timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+      - run: |
+          for d in . pages; do git -C $d config user.name 'github-actions[bot]'; git -C $d config user.email '41898282+github-actions[bot]@users.noreply.github.com'; done
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: python publish/ht3d_cpu_deliver.py pages
