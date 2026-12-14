@@ -1514,7 +1514,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261214-0320/49211395552-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261214-0308",
+   "title": "How a Submarine Sinks and Floats Up ⚙️",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@ce9c79ca10e34bddc8b76d700058a4929ea8ecde/videos/ce-20261214-0308.mp4",
+   "folder": "saved",
+   "issue_number": 128,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/128",
+   "reviewed_at": "2026-12-14T04:22:28.333957+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261214-0308/49211415022-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-14T04:19:33.825493+00:00"
+ "updated_at": "2026-12-14T04:22:28.333957+00:00"
 }
