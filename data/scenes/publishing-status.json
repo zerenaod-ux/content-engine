@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-14T09:10:29.495192+00:00",
+  "checked_at": "2026-12-14T09:29:24.241444+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -1551,6 +1551,30 @@
     {
       "tag": "ce-20261214-0308",
       "title": "How a Submarine Sinks and Floats Up \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261214-0905",
+      "title": "The Secret Ball Inside Your Seatbelt",
       "platforms": {
         "youtube": [
           {
