@@ -3429,5 +3429,17 @@
   "production_evidence": null,
   "sound": "each part its own sound + title badge, no subtitles (batch 2, 2026-12-14)",
   "gpu_seconds": 3213
+ },
+ {
+  "date": "2026-12-14",
+  "tag": "ce-20261214-1641-chairlift",
+  "title": "How Your Office Chair Lifts You",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@ed2c779bfcb5418923bcd87d08a08c3b48fe3255/videos/ce-20261214-1641-chairlift.mp4",
+  "topic": "How an office chair goes up and down (3D)",
+  "topic_key": "chair-lift-3d",
+  "generation_origin": "claude-3d-blender",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (batch 2, 2026-12-14)",
+  "gpu_seconds": 3340
  }
 ]
