@@ -1,5 +1,58 @@
 [
  {
+  "mechanism": "seatbelt",
+  "format": "short",
+  "topic": "How a seatbelt knows when to lock",
+  "plan": {
+   "title": "How a Seatbelt Knows When to Lock",
+   "hook": "The secret ball inside your seatbelt",
+   "beats": [
+    {
+     "action": "problem",
+     "say": "This seatbelt slides out easily. So how does it grab you in a crash?",
+     "camera": "wide"
+    },
+    {
+     "action": "xray",
+     "say": "Look inside the car! The belt is rolled up on a spool right beside the seat.",
+     "camera": "mechanism",
+     "motion_cue": "look inside"
+    },
+    {
+     "action": "spool",
+     "say": "Lean forward, and the spool turns to let more belt out, while a spring keeps pulling back.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "secret",
+     "say": "Down here hides the secret: a tiny steel ball resting in a little cup, under a lever.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "brake",
+     "say": "Now the car brakes hard! The ball keeps rolling forward and kicks the small lever up.",
+     "camera": "mechanism",
+     "motion_cue": "brakes hard"
+    },
+    {
+     "action": "lock",
+     "say": "The lever hooks into the teeth on the spool, so the belt locks tight and holds you.",
+     "camera": "mechanism"
+    },
+    {
+     "action": "release",
+     "say": "When the car settles, the ball rolls back, the lever drops, and the spring winds the belt in.",
+     "camera": "follow"
+    },
+    {
+     "action": "drive",
+     "say": "Every time you drive, that tiny steel ball is ready to lock your belt in a blink.",
+     "camera": "wide"
+    }
+   ]
+  }
+ },
+ {
   "mechanism": "canal_lock",
   "topic": "How a canal lock lifts a boat up a waterfall",
   "plan": {

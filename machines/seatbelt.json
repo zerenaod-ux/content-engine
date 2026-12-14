@@ -1,0 +1,176 @@
+{
+  "key": "seatbelt",
+  "module": "studio_lib.seatbelt",
+  "family": "seatbelt_retractor",
+  "pattern": "\\b(seat\\ ?belts?|belt\\ retractors?|inertia\\ reels?)\\b",
+  "detect": "seat\\ ?belts?|belt\\ retractors?|inertia\\ reels?",
+  "block": "(?!x)x",
+  "description": "A car in side view with Tick the little robot in the seat; an x-ray sweep shows the seatbelt's spool, its return spring, and the hidden sensor: a steel ball in a cup under a small lever. When the car brakes hard the ball rolls forward, lifts the lever into the spool's teeth and the belt locks; when the car settles the belt is free again",
+  "actions": [
+    "problem",
+    "xray",
+    "spool",
+    "secret",
+    "brake",
+    "lock",
+    "release",
+    "drive"
+  ],
+  "facts": {
+    "problem": "A car drives along. Tick, a small robot in the seat, pulls the seatbelt out slowly and it slides out freely.",
+    "xray": "An x-ray sweep shows the inside: the belt webbing is wound on a spool in the retractor, low in the pillar beside the seat.",
+    "spool": "When the wearer leans forward slowly, the spool turns and lets more belt out; a coiled return spring keeps pulling the belt back in.",
+    "secret": "Under the spool's toothed wheel sits the vehicle-sensitive sensor of an emergency locking retractor: a small steel ball resting in a cup, with a light lever (pawl) resting on it.",
+    "brake": "When the car brakes hard, the ball keeps moving forward by inertia, rolls up the side of its cup and pushes the lever up.",
+    "lock": "The lever catches the ratchet teeth on the spool, so the spool cannot turn and the belt locks and holds the wearer.",
+    "release": "When the car settles, the ball rolls back into the bottom of its cup, the lever drops away from the teeth, and the return spring winds the slack belt back in.",
+    "drive": "The car drives on with the belt free again, ready to lock the next time the car stops suddenly."
+  },
+  "source": "https://auto.howstuffworks.com/car-driving-safety/safety-regulatory-devices/seatbelt4.htm",
+  "contract": {
+    "subjects": [
+      "\\b(seatbelt|belt|spool|spring|ball|cup|lever|teeth|car|brakes?|locks?)",
+      "\\b(seatbelt|belt|spool|spring|ball|cup|lever|teeth|car|brakes?|locks?)",
+      "\\b(seatbelt|belt|spool|spring|ball|cup|lever|teeth|car|brakes?|locks?)",
+      "\\b(seatbelt|belt|spool|spring|ball|cup|lever|teeth|car|brakes?|locks?)",
+      "\\b(seatbelt|belt|spool|spring|ball|cup|lever|teeth|car|brakes?|locks?)",
+      "\\b(seatbelt|belt|spool|spring|ball|cup|lever|teeth|car|brakes?|locks?)",
+      "\\b(seatbelt|belt|spool|spring|ball|cup|lever|teeth|car|brakes?|locks?)",
+      "\\b(seatbelt|belt|spool|spring|ball|cup|lever|teeth|car|brakes?|locks?)"
+    ],
+    "moves": {
+      "0": {
+        "road": 1
+      },
+      "1": {
+        "xray": 1,
+        "road": 1
+      },
+      "2": {
+        "out": 1,
+        "lean": 1,
+        "road": 1
+      },
+      "3": {
+        "road": 1
+      },
+      "4": {
+        "ball": 1,
+        "pawl": 1,
+        "lean": 1
+      },
+      "5": {
+        "pawl": 1
+      },
+      "6": {
+        "ball": -1,
+        "pawl": -1,
+        "out": -1,
+        "lean": -1
+      },
+      "7": {
+        "road": 1
+      }
+    },
+    "holds": {
+      "0": [
+        "xray",
+        "out",
+        "ball",
+        "pawl",
+        "lean"
+      ],
+      "1": [
+        "out",
+        "ball",
+        "pawl",
+        "lean"
+      ],
+      "2": [
+        "ball",
+        "pawl",
+        "xray"
+      ],
+      "3": [
+        "xray",
+        "out",
+        "ball",
+        "pawl",
+        "lean"
+      ],
+      "4": [
+        "xray",
+        "out"
+      ],
+      "5": [
+        "road",
+        "ball",
+        "out",
+        "xray"
+      ],
+      "6": [
+        "road",
+        "xray"
+      ],
+      "7": [
+        "ball",
+        "pawl",
+        "out",
+        "xray",
+        "lean"
+      ]
+    },
+    "visible": [
+      [
+        0,
+        "car"
+      ],
+      [
+        0,
+        "tick"
+      ],
+      [
+        0,
+        "belt"
+      ],
+      [
+        1,
+        "retractor"
+      ],
+      [
+        3,
+        "retractor"
+      ]
+    ]
+  },
+  "transitions": [
+    "xray",
+    "brake"
+  ],
+  "anchors": {
+    "xray": "look|inside|spool",
+    "brake": "brakes?|hard|ball"
+  },
+  "narration_rules": [
+    {
+      "pattern": "\\b(computers?|sensors?\\s+chip|electronic\\w*|airbags?|motors?)\\b",
+      "message": "this retractor is purely mechanical: a ball, a lever and teeth"
+    },
+    {
+      "pattern": "\\b(meters?|feet|g-?force|newtons?|percent|mph|km/h)\\b",
+      "message": "no number is shown on screen"
+    },
+    {
+      "pattern": "\\b(cutaway|illustrated|simplified|animation)\\b",
+      "message": "say what the real parts do"
+    }
+  ],
+  "cue_bans": [],
+  "bounds": [],
+  "label": {
+    "from": 1,
+    "to": 6,
+    "text": "X-ray view · simplified seatbelt retractor"
+  },
+  "title": "seatbelt"
+}
