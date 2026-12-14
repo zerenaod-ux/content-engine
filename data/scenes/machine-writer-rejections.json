@@ -222,5 +222,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: The art director rejected the look (looks like a manual citrus press: 3/10, detail and beauty: 3/10; 7 needed). Their notes: [\"Replace abstract geometric blocks with recognizable citrus press parts like the press lever, cone, and base.\", \"Center and scale the model within the frame to remove empty background space.\", \"Enhance material textures and lighting for realistic render quality.\"]. Rebuild the model so it is instantly recognisable as a re",
     "prompt_version": "foundry-v4",
     "at": "2026-12-13T21:35:08+00:00"
+  },
+  {
+    "idea": "rotary cheese grater",
+    "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 2: base, tray). Not visible: crank, drum, blade, housing, hopper. Make those parts large, in front, and skipped by draw() when named in hidden",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-14T01:35:09+00:00"
   }
 ]
