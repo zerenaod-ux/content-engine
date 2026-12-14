@@ -7,13 +7,13 @@
     "19:05"
   ],
   "due_slots": 2,
-  "ready_today": 8,
+  "ready_today": 11,
   "daily_target": 3,
   "unused_visuals": 0,
   "should_build": false,
   "reason": "Daily target reached",
-  "pending_review": 6,
+  "pending_review": 7,
   "dispatches": 0,
   "requested_at": 0,
-  "checked_at": "2026-12-14T19:21:20.543203+00:00"
+  "checked_at": "2026-12-14T19:31:27.670453+00:00"
 }
