@@ -1287,13 +1287,5 @@
     "encoded_run": "49176540749",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "e360bfb0c8215ba7fc46c05f59ca2f28e8b012682cf5840b60fe6fdb29ad5618"
-  },
-  {
-    "topic": "How a submarine sinks and floats back up",
-    "visual_family": "submarine_ballast",
-    "owner": "49182210488",
-    "state": "reserved",
-    "policy": "original-idea-and-visuals-v1",
-    "mechanism": "submarine"
   }
 ]
