@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-13T23:09:59.406868+00:00",
+  "checked_at": "2026-12-14T00:09:02.488132+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -22,8 +22,8 @@
     "tiktok": {
       "returned_posts": 34,
       "statuses": {
-        "scheduled": 6,
-        "sent": 28
+        "scheduled": 5,
+        "sent": 29
       }
     }
   },
@@ -750,7 +750,7 @@
         ],
         "tiktok": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-14T00:00:00.000Z"
           }
         ]
@@ -1499,6 +1499,30 @@
           }
         ]
       }
+    },
+    {
+      "tag": "ce-20261213-2315",
+      "title": "How a Boat Climbs a Waterfall \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
     }
   ],
   "timezone": "America/Chicago",
@@ -1520,22 +1544,22 @@
     "available": true,
     "platforms": {
       "youtube": {
-        "views": 5621.0,
-        "reactions": 63.0,
-        "reported_posts": 8,
+        "views": 4496.0,
+        "reactions": 54.0,
+        "reported_posts": 7,
         "source_updated_at": "2026-12-11T22:32:19.550Z"
       },
       "instagram": {
-        "views": 665.0,
+        "views": 674.0,
         "reactions": 2.0,
         "reported_posts": 5,
-        "source_updated_at": "2026-12-13T03:00:43.864Z"
+        "source_updated_at": "2026-12-14T00:00:35.031Z"
       },
       "tiktok": {
         "views": 1407.0,
         "reactions": 67.0,
-        "reported_posts": 7,
-        "source_updated_at": "2026-12-13T20:39:49.839Z"
+        "reported_posts": 8,
+        "source_updated_at": "2026-12-11T13:10:59.928Z"
       }
     },
     "scope": "recent 20 published posts",
