@@ -3228,5 +3228,38 @@
     },
     "record_run": "49203654363",
     "record_attempt": "1"
+  },
+  {
+    "date": "2026-12-14",
+    "tag": "ce-20261214-0417",
+    "title": "How a Seatbelt Knows When to Lock \u2699\ufe0f",
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@db57112b63c1d9e3349c1caa1127dddc94e6293f/videos/ce-20261214-0417.mp4",
+    "topic": "How a seatbelt knows when to lock",
+    "topic_key": "knows lock seatbelt",
+    "generation_origin": {
+      "event": "workflow_dispatch",
+      "automatic_slot": false,
+      "run_id": "49209688920",
+      "attempt": 1,
+      "event_sha": "a3e6a113fd3f7d562429120107cf8af7d3daf66d",
+      "source_ref": "main",
+      "manual_media_edits": false
+    },
+    "production_evidence": {
+      "policy": "unattended-proof-v1",
+      "novelty_policy": "original-idea-and-visuals-v1",
+      "width": 1080,
+      "height": 1920,
+      "duration": 39.833333,
+      "media_sha256": "c0c0a56aa6bb7221d517f08a8c6f543202f20316d4b670e634abad5fea59d05c",
+      "alignment_revision": "causal-component-actions-v4",
+      "render_policy": "native-studio-1080-v1",
+      "voice": "af_heart",
+      "voice_policy": "how-it-ticks-narrator-v4-heart-clean",
+      "errors": [],
+      "owner_approved": false
+    },
+    "record_run": "49209688920",
+    "record_attempt": "1"
   }
 ]
