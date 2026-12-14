@@ -72,10 +72,10 @@ jobs:
           ms.load_all(director.COMPONENTS)
           from studio_lib.production import authored_choice
           e,why=authored_choice()   # the same check the build uses: long only if the long plan will really be built
-          fmt='long' if e and not why and e.get('format')=='long' else 'short'
+          fmt=(e.get('format') or 'legacy') if e and not why else 'short'   # plans from before Dec 13 keep their 30-35 s rules
           print('Video format:',fmt,'|',(e or {}).get('topic',''),'|',why)
-          if fmt=='long':
-              with open(os.environ['GITHUB_ENV'],'a') as f:f.write('CE_FORMAT=long\n')
+          if fmt!='short':
+              with open(os.environ['GITHUB_ENV'],'a') as f:f.write('CE_FORMAT=%s\n'%fmt)
           PY
       - name: Verify runner media tools and font before any generation
         if: steps.capacity.outputs.should_build == 'true'

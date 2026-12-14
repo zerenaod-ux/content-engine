@@ -6,9 +6,9 @@ from studio_lib.duration import require_duration, require_video_duration
 
 class DurationTests(unittest.TestCase):
     def test_owner_range_is_inclusive_and_rejects_bad_measurements(self):
-        for value in (25, 32.5, 45):   # short_format.SECONDS (2026-12-09)
+        for value in (36, 46, 56):   # short_format.SECONDS (2026-12-13 owner: about 45-50 s)
             self.assertEqual(require_duration(value), value)
-        for value in (24.99, 45.01, float('nan'), float('inf'), 0):
+        for value in (35.99, 56.01, float('nan'), float('inf'), 0):
             with self.assertRaises(ValueError):
                 require_duration(value)
 

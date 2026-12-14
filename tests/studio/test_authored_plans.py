@@ -10,7 +10,7 @@ class AuthoredPlans(unittest.TestCase):
   rows=authored.load();self.assertTrue(rows)
   for r in rows:
    with self.subTest(mechanism=r['mechanism']):
-    SF.use(r.get('format','short'))   # 2026-12-13: a "long" plan uses the one-minute rules
+    SF.use(r.get('format','legacy'))   # 2026-12-13: a "long" plan uses the one-minute rules
     try:self.assertEqual(validate(authored.plan(r)),[])
     finally:SF.use('short')
  def test_one_plan_per_machine_and_topic(self):
