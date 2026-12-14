@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-14T04:23:15.061256+00:00",
+  "checked_at": "2026-12-14T04:24:51.762420+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -1544,6 +1544,30 @@
           {
             "status": "scheduled",
             "due": "2026-12-17T02:30:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261214-0308",
+      "title": "How a Submarine Sinks and Floats Up \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ]
       }
