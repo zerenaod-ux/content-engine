@@ -7,13 +7,13 @@
     "19:05"
   ],
   "due_slots": 1,
-  "ready_today": 1,
+  "ready_today": 2,
   "daily_target": 3,
   "unused_visuals": 0,
   "should_build": false,
   "reason": "All currently due slots have output",
-  "pending_review": 0,
+  "pending_review": 1,
   "dispatches": 0,
   "requested_at": 0,
-  "checked_at": "2026-12-14T09:43:40.617398+00:00"
+  "checked_at": "2026-12-14T09:53:48.120137+00:00"
 }
