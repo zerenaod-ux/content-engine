@@ -2438,5 +2438,19 @@
     "record_run": "49194403223",
     "record_attempt": "1",
     "owner": "49194403223"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "tested component rejected: Whole-object overview clips essential physical geometry or overlaps the hook\n",
+    "date": "2026-12-14",
+    "topic": "How a submarine sinks and floats back up",
+    "title": "",
+    "subject": "submarine",
+    "keywords": [],
+    "category": "authored plan",
+    "failed": true,
+    "record_run": "49195143610",
+    "record_attempt": "1",
+    "owner": "49195143610"
   }
 ]
