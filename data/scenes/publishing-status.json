@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-14T00:10:14.088477+00:00",
+  "checked_at": "2026-12-14T04:21:42.351364+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -15,15 +15,15 @@
       "returned_posts": 35,
       "statuses": {
         "error": 4,
-        "scheduled": 6,
-        "sent": 25
+        "scheduled": 4,
+        "sent": 27
       }
     },
     "tiktok": {
       "returned_posts": 35,
       "statuses": {
-        "scheduled": 6,
-        "sent": 29
+        "scheduled": 5,
+        "sent": 30
       }
     }
   },
@@ -696,7 +696,7 @@
         ],
         "instagram": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-14T03:00:00.000Z"
           }
         ],
@@ -720,7 +720,7 @@
         ],
         "instagram": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-14T01:00:00.000Z"
           }
         ],
@@ -774,7 +774,7 @@
         ],
         "tiktok": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-14T02:30:00.000Z"
           }
         ]
@@ -1523,6 +1523,30 @@
           }
         ]
       }
+    },
+    {
+      "tag": "ce-20261214-0320",
+      "title": "Why a Tower Crane Doesn't Tip Over \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
     }
   ],
   "timezone": "America/Chicago",
@@ -1544,20 +1568,20 @@
     "available": true,
     "platforms": {
       "youtube": {
-        "views": 4496.0,
-        "reactions": 54.0,
-        "reported_posts": 7,
+        "views": 5856.0,
+        "reactions": 55.0,
+        "reported_posts": 6,
         "source_updated_at": "2026-12-11T22:32:19.550Z"
       },
       "instagram": {
-        "views": 674.0,
-        "reactions": 2.0,
-        "reported_posts": 5,
-        "source_updated_at": "2026-12-14T00:00:35.031Z"
+        "views": 689.0,
+        "reactions": 3.0,
+        "reported_posts": 6,
+        "source_updated_at": "2026-12-11T05:56:54.012Z"
       },
       "tiktok": {
-        "views": 1407.0,
-        "reactions": 67.0,
+        "views": 1135.0,
+        "reactions": 55.0,
         "reported_posts": 8,
         "source_updated_at": "2026-12-11T13:10:59.928Z"
       }
