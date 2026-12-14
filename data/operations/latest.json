@@ -37,15 +37,17 @@
       "state": "awaiting_review"
     },
     "daily-short": {
-      "run_id": "49209688920",
+      "run_id": "49231596236",
       "attempt": 1,
       "kind": "daily-short",
-      "stage": "delivered",
-      "label": "In Studio; owner review required",
-      "updated_at": "2026-12-14T04:21:11.811860+00:00",
+      "stage": "Waiting for the next scheduled slot",
+      "label": "Waiting for the next scheduled slot",
+      "updated_at": "2026-12-14T07:01:02.270650+00:00",
       "source_branch": "main",
       "owner_approved": false,
-      "state": "awaiting_review"
+      "state": "waiting_for_machine",
+      "reason": "Waiting for the next scheduled slot",
+      "retryable": false
     }
   }
 }
