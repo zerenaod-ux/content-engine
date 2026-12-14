@@ -84,3 +84,11 @@ class ReviewDecisionTests(unittest.TestCase):
         self.assertEqual([],closed);self.assertEqual(3,commands.count(['git','push']))
 
 if __name__=='__main__':unittest.main()
+
+
+def test_3d_topic_suffix_tags_are_accepted():
+    """2026-12-14: Approve failed on ce-20261214-1637-toaster (card 145) because the tag had a topic suffix."""
+    from review_lib import decisions as d
+    assert d.TAG.match('ce-20261214-1637-toaster') and d.TAG.match('ce-20261214-1641-chairlift')
+    url = 'https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@cabff57cccdd511d663b9d50a613c014bf8f8023/videos/ce-20261214-1637-toaster.mp4'
+    assert d.tag_from_url(url) == 'ce-20261214-1637-toaster'

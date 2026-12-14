@@ -10,7 +10,7 @@ import re
 import urllib.parse
 
 LABELS={'ce-approve':'saved','ce-skip':'delete'}
-TAG_TEXT=r'ce-(?:\d{8}-\d{4}(?:-cinema-\d+|-p[1-9]\d*|-\d+)?|long-\d{8}-\d{4})'
+TAG_TEXT=r'ce-(?:\d{8}-\d{4}(?:-cinema-\d+|-p[1-9]\d*|-\d+|-[a-z][a-z0-9]{1,30})?|long-\d{8}-\d{4})'  # 2026-12-14: 3D films use a topic suffix (ce-20261214-1637-toaster)
 TAG=re.compile('^'+TAG_TEXT+'$')
 
 
