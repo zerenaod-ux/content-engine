@@ -3337,5 +3337,15 @@
   "topic_key": "water-tower-3d",
   "generation_origin": "claude-3d-blender",
   "production_evidence": null
+ },
+ {
+  "date": "2026-12-14",
+  "tag": "ce-20261214-1905",
+  "title": "How a Watch Winds Itself",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@70f4108fdd8db40c2d12274c6756506b7ca4e514/videos/ce-20261214-1905.mp4",
+  "topic": "How an automatic watch winds itself (3D)",
+  "topic_key": "automatic-watch-3d",
+  "generation_origin": "claude-3d-blender",
+  "production_evidence": null
  }
 ]
