@@ -3417,5 +3417,15 @@
   "generation_origin": "claude-3d-blender",
   "production_evidence": null,
   "sound": "each part its own sound + title badge 2026-12-14"
+ },
+ {
+  "date": "2026-12-14",
+  "tag": "ht3d-throttle-toon-test",
+  "title": "This Is Not the Gas Pedal",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@fa109091510e3e7f49eb1842d8200598365e866b/videos/ht3d-throttle-toon-test.mp4",
+  "topic": "How the throttle works (cartoon explainer style test)",
+  "topic_key": "throttle-toon-test",
+  "generation_origin": "ht3d-film",
+  "production_evidence": null
  }
 ]
