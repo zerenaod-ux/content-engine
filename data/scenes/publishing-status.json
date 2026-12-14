@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-14T19:33:08.436515+00:00",
+  "checked_at": "2026-12-14T19:35:13.811535+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -1647,6 +1647,78 @@
     {
       "tag": "ce-20261214-1826",
       "title": "Why a Heavy Door Never Slams Shut",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261214-1825",
+      "title": "How a Wind-Up Car Stores Your Twists",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261214-1935",
+      "title": "Why Escalator Steps Fold Flat",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261214-1936",
+      "title": "Why an Elevator Can't Fall",
       "platforms": {
         "youtube": [
           {
