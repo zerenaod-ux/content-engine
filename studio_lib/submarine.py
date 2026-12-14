@@ -43,13 +43,13 @@ def draw(s,t,tl,hidden=()):
  if 'sea' not in hidden:
   for k in range(8):   # sea in bands, darker with depth (also gives the picture its shades)
    z0=SEA+k*(SURF-SEA)/8;z1=z0+(SURF-SEA)/8
-   _block(s,-3.6,3.6,z0,z1,.25,.8,hb.sh(SEA_C,.72+.05*k),.01)
-  _block(s,-3.6,3.6,.7,SEA,-1.0,.8,SAND,.03)
+   _block(s,-3.1,3.1,z0,z1,.25,.8,hb.sh(SEA_C,.72+.05*k),.01)
+  _block(s,-3.1,3.1,.7,SEA,-1.0,.8,SAND,.03)
   for k in range(9):   # waves on top
-   xx=-3.4+((k*.8+t*.5)%6.8)
+   xx=-3.0+((k*.8+t*.5)%5.5)
    _block(s,xx,xx+.5,SURF-.04,SURF+.06,-1.0,-.9,(170,214,240),.02)
   for k,(fx,fz) in enumerate(((-2.6,2.2),(2.4,3.4),(-0.4,1.7))):   # three small fish swimming
-   xx=-3.3+((fx+3.3+t*.4*(1+k*.3))%6.6)
+   xx=-2.7+((fx+2.7+t*.4*(1+k*.3))%5.2)
    P.disc(s,(xx,0,fz),.13,-.2,(250,140,60) if k%2 else (120,220,160),n=16)
    _block(s,xx-.24,xx-.12,fz-.08,fz+.08,-.24,-.16,(250,140,60) if k%2 else (120,220,160),.02)
  if 'treasure' not in hidden:
