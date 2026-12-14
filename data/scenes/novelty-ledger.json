@@ -1297,5 +1297,13 @@
     "encoded_run": "49202195387",
     "policy": "original-idea-and-visuals-v1",
     "media_sha256": "1a167a52027f89b122323e3dcfef253e1ee7d45f4d725fe1f3b2aea76213f3af"
+  },
+  {
+    "topic": "Why a tower crane does not tip over",
+    "visual_family": "tower_crane_counterweight",
+    "owner": "49203654363",
+    "state": "reserved",
+    "policy": "original-idea-and-visuals-v1",
+    "mechanism": "tower_crane"
   }
 ]
