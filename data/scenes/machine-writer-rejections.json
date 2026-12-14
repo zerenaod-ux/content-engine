@@ -240,5 +240,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 1: body). Not visible: handle_left, handle_right, spring, hinge, cover. Make those parts large, in front, and skipped by draw() when named in hidden",
     "prompt_version": "foundry-v4",
     "at": "2026-12-14T05:35:43+00:00"
+  },
+  {
+    "idea": "mechanical doorbell chime",
+    "reason": "No acceptable machine after 5 tries. Last problem: draw() reads hx before it is certainly assigned (line 66): assign hx=0.0 at the top of the function, before any if/for",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-14T07:34:06+00:00"
   }
 ]
