@@ -3297,5 +3297,15 @@
   "topic_key": "seatbelt-3d",
   "generation_origin": "claude-3d-blender-test",
   "production_evidence": null
+ },
+ {
+  "date": "2026-12-14",
+  "tag": "ce-20261214-0942",
+  "title": "The Tiny Ball That Writes for You",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@9a0bfbce1fdb30f33d6a4750d69022fe316cd376/videos/ce-20261214-0942.mp4",
+  "topic": "How a ballpoint pen writes without leaking (3D)",
+  "topic_key": "ballpoint-pen-3d",
+  "generation_origin": "ht3d-film",
+  "production_evidence": null
  }
 ]
