@@ -102,10 +102,20 @@ def create_approved_post(inp):
         time.sleep(8*(attempt+1))
     return response
 
-def newest_waiting(approved,state,platform):
+def three_d_tags():
+    """Owner 2026-12-14: post 3D How It Ticks videos first; older 2D videos only when no approved 3D video is waiting.
+    A video is 3D when its review entry's topic_key ends in '-3d' (data/scenes/videos.json)."""
+    try:
+        return {x['tag'] for x in json.loads((B / 'data' / 'scenes' / 'videos.json').read_text())
+                if str(x.get('topic_key') or '').endswith('-3d')}
+    except Exception:
+        return set()
+
+def newest_waiting(approved,state,platform,three_d=None):
     # Existing scheduled/published entries are never canceled or re-queued.
+    three_d = three_d_tags() if three_d is None else three_d
     return sorted((item for item in approved if item['tag']+'/'+platform not in state.get('done',{})),
-        key=lambda item:(item.get('reviewed_at',''),item['tag']),reverse=True)
+        key=lambda item:(item['tag'] in three_d,item.get('reviewed_at',''),item['tag']),reverse=True)
 
 def main():
     if not CFG.get('enabled', True):
