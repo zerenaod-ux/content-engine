@@ -1566,7 +1566,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261214-0905/49253981556-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261214-0942",
+   "title": "The Tiny Ball That Writes for You",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@9a0bfbce1fdb30f33d6a4750d69022fe316cd376/videos/ce-20261214-0942.mp4",
+   "folder": "saved",
+   "issue_number": 133,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/133",
+   "reviewed_at": "2026-12-14T09:56:07.246481+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261214-0942/49259356060-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-14T09:26:19.542227+00:00"
+ "updated_at": "2026-12-14T09:56:07.246481+00:00"
 }
