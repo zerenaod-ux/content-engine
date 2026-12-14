@@ -2504,5 +2504,17 @@
     "category": "authored plan",
     "record_run": "49203654363",
     "record_attempt": "1"
+  },
+  {
+    "techniques": [],
+    "failure_cause": "",
+    "date": "2026-12-14",
+    "topic": "How a seatbelt knows when to lock",
+    "title": "How a Seatbelt Knows When to Lock \u2699\ufe0f",
+    "subject": "seatbelt",
+    "keywords": [],
+    "category": "authored plan",
+    "record_run": "49209688920",
+    "record_attempt": "1"
   }
 ]
