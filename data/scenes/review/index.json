@@ -1644,7 +1644,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261214-1936/49373363235-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261214-2005",
+   "title": "Why Roller Coasters Clack Uphill",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@fb13dbd72ac393328854c5fcbd828bb863472a45/videos/ce-20261214-2005.mp4",
+   "folder": "saved",
+   "issue_number": 143,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/143",
+   "reviewed_at": "2026-12-14T19:54:07.538520+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261214-2005/49377998095-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-14T19:32:38.731416+00:00"
+ "updated_at": "2026-12-14T19:54:07.538520+00:00"
 }
