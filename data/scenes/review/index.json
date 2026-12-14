@@ -1527,7 +1527,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261214-0308/49211415022-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261214-0417",
+   "title": "How a Seatbelt Knows When to Lock ⚙️",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@db57112b63c1d9e3349c1caa1127dddc94e6293f/videos/ce-20261214-0417.mp4",
+   "folder": "delete",
+   "issue_number": 130,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/130",
+   "reviewed_at": "2026-12-14T04:27:24.443879+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": false,
+   "record": "delete/ce-20261214-0417/49212316572-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-14T04:22:28.333957+00:00"
+ "updated_at": "2026-12-14T04:27:24.443879+00:00"
 }
