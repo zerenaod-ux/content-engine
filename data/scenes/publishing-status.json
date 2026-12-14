@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-14T20:24:09.724732+00:00",
+  "checked_at": "2026-12-14T20:27:49.051790+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -1767,6 +1767,78 @@
     {
       "tag": "ce-20261214-1955",
       "title": "Why a Bike Clicks When You Coast",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261214-1905",
+      "title": "How a Watch Winds Itself",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261214-1906",
+      "title": "How a Sewing Machine Ties Every Stitch",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261214-1925",
+      "title": "How Velcro Grabs Without Glue",
       "platforms": {
         "youtube": [
           {
