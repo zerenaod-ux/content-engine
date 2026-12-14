@@ -3327,5 +3327,15 @@
   "topic_key": "door-closer-3d",
   "generation_origin": "claude-3d-blender",
   "production_evidence": null
+ },
+ {
+  "date": "2026-12-14",
+  "tag": "ce-20261214-1840",
+  "title": "Why a Water Tower Needs No Pump",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c76e00ed75cd65a8eee686567fe1452e7d489c42/videos/ce-20261214-1840.mp4",
+  "topic": "How a water tower pushes water to your tap (3D)",
+  "topic_key": "water-tower-3d",
+  "generation_origin": "claude-3d-blender",
+  "production_evidence": null
  }
 ]
