@@ -3417,5 +3417,17 @@
   "generation_origin": "claude-3d-blender",
   "production_evidence": null,
   "sound": "each part its own sound + title badge 2026-12-14"
+ },
+ {
+  "date": "2026-12-14",
+  "tag": "ce-20261214-1637-toaster",
+  "title": "How a Toaster Knows When to Pop",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@cabff57cccdd511d663b9d50a613c014bf8f8023/videos/ce-20261214-1637-toaster.mp4",
+  "topic": "How a toaster knows when to pop (3D)",
+  "topic_key": "toaster-3d",
+  "generation_origin": "claude-3d-blender",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (batch 2, 2026-12-14)",
+  "gpu_seconds": 3213
  }
 ]
