@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-15T12:12:14.764974+00:00",
+  "checked_at": "2026-12-15T12:30:40.814168+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -1904,6 +1904,30 @@
           {
             "status": "scheduled",
             "due": "2026-12-18T00:00:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261215-0013-gearyep001",
+      "title": "Geary and the Five Balloons",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ]
       }
