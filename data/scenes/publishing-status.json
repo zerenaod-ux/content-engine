@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-15T12:56:26.684160+00:00",
+  "checked_at": "2026-12-15T13:00:31.763101+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -1959,6 +1959,30 @@
     {
       "tag": "ce-20261214-1805-deadbolt",
       "title": "How a Deadbolt Really Locks Your Door",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261214-1806-gatearm",
+      "title": "How a Parking Gate Knows You Are There",
       "platforms": {
         "youtube": [
           {
