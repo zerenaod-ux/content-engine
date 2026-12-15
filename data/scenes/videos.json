@@ -3484,5 +3484,18 @@
   "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
   "gpu_seconds": 0,
   "source_release": "ht3d-deadbolt-49461932761"
+ },
+ {
+  "date": "2026-12-14",
+  "tag": "ce-20261214-1806-gatearm",
+  "title": "How a Parking Gate Knows You Are There",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@23bd0744e672383c30e5db88bff99d7f2b21dbb5/videos/ce-20261214-1806-gatearm.mp4",
+  "topic": "How a Parking Gate Knows You Are There (3D)",
+  "topic_key": "gate-arm-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-gate_arm-49505046310"
  }
 ]

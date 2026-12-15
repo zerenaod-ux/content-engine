@@ -53,7 +53,13 @@
    "topic": "gate_arm",
    "tag": "ce-20261214-1806-gatearm",
    "title": "How a Parking Gate Knows You Are There",
-   "topic_key": "gate-arm-3d"
+   "topic_key": "gate-arm-3d",
+   "checked_release": "ht3d-gate_arm-49505046310",
+   "delivered": true,
+   "issue": 150,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@23bd0744e672383c30e5db88bff99d7f2b21dbb5/videos/ce-20261214-1806-gatearm.mp4",
+   "seconds": 47.9,
+   "problem": null
   },
   {
    "topic": "cuckoo_clock",
