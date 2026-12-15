@@ -1800,7 +1800,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261214-1802-dogleash/49602779006-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261215-1349-gearyep002",
+   "title": "Bea's Muddy Day",
+   "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-1349-gearyep002.mp4",
+   "folder": "saved",
+   "issue_number": 152,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/152",
+   "reviewed_at": "2026-12-15T20:00:26.822682+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261215-1349-gearyep002/49633929399-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-15T17:29:26.705324+00:00"
+ "updated_at": "2026-12-15T20:00:26.822682+00:00"
 }
