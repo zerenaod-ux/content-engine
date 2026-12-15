@@ -87,8 +87,11 @@ def main(now=None):
     todo = waiting(cfg, state)
     taken = {v['due'] for v in state['done'].values() if v.get('due')}
     plan = []
+    post_now = set(cfg.get('post_now') or [])   # owner 2026-12-15: these tags post right away (episode now, first Short at 4 PM today)
     for key, kind, v, url, title in todo:
         free = slots(kind, cfg, taken, now)
+        if key.split('/')[0] in post_now and kind == 'episode':
+            free = [(now + datetime.timedelta(minutes=15)).strftime('%Y-%m-%dT%H:%M:00.000Z')] + free
         if not free: continue
         taken.add(free[0]); plan.append((key, kind, url, title, free[0]))
     print(('LIVE' if LIVE else 'DRY-RUN'), f'waiting {len(todo)}, would book {len(plan)}')
