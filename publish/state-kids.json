@@ -6,5 +6,14 @@
    "at": "2026-12-15T12:30:56+00:00"
   }
  },
- "failed": {}
+ "failed": {
+  "ce-20261215-0013-gearyep001/short1": {
+   "why": "{\"data\": {\"createPost\": {\"message\": \"You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.\"}}}",
+   "at": "2026-12-15T12:37:21+00:00"
+  },
+  "ce-20261215-0013-gearyep001/short2": {
+   "why": "{\"data\": {\"createPost\": {\"message\": \"You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.\"}}}",
+   "at": "2026-12-15T12:37:21+00:00"
+  }
+ }
 }
