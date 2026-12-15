@@ -38,6 +38,16 @@
     "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-1448-gearyep003-short3.mp4"
    ],
    "problem": "superseded: party re-rendered (Bea faces the camera, no Geary spin, road continues); kids-ep003-49644962989 is delivered instead"
+  },
+  "kids-ep003-49644962989": {
+   "tag": "ce-20261215-1509-gearyep003",
+   "issue": 154,
+   "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-1509-gearyep003.mp4",
+   "shorts": [
+    "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-1509-gearyep003-short1.mp4",
+    "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-1509-gearyep003-short2.mp4",
+    "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-1509-gearyep003-short3.mp4"
+   ]
   }
  }
 }
