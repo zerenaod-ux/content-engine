@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-15T13:00:55.522755+00:00",
+  "checked_at": "2026-12-15T17:34:00.504195+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -1983,6 +1983,30 @@
     {
       "tag": "ce-20261214-1806-gatearm",
       "title": "How a Parking Gate Knows You Are There",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261214-1802-dogleash",
+      "title": "How a Retractable Dog Leash Works",
       "platforms": {
         "youtube": [
           {
