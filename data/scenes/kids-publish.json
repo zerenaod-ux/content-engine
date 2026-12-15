@@ -1,6 +1,6 @@
 {
  "enabled": true,
- "note": "Geary Town publishing (owner 2026-12-14). YouTube only, made for kids, Education. Only cards Naod approves are posted (the autopilot skips kids cards). Turn off: enabled false. post_now: tags whose episode posts 15 minutes after booking instead of the next Mon/Wed/Fri slot (Naod 2026-12-15: ep001 today). hold_shorts: Shorts are not booked (2026-12-15: the first cut showed the wide episode inside a tall frame with Geary tiny; re-cut as a tall crop first). 2026-12-15 6:36 AM: Naod approved the tall re-cut Shorts and asked to post them now.",
+ "note": "Geary Town publishing (owner 2026-12-14). YouTube only, made for kids, Education. Only cards Naod approves are posted (the autopilot skips kids cards). Turn off: enabled false. post_now: tags whose episode posts 15 minutes after booking instead of the next Mon/Wed/Fri slot (Naod 2026-12-15: ep001 today). hold_shorts: Shorts are not booked (2026-12-15: the first cut showed the wide episode inside a tall frame with Geary tiny; re-cut as a tall crop first). 2026-12-15 6:36 AM: Naod approved the tall re-cut Shorts and asked to post them now. 2026-12-15: Buffer allows this YouTube channel 1 post a day, so each day gets one post: episodes on Mon/Wed/Fri 7:30 AM, Shorts at 4 PM on any other free day but Sunday (all times Central).",
  "buffer_channel_id": "6b20c949b77058c040ca5b1f",
  "timezone": "America/Chicago",
  "slots": {

@@ -48,7 +48,7 @@ def slots(kind, cfg, taken, now):
         if d.weekday() not in rule['weekdays']: continue
         s = datetime.datetime(d.year, d.month, d.day, h, m, tzinfo=tz)
         z = s.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
-        if s >= earliest and z not in taken: out.append(z)
+        if s >= earliest and z not in taken and z[:10] not in {t[:10] for t in taken}: out.append(z)   # 1 post a day (YouTube limit via Buffer)
     return out
 
 
@@ -90,9 +90,9 @@ def main(now=None):
     post_now = set(cfg.get('post_now') or [])   # owner 2026-12-15: these tags post right away (episode now, first Short at 4 PM today)
     for key, kind, v, url, title in todo:
         free = slots(kind, cfg, taken, now)
-        if key.split('/')[0] in post_now:   # episode 15 min after booking, each Short 10 min after the one before
-            k_ = 0 if kind == 'episode' else int(key.rsplit('short', 1)[1])
-            free = [z for z in [(now + datetime.timedelta(minutes=15 + 10 * k_)).strftime('%Y-%m-%dT%H:%M:00.000Z')] if z not in taken] + free
+        if key.split('/')[0] in post_now and kind == 'episode':   # the episode 15 min after booking (still 1 post a day)
+            z = (now + datetime.timedelta(minutes=15)).strftime('%Y-%m-%dT%H:%M:00.000Z')
+            if z[:10] not in {t[:10] for t in taken}: free = [z] + free
         if not free: continue
         taken.add(free[0]); plan.append((key, kind, url, title, free[0]))
     print(('LIVE' if LIVE else 'DRY-RUN'), f'waiting {len(todo)}, would book {len(plan)}')
