@@ -66,8 +66,8 @@ def main():
         if subprocess.run(['git','diff','--cached','--quiet']).returncode:
             subprocess.run(['git','commit','-m','File How It Ticks review decisions'],check=True)
             for attempt in range(3):
-                subprocess.run(['git','pull','--rebase'],check=True)
-                if subprocess.run(['git','push']).returncode==0:break
+                subprocess.run(['git','pull','--rebase','--no-tags','origin','main'],check=True)
+                if subprocess.run(['git','push','origin','HEAD:main']).returncode==0:break
             else:raise RuntimeError('Folder records could not be saved; cards remain open.')
         # Durable folder records exist on the remote before cards leave Review.
         for number in completed:
