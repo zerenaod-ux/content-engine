@@ -1,14 +1,13 @@
 {
-  "checked_at": "2026-12-15T18:07:04.921691+00:00",
+  "checked_at": "2026-12-15T20:04:51.070042+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
     "youtube": {
-      "returned_posts": 37,
+      "returned_posts": 32,
       "statuses": {
         "error": 6,
-        "scheduled": 6,
-        "sent": 25
+        "sent": 26
       }
     },
     "instagram": {
@@ -1602,8 +1601,8 @@
       "platforms": {
         "youtube": [
           {
-            "status": "scheduled",
-            "due": "2026-12-15T18:30:00.000Z"
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ],
         "instagram": [
@@ -1698,8 +1697,8 @@
       "platforms": {
         "youtube": [
           {
-            "status": "scheduled",
-            "due": "2026-12-17T18:30:00.000Z"
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ],
         "instagram": [
@@ -1818,8 +1817,8 @@
       "platforms": {
         "youtube": [
           {
-            "status": "scheduled",
-            "due": "2026-12-16T18:30:00.000Z"
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ],
         "instagram": [
@@ -1962,8 +1961,8 @@
       "platforms": {
         "youtube": [
           {
-            "status": "scheduled",
-            "due": "2026-12-20T18:30:00.000Z"
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ],
         "instagram": [
@@ -1986,8 +1985,8 @@
       "platforms": {
         "youtube": [
           {
-            "status": "scheduled",
-            "due": "2026-12-19T18:30:00.000Z"
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ],
         "instagram": [
@@ -2010,8 +2009,32 @@
       "platforms": {
         "youtube": [
           {
-            "status": "scheduled",
-            "due": "2026-12-18T18:30:00.000Z"
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261215-1349-gearyep002",
+      "title": "Bea's Muddy Day",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ],
         "instagram": [
@@ -2031,9 +2054,7 @@
   ],
   "timezone": "America/Chicago",
   "posting_slots": {
-    "youtube": [
-      "12:30"
-    ],
+    "youtube": [],
     "tiktok": [
       "18:00",
       "20:30"
@@ -2049,7 +2070,7 @@
       "youtube": {
         "views": 4546.0,
         "reactions": 64.0,
-        "reported_posts": 5,
+        "reported_posts": 6,
         "source_updated_at": "2026-12-11T22:32:19.550Z"
       },
       "instagram": {
@@ -2059,10 +2080,10 @@
         "source_updated_at": "2026-12-14T13:26:19.499Z"
       },
       "tiktok": {
-        "views": 1353.0,
-        "reactions": 52.0,
-        "reported_posts": 9,
-        "source_updated_at": "2026-12-15T03:15:01.331Z"
+        "views": 1234.0,
+        "reactions": 44.0,
+        "reported_posts": 8,
+        "source_updated_at": "2026-12-15T18:43:04.924Z"
       }
     },
     "scope": "recent 20 published posts",
