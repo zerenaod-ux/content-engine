@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-15T12:30:59.059196+00:00",
+  "checked_at": "2026-12-15T12:34:41.884335+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -1911,6 +1911,30 @@
     {
       "tag": "ce-20261215-0013-gearyep001",
       "title": "Geary and the Five Balloons",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261214-1804-powerwindow",
+      "title": "How a Car Window Goes Up",
       "platforms": {
         "youtube": [
           {
