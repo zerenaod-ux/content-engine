@@ -1748,7 +1748,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261215-0013-gearyep001/49535883316-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261214-1804-powerwindow",
+   "title": "How a Car Window Goes Up",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@0f7bc126025f498fb0b0dd8af5060f550658ff99/videos/ce-20261214-1804-powerwindow.mp4",
+   "folder": "saved",
+   "issue_number": 148,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/148",
+   "reviewed_at": "2026-12-15T12:31:16.700288+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261214-1804-powerwindow/49539898402-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-15T12:26:05.356559+00:00"
+ "updated_at": "2026-12-15T12:31:16.700288+00:00"
 }
