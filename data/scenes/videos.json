@@ -3458,5 +3458,18 @@
   "production_evidence": null,
   "seconds": 185.8,
   "source_release": "kids-ep001-49470794479"
+ },
+ {
+  "date": "2026-12-14",
+  "tag": "ce-20261214-1804-powerwindow",
+  "title": "How a Car Window Goes Up",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@0f7bc126025f498fb0b0dd8af5060f550658ff99/videos/ce-20261214-1804-powerwindow.mp4",
+  "topic": "How a Car Window Goes Up (3D)",
+  "topic_key": "power-window-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-power_window-49420494149"
  }
 ]

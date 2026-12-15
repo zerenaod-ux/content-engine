@@ -1,13 +1,59 @@
 {
  "note": "How It Ticks 3D films rendered free on GitHub CPU (shelfmade-dashboard ht3d-film-cpu). publish/ht3d_cpu_deliver.py moves each finished film to the review app. Owner yes 2026-12-14.",
  "films": [
-  {"topic": "egg_timer", "tag": "ce-20261214-1800-eggtimer", "title": "How a Kitchen Timer Counts Down", "topic_key": "egg-timer-3d"},
-  {"topic": "toilet_siphon", "tag": "ce-20261214-1801-toiletflush", "title": "How a Toilet Flush Pulls It All Away", "topic_key": "toilet-siphon-3d"},
-  {"topic": "dog_leash", "tag": "ce-20261214-1802-dogleash", "title": "How a Retractable Dog Leash Works", "topic_key": "dog-leash-3d"},
-  {"topic": "disc_brake", "tag": "ce-20261214-1803-discbrake", "title": "How a Bike Disc Brake Stops You", "topic_key": "disc-brake-3d"},
-  {"topic": "power_window", "tag": "ce-20261214-1804-powerwindow", "title": "How a Car Window Goes Up", "topic_key": "power-window-3d"},
-  {"topic": "deadbolt", "tag": "ce-20261214-1805-deadbolt", "title": "How a Deadbolt Really Locks Your Door", "topic_key": "deadbolt-3d"},
-  {"topic": "gate_arm", "tag": "ce-20261214-1806-gatearm", "title": "How a Parking Gate Knows You Are There", "topic_key": "gate-arm-3d"},
-  {"topic": "cuckoo_clock", "tag": "ce-20261214-1807-cuckooclock", "title": "How a Cuckoo Clock Makes Its Bird Sing", "topic_key": "cuckoo-clock-3d"}
+  {
+   "topic": "egg_timer",
+   "tag": "ce-20261214-1800-eggtimer",
+   "title": "How a Kitchen Timer Counts Down",
+   "topic_key": "egg-timer-3d"
+  },
+  {
+   "topic": "toilet_siphon",
+   "tag": "ce-20261214-1801-toiletflush",
+   "title": "How a Toilet Flush Pulls It All Away",
+   "topic_key": "toilet-siphon-3d"
+  },
+  {
+   "topic": "dog_leash",
+   "tag": "ce-20261214-1802-dogleash",
+   "title": "How a Retractable Dog Leash Works",
+   "topic_key": "dog-leash-3d"
+  },
+  {
+   "topic": "disc_brake",
+   "tag": "ce-20261214-1803-discbrake",
+   "title": "How a Bike Disc Brake Stops You",
+   "topic_key": "disc-brake-3d"
+  },
+  {
+   "topic": "power_window",
+   "tag": "ce-20261214-1804-powerwindow",
+   "title": "How a Car Window Goes Up",
+   "topic_key": "power-window-3d",
+   "delivered": true,
+   "issue": 148,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@0f7bc126025f498fb0b0dd8af5060f550658ff99/videos/ce-20261214-1804-powerwindow.mp4",
+   "seconds": 50.6,
+   "problem": null,
+   "checked_release": "ht3d-power_window-49420494149"
+  },
+  {
+   "topic": "deadbolt",
+   "tag": "ce-20261214-1805-deadbolt",
+   "title": "How a Deadbolt Really Locks Your Door",
+   "topic_key": "deadbolt-3d"
+  },
+  {
+   "topic": "gate_arm",
+   "tag": "ce-20261214-1806-gatearm",
+   "title": "How a Parking Gate Knows You Are There",
+   "topic_key": "gate-arm-3d"
+  },
+  {
+   "topic": "cuckoo_clock",
+   "tag": "ce-20261214-1807-cuckooclock",
+   "title": "How a Cuckoo Clock Makes Its Bird Sing",
+   "topic_key": "cuckoo-clock-3d"
+  }
  ]
 }
