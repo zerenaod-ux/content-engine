@@ -79,6 +79,11 @@ def main(now=None):
     cfg = load(CFG_P, {})
     if not cfg.get('enabled'): print('Geary Town publishing is off (data/scenes/kids-publish.json)'); return 0
     state = load(STATE, {'done': {}, 'failed': {}}); now = now or datetime.datetime.now(datetime.timezone.utc)
+    if LIVE and TOKEN:   # connection check every run: the token works and can see the Geary Town channel
+        orgs = ((api('{account{organizations{id}}}').get('data') or {}).get('account') or {}).get('organizations') or []
+        ch = api('query($i:ChannelsInput!){channels(input:$i){id name service}}', {'i': {'organizationId': orgs[0]['id']}}) if orgs else {}
+        ids = [c['id'] for c in ((ch.get('data') or {}).get('channels') or [])]
+        print('Buffer connection:', 'OK, Geary Town channel visible' if cfg['buffer_channel_id'] in ids else 'PROBLEM ' + json.dumps(ch)[:300])
     todo = waiting(cfg, state)
     taken = {v['due'] for v in state['done'].values() if v.get('due')}
     plan = []
