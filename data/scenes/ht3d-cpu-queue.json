@@ -17,7 +17,13 @@
    "topic": "dog_leash",
    "tag": "ce-20261214-1802-dogleash",
    "title": "How a Retractable Dog Leash Works",
-   "topic_key": "dog-leash-3d"
+   "topic_key": "dog-leash-3d",
+   "checked_release": "ht3d-dog_leash-49523922206",
+   "delivered": true,
+   "issue": 151,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8f68604d79b02975bf5d4a7c88ac8b355753c812/videos/ce-20261214-1802-dogleash.mp4",
+   "seconds": 50.1,
+   "problem": null
   },
   {
    "topic": "disc_brake",
