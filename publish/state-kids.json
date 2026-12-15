@@ -4,16 +4,17 @@
    "remote": "6b2133022de750ba086ec069",
    "due": "2026-12-15T12:45:00.000Z",
    "at": "2026-12-15T12:30:56+00:00"
-  }
- },
- "failed": {
+  },
   "ce-20261215-0013-gearyep001/short1": {
-   "why": "{\"data\": {\"createPost\": {\"message\": \"You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.\"}}}",
-   "at": "2026-12-15T12:37:21+00:00"
+   "remote": "6b2134be2de750ba086f4a26",
+   "due": "2026-12-16T22:00:00.000Z",
+   "at": "2026-12-15T12:38:22+00:00"
   },
   "ce-20261215-0013-gearyep001/short2": {
-   "why": "{\"data\": {\"createPost\": {\"message\": \"You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day.\"}}}",
-   "at": "2026-12-15T12:37:21+00:00"
+   "remote": "6b2134bfb6c8526feec506de",
+   "due": "2026-12-17T22:00:00.000Z",
+   "at": "2026-12-15T12:38:22+00:00"
   }
- }
+ },
+ "failed": {}
 }
