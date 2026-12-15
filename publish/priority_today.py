@@ -9,6 +9,10 @@ import ce_publisher as P
 
 FIRST = [('ce-20261214-0905', 'Why a Tiny Ball Locks Your Seatbelt ⚙️'),   # owner order: seatbelt, then pen
          ('ce-20261214-0942', 'How a Tiny Ball Makes Your Pen Write ⚙️')]
+import os
+if os.environ.get('PRIORITY'):   # 2026-12-15: reusable: PRIORITY='tag|title;tag|title' and PLATFORMS='youtube' (default all three)
+    FIRST = [tuple(x.split('|', 1)) for x in os.environ['PRIORITY'].split(';') if '|' in x]
+ONLY = [p for p in os.environ.get('PLATFORMS', '').split(',') if p]
 TZ = ZoneInfo(P.CFG.get('timezone', 'America/Chicago'))
 
 
@@ -38,6 +42,7 @@ def main():
     posts = [e['node'] for e in res['data']['posts']['edges']]
     now = datetime.datetime.now(datetime.timezone.utc); report = []
     for plat in P.CHANNELS:
+        if ONLY and plat not in ONLY: continue
         slots = today_slots(plat, now)
         for (tag, title), due in zip(FIRST, slots):
             if f'{tag}/{plat}' in state['done']:
