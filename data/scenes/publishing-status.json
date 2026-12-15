@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-14T22:57:41.894632+00:00",
+  "checked_at": "2026-12-15T12:12:14.764974+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -12,18 +12,18 @@
       }
     },
     "instagram": {
-      "returned_posts": 37,
+      "returned_posts": 39,
       "statuses": {
         "error": 4,
         "scheduled": 6,
-        "sent": 27
+        "sent": 29
       }
     },
     "tiktok": {
-      "returned_posts": 36,
+      "returned_posts": 38,
       "statuses": {
         "scheduled": 6,
-        "sent": 30
+        "sent": 32
       }
     }
   },
@@ -1584,13 +1584,13 @@
         ],
         "instagram": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-15T01:00:00.000Z"
           }
         ],
         "tiktok": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-15T00:00:00.000Z"
           }
         ]
@@ -1602,19 +1602,19 @@
       "platforms": {
         "youtube": [
           {
-            "status": "error",
-            "due": "2026-12-14T22:30:00.000Z"
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ],
         "instagram": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-15T03:00:00.000Z"
           }
         ],
         "tiktok": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-15T02:30:00.000Z"
           }
         ]
@@ -1859,6 +1859,54 @@
           }
         ]
       }
+    },
+    {
+      "tag": "ce-20261214-1637-toaster",
+      "title": "How a Toaster Knows When to Pop",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "scheduled",
+            "due": "2026-12-18T03:00:00.000Z"
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "scheduled",
+            "due": "2026-12-18T02:30:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261214-1641-chairlift",
+      "title": "How Your Office Chair Lifts You",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "scheduled",
+            "due": "2026-12-18T01:00:00.000Z"
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "scheduled",
+            "due": "2026-12-18T00:00:00.000Z"
+          }
+        ]
+      }
     }
   ],
   "timezone": "America/Chicago",
@@ -1880,22 +1928,22 @@
     "available": true,
     "platforms": {
       "youtube": {
-        "views": 5856.0,
-        "reactions": 55.0,
-        "reported_posts": 7,
+        "views": 4546.0,
+        "reactions": 64.0,
+        "reported_posts": 5,
         "source_updated_at": "2026-12-11T22:32:19.550Z"
       },
       "instagram": {
-        "views": 689.0,
-        "reactions": 3.0,
+        "views": 746.0,
+        "reactions": 4.0,
         "reported_posts": 6,
-        "source_updated_at": "2026-12-11T05:56:54.012Z"
+        "source_updated_at": "2026-12-14T13:26:19.499Z"
       },
       "tiktok": {
-        "views": 1186.0,
-        "reactions": 49.0,
-        "reported_posts": 7,
-        "source_updated_at": "2026-12-14T19:42:39.563Z"
+        "views": 1353.0,
+        "reactions": 52.0,
+        "reported_posts": 9,
+        "source_updated_at": "2026-12-15T03:15:01.331Z"
       }
     },
     "scope": "recent 20 published posts",
