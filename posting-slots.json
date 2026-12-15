@@ -1,13 +1,11 @@
 {
  "enabled": true,
- "note": "How It Ticks: approved videos go to the next free slot on YouTube, TikTok and Instagram via Buffer. Times 24h in the timezone below. 2026-12-15: Buffer allows this YouTube channel ONE post a day, so YouTube has one slot (12:30); the second slot failed every day.",
+ "note": "How It Ticks: approved videos go to the next free slot on YouTube, TikTok and Instagram via Buffer. Times 24h in the timezone below. 2026-12-15: Buffer allows this YouTube channel ONE post a day, so YouTube has one slot (12:30); the second slot failed every day. 2026-12-15 12:20 PM: How It Ticks YouTube moved to the YouTube API (shelfmade-dashboard ht-yt.yml, 2 a day 12:30 and 16:30 CT); Buffer posts only TikTok and Instagram.",
  "timezone": "America/Chicago",
  "min_lead_minutes": 10,
  "buffer_queue_limit": 6,
  "slots": {
-  "youtube": [
-   "12:30"
-  ],
+  "youtube": [],
   "tiktok": [
    "18:00",
    "20:30"
