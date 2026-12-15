@@ -1,0 +1,30 @@
+name: kids-deliver
+# Geary Town (owner 2026-12-14): every 30 minutes move finished kids episodes (shelfmade-dashboard releases kids-epNNN-...)
+# to the review app: gh-pages videos, videos.json entry (channel geary-town) and a review card (labels scene-review, kids,
+# checks-ok). Naod approves kids cards himself. Posting is done only by kids-publisher.yml.
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: kids-deliver
+  cancel-in-progress: false
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 1}
+      - uses: actions/checkout@v4
+        with: {ref: gh-pages, path: pages, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo rm -f /var/lib/man-db/auto-update; timeout 300 sudo apt-get update -qq; timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+      - run: |
+          for d in . pages; do git -C $d config user.name 'github-actions[bot]'; git -C $d config user.email '41898282+github-actions[bot]@users.noreply.github.com'; done
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: python publish/kids_deliver.py pages

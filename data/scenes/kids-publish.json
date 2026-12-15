@@ -1,0 +1,12 @@
+{
+ "enabled": true,
+ "note": "Geary Town publishing (owner 2026-12-14). YouTube only, made for kids, Education. Only cards Naod approves are posted (the autopilot skips kids cards). Turn off: enabled false.",
+ "buffer_channel_id": "6b20c949b77058c040ca5b1f",
+ "timezone": "America/Chicago",
+ "slots": {
+  "episode": {"time": "07:30", "weekdays": [0, 2, 4]},
+  "short": {"time": "16:00", "weekdays": [0, 1, 2, 3, 4, 5]}
+ },
+ "ai_label": true,
+ "max_per_run": 4
+}

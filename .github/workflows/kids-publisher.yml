@@ -1,0 +1,33 @@
+name: kids-publisher
+# Geary Town (owner 2026-12-14): book approved Geary Town episodes and Shorts on the Geary Town YouTube channel through
+# Geary Town's own Buffer account (secret GEARY_BUFFER_TOKEN). Made for kids, Education. Off: data/scenes/kids-publish.json enabled false.
+on:
+  schedule:
+    - cron: '40 */3 * * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows: [content-engine-review-folders]
+    types: [completed]
+permissions:
+  contents: write
+concurrency:
+  group: kids-publisher
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env:
+          GEARY_BUFFER_TOKEN: ${{ secrets.GEARY_BUFFER_TOKEN }}
+          PUBLISH_LIVE: '1'
+        run: python publish/kids_publisher.py
+      - if: always()
+        run: |
+          git config user.name 'kids-publisher-bot'; git config user.email 'bot@users.noreply.github.com'
+          git add publish/state-kids.json; git diff --cached --quiet && exit 0
+          git commit -qm "kids publisher: state"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 6; done
