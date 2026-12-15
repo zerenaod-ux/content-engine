@@ -1,4 +1,5 @@
-"""Geary Town publisher (owner 2026-12-14): books approved Geary Town episodes and their Shorts on the Geary Town
+"""Geary Town publisher (owner 2026-12-14; Shorts only since 2026-12-15, full episodes go straight to YouTube from
+shelfmade-dashboard kids_engine/yt_kids.py): books approved Geary Town Shorts on the Geary Town
 YouTube channel through Geary Town's OWN Buffer account (secret GEARY_BUFFER_TOKEN, channel 6b20c949b77058c040ca5b1f).
 YouTube only: TikTok and Instagram are 13+ and are not used for this channel.
 
@@ -60,7 +61,8 @@ def waiting(cfg, state):
     out = []
     for i in items:
         v = vids[i['tag']]; title = (v.get('title') or 'Geary Town').strip()
-        if f"{i['tag']}/episode" not in state['done']: out.append((f"{i['tag']}/episode", 'episode', v, v['video'], title))
+        # 2026-12-15 owner rule: FULL episodes go straight to YouTube (shelfmade-dashboard kids_engine/yt_kids.py); Buffer posts Shorts only
+        if cfg.get('episodes_via_buffer') and f"{i['tag']}/episode" not in state['done']: out.append((f"{i['tag']}/episode", 'episode', v, v['video'], title))
         for k, s in enumerate([] if cfg.get('hold_shorts') else (v.get('shorts') or []), 1):   # hold_shorts: re-cut in progress
             if f"{i['tag']}/short{k}" not in state['done']: out.append((f"{i['tag']}/short{k}", 'short', v, s, title))
     return out
