@@ -3,18 +3,24 @@ on:
   issues:
     types: [labeled]
   workflow_dispatch:
+  # 2026-12-15 fix: approvals were lost when a run was cancelled in the queue; a sweep every 20 minutes files any
+  # approved card that is still open (the script reads every approved card, so a missed run is never lost).
+  schedule:
+    - cron: '3,23,43 * * * *'
   push:
     branches: [main]
     paths: [.github/workflows/review-decisions.yml, review_lib/**]
 permissions:
   contents: write
   issues: write
-concurrency:
-  group: content-engine-review-folders
-  cancel-in-progress: false
 jobs:
   file-decisions:
     if: github.event_name != 'issues' || github.event.label.name == 'ce-approve' || github.event.label.name == 'ce-skip'
+    # 2026-12-15 fix: the group sits on the job, so label events that skip the job (scene-review, checks-ok on a new
+    # card) no longer take the queue spot and cancel a waiting approval run.
+    concurrency:
+      group: content-engine-review-folders
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
