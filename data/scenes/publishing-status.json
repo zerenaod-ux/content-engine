@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-15T21:18:15.804368+00:00",
+  "checked_at": "2026-12-15T21:26:06.111673+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -2030,6 +2030,30 @@
     {
       "tag": "ce-20261215-1349-gearyep002",
       "title": "Bea's Muddy Day",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261215-1509-gearyep003",
+      "title": "Bea's Shape Stops",
       "platforms": {
         "youtube": [
           {
