@@ -3471,5 +3471,18 @@
   "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
   "gpu_seconds": 0,
   "source_release": "ht3d-power_window-49420494149"
+ },
+ {
+  "date": "2026-12-14",
+  "tag": "ce-20261214-1805-deadbolt",
+  "title": "How a Deadbolt Really Locks Your Door",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@04c00446edcdb12ed0564f15e78320211873de42/videos/ce-20261214-1805-deadbolt.mp4",
+  "topic": "How a Deadbolt Really Locks Your Door (3D)",
+  "topic_key": "deadbolt-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-deadbolt-49461932761"
  }
 ]

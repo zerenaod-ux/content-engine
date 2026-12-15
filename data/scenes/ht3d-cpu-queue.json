@@ -41,7 +41,13 @@
    "topic": "deadbolt",
    "tag": "ce-20261214-1805-deadbolt",
    "title": "How a Deadbolt Really Locks Your Door",
-   "topic_key": "deadbolt-3d"
+   "topic_key": "deadbolt-3d",
+   "checked_release": "ht3d-deadbolt-49461932761",
+   "delivered": true,
+   "issue": 149,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@04c00446edcdb12ed0564f15e78320211873de42/videos/ce-20261214-1805-deadbolt.mp4",
+   "seconds": 49.5,
+   "problem": null
   },
   {
    "topic": "gate_arm",
