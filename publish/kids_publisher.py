@@ -66,7 +66,7 @@ def waiting(cfg, state):
         for k, s in enumerate([] if cfg.get('hold_shorts') else (v.get('shorts') or []), 1):   # hold_shorts: re-cut in progress
             n = len(v.get('shorts') or [])   # 2026-12-15: Shorts are the whole episode in parts, so the title says which part
             key = f"{i['tag']}/{'part' if '-part' in s else 'short'}{k}"
-            if key not in state['done']: out.append((key, 'short', v, s, title + (f' (Part {k} of {n})' if '-part' in s and n > 1 else '')))
+            if key not in state['done'] and key not in state.get('cancelled', {}): out.append((key, 'short', v, s, title + (f' (Part {k} of {n})' if '-part' in s and n > 1 else '')))
     return out
 
 
