@@ -3441,5 +3441,22 @@
   "production_evidence": null,
   "sound": "each part its own sound + title badge, no subtitles (batch 2, 2026-12-14)",
   "gpu_seconds": 3340
+ },
+ {
+  "date": "2026-12-15",
+  "tag": "ce-20261215-0013-gearyep001",
+  "title": "Geary and the Five Balloons",
+  "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-0013-gearyep001.mp4",
+  "shorts": [
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-0013-gearyep001-short1.mp4",
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-0013-gearyep001-short2.mp4"
+  ],
+  "topic": "Geary Town kids episode: Count to Five",
+  "topic_key": "geary-ep001",
+  "channel": "geary-town",
+  "generation_origin": "claude-3d-blender",
+  "production_evidence": null,
+  "seconds": 185.8,
+  "source_release": "kids-ep001-49470794479"
  }
 ]

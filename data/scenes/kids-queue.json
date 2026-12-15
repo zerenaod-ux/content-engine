@@ -2,6 +2,15 @@
  "done": {
   "kids-ep001-gpu-49463164939": {
    "problem": "superseded: party scene re-rendered (Geary was hidden); the fixed film is delivered instead"
+  },
+  "kids-ep001-49470794479": {
+   "tag": "ce-20261215-0013-gearyep001",
+   "issue": 147,
+   "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-0013-gearyep001.mp4",
+   "shorts": [
+    "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-0013-gearyep001-short1.mp4",
+    "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-0013-gearyep001-short2.mp4"
+   ]
   }
  }
 }
