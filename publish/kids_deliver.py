@@ -101,7 +101,7 @@ def save(videos, queue, msg):
     if subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=ROOT).returncode == 0: return
     subprocess.run(['git', 'commit', '-qm', msg], check=True, cwd=ROOT)
     for _ in range(5):
-        if subprocess.run(['git', 'pull', '-q', '--rebase', 'origin', 'main'], cwd=ROOT).returncode == 0 and \
+        if subprocess.run(['git', 'pull', '-q', '--rebase', '--autostash', 'origin', 'main'], cwd=ROOT).returncode == 0 and \
            subprocess.run(['git', 'push', '-q', 'origin', 'HEAD:main'], cwd=ROOT).returncode == 0: return
     raise SystemExit('could not push videos.json / kids queue')
 
