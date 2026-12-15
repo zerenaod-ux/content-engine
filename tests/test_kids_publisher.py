@@ -29,5 +29,5 @@ def test_only_approved_kids_videos_wait(tmp_path, monkeypatch):
     (tmp_path / 'i.json').write_text(json.dumps({'items': [
         {'tag': 'ce-20261214-2330-gearyep001', 'folder': 'saved'}, {'tag': 'ce-20261214-1641-chairlift', 'folder': 'saved'}]}))
     monkeypatch.setattr(kp, 'VIDEOS', tmp_path / 'v.json'); monkeypatch.setattr(kp, 'INDEX', tmp_path / 'i.json')
-    w = kp.waiting(CFG, {'done': {'ce-20261214-2330-gearyep001/short1': {}}})
+    w = kp.waiting(dict(CFG, hold_shorts=False), {'done': {'ce-20261214-2330-gearyep001/short1': {}}})
     assert [k for k, *_ in w] == ['ce-20261214-2330-gearyep001/episode', 'ce-20261214-2330-gearyep001/short2']
