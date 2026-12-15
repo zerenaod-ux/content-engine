@@ -61,7 +61,7 @@ def waiting(cfg, state):
     for i in items:
         v = vids[i['tag']]; title = (v.get('title') or 'Geary Town').strip()
         if f"{i['tag']}/episode" not in state['done']: out.append((f"{i['tag']}/episode", 'episode', v, v['video'], title))
-        for k, s in enumerate(v.get('shorts') or [], 1):
+        for k, s in enumerate([] if cfg.get('hold_shorts') else (v.get('shorts') or []), 1):   # hold_shorts: re-cut in progress
             if f"{i['tag']}/short{k}" not in state['done']: out.append((f"{i['tag']}/short{k}", 'short', v, s, title))
     return out
 
