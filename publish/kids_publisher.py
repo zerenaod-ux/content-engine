@@ -64,7 +64,9 @@ def waiting(cfg, state):
         # 2026-12-15 owner rule: FULL episodes go straight to YouTube (shelfmade-dashboard kids_engine/yt_kids.py); Buffer posts Shorts only
         if cfg.get('episodes_via_buffer') and f"{i['tag']}/episode" not in state['done']: out.append((f"{i['tag']}/episode", 'episode', v, v['video'], title))
         for k, s in enumerate([] if cfg.get('hold_shorts') else (v.get('shorts') or []), 1):   # hold_shorts: re-cut in progress
-            if f"{i['tag']}/short{k}" not in state['done']: out.append((f"{i['tag']}/short{k}", 'short', v, s, title))
+            n = len(v.get('shorts') or [])   # 2026-12-15: Shorts are the whole episode in parts, so the title says which part
+            key = f"{i['tag']}/{'part' if '-part' in s else 'short'}{k}"
+            if key not in state['done']: out.append((key, 'short', v, s, title + (f' (Part {k} of {n})' if '-part' in s and n > 1 else '')))
     return out
 
 
@@ -86,6 +88,17 @@ def main(now=None):
         ch = api('query($i:ChannelsInput!){channels(input:$i){id name service}}', {'i': {'organizationId': orgs[0]['id']}}) if orgs else {}
         ids = [c['id'] for c in ((ch.get('data') or {}).get('channels') or [])]
         print('Buffer connection:', 'OK, Geary Town channel visible' if cfg['buffer_channel_id'] in ids else 'PROBLEM ' + json.dumps(ch)[:300])
+    for key in list(cfg.get('cancel') or []):   # 2026-12-15: take a booked post back out of Buffer (e.g. Shorts re-cut as parts)
+        rid = (state['done'].get(key) or {}).get('remote')
+        if not rid: continue
+        if not (LIVE and TOKEN): print('would cancel', key, rid); continue
+        r = api('mutation($i:DeletePostInput!){deletePost(input:$i){__typename ... on MutationError{message}}}', {'i': {'id': rid}})
+        if r.get('data') and (r['data'].get('deletePost') or {}).get('__typename') not in (None, 'MutationError') or 'not found' in json.dumps(r).lower():
+            state.setdefault('cancelled', {})[key] = state['done'].pop(key); print('  cancelled', key, rid)
+        else:
+            print('  cancel FAILED', key, json.dumps(r)[:300])
+            m = api('{__type(name:"Mutation"){fields{name}}}'); print('  mutations:', [f['name'] for f in ((m.get('data') or {}).get('__type') or {}).get('fields', [])][:60])
+        STATE.write_text(json.dumps(state, indent=1) + '\n')
     todo = waiting(cfg, state)
     taken = {v['due'] for v in state['done'].values() if v.get('due')}
     plan = []
