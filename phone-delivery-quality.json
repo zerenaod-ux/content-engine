@@ -1,12 +1,12 @@
 {
   "policy": "preserve-native-phone-v1",
-  "original_bytes": 14144401,
-  "delivered_bytes": 14144401,
+  "original_bytes": 9288105,
+  "delivered_bytes": 9288105,
   "width": 720,
   "height": 1280,
-  "duration": 44.041667,
+  "duration": 52.666667,
   "original_preserved": true,
-  "source_sha256": "acdbbcbb4b9a57c658d901070552f50983b881ad8eaed850dde13848043ac20b",
-  "delivered_sha256": "acdbbcbb4b9a57c658d901070552f50983b881ad8eaed850dde13848043ac20b",
+  "source_sha256": "9ca3f8d227c94674ea16019163ab813df89f24819f778995272d2ecca60a1761",
+  "delivered_sha256": "9ca3f8d227c94674ea16019163ab813df89f24819f778995272d2ecca60a1761",
   "errors": []
 }
