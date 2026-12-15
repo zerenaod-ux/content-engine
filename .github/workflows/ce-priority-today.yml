@@ -16,6 +16,10 @@ jobs:
         with: {ref: main}
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
+      - name: YouTube one post a day (release extra bookings)
+        if: inputs.platforms == 'youtube'
+        env: {BUFFER_TOKEN: '${{ secrets.BUFFER_TOKEN }}', PUBLISH_LIVE: '${{ vars.PUBLISH_LIVE }}', FREE_TODAY: '1'}
+        run: PYTHONPATH=. python publish/youtube_one_a_day.py
       - name: Swap today's slots
         env: {BUFFER_TOKEN: '${{ secrets.BUFFER_TOKEN }}', PUBLISH_LIVE: '${{ vars.PUBLISH_LIVE }}', PRIORITY: '${{ inputs.priority }}', PLATFORMS: '${{ inputs.platforms }}'}
         run: PYTHONPATH=. python publish/priority_today.py

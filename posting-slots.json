@@ -1,13 +1,12 @@
 {
  "enabled": true,
- "note": "How It Ticks: approved videos go to the next free slot on YouTube, TikTok and Instagram via Buffer. Times 24h in the timezone below.",
+ "note": "How It Ticks: approved videos go to the next free slot on YouTube, TikTok and Instagram via Buffer. Times 24h in the timezone below. 2026-12-15: Buffer allows this YouTube channel ONE post a day, so YouTube has one slot (12:30); the second slot failed every day.",
  "timezone": "America/Chicago",
  "min_lead_minutes": 10,
  "buffer_queue_limit": 6,
  "slots": {
   "youtube": [
-   "12:30",
-   "16:30"
+   "12:30"
   ],
   "tiktok": [
    "18:00",
