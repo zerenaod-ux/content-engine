@@ -95,11 +95,6 @@
    "due": "2026-11-20T00:00:00.000Z",
    "at": "2026-11-18T17:46:09+00:00"
   },
-  "ce-20261118-1607/youtube": {
-   "remote": "6afde9a004a6b901dd61e1ac",
-   "due": "2026-11-19T18:30:00.000Z",
-   "at": "2026-11-18T18:08:28+00:00"
-  },
   "ce-20261118-1607/instagram": {
    "remote": "6afde9a104a6b901dd61e236",
    "due": "2026-11-20T01:00:00.000Z",
@@ -134,11 +129,6 @@
    "remote": "6aff539ee5f83edb5734277a",
    "due": "2026-11-21T00:00:00.000Z",
    "at": "2026-11-19T19:52:56+00:00"
-  },
-  "ce-20261119-2047/youtube": {
-   "remote": "6aff6bf98ba5b0cdc4b03f87",
-   "due": "2026-11-20T22:30:00.000Z",
-   "at": "2026-11-19T21:36:54+00:00"
   },
   "ce-20261119-2047/instagram": {
    "remote": "6aff6bf9d606779a4dfc6496",
@@ -179,11 +169,6 @@
    "remote": "6affbacdd5f8acdd0d68c5ee",
    "due": "2026-11-22T02:30:00.000Z",
    "at": "2026-11-20T03:13:12+00:00"
-  },
-  "ce-20261122-0244/youtube": {
-   "remote": "6b025b5c846b0ee9075670a6",
-   "due": "2026-11-22T18:30:00.000Z",
-   "at": "2026-11-22T03:02:46+00:00"
   },
   "ce-20261122-0244/instagram": {
    "remote": "6b025b5dd5eabfb8cc7a9622",
@@ -284,11 +269,6 @@
    "remote": "6b09c360d5bf252ef53f44ad",
    "due": "2026-11-28T02:30:00.000Z",
    "at": "2026-11-27T17:52:28+00:00"
-  },
-  "ce-20261128-0130/youtube": {
-   "remote": "6b0a321823fb5b77000ce5a1",
-   "due": "2026-11-28T18:30:00.000Z",
-   "at": "2026-11-28T01:44:53+00:00"
   },
   "ce-20261128-0130/instagram": {
    "remote": "6b0a321941454797eadf4718",
@@ -405,20 +385,10 @@
    "due": "2026-12-11T22:30:00.000Z",
    "at": "2026-12-10T09:46:55+00:00"
   },
-  "ce-20261117-0234-p4/instagram": {
-   "remote": "6b1a75131c984e8abe198622",
-   "due": "2026-12-13T03:00:00.000Z",
-   "at": "2026-12-10T09:46:55+00:00"
-  },
   "ce-20261117-0234-p4/tiktok": {
    "remote": "6b1a751365cd15da0355e920",
    "due": "2026-12-12T02:30:00.000Z",
    "at": "2026-12-10T09:46:55+00:00"
-  },
-  "ce-20261210-1810/youtube": {
-   "remote": "6b1af414852692b83dff0689",
-   "due": "2026-12-12T18:30:00.000Z",
-   "at": "2026-12-10T18:48:48+00:00"
   },
   "ce-20261210-1810/tiktok": {
    "remote": "6b1af414abecacc767ad8f7d",
@@ -597,6 +567,56 @@
    "due": "2026-12-10T01:00:00.000Z",
    "at": "2026-12-09T14:10:27+00:00",
    "reason": "Buffer lost Instagram authorization; reconnected 2026-12-09 21:59 CT"
+  }
+ },
+ "retried": {
+  "ce-20261210-1810/youtube": {
+   "old": {
+    "remote": "6b1af414852692b83dff0689",
+    "due": "2026-12-12T18:30:00.000Z",
+    "at": "2026-12-10T18:48:48+00:00"
+   },
+   "why": "failed in Buffer (YouTube daily limit / Instagram 96 kHz audio); re-queued 2026-12-14"
+  },
+  "ce-20261128-0130/youtube": {
+   "old": {
+    "remote": "6b0a321823fb5b77000ce5a1",
+    "due": "2026-11-28T18:30:00.000Z",
+    "at": "2026-11-28T01:44:53+00:00"
+   },
+   "why": "failed in Buffer (YouTube daily limit / Instagram 96 kHz audio); re-queued 2026-12-14"
+  },
+  "ce-20261122-0244/youtube": {
+   "old": {
+    "remote": "6b025b5c846b0ee9075670a6",
+    "due": "2026-11-22T18:30:00.000Z",
+    "at": "2026-11-22T03:02:46+00:00"
+   },
+   "why": "failed in Buffer (YouTube daily limit / Instagram 96 kHz audio); re-queued 2026-12-14"
+  },
+  "ce-20261119-2047/youtube": {
+   "old": {
+    "remote": "6aff6bf98ba5b0cdc4b03f87",
+    "due": "2026-11-20T22:30:00.000Z",
+    "at": "2026-11-19T21:36:54+00:00"
+   },
+   "why": "failed in Buffer (YouTube daily limit / Instagram 96 kHz audio); re-queued 2026-12-14"
+  },
+  "ce-20261118-1607/youtube": {
+   "old": {
+    "remote": "6afde9a004a6b901dd61e1ac",
+    "due": "2026-11-19T18:30:00.000Z",
+    "at": "2026-11-18T18:08:28+00:00"
+   },
+   "why": "failed in Buffer (YouTube daily limit / Instagram 96 kHz audio); re-queued 2026-12-14"
+  },
+  "ce-20261117-0234-p4/instagram": {
+   "old": {
+    "remote": "6b1a75131c984e8abe198622",
+    "due": "2026-12-13T03:00:00.000Z",
+    "at": "2026-12-10T09:46:55+00:00"
+   },
+   "why": "failed in Buffer (YouTube daily limit / Instagram 96 kHz audio); re-queued 2026-12-14"
   }
  }
 }
