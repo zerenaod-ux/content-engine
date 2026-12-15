@@ -282,5 +282,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: name words collide with the existing machine cam_follower",
     "prompt_version": "foundry-v4",
     "at": "2026-12-15T07:18:39+00:00"
+  },
+  {
+    "idea": "cabinet push latch",
+    "reason": "No acceptable machine after 5 tries. Last problem: name words collide with the existing machine cam_follower",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-15T09:19:33+00:00"
   }
 ]
