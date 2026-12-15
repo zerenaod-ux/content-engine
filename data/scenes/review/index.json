@@ -1787,7 +1787,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261214-1806-gatearm/49544482965-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261214-1802-dogleash",
+   "title": "How a Retractable Dog Leash Works",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8f68604d79b02975bf5d4a7c88ac8b355753c812/videos/ce-20261214-1802-dogleash.mp4",
+   "folder": "saved",
+   "issue_number": 151,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/151",
+   "reviewed_at": "2026-12-15T17:29:26.705324+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261214-1802-dogleash/49602779006-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-15T12:56:44.739468+00:00"
+ "updated_at": "2026-12-15T17:29:26.705324+00:00"
 }
