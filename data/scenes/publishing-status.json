@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-15T21:34:29.935154+00:00",
+  "checked_at": "2026-12-15T22:43:48.514618+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
     "youtube": {
-      "returned_posts": 32,
+      "returned_posts": 33,
       "statuses": {
         "error": 6,
-        "sent": 26
+        "sent": 27
       }
     },
     "instagram": {
@@ -2009,8 +2009,8 @@
       "platforms": {
         "youtube": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "sent",
+            "due": "2026-12-15T22:30:21.000Z"
           }
         ],
         "instagram": [
@@ -2074,6 +2074,30 @@
           }
         ]
       }
+    },
+    {
+      "tag": "ce-20261215-1619-gearyep004",
+      "title": "Big and Small with Dot",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
     }
   ],
   "timezone": "America/Chicago",
@@ -2092,21 +2116,21 @@
     "available": true,
     "platforms": {
       "youtube": {
-        "views": 4546.0,
+        "views": 4548.0,
         "reactions": 64.0,
-        "reported_posts": 6,
+        "reported_posts": 7,
         "source_updated_at": "2026-12-11T22:32:19.550Z"
       },
       "instagram": {
-        "views": 746.0,
-        "reactions": 4.0,
+        "views": 1053.0,
+        "reactions": 9.0,
         "reported_posts": 6,
-        "source_updated_at": "2026-12-14T13:26:19.499Z"
+        "source_updated_at": "2026-12-15T22:01:03.754Z"
       },
       "tiktok": {
-        "views": 1234.0,
-        "reactions": 44.0,
-        "reported_posts": 8,
+        "views": 1078.0,
+        "reactions": 36.0,
+        "reported_posts": 7,
         "source_updated_at": "2026-12-15T18:43:04.924Z"
       }
     },
