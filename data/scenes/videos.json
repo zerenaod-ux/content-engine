@@ -3529,5 +3529,23 @@
   "production_evidence": null,
   "seconds": 173.7,
   "source_release": "kids-ep002-49627267762"
+ },
+ {
+  "date": "2026-12-15",
+  "tag": "ce-20261215-1448-gearyep003",
+  "title": "Bea's Shape Stops",
+  "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-1448-gearyep003.mp4",
+  "shorts": [
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-1448-gearyep003-short1.mp4",
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-1448-gearyep003-short2.mp4",
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-1448-gearyep003-short3.mp4"
+  ],
+  "topic": "Geary Town kids episode: Learn Your Shapes",
+  "topic_key": "geary-ep003",
+  "channel": "geary-town",
+  "generation_origin": "claude-3d-blender",
+  "production_evidence": null,
+  "seconds": 168.2,
+  "source_release": "kids-ep003-49643204040"
  }
 ]

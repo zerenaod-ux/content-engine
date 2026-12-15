@@ -27,6 +27,16 @@
   },
   "kids-ep003-gpu-49634570704": {
    "problem": "superseded: arrival shot fixed and sound made louder; the final draft is delivered instead"
+  },
+  "kids-ep003-49643204040": {
+   "tag": "ce-20261215-1448-gearyep003",
+   "issue": 153,
+   "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-1448-gearyep003.mp4",
+   "shorts": [
+    "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-1448-gearyep003-short1.mp4",
+    "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-1448-gearyep003-short2.mp4",
+    "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-1448-gearyep003-short3.mp4"
+   ]
   }
  }
 }
