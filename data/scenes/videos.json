@@ -3676,29 +3676,6 @@
   "title": "How 5 Everyday Machines Really Work ⚙️",
   "topic": "compilation",
   "mechanism": "compilation",
-  "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-long-20261216-1200.mp4",
-  "kind": "long",
-  "format": "compilation",
-  "duration": 250.6,
-  "chapters": [
-   "ce-20261214-0942",
-   "ce-20261214-1802-dogleash",
-   "ce-20261214-0905",
-   "ce-20261214-1825",
-   "ce-20261214-1905"
-  ],
-  "description": "How 5 Everyday Machines Really Work.\n\n0:00 Intro\n0:02 The Tiny Ball That Writes for You\n0:49 How a Snail-Shell Spring Reels In Your Leash\n1:42 The Secret Ball Inside Your Seatbelt\n2:29 How a Wind-Up Car Stores Your Twists\n3:18 How a Watch Winds Itself\n\nEvery chapter is a short we already published, explained with a simplified animated model.",
-  "thumbnail": "https://zerenaod-ux.github.io/content-engine/videos/ce-long-20261216-1200.jpg",
-  "source_run": "49791488168",
-  "media_commit": "5c7308bf881987d57213ecbd2fc3085c3722b89b",
-  "owner_approved": false
- },
- {
-  "date": "2026-12-16",
-  "tag": "ce-long-20261216-1213",
-  "title": "How 5 Everyday Machines Really Work ⚙️",
-  "topic": "compilation",
-  "mechanism": "compilation",
   "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-long-20261216-1213.mp4",
   "kind": "long",
   "format": "compilation",
@@ -3712,8 +3689,9 @@
   ],
   "description": "How 5 Everyday Machines Really Work.\n\n0:00 Intro\n0:02 The Tiny Ball That Writes for You\n0:49 How a Snail-Shell Spring Reels In Your Leash\n1:42 The Secret Ball Inside Your Seatbelt\n2:29 How a Wind-Up Car Stores Your Twists\n3:18 How a Watch Winds Itself\n\nEvery chapter is a short we already published, explained with a simplified animated model.",
   "thumbnail": "https://zerenaod-ux.github.io/content-engine/videos/ce-long-20261216-1213.jpg",
-  "source_run": "49793893077",
-  "media_commit": "cc6d9e5e7c8a87aaf33cdd23564eaea6fd1dc27e",
-  "owner_approved": false
+  "source_run": "49791488168",
+  "media_commit": "5c7308bf881987d57213ecbd2fc3085c3722b89b",
+  "owner_approved": false,
+  "note": "2026-12-16: approved by Naod (card 163); files replaced the same morning by the fixed remake ce-long-20261216-1213 (same 5 Shorts; chapter titles no longer cut, clean thumbnail). Card 164 closed as the same video."
  }
 ]
