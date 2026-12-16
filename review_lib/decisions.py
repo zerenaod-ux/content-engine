@@ -37,6 +37,12 @@ def tag_from_url(url):
     return None
 
 
+def already_filed(index,issue,folder):
+    """True when this card's decision is already on file in the same folder. Such a card is skipped, so a later catalog
+    edit (for example a fixed remake file swapped in under an approved tag, card 163 on 2026-12-16) cannot fail every sweep."""
+    return any(x.get('issue_number')==issue.get('number') and x.get('folder')==folder for x in index.get('items',[]))
+
+
 def video_for(issue,catalog):
     tags={t for url in re.findall(r'https://[^\s<>]+',issue.get('body','')) if (t:=tag_from_url(url.rstrip(').,')))}
     if len(tags)!=1: raise ValueError('The review card must identify exactly one How It Ticks video.')

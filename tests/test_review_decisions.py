@@ -59,7 +59,7 @@ class ReviewDecisionTests(unittest.TestCase):
         def git(args,**kwargs):
             commands.append(args)
             if args[:3]==['git','diff','--cached']:return SimpleNamespace(returncode=1)
-            if args==['git','push']:
+            if args[:2]==['git','push']:  # process pushes with 'origin HEAD:main' since the 20-min sweep
                 if push_ok:pushed.append(True)
                 return SimpleNamespace(returncode=0 if push_ok else 1)
             return SimpleNamespace(returncode=0)
@@ -77,11 +77,11 @@ class ReviewDecisionTests(unittest.TestCase):
     def test_folder_commit_precedes_card_close(self):
         closed,commands=self.run_worker(True)
         self.assertEqual(['/issues/6'],closed)
-        self.assertEqual(1,commands.count(['git','push']))
+        self.assertEqual(1,sum(c[:2]==['git','push'] for c in commands))
 
     def test_failed_push_leaves_review_card_open(self):
         closed,commands=self.run_worker(False)
-        self.assertEqual([],closed);self.assertEqual(3,commands.count(['git','push']))
+        self.assertEqual([],closed);self.assertEqual(3,sum(c[:2]==['git','push'] for c in commands))
 
 if __name__=='__main__':unittest.main()
 
@@ -92,3 +92,12 @@ def test_3d_topic_suffix_tags_are_accepted():
     assert d.TAG.match('ce-20261214-1637-toaster') and d.TAG.match('ce-20261214-1641-chairlift')
     url = 'https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@cabff57cccdd511d663b9d50a613c014bf8f8023/videos/ce-20261214-1637-toaster.mp4'
     assert d.tag_from_url(url) == 'ce-20261214-1637-toaster'
+
+
+class AlreadyFiledTest(unittest.TestCase):
+    def test_closed_card_already_in_folder_is_skipped(self):
+        from review_lib.decisions import already_filed
+        index={'items':[{'tag':'ce-long-20261216-1200','folder':'saved','issue_number':163}]}
+        self.assertTrue(already_filed(index,{'number':163},'saved'))
+        self.assertFalse(already_filed(index,{'number':163},'delete'))
+        self.assertFalse(already_filed(index,{'number':164},'saved'))

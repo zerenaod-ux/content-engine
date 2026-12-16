@@ -11,7 +11,7 @@ import time
 import urllib.error
 import urllib.request
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
-from review_lib.decisions import decision_for,video_for,file_decision,save
+from review_lib.decisions import decision_for,video_for,file_decision,save,already_filed
 
 
 RETRY_SECONDS=5
@@ -56,6 +56,7 @@ def main():
         try:
             folder=decision_for(issue)
             if not folder:continue
+            if already_filed(index,issue,folder) and issue.get('state')=='closed':continue
             video=video_for(issue,catalog)
             index,event=file_decision(index,issue,video,folder,os.environ['GITHUB_RUN_ID']+'-'+os.environ.get('GITHUB_RUN_ATTEMPT','1'))
             if event:save(root,index,event)
