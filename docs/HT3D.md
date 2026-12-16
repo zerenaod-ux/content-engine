@@ -6,3 +6,9 @@ We had two YouTube slots (12:30 and 16:30), so every second YouTube post failed 
 bookings (Dec 15, 16, 17 at 16:30) and the publisher rebooked them one a day. TikTok and Instagram keep two a day.
 The pen was reposted on YouTube Dec 15 12:30 PM CT (publish/priority_today.py, now reusable: PRIORITY and PLATFORMS inputs).
 To post two a day on YouTube, upload through the YouTube API instead (needs a one-time YouTube key for this channel).
+
+## Build style test (2026-12-15, owner yes 20:30 CT)
+First film: vacuum_v2 ("A vacuum cleaner doesn't suck. The air pushes."), storytelling from the codebruh study, our realistic
+shiny 3D look, no people. Full template in shelfmade-dashboard docs/HT3D.md "Build style template". Here: queue entries with
+`"style_test"` may be 40 to 92 s, get videos.json `"no_post": true` and the `style-test` label; never_post() in ce_publisher.py
+keeps them out of Buffer and the YouTube API publisher; ce_autopilot.py leaves style-test cards to the owner.
