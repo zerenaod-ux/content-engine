@@ -3655,5 +3655,19 @@
   "gpu_seconds": 0,
   "source_release": "ht3d-vacuum_v2-49704469040 (picture) + v3 ending voice",
   "style_note": "build storytelling, realistic look, no people (owner yes 2026-12-15); v3 after owner review 2026-12-16; owner 2026-12-16 5:12 AM CT: post it like a normal How It Ticks video"
+ },
+ {
+  "date": "2026-12-16",
+  "tag": "ce-20261216-0529-doodlespunch",
+  "title": "She Had the Only Umbrella ☔ | Leo & Mia",
+  "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261216-0529-doodlespunch.mp4",
+  "topic": "Doodles storybook, punch pace style test (umbrella story re-cut)",
+  "topic_key": "doodles-punch-pace-test",
+  "channel": "doodles",
+  "generation_origin": "storybook-punch-pace",
+  "production_evidence": null,
+  "seconds": 16.6,
+  "no_post": true,
+  "style_test": "punch pace (owner 2026-12-16: improve instead of stopping): flash-forward hook, beats max 1.4 s on real faces, big faces, loop ending, teaser title"
  }
 ]
