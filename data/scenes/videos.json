@@ -3583,5 +3583,19 @@
   "production_evidence": null,
   "seconds": 168.4,
   "source_release": "kids-ep004-49661017757"
+ },
+ {
+  "date": "2026-12-15",
+  "tag": "ce-20261215-1823-eriep001",
+  "title": "The Bottle Deal (ውዕል ጥርሙዝ)",
+  "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-1823-eriep001.mp4",
+  "shorts": [],
+  "topic": "Eri-Doodles Tigrinya cartoon: Keep places clean: pick up bottles and litter. Bonus: counting one to five.",
+  "topic_key": "eri-ep001",
+  "channel": "eri-doodles",
+  "generation_origin": "eri-doodles-2d-puppets",
+  "production_evidence": null,
+  "seconds": 83.3,
+  "source_release": "zerenaod-ux/Eri-Doodles ep001"
  }
 ]
