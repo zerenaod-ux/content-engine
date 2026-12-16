@@ -50,6 +50,19 @@ def download(asset, dest):
         f.write(r.read())
 
 
+def short_titles(tl, n):
+    """2026-12-16: standalone Short titles from each part's own lines (geary-town kids_engine/shorts.part_titles). The
+    geary-town delivery job checks that repo out and sets KIDS_ENGINE_DIR; elsewhere this returns nothing (old titles)."""
+    d = os.environ.get('KIDS_ENGINE_DIR')
+    if not d: return None
+    try:
+        sys.path.insert(0, d); import shorts as _s
+        t = _s.part_titles(tl)
+        return t if len(t) == n else None
+    except Exception as e:
+        print('short titles skipped:', e); return None
+
+
 def check(mp4, need):
     dur = float((probe(mp4, 'format=duration') or ['0'])[0])
     if dur < 0.97 * need: return dur, f'episode is {dur:.1f} s of {need:.1f} s (a render chunk is missing)'
@@ -97,10 +110,12 @@ def main(pages, now=None):
             gh('api', '-X', 'PATCH', f"repos/zerenaod-ux/content-engine/issues/{issue['number']}", '-f', 'state=closed')
             queue['done'][r['tag_name']] = {'test': True, 'issue': issue['number'], 'video': url}
             save(videos, queue, f'kids deliver: repo test {r["tag_name"]}'); print('TEST OK', r['tag_name'], url, 'issue', issue['number']); continue
+        st = short_titles(t, len(shorts))
         videos.append({'date': tag[3:7] + '-' + tag[7:9] + '-' + tag[9:11], 'tag': tag, 'title': t.get('title', ep),
                        'video': url, 'shorts': shorts, 'topic': 'Geary Town kids episode: ' + (t.get('badge') or ''),
                        'topic_key': 'geary-' + ep, 'channel': 'geary-town', 'generation_origin': 'claude-3d-blender',
-                       'production_evidence': None, 'seconds': round(dur, 1), 'source_release': r['tag_name']})
+                       'production_evidence': None, 'seconds': round(dur, 1), 'source_release': r['tag_name'],
+                       **({'short_titles': st} if st else {})})
         body = (f"Geary Town kids episode ({ep}, {dur:.0f} s, 1080p) plus {len(shorts)} vertical Shorts. 3D (Blender), "
                 f"release {r['tag_name']}.\n\nWatch: {url}\n" + ''.join(f'Short: {s}\n' for s in shorts) +
                 f"\nSaved in the Geary Town review list: {tag}. Approve sends the episode and its Shorts to the Geary Town "

@@ -3546,7 +3546,12 @@
   "generation_origin": "claude-3d-blender",
   "production_evidence": null,
   "seconds": 168.2,
-  "source_release": "kids-ep003-49643204040"
+  "source_release": "kids-ep003-49643204040",
+  "short_titles": [
+   "Can I ride on your roof rack? | Bea's Shape Stops",
+   "Beep, beep! What shape is found? | Bea's Shape Stops",
+   "Which shape do you like best? | Bea's Shape Stops"
+  ]
  },
  {
   "date": "2026-12-15",
@@ -3564,7 +3569,12 @@
   "generation_origin": "claude-3d-blender",
   "production_evidence": null,
   "seconds": 168.2,
-  "source_release": "kids-ep003-49644962989"
+  "source_release": "kids-ep003-49644962989",
+  "short_titles": [
+   "Can I ride on your roof rack? | Bea's Shape Stops",
+   "Beep, beep! What shape is found? | Bea's Shape Stops",
+   "Which shape do you like best? | Bea's Shape Stops"
+  ]
  },
  {
   "date": "2026-12-15",
@@ -3582,7 +3592,12 @@
   "generation_origin": "claude-3d-blender",
   "production_evidence": null,
   "seconds": 168.4,
-  "source_release": "kids-ep004-49661017757"
+  "source_release": "kids-ep004-49661017757",
+  "short_titles": [
+   "Can I ride up top? | Big and Small with Dot",
+   "Last stop! Who is hiding? | Big and Small with Dot",
+   "Are you big or small? | Big and Small with Dot"
+  ]
  },
  {
   "date": "2026-12-15",
