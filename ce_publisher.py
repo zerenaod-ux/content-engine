@@ -82,26 +82,27 @@ def readable_pages_alternative(url):
     except (OSError,ValueError):pass
     return None
 
-KIDS_TAG = re.compile(r'^ce-\d{8}-\d{4}-geary')   # Geary Town (kids channel, 2026-12-15): tags like ce-20261215-0130-gearyep001
+KIDS_TAG = re.compile(r'^ce-\d{8}-\d{4}-(geary|eri)')   # 2026-12-15: Eri-Doodles review videos (ce-...-eriep001) never post here either
+OWN_CHANNELS = ('geary-town', 'eri-doodles')   # channels with their own review and posting (Geary Town, Eri-Doodles)
 
 
 def kids_tags():
     """Tags of kids-channel videos (videos.json "channel": "geary-town"). They are NEVER posted by How It Ticks publishing:
     Geary Town has its own publisher (shelfmade-dashboard kids_engine/publish.py), OFF until its own Buffer channel exists."""
     try:
-        return {x['tag'] for x in json.loads((B / 'data' / 'scenes' / 'videos.json').read_text()) if x.get('channel') == 'geary-town'}
+        return {x['tag'] for x in json.loads((B / 'data' / 'scenes' / 'videos.json').read_text()) if x.get('channel') in OWN_CHANNELS}
     except Exception:
         return set()
 
 
 def is_kids(item, kids=None):
     tag = str(item.get('tag') or '')
-    return bool(KIDS_TAG.match(tag)) or item.get('channel') == 'geary-town' or tag in (kids_tags() if kids is None else kids)
+    return bool(KIDS_TAG.match(tag)) or item.get('channel') in OWN_CHANNELS or tag in (kids_tags() if kids is None else kids)
 
 
 def create_approved_post(inp):
-    if '-geary' in json.dumps(inp.get('assets') or ''):
-        raise SystemExit('Refused: a Geary Town kids video never posts to the How It Ticks channels.')
+    if '-geary' in json.dumps(inp.get('assets') or '') or '-eri' in json.dumps(inp.get('assets') or ''):
+        raise SystemExit('Refused: a Geary Town or Eri-Doodles video never posts to the How It Ticks channels.')
     # Retry only an explicit media-fetch rejection, which confirms no post exists.
     # Never retry an ambiguous transport failure or a successful creation.
     query='mutation($input:CreatePostInput!){createPost(input:$input){... on PostActionSuccess{post{id status dueAt}} ... on MutationError{message}}}'

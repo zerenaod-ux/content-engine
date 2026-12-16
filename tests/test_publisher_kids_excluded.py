@@ -21,4 +21,10 @@ def test_create_post_refuses_a_kids_video():
 
 def test_autopilot_skips_kids_cards():
     src = open('ce_autopilot.py').read()
-    assert "if 'kids' in names: continue" in src
+    assert "if 'kids' in names or 'eri' in names: continue" in src
+
+
+def test_eri_doodles_never_posted_here():
+    import ce_publisher as P
+    assert P.is_kids({'tag': 'ce-20261215-1840-eriep001'}, set())
+    assert P.is_kids({'tag': 'x', 'channel': 'eri-doodles'}, set())

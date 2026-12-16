@@ -41,7 +41,7 @@ def main():
     for i in issues:
         names = [l['name'] for l in i['labels']]
         if 'ce-approve' in names or 'ce-skip' in names: continue
-        if 'kids' in names: continue   # Geary Town (2026-12-15): kids videos are only ever approved by the owner, never by autopilot
+        if 'kids' in names or 'eri' in names: continue   # 2026-12-15: Eri-Doodles cards too   # Geary Town (2026-12-15): kids videos are only ever approved by the owner, never by autopilot
         age = (now() - datetime.datetime.fromisoformat(i['createdAt'].replace('Z', '+00:00'))).total_seconds() / 3600
         title = re.sub(r'^(How It Ticks|Content Engine):\s*', '', i['title']).strip()
         dup = title.lower() in seen; seen.add(title.lower())
