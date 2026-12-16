@@ -13,6 +13,26 @@ def _read(p,d):
  try:return json.loads(Path(p).read_text())
  except Exception:return d
 
+import shutil,subprocess,tempfile
+
+def push_pages(files):
+ """Put big files on gh-pages with git (the contents API answered 502 for a ~40 MB full video, 2026-12-16).
+ files: {path_in_pages: bytes}. Returns the commit sha."""
+ d=Path(tempfile.mkdtemp());url='https://x-access-token:'+TOKEN+'@github.com/'+REPO+'.git'
+ def g(*a,**k):return subprocess.run(['git',*a],cwd=k.get('cwd',d),check=True,capture_output=True,text=True).stdout.strip()
+ subprocess.run(['git','clone','-q','--depth','1','--branch','gh-pages','--filter=blob:none','--no-checkout',url,str(d/'p')],check=True,capture_output=True)
+ w=d/'p';g('sparse-checkout','set','--no-cone','/videos/README*',cwd=w);g('checkout','-q','gh-pages',cwd=w)
+ g('config','user.name','ce-compilation',cwd=w);g('config','user.email','bot@users.noreply.github.com',cwd=w)
+ for path,data in files.items():
+  f=w/path;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(data);g('add','--sparse',path,cwd=w)
+ g('commit','-qm','full video '+RUN,cwd=w)
+ for k in range(4):
+  r=subprocess.run(['git','push','-q','origin','HEAD:gh-pages'],cwd=w,capture_output=True,text=True)
+  if r.returncode==0:break
+  subprocess.run(['git','pull','-q','--rebase','origin','gh-pages'],cwd=w,capture_output=True)
+ else:raise RuntimeError('could not push the full video to gh-pages')
+ sha=g('rev-parse','HEAD',cwd=w);shutil.rmtree(d,ignore_errors=True);return sha
+
 GAP_DAYS=2   # owner 2026-12-16: a full video every 2 days, built from 5 to 6 approved 3D Shorts
 
 def main():
@@ -33,7 +53,9 @@ def main():
  run=api('GET','actions/runs/'+RUN);stamp=run['created_at'].replace('-','').replace(':','');tag='ce-long-'+stamp[:8]+'-'+stamp[9:13]
  title=plan['title']+' ⚙️';size=out.stat().st_size
  if not 100000<size<90000000:raise ValueError('Compilation size outside supported range: %d'%size)
- uploaded=put_file('videos/'+tag+'.mp4',out.read_bytes(),'gh-pages');sha=uploaded['commit']['sha']
+ pages={'videos/'+tag+'.mp4':out.read_bytes()}
+ if (out.parent/'thumbnail.jpg').is_file():pages['videos/'+tag+'.jpg']=(out.parent/'thumbnail.jpg').read_bytes()
+ sha=push_pages(pages)
  existing=get('releases/tags/'+tag)
  if not existing:existing=release_or_record(api,get,'releases/tags/'+tag,{'tag_name':tag,'target_commitish':run['head_sha'],'name':'How It Ticks compilation: '+title,'body':'Compilation of owner-approved shorts. Owner review required; not approved or published. Source run: '+run['html_url'],'prerelease':True},Path('long-output/archive-warning.json'))
  name=tag+'.mp4'
@@ -43,7 +65,7 @@ def main():
  url='https://zerenaod-ux.github.io/content-engine/videos/'+name
  thumb=None
  if (out.parent/'thumbnail.jpg').is_file():
-  put_file('videos/'+tag+'.jpg',(out.parent/'thumbnail.jpg').read_bytes(),'gh-pages');thumb='https://zerenaod-ux.github.io/content-engine/videos/'+tag+'.jpg'
+  thumb='https://zerenaod-ux.github.io/content-engine/videos/'+tag+'.jpg'
  def merge(rows):
   if not any(v.get('tag')==tag for v in rows):rows.append({'date':run['created_at'][:10],'tag':tag,'title':title,'topic':'compilation','mechanism':'compilation','video':url,'kind':'long','format':'compilation','duration':plan['duration'],'chapters':[c['tag'] for c in plan['chapters']],'description':plan['description'],'thumbnail':thumb,'source_run':RUN,'media_commit':sha,'owner_approved':False})
   return rows
