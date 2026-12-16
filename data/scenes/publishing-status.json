@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-16T09:35:23.924442+00:00",
+  "checked_at": "2026-12-16T10:09:04.250217+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -2102,6 +2102,30 @@
     {
       "tag": "ce-20261215-1823-eriep001",
       "title": "The Bottle Deal (\u12cd\u12d5\u120d \u1325\u122d\u1219\u12dd)",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261214-1803-discbrake",
+      "title": "How One Finger Stops a Speeding Bike",
       "platforms": {
         "youtube": [
           {
