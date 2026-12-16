@@ -3693,5 +3693,18 @@
   "media_commit": "5c7308bf881987d57213ecbd2fc3085c3722b89b",
   "owner_approved": false,
   "note": "2026-12-16: approved by Naod (card 163); files replaced the same morning by the fixed remake ce-long-20261216-1213 (same 5 Shorts; chapter titles no longer cut, clean thumbnail). Card 164 closed as the same video."
+ },
+ {
+  "date": "2026-12-14",
+  "tag": "ce-20261214-1800-eggtimer",
+  "title": "Why a Kitchen Timer Needs No Battery",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@4516df7414f7531bbf10145880fe4f82b8bb51cf/videos/ce-20261214-1800-eggtimer.mp4",
+  "topic": "Why a Kitchen Timer Needs No Battery (3D)",
+  "topic_key": "egg-timer-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-egg_timer-49787184058"
  }
 ]

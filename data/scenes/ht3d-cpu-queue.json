@@ -5,7 +5,13 @@
    "topic": "egg_timer",
    "tag": "ce-20261214-1800-eggtimer",
    "title": "Why a Kitchen Timer Needs No Battery",
-   "topic_key": "egg-timer-3d"
+   "topic_key": "egg-timer-3d",
+   "checked_release": "ht3d-egg_timer-49787184058",
+   "delivered": true,
+   "issue": 165,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@4516df7414f7531bbf10145880fe4f82b8bb51cf/videos/ce-20261214-1800-eggtimer.mp4",
+   "seconds": 50.9,
+   "problem": null
   },
   {
    "topic": "toilet_siphon",
