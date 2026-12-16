@@ -29,7 +29,13 @@
    "topic": "disc_brake",
    "tag": "ce-20261214-1803-discbrake",
    "title": "How One Finger Stops a Speeding Bike",
-   "topic_key": "disc-brake-3d"
+   "topic_key": "disc-brake-3d",
+   "checked_release": "ht3d-disc_brake-49572980680",
+   "delivered": true,
+   "issue": 157,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@ec01c70213127c10fe99c1d9ed36af038031b20a/videos/ce-20261214-1803-discbrake.mp4",
+   "seconds": 51.2,
+   "problem": null
   },
   {
    "topic": "power_window",
