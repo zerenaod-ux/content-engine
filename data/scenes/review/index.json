@@ -1852,7 +1852,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261215-1823-eriep001/49713444973-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261214-1803-discbrake",
+   "title": "How One Finger Stops a Speeding Bike",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@ec01c70213127c10fe99c1d9ed36af038031b20a/videos/ce-20261214-1803-discbrake.mp4",
+   "folder": "saved",
+   "issue_number": 157,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/157",
+   "reviewed_at": "2026-12-16T10:06:45.688780+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261214-1803-discbrake/49770950090-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-16T03:53:13.679403+00:00"
+ "updated_at": "2026-12-16T10:06:45.688780+00:00"
 }
