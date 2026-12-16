@@ -84,7 +84,13 @@
    "tag": "ce-20261215-2045-vacuumv2",
    "title": "A vacuum cleaner doesn't suck. The air pushes.",
    "topic_key": "vacuum-build-style-test-3d",
-   "style_test": "build storytelling, realistic look, no people (owner yes 2026-12-15)"
+   "style_test": "build storytelling, realistic look, no people (owner yes 2026-12-15)",
+   "checked_release": "ht3d-vacuum_v2-49704469040",
+   "delivered": true,
+   "issue": 158,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@880f71490ae5ef2373f0d8b51780c24493c686af/videos/ce-20261215-2045-vacuumv2.mp4",
+   "seconds": 66.5,
+   "problem": null
   }
  ]
 }

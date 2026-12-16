@@ -3610,5 +3610,20 @@
   "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
   "gpu_seconds": 0,
   "source_release": "ht3d-disc_brake-49572980680"
+ },
+ {
+  "date": "2026-12-15",
+  "tag": "ce-20261215-2045-vacuumv2",
+  "title": "A vacuum cleaner doesn't suck. The air pushes.",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@880f71490ae5ef2373f0d8b51780c24493c686af/videos/ce-20261215-2045-vacuumv2.mp4",
+  "topic": "A vacuum cleaner doesn't suck. The air pushes. (3D)",
+  "topic_key": "vacuum-build-style-test-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + word-by-word captions (style test, free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-vacuum_v2-49704469040",
+  "no_post": true,
+  "style_test": "build storytelling, realistic look, no people (owner yes 2026-12-15)"
  }
 ]
