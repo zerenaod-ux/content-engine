@@ -514,29 +514,39 @@
    "priority": "owner 3D first 2026-12-14"
   },
   "ce-20261214-1641-chairlift/instagram": {
-   "remote": "6b212cbc6e0af5e59f3e1619",
+   "remote": "6b220a7811a78920f8639c32",
    "due": "2026-12-18T01:00:00.000Z",
-   "at": "2026-12-15T12:04:07+00:00"
+   "at": "2026-12-15T12:04:07+00:00",
+   "retitled": "How Trapped Gas Lifts Your Office Chair \u2699",
+   "old_remote": "6b212cbc6e0af5e59f3e1619"
   },
   "ce-20261214-1637-toaster/instagram": {
-   "remote": "6b212cc1189bd94cb90fba30",
+   "remote": "6b220a7a15fab30c3c53818e",
    "due": "2026-12-18T03:00:00.000Z",
-   "at": "2026-12-15T12:04:07+00:00"
+   "at": "2026-12-15T12:04:07+00:00",
+   "retitled": "How a Bending Metal Strip Pops Your Toast \u2699",
+   "old_remote": "6b212cc1189bd94cb90fba30"
   },
   "ce-20261214-1641-chairlift/tiktok": {
-   "remote": "6b212cc1189bd94cb90fba34",
+   "remote": "6b220a785737ad864463faee",
    "due": "2026-12-18T00:00:00.000Z",
-   "at": "2026-12-15T12:04:07+00:00"
+   "at": "2026-12-15T12:04:07+00:00",
+   "retitled": "How Trapped Gas Lifts Your Office Chair \u2699",
+   "old_remote": "6b212cc1189bd94cb90fba34"
   },
   "ce-20261214-1637-toaster/tiktok": {
-   "remote": "6b212cc2189bd94cb90fba35",
+   "remote": "6b220a7b11a78920f8639c70",
    "due": "2026-12-18T02:30:00.000Z",
-   "at": "2026-12-15T12:04:07+00:00"
+   "at": "2026-12-15T12:04:07+00:00",
+   "retitled": "How a Bending Metal Strip Pops Your Toast \u2699",
+   "old_remote": "6b212cc2189bd94cb90fba35"
   },
   "ce-20261214-1802-dogleash/tiktok": {
-   "remote": "6b21da2630d967cdc8599ac7",
+   "remote": "6b220a7c5737ad864463ff90",
    "due": "2026-12-19T00:00:00.000Z",
-   "at": "2026-12-16T00:24:01+00:00"
+   "at": "2026-12-16T00:24:01+00:00",
+   "retitled": "How a Snail-Shell Spring Reels In Your Leash \u2699",
+   "old_remote": "6b21da2630d967cdc8599ac7"
   }
  },
  "resent": {
