@@ -2,10 +2,13 @@
   "run_id": "49721502773",
   "attempt": 2,
   "kind": "full",
-  "stage": "selection",
-  "label": "Selecting a new topic",
-  "updated_at": "2026-12-16T11:08:01.758162+00:00",
+  "stage": "No-repeat hold",
+  "label": "No-repeat hold",
+  "updated_at": "2026-12-16T11:08:06.829849+00:00",
   "source_branch": "main",
   "owner_approved": false,
-  "state": "running"
+  "retryable": false,
+  "next_retry_at": null,
+  "reason": "No-repeat hold: a genuinely new idea and unused visual setup are required",
+  "state": "held_for_novelty"
 }
