@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-16T11:31:54.645755+00:00",
+  "checked_at": "2026-12-16T12:14:04.241374+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -2150,6 +2150,30 @@
     {
       "tag": "ce-20261216-0420-vacuumv3",
       "title": "A vacuum cleaner doesn't suck. The air pushes.",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261216-0529-doodlespunch",
+      "title": "She Had the Only Umbrella \u2614 | Leo & Mia",
       "platforms": {
         "youtube": [
           {
