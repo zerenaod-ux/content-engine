@@ -153,6 +153,14 @@ def three_d_tags():
     except Exception:
         return set()
 
+def only_3d_filter(approved):
+    """Owner 2026-12-16 5:45 AM CT: post ONLY the new realistic 3D How It Ticks videos for now (2 a day per platform);
+    older automatic-look videos stay approved but unposted while posting-slots.json "only_3d" is true."""
+    if not CFG.get('only_3d'):
+        return approved
+    t = three_d_tags()
+    return [i for i in approved if i.get('tag') in t]
+
 def newest_waiting(approved,state,platform,three_d=None):
     # Existing scheduled/published entries are never canceled or re-queued.
     three_d = three_d_tags() if three_d is None else three_d
@@ -165,7 +173,7 @@ def main():
     idx = load(B / 'data/scenes/review/index.json', {'items': []})
     kids = kids_tags()
     held = no_post_tags()
-    approved = [i for i in idx.get('items', []) if i.get('folder') == 'saved' and not never_post(i, kids, held)]   # kids and style tests never post here
+    approved = only_3d_filter([i for i in idx.get('items', []) if i.get('folder') == 'saved' and not never_post(i, kids, held)])   # kids and style tests never post here; only 3D while the owner rule stands
     state = load(STATE, {'done': {}})
     now = datetime.datetime.now(datetime.timezone.utc)
     held = {p: [] for p in CHANNELS}

@@ -1,6 +1,6 @@
 {
  "enabled": true,
- "note": "How It Ticks: approved videos go to the next free slot on YouTube, TikTok and Instagram via Buffer. Times 24h in the timezone below. 2026-12-15: Buffer allows this YouTube channel ONE post a day, so YouTube has one slot (12:30); the second slot failed every day. 2026-12-15 12:20 PM: How It Ticks YouTube moved to the YouTube API (shelfmade-dashboard ht-yt.yml, 2 a day 12:30 and 16:30 CT); Buffer posts only TikTok and Instagram.",
+ "note": "How It Ticks: approved videos go to the next free slot on YouTube, TikTok and Instagram via Buffer. Times 24h in the timezone below. 2026-12-15: Buffer allows this YouTube channel ONE post a day, so YouTube has one slot (12:30); the second slot failed every day. 2026-12-15 12:20 PM: How It Ticks YouTube moved to the YouTube API (shelfmade-dashboard ht-yt.yml, 2 a day 12:30 and 16:30 CT); Buffer posts only TikTok and Instagram. 2026-12-16 5:45 AM CT owner: post ONLY new realistic 3D videos, 2 a day on each platform (YouTube API 12:30 and 16:30 CT, TikTok 18:00 and 20:30, Instagram 19:00 and 21:00); older automatic-look videos stay approved but unposted while only_3d is true.",
  "timezone": "America/Chicago",
  "min_lead_minutes": 10,
  "buffer_queue_limit": 6,
@@ -14,5 +14,6 @@
    "19:00",
    "21:00"
   ]
- }
+ },
+ "only_3d": true
 }

@@ -8,8 +8,8 @@ name: how-it-ticks-factory
 # -> scene engine draws it -> narrator, sounds, music -> video on a prerelease. Nothing is posted.
 # Start it by pushing publish/run.trigger: first line "auto" (the system picks a new idea) or a topic.
 on:
-  schedule:
-    - cron: '5 1,9,17 * * *' # Three daily UTC slots; 3:05 AM, 11:05 AM, 7:05 PM Chicago standard time.
+  # schedule:
+    # - cron: '5 1,9,17 * * *' # PAUSED 2026-12-16 (owner: new 3D style only for now; the old automatic look is not made or posted). Manual runs still work.
   workflow_dispatch:
     inputs:
       topic:

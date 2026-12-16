@@ -1,6 +1,6 @@
 {
-  "enabled": true,
+  "enabled": false,
   "daily_target": 3,
   "timezone": "America/Chicago",
-  "note": "Cloud checks and one original native 1080p proof passed technical delivery. Reconcile missing due outputs only; unused topic capacity is finite. Approval and publishing remain separate."
+  "note": "2026-12-16 owner: old automatic-look How It Ticks videos are paused (not made, not posted) while the new realistic 3D style is the only style. 3D films come from data/scenes/ht3d-cpu-queue.json (shelfmade-dashboard ht3d-daily, up to 3 a day). Set enabled true and restore the how-it-ticks-factory cron to bring the old style back. Previous note: Cloud checks and one original native 1080p proof passed technical delivery. Reconcile missing due outputs only; unused topic capacity is finite. Approval and publishing remain separate."
 }
