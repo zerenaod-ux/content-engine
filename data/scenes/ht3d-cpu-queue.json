@@ -91,6 +91,18 @@
    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@880f71490ae5ef2373f0d8b51780c24493c686af/videos/ce-20261215-2045-vacuumv2.mp4",
    "seconds": 66.5,
    "problem": null
+  },
+  {
+   "topic": "vacuum_v3",
+   "tag": "ce-20261216-0420-vacuumv3",
+   "title": "A vacuum cleaner doesn't suck. The air pushes.",
+   "topic_key": "vacuum-build-style-test-3d",
+   "style_test": "build storytelling, realistic look, no people; v3 (no subtitles, loop ending)",
+   "delivered": true,
+   "issue": 159,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@d3a6fbdfb3ba238ad7fd15d57ab7e9b8ef934b79/videos/ce-20261216-0420-vacuumv3.mp4",
+   "seconds": 66.5,
+   "note": "made by hand from the v2 film (same picture) + new ending voice; owner review 2026-12-16"
   }
  ]
 }
