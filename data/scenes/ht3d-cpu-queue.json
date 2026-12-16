@@ -103,6 +103,146 @@
    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@d3a6fbdfb3ba238ad7fd15d57ab7e9b8ef934b79/videos/ce-20261216-0420-vacuumv3.mp4",
    "seconds": 66.5,
    "note": "made by hand from the v2 film (same picture) + new ending voice; owner review 2026-12-16"
+  },
+  {
+   "topic": "click_pen",
+   "tag": "ce-20261216-1000-clickpen",
+   "title": "Why a Click Pen Remembers Up and Down",
+   "topic_key": "click-pen-3d",
+   "batch": "20 new build-style films, owner 2026-12-16"
+  },
+  {
+   "topic": "spray_can",
+   "tag": "ce-20261216-1005-spraycan",
+   "title": "Why a Spray Can Still Sprays When It's Nearly Empty",
+   "topic_key": "spray-can-3d",
+   "batch": "20 new build-style films, owner 2026-12-16"
+  },
+  {
+   "topic": "fridge_door",
+   "tag": "ce-20261216-1010-fridgedoor",
+   "title": "Why a Fridge Door Pulls Itself Shut the Last Inch",
+   "topic_key": "fridge-door-3d",
+   "batch": "20 new build-style films, owner 2026-12-16"
+  },
+  {
+   "topic": "spinning_top",
+   "tag": "ce-20261216-1015-spinningtop",
+   "title": "Why a Spinning Top Refuses to Fall",
+   "topic_key": "spinning-top-3d",
+   "batch": "20 new build-style films, owner 2026-12-16"
+  },
+  {
+   "topic": "pressure_cooker",
+   "tag": "ce-20261216-1020-pressurecooker",
+   "title": "Why a Pressure Cooker Beats Boiling Water",
+   "topic_key": "pressure-cooker-3d",
+   "batch": "20 new build-style films, owner 2026-12-16"
+  },
+  {
+   "topic": "thermos",
+   "tag": "ce-20261216-1025-thermos",
+   "title": "Why a Thermos Keeps Coffee Hot for Hours",
+   "topic_key": "thermos-3d",
+   "batch": "20 new build-style films, owner 2026-12-16"
+  },
+  {
+   "topic": "doorbell",
+   "tag": "ce-20261216-1030-doorbell",
+   "title": "Why a Doorbell Says Ding and Then Dong",
+   "topic_key": "doorbell-3d",
+   "batch": "20 new build-style films, owner 2026-12-16"
+  },
+  {
+   "topic": "scissors",
+   "tag": "ce-20261216-1035-scissors",
+   "title": "Why Scissors Cut Harder Near the Hinge",
+   "topic_key": "scissors-3d",
+   "batch": "20 new build-style films, owner 2026-12-16"
+  },
+  {
+   "topic": "phone_buzz",
+   "tag": "ce-20261216-1040-phonebuzz",
+   "title": "Why a Lopsided Weight Makes Your Phone Buzz",
+   "topic_key": "phone-buzz-3d",
+   "batch": "20 new build-style films, owner 2026-12-16"
+  },
+  {
+   "topic": "roller_blind",
+   "tag": "ce-20261216-1045-rollerblind",
+   "title": "Why a Roller Blind Stops Where You Let Go",
+   "topic_key": "roller-blind-3d",
+   "batch": "20 new build-style films, owner 2026-12-16"
+  },
+  {
+   "topic": "mech_pencil",
+   "tag": "ce-20261216-1050-mechpencil",
+   "title": "Why Pencil Lead Never Slips Back In",
+   "topic_key": "mech-pencil-3d",
+   "batch": "20 new build-style films, owner 2026-12-16"
+  },
+  {
+   "topic": "garage_door",
+   "tag": "ce-20261216-1055-garagedoor",
+   "title": "Why a Heavy Garage Door Feels Light",
+   "topic_key": "garage-door-3d",
+   "batch": "20 new build-style films, owner 2026-12-16"
+  },
+  {
+   "topic": "bottle_opener",
+   "tag": "ce-20261216-1060-bottleopener",
+   "title": "Why a Bottle Opener Needs That Little Lip",
+   "topic_key": "bottle-opener-3d",
+   "batch": "20 new build-style films, owner 2026-12-16"
+  },
+  {
+   "topic": "pocket_knife",
+   "tag": "ce-20261216-1065-pocketknife",
+   "title": "Why a Pocket Knife Can't Snap Shut",
+   "topic_key": "pocket-knife-3d",
+   "batch": "20 new build-style films, owner 2026-12-16"
+  },
+  {
+   "topic": "differential",
+   "tag": "ce-20261216-1070-differential",
+   "title": "Why Car Wheels Don't Turn at the Same Speed",
+   "topic_key": "differential-3d",
+   "batch": "20 new build-style films, owner 2026-12-16"
+  },
+  {
+   "topic": "pull_starter",
+   "tag": "ce-20261216-1075-pullstarter",
+   "title": "Why a Mower Cord Always Snaps Back",
+   "topic_key": "pull-starter-3d",
+   "batch": "20 new build-style films, owner 2026-12-16"
+  },
+  {
+   "topic": "fountain_pen",
+   "tag": "ce-20261216-1080-fountainpen",
+   "title": "Why a Fountain Pen Doesn't Flood the Page",
+   "topic_key": "fountain-pen-3d",
+   "batch": "20 new build-style films, owner 2026-12-16"
+  },
+  {
+   "topic": "desk_lamp",
+   "tag": "ce-20261216-1085-desklamp",
+   "title": "Why a Desk Lamp Stays Where You Leave It",
+   "topic_key": "desk-lamp-3d",
+   "batch": "20 new build-style films, owner 2026-12-16"
+  },
+  {
+   "topic": "clothespin",
+   "tag": "ce-20261216-1090-clothespin",
+   "title": "Why a Clothespin Never Lets Go",
+   "topic_key": "clothespin-3d",
+   "batch": "20 new build-style films, owner 2026-12-16"
+  },
+  {
+   "topic": "wheelbarrow",
+   "tag": "ce-20261216-1095-wheelbarrow",
+   "title": "Why a Wheelbarrow Makes Bricks Feel Light",
+   "topic_key": "wheelbarrow-3d",
+   "batch": "20 new build-style films, owner 2026-12-16"
   }
  ]
 }
