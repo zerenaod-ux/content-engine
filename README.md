@@ -1,5 +1,8 @@
 ## New studio look and script editor — December 8, 2026
 
+> Read PRIVACY-RULES.md before any change: what may be public, what must stay private.
+
+
 The owner skipped the pulley video because it looked plain and the explanation was not exciting.
 
 - `studio_lib/cinematic.py` renders the same tested geometry with real depth, smooth metal, reflections, soft shadows, a polished floor and glow. Machine authors change nothing. Covers show as clear acrylic, so the machine is visible from the first second. The camera opens close and pulls back, and frames each machine to fill the screen. Each machine has its own studio colour.
