@@ -1878,7 +1878,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261216-0420-vacuumv3/49783281420-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261216-0529-doodlespunch",
+   "title": "She Had the Only Umbrella ☔ | Leo & Mia",
+   "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261216-0529-doodlespunch.mp4",
+   "folder": "saved",
+   "issue_number": 162,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/162",
+   "reviewed_at": "2026-12-16T12:12:15.846507+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261216-0529-doodlespunch/49793512914-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-16T11:14:20.694363+00:00"
+ "updated_at": "2026-12-16T12:12:15.846507+00:00"
 }
