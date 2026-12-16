@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-16T19:59:19.401042+00:00",
+  "checked_at": "2026-12-16T20:28:22.184254+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -2198,6 +2198,30 @@
     {
       "tag": "ce-long-20261216-1200",
       "title": "How 5 Everyday Machines Really Work \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261214-1800-eggtimer",
+      "title": "Why a Kitchen Timer Needs No Battery",
       "platforms": {
         "youtube": [
           {
