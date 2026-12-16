@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-16T00:28:06.863516+00:00",
+  "checked_at": "2026-12-16T03:54:48.661526+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -14,15 +14,15 @@
       "returned_posts": 39,
       "statuses": {
         "error": 4,
-        "scheduled": 6,
-        "sent": 29
+        "scheduled": 4,
+        "sent": 31
       }
     },
     "tiktok": {
       "returned_posts": 39,
       "statuses": {
-        "scheduled": 6,
-        "sent": 33
+        "scheduled": 5,
+        "sent": 34
       }
     }
   },
@@ -1165,7 +1165,7 @@
     },
     {
       "tag": "ce-20261212-0253",
-      "title": "How One Push Opens Umbrella \u2699\ufe0f",
+      "title": "How One Push Opens an Umbrella \u2699\ufe0f",
       "platforms": {
         "youtube": [
           {
@@ -1727,7 +1727,7 @@
         ],
         "instagram": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-16T01:00:00.000Z"
           }
         ],
@@ -1799,13 +1799,13 @@
         ],
         "instagram": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-16T03:00:00.000Z"
           }
         ],
         "tiktok": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-16T02:30:00.000Z"
           }
         ]
@@ -1861,7 +1861,7 @@
     },
     {
       "tag": "ce-20261214-1637-toaster",
-      "title": "How a Toaster Knows When to Pop",
+      "title": "How a Bending Metal Strip Pops Your Toast",
       "platforms": {
         "youtube": [
           {
@@ -1885,7 +1885,7 @@
     },
     {
       "tag": "ce-20261214-1641-chairlift",
-      "title": "How Your Office Chair Lifts You",
+      "title": "How Trapped Gas Lifts Your Office Chair",
       "platforms": {
         "youtube": [
           {
@@ -1933,7 +1933,7 @@
     },
     {
       "tag": "ce-20261214-1804-powerwindow",
-      "title": "How a Car Window Goes Up",
+      "title": "How Hidden Scissors Lift Your Car Window",
       "platforms": {
         "youtube": [
           {
@@ -1957,7 +1957,7 @@
     },
     {
       "tag": "ce-20261214-1805-deadbolt",
-      "title": "How a Deadbolt Really Locks Your Door",
+      "title": "Why You Can't Push a Deadbolt Back In",
       "platforms": {
         "youtube": [
           {
@@ -1981,7 +1981,7 @@
     },
     {
       "tag": "ce-20261214-1806-gatearm",
-      "title": "How a Parking Gate Knows You Are There",
+      "title": "Why a Parking Gate Never Sees Your Car",
       "platforms": {
         "youtube": [
           {
@@ -2005,7 +2005,7 @@
     },
     {
       "tag": "ce-20261214-1802-dogleash",
-      "title": "How a Retractable Dog Leash Works",
+      "title": "How a Snail-Shell Spring Reels In Your Leash",
       "platforms": {
         "youtube": [
           {
@@ -2098,6 +2098,30 @@
           }
         ]
       }
+    },
+    {
+      "tag": "ce-20261215-1823-eriep001",
+      "title": "The Bottle Deal (\u12cd\u12d5\u120d \u1325\u122d\u1219\u12dd)",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
     }
   ],
   "timezone": "America/Chicago",
@@ -2116,20 +2140,20 @@
     "available": true,
     "platforms": {
       "youtube": {
-        "views": 4548.0,
-        "reactions": 64.0,
-        "reported_posts": 7,
-        "source_updated_at": "2026-12-11T22:32:19.550Z"
+        "views": 4873.0,
+        "reactions": 76.0,
+        "reported_posts": 6,
+        "source_updated_at": "2026-12-15T05:42:02.633Z"
       },
       "instagram": {
-        "views": 919.0,
+        "views": 925.0,
         "reactions": 9.0,
-        "reported_posts": 5,
-        "source_updated_at": "2026-12-15T22:01:03.754Z"
+        "reported_posts": 6,
+        "source_updated_at": "2026-12-14T20:50:47.514Z"
       },
       "tiktok": {
-        "views": 1078.0,
-        "reactions": 36.0,
+        "views": 929.0,
+        "reactions": 29.0,
         "reported_posts": 8,
         "source_updated_at": "2026-12-14T20:50:50.520Z"
       }
