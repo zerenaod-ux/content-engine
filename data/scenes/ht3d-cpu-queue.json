@@ -72,6 +72,13 @@
    "tag": "ce-20261214-1807-cuckooclock",
    "title": "How a Cuckoo Clock Makes Its Bird Sing",
    "topic_key": "cuckoo-clock-3d"
+  },
+  {
+   "topic": "vacuum_v2",
+   "tag": "ce-20261215-2045-vacuumv2",
+   "title": "A vacuum cleaner doesn't suck. The air pushes.",
+   "topic_key": "vacuum-build-style-test-3d",
+   "style_test": "build storytelling, realistic look, no people (owner yes 2026-12-15)"
   }
  ]
 }

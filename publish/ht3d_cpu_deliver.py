@@ -68,8 +68,8 @@ def main(pages):
             problem = f'film is {dur:.1f} s of {need:.1f} s (a render chunk is missing)'
         elif not has_audio:
             problem = 'no sound track'
-        elif not 40 <= dur <= 62:
-            problem = f'length {dur:.1f} s is outside 40 to 60 s'
+        elif not (40 <= dur <= 92 if item.get('style_test') else 40 <= dur <= 62):   # style tests may run 60 to 90 s
+            problem = f'length {dur:.1f} s is outside the allowed length'
         item['checked_release'] = rel['tag_name']
         if problem:
             item['problem'] = problem; changed = True   # a newer release of the same topic is checked again
@@ -88,11 +88,17 @@ def main(pages):
                            'generation_origin': 'claude-3d-blender-cpu', 'production_evidence': None,
                            'sound': 'each part its own sound + title badge, no subtitles (free CPU render)',
                            'gpu_seconds': 0, 'source_release': rel['tag_name']})
-        body = (f"How It Ticks video (4th system, NOT posted). 3D (Blender), rendered free on GitHub CPU ({rel['tag_name']}), "
+            if item.get('style_test'):   # owner 2026-12-15: review only, approving it never posts or schedules it
+                videos[-1].update(no_post=True, style_test=item['style_test'],
+                                  sound='each part its own sound + word-by-word captions (style test, free CPU render)')
+        st = item.get('style_test')
+        body = (f"STYLE TEST ({st}). Review only: approving this card files it under Saved but it is NEVER posted or scheduled "
+                "(videos.json no_post).\n\n" if st else '') + (f"How It Ticks video (4th system, NOT posted). 3D (Blender), rendered free on GitHub CPU ({rel['tag_name']}), "
                 f"{dur:.0f} s.\n\nWatch: {url}\n\nSaved in the How It Ticks folder: {tag}. Approve in the app to file it "
                 "under Saved, or Skip to hold it under Delete. Nothing is posted or deleted.\n\nChecks: ok\n")
-        issue = json.loads(gh('api', 'repos/zerenaod-ux/content-engine/issues', '-f', f"title=How It Ticks: {item['title']} ⚙️",
-                              '-f', f'body={body}', '-f', 'labels[]=scene-review', '-f', 'labels[]=checks-ok'))
+        issue = json.loads(gh(*(['api', 'repos/zerenaod-ux/content-engine/issues', '-f', f"title={'STYLE TEST, ' if st else ''}How It Ticks: {item['title']} ⚙️",
+                              '-f', f'body={body}', '-f', 'labels[]=scene-review', '-f', 'labels[]=checks-ok']
+                              + (['-f', 'labels[]=style-test'] if st else []))))
         item.update(delivered=True, issue=issue['number'], video=url, seconds=round(dur, 1), problem=None)
         save(videos, queue, f'review: {tag} ({item["topic"]} 3D, CPU)')   # right away, so a rerun never opens a second card
         print(f"{item['topic']}: delivered as {tag}, issue #{issue['number']}")

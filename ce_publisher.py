@@ -95,6 +95,20 @@ def kids_tags():
         return set()
 
 
+def no_post_tags():
+    """Owner 2026-12-15: STYLE TEST videos (videos.json "no_post": true) are for review only. Approving one files it under
+    Saved like any card, but no publisher ever books it (Buffer here, the YouTube API in shelfmade-dashboard tools/yt_ht.py)."""
+    try:
+        return {x['tag'] for x in json.loads((B / 'data' / 'scenes' / 'videos.json').read_text()) if x.get('no_post')}
+    except Exception:
+        return set()
+
+
+def never_post(item, kids=None, held=None):
+    """True for kids videos and STYLE TEST videos: they never post on the How It Ticks channels."""
+    return is_kids(item, kids) or str(item.get('tag') or '') in (no_post_tags() if held is None else held)
+
+
 def is_kids(item, kids=None):
     tag = str(item.get('tag') or '')
     return bool(KIDS_TAG.match(tag)) or item.get('channel') in OWN_CHANNELS or tag in (kids_tags() if kids is None else kids)
@@ -142,7 +156,8 @@ def main():
         print('posting disabled in posting-slots.json'); return
     idx = load(B / 'data/scenes/review/index.json', {'items': []})
     kids = kids_tags()
-    approved = [i for i in idx.get('items', []) if i.get('folder') == 'saved' and not is_kids(i, kids)]   # kids videos never post here
+    held = no_post_tags()
+    approved = [i for i in idx.get('items', []) if i.get('folder') == 'saved' and not never_post(i, kids, held)]   # kids and style tests never post here
     state = load(STATE, {'done': {}})
     now = datetime.datetime.now(datetime.timezone.utc)
     held = {p: [] for p in CHANNELS}
