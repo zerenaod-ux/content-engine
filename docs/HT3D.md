@@ -12,3 +12,12 @@ First film: vacuum_v2 ("A vacuum cleaner doesn't suck. The air pushes."), storyt
 shiny 3D look, no people. Full template in shelfmade-dashboard docs/HT3D.md "Build style template". Here: queue entries with
 `"style_test"` may be 40 to 92 s, get videos.json `"no_post": true` and the `style-test` label; never_post() in ce_publisher.py
 keeps them out of Buffer and the YouTube API publisher; ce_autopilot.py leaves style-test cards to the owner.
+
+## Title rule: curiosity titles (2026-12-15, owner: "rename all everything like that")
+Best titles name the hidden part or the surprise: "Why a Tiny Ball Locks Your Seatbelt" (1,186 views), "How a Tiny Ball Makes
+Your Pen Write" (1,087), "Why the Orange Carrier Turns Slower" (1,322). Weakest: "How a Retractable Dog Leash Works" (309).
+Rule: still How/Why + 4-8 words + one ⚙️ at the end (title_ok), but never "How a X Works". Say the hidden part (spring, gas,
+scissors, siphon) or the surprise (needs no battery, never sees your car). Every claim must be true and shown in the film.
+ce_publisher.title_plain() prints a NOTE for the old form (warning only). Renamed 2026-12-15 in videos.json, review index and
+ht3d-cpu-queue.json (table in shelfmade-dashboard docs/HT3D.md). Booked Buffer posts re-titled with
+publish/retitle_posts.py (workflow ce-retitle-posts: books a new post at the same time, then deletes the old one).

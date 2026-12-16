@@ -16,6 +16,12 @@ STATE = B / 'publish' / 'state.json'
 MAX_CREATES = int(os.environ.get('PUBLISH_MAX', '6'))
 import re
 EMOJI = re.compile('[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2B55\u231A-\u23FF]')
+# TITLE_STYLE (2026-12-15, docs/HT3D.md "Title rule"): write CURIOSITY titles, not "How a X Works".
+#   Name the hidden part or the surprise the film shows, still How/Why + 4-8 words + one emoji at the end.
+#   Good: "Why a Tiny Ball Locks Your Seatbelt", "Why the Orange Carrier Turns Slower", "How Trapped Gas Lifts Your Office Chair".
+#   Avoid: "How a Retractable Dog Leash Works" (309 views) - plain, tells nothing new. Every claim must be true and shown in the film.
+def title_plain(t):   # True for the weak "How a X Works" form; a warning only, never a skip
+    return bool(re.match(r'^How (a|an|the|your) .*\bWorks?\b', re.sub(r'[^\w\s\']', '', t).strip(), re.I))
 def title_ok(t):   # TITLE_RULE: How/Why, 4-8 words, plain, ONE emoji at the end, no question mark/hashtag/link
     t = re.sub(r'\s+', ' ', str(t or '').replace('\ufe0f', '')).strip(); w = EMOJI.sub('', t).split()
     return bool(re.match(r'^(How|Why)\b', t)) and 4 <= len(w) <= 8 and len(EMOJI.findall(t)) == 1 and bool(EMOJI.search(t[-2:])) and '?' not in t and not re.search(r'#|https?:|@', t) and len(t) <= 70
@@ -191,6 +197,7 @@ def main():
             print('    title repaired:', title, '->', repair_title(title)); title = repair_title(title)
         if not title_ok(title):
             print('    SKIPPED (title breaks the title rule):', title); continue
+        if title_plain(title): print('    NOTE plain title, use a curiosity title next time:', title)
         print('  ', plat, due, title[:50])
         if not LIVE or creates >= MAX_CREATES: continue
         meta = {'youtube': {'title': title[:100], 'privacy': 'public', 'madeForKids': False, 'notifySubscribers': True, 'categoryId': '27'},

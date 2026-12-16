@@ -4,19 +4,19 @@
   {
    "topic": "egg_timer",
    "tag": "ce-20261214-1800-eggtimer",
-   "title": "How a Kitchen Timer Counts Down",
+   "title": "Why a Kitchen Timer Needs No Battery",
    "topic_key": "egg-timer-3d"
   },
   {
    "topic": "toilet_siphon",
    "tag": "ce-20261214-1801-toiletflush",
-   "title": "How a Toilet Flush Pulls It All Away",
+   "title": "Why Your Toilet Flush Is Secretly a Siphon",
    "topic_key": "toilet-siphon-3d"
   },
   {
    "topic": "dog_leash",
    "tag": "ce-20261214-1802-dogleash",
-   "title": "How a Retractable Dog Leash Works",
+   "title": "How a Snail-Shell Spring Reels In Your Leash",
    "topic_key": "dog-leash-3d",
    "checked_release": "ht3d-dog_leash-49523922206",
    "delivered": true,
@@ -28,13 +28,13 @@
   {
    "topic": "disc_brake",
    "tag": "ce-20261214-1803-discbrake",
-   "title": "How a Bike Disc Brake Stops You",
+   "title": "How One Finger Stops a Speeding Bike",
    "topic_key": "disc-brake-3d"
   },
   {
    "topic": "power_window",
    "tag": "ce-20261214-1804-powerwindow",
-   "title": "How a Car Window Goes Up",
+   "title": "How Hidden Scissors Lift Your Car Window",
    "topic_key": "power-window-3d",
    "delivered": true,
    "issue": 148,
@@ -46,7 +46,7 @@
   {
    "topic": "deadbolt",
    "tag": "ce-20261214-1805-deadbolt",
-   "title": "How a Deadbolt Really Locks Your Door",
+   "title": "Why You Can't Push a Deadbolt Back In",
    "topic_key": "deadbolt-3d",
    "checked_release": "ht3d-deadbolt-49461932761",
    "delivered": true,
@@ -58,7 +58,7 @@
   {
    "topic": "gate_arm",
    "tag": "ce-20261214-1806-gatearm",
-   "title": "How a Parking Gate Knows You Are There",
+   "title": "Why a Parking Gate Never Sees Your Car",
    "topic_key": "gate-arm-3d",
    "checked_release": "ht3d-gate_arm-49505046310",
    "delivered": true,
@@ -70,7 +70,7 @@
   {
    "topic": "cuckoo_clock",
    "tag": "ce-20261214-1807-cuckooclock",
-   "title": "How a Cuckoo Clock Makes Its Bird Sing",
+   "title": "How Two Tiny Bellows Make a Cuckoo Sing",
    "topic_key": "cuckoo-clock-3d"
   },
   {
