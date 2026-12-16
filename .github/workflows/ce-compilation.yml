@@ -1,6 +1,8 @@
 name: Full How It Ticks video from approved 3D Shorts
 on:
   workflow_dispatch:
+    inputs:
+      force: {description: '1 = build even if a full video was made in the last 2 days (remake)', default: '0'}
   schedule:
     - cron: '35 10 */2 * *'   # every 2 days, 4:35 AM CT (owner 2026-12-16: full video = 5 to 6 approved 3D Shorts)
 permissions:
@@ -31,4 +33,5 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_RUN_ID: ${{ github.run_id }}
+          CE_FORCE: ${{ inputs.force == '1' && '1' || '' }}
         run: python -m studio_lib.compilation_job

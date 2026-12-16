@@ -122,19 +122,19 @@ def card(path,lines,voice=None,seconds=CARD):
  else:cmd+=['-f','lavfi','-i',f'anullsrc=r=48000:cl=stereo','-t',str(seconds),'-map','0:v','-map','1:a']
  run(cmd+['-vf',vf]+ENC+['-t',str(seconds),str(path)]);return path
 
-def _wrap(t,n=16):
+def _wrap(t,n=16,most=3):
  words,lines,cur=str(t).split(),[],''
  for w in words:
   if len(cur)+len(w)+1>n and cur:lines.append(cur);cur=w
   else:cur=(cur+' '+w).strip()
- return (lines+[cur])[:3]
+ return (lines+[cur])[:most]
 
 def chapter_clip(path,src,chapter=None,total=None,title=''):
  def esc(x):return str(x).replace('\\','\\\\').replace("'",'’').replace(':','\\:').replace('%','\\%').replace(',','\\,')
  side=''
  if chapter:   # full-video style: the free sides carry the chapter, not empty blur
   side=f",drawtext=fontfile={FONT}:text='{esc('CHAPTER %d OF %d'%(chapter,total))}':fontcolor=0xffc24b:fontsize=40:x=90:y=330"
-  for k,ln in enumerate(_wrap(title)):side+=f",drawtext=fontfile={FONT}:text='{esc(ln)}':fontcolor=white:fontsize=58:x=90:y={410+k*78}"
+  for k,ln in enumerate(_wrap(title,15,4)):side+=f",drawtext=fontfile={FONT}:text='{esc(ln)}':fontcolor=white:fontsize=52:x=80:y={410+k*70}"
   side+=f",drawtext=fontfile={FONT}:text='How It Ticks':fontcolor=white@0.85:fontsize=46:x=w-text_w-90:y=h-130"
  fc=(f'[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=40:6,eq=brightness=-0.22[bg];'
      f'[0:v]scale=-2:{H}:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1{side}[v]')
@@ -174,13 +174,15 @@ def build(pick,durations,sources,work,out,speaker=None):
   from studio_lib.longform.contract import require_media
   wh=subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','csv=p=0',str(out)],text=True).strip().split(',')
   require_media(real,int(wh[0]),int(wh[1]))   # 16:9 and 120-300 s, the same gate as the original full video
- # thumbnail 1280x720: a frame from chapter 1 with the title (YouTube custom thumbnail)
+ # thumbnail 1280x720 (YouTube custom thumbnail): the first chapter's own picture on the right, the title large on a clean left side
  try:
-  c1=p['chapters'][0];at=c1['start']+CARD+min(6.,c1['duration']/2)
+  c1=p['chapters'][0];src=sources[c1['tag']];at=min(6.,c1['duration']/2)
   def esc(x):return str(x).replace('\\','\\\\').replace("'",'’').replace(':','\\:').replace('%','\\%').replace(',','\\,')
-  lines=_wrap(p['title'].replace(' Everyday',''),18)
-  vf='scale=1280:720,eq=brightness=-0.08'+''.join(f",drawtext=fontfile={FONT}:text='{esc(l)}':fontcolor=white:borderw=6:bordercolor=black:fontsize=84:x=60:y={70+k*100}" for k,l in enumerate(lines))
-  run(['ffmpeg','-v','error','-y','-ss',str(at),'-i',str(out),'-frames:v','1','-vf',vf,'-q:v','3',str(out.parent/'thumbnail.jpg')])
+  lines=_wrap(p['title'].replace(' Everyday',''),12,4)
+  fc=('[0:v]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,boxblur=30:5,eq=brightness=-0.30[bg];'
+      '[0:v]scale=-2:720[fg];[bg][fg]overlay=W-w-40:0'+''.join(f",drawtext=fontfile={FONT}:text='{esc(l)}':fontcolor=white:borderw=5:bordercolor=black:fontsize=86:x=50:y={150+k*110}" for k,l in enumerate(lines))+
+      f",drawtext=fontfile={FONT}:text='HOW IT TICKS':fontcolor=0xffc24b:fontsize=44:x=50:y=60[v]")
+  run(['ffmpeg','-v','error','-y','-ss',str(at),'-i',str(src),'-filter_complex',fc,'-map','[v]','-frames:v','1','-q:v','3',str(out.parent/'thumbnail.jpg')])
   p['thumbnail']='thumbnail.jpg'
  except Exception as e:print('thumbnail skipped:',str(e)[:120],flush=True)
  (out.parent/'chapters.txt').write_text(p['description']+'\n');(out.parent/'compilation-plan.json').write_text(json.dumps(p,indent=1))

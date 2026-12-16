@@ -43,7 +43,7 @@ def main():
   if isinstance(v,dict) and v.get('format')=='compilation':
    try:age=(now-datetime.datetime.fromisoformat(str(v['date'])[:10])).days
    except Exception:continue
-   if age<GAP_DAYS:print('A compilation was made',age,'days ago; skipping');return
+   if age<GAP_DAYS and not os.environ.get('CE_FORCE'):print('A compilation was made',age,'days ago; skipping');return
  try:w=winners.report().get('weights',{});rank=sorted(w,key=lambda m:-w[m])
  except Exception:rank=[]
  out=Path('long-output')/'video.mp4'
