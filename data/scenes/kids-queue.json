@@ -64,6 +64,11 @@
   },
   "kids-ep004-49713855350": {
    "problem": "repo test release in geary-town (2026-12-15), not for review; ep004 already delivered as card 155"
+  },
+  "kids-ep004-49714221503": {
+   "test": true,
+   "issue": 160,
+   "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261216-0444-gearyep004.mp4"
   }
  }
 }
