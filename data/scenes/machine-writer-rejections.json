@@ -312,5 +312,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: name words collide with the existing machine pendulum_clock",
     "prompt_version": "foundry-v4",
     "at": "2026-12-16T04:40:34+00:00"
+  },
+  {
+    "idea": "pop-up toaster latch",
+    "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 1: toaster_body). Not visible: housing, spring, lever, catch, pin. Make those parts large, in front, and skipped by draw() when named in hidden",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-16T06:40:17+00:00"
   }
 ]
