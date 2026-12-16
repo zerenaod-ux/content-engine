@@ -20,6 +20,8 @@ EMOJI = re.compile('[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2B55\u231A-\u23FF
 #   Name the hidden part or the surprise the film shows, still How/Why + 4-8 words + one emoji at the end.
 #   Good: "Why a Tiny Ball Locks Your Seatbelt", "Why the Orange Carrier Turns Slower", "How Trapped Gas Lifts Your Office Chair".
 #   Avoid: "How a Retractable Dog Leash Works" (309 views) - plain, tells nothing new. Every claim must be true and shown in the film.
+#   2026-12-16: the weekly learning loop (shelfmade-dashboard ht-learn -> docs/app/ht-learning.json) measures which title
+#   patterns win on views; studio_lib/winners.py views_hint() feeds that to topic and title writing.
 def title_plain(t):   # True for the weak "How a X Works" form; a warning only, never a skip
     return bool(re.match(r'^How (a|an|the|your) .*\bWorks?\b', re.sub(r'[^\w\s\']', '', t).strip(), re.I))
 def title_ok(t):   # TITLE_RULE: How/Why, 4-8 words, plain, ONE emoji at the end, no question mark/hashtag/link

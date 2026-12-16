@@ -68,11 +68,23 @@ def weights():
  try:return report()['weights']
  except Exception:return {}
 
+LEARN_URL='https://raw.githubusercontent.com/zerenaod-ux/shelfmade-dashboard/master/docs/app/ht-learning.json'
+
+def views_hint():
+ """2026-12-16 owner yes: How It Ticks learns from its own views. shelfmade-dashboard ht-learn writes the weekly winners
+ (title pattern, opener, look, length) with sample counts; this sentence steers the next topic and title. Fail-open."""
+ try:
+  import urllib.request
+  with urllib.request.urlopen(urllib.request.Request(LEARN_URL,headers={'User-Agent':'ht-winners'}),timeout=8) as r:d=json.load(r)
+  h=str(d.get('hint') or '').strip()
+  return ('YouTube views so far (follow the winner, never invent a claim to fit it): '+h+'. ') if h else ''
+ except Exception:return ''
+
 def hint():
  try:
-  r=report()
-  if not r['liked_titles'] and not r['removed_titles']:return ''
-  return 'What the owner kept (copy this kind of plain, concrete question): '+json.dumps(r['liked_titles'][-5:])+'. What the owner removed (avoid this style): '+json.dumps(r['removed_titles'][-5:])+'. '
+  r=report();v=views_hint()
+  if not r['liked_titles'] and not r['removed_titles']:return v
+  return v+'What the owner kept (copy this kind of plain, concrete question): '+json.dumps(r['liked_titles'][-5:])+'. What the owner removed (avoid this style): '+json.dumps(r['removed_titles'][-5:])+'. '
  except Exception:return ''
 
 def write(path=None):
