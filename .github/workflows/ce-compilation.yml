@@ -1,8 +1,8 @@
-name: Long compilation of approved shorts
+name: Full How It Ticks video from approved 3D Shorts
 on:
   workflow_dispatch:
   schedule:
-    - cron: '20 14 * * 0'
+    - cron: '35 10 */2 * *'   # every 2 days, 4:35 AM CT (owner 2026-12-16: full video = 5 to 6 approved 3D Shorts)
 permissions:
   contents: write
   issues: write

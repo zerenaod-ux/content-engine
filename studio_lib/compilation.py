@@ -1,4 +1,8 @@
-"""Long (8-10 minute) How It Ticks video made from the shorts the owner has already approved.
+"""Full How It Ticks video made from 5 to 6 Shorts the owner already approved (owner 2026-12-16: "combine five to six Shorts
+in one full video and change it into a full style... make sure it follows the rules of full video style, like the size").
+It meets the full-video rules of studio_lib/longform/contract.require_media: native 16:9 1920x1080, 120 to 300 seconds,
+How/Why title of 4 to 8 words, chapter list in the description, shared loudness mastering (-16 LUFS).
+(Before 2026-12-16 this made an 8 to 10 minute compilation every 14 days.)
 
 Only videos in the review index folder 'saved' are used, so nothing the owner has not accepted ever reaches a long video.
 Each short becomes a numbered chapter on a 16:9 canvas (blurred fill behind the vertical picture) with a title card and a spoken lead-in
@@ -6,12 +10,13 @@ in the channel's own voice; an intro and an outro card frame the whole. The resu
 import json,math,os,re,subprocess,urllib.request
 from pathlib import Path
 W,H,FPS=1920,1080,30
-CARD=3.0;MIN_TOTAL,MAX_TOTAL=480.,600.
+CARD=2.5;MIN_TOTAL,MAX_TOTAL=120.,300.;MIN_CLIPS,MAX_CLIPS=5,6
 FONT='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 BACK='0x0f1b27'
 CLIP_MIN,CLIP_MAX=20.,75.
 
 def clean(text,limit=60):
+ text=str(text).replace('\u2011','-').replace('\u2010','-')
  t=re.sub(r'[^\w\s\-\'?!.,]','',str(text)).strip();return (t[:limit]).rstrip()
 
 def probe(path):
@@ -25,17 +30,51 @@ def fetch_url(url,dest,limit=60_000_000):
  if len(data)>limit:raise ValueError('short is too large')
  Path(dest).write_bytes(data);return dest
 
-def candidates(videos,index_items,rank=None):
- """Owner-approved shorts, best machines first, at most 2 per machine."""
+def _posted_tags():
+ try:return {k.rsplit('/',1)[0] for k in json.loads(Path('publish/state.json').read_text()).get('done',{})}
+ except Exception:return set()
+
+SM_RAW='https://raw.githubusercontent.com/zerenaod-ux/shelfmade-dashboard/master/data/howitticks/'
+
+def views_by_tag(videos,get=None):
+ """Latest YouTube views per review tag, from shelfmade-dashboard's How It Ticks views history (API uploads by id,
+ older Buffer uploads by title). Fails soft to {} so the job never stops on it."""
+ def _get(name):
+  with urllib.request.urlopen(urllib.request.Request(SM_RAW+name,headers={'User-Agent':'how-it-ticks-compilation'}),timeout=30) as r:return json.load(r)
+ get=get or _get
+ try:hist=get('views-history.json');ids=get('yt-api-state.json').get('done',{})
+ except Exception:return {}
+ def norm(t):return re.sub(r'[^a-z0-9]+',' ',str(t).lower()).strip()
+ last={vid:(h.get('snaps') or [[0,0]])[-1][1] for vid,h in hist.items()}
+ by_title={norm(x.get('t')):vid for vid,h in hist.items() for x in h.get('titles',[])}
+ out={}
+ for r in videos:
+  if not isinstance(r,dict):continue
+  vid=(ids.get(r.get('tag')) or {}).get('video') or by_title.get(norm(r.get('title')))
+  if vid in last:out[r['tag']]=last[vid]
+ return out
+
+def _only_3d():
+ try:return bool(json.loads(Path('posting-slots.json').read_text()).get('only_3d'))
+ except Exception:return False
+
+def candidates(videos,index_items,rank=None,views=None,only_3d=None):
+ """Owner-approved shorts, best machines first, one per machine. While posting-slots.json "only_3d" is true (owner
+ 2026-12-16: new realistic 3D style only), only 3D Shorts (topic_key ending '-3d') are used."""
  saved={i['tag'] for i in index_items if isinstance(i,dict) and i.get('folder')=='saved'}
+ if (_only_3d() if only_3d is None else only_3d):
+  saved={t for t in saved if any(isinstance(v,dict) and v.get('tag')==t and str(v.get('topic_key') or '').endswith('-3d') and not v.get('no_post') for v in videos)}
  rows=[r for r in videos if isinstance(r,dict) and r.get('tag') in saved and r.get('video') and r.get('format') in (None,'short') and r.get('kind') in (None,'short') and not str(r.get('tag')).startswith('ce-long')]
  order={m:i for i,m in enumerate(rank or [])}
  def machine(r):return r.get('mechanism') or r.get('subject') or re.sub(r'\W+','_',str(r.get('title','')).lower())[:20]
  rows.sort(key=lambda r:(order.get(machine(r),len(order)),str(r.get('date')) ),reverse=False)
+ posted=_posted_tags();views=views or {}
+ # owner 2026-12-16: best-performing, already posted Shorts first (most YouTube views), then the rest in rank order
+ rows.sort(key=lambda r:(0 if r.get('tag') in views else 1 if r.get('tag') in posted else 2,-views.get(r.get('tag'),0)))
  seen={};out=[]
  for r in rows:
   m=machine(r)
-  if seen.get(m,0)>=2:continue
+  if seen.get(m,0)>=1:continue
   seen[m]=seen.get(m,0)+1;out.append(r)
  return out
 
@@ -48,8 +87,8 @@ def choose(rows,durations):
   add=d+CARD
   if total+add>MAX_TOTAL:continue
   pick.append(r);total+=add
-  if total>=MIN_TOTAL:break
- if total<MIN_TOTAL:raise ValueError(f'Only {total:.0f}s of owner-approved shorts are available; a long video needs at least {MIN_TOTAL:.0f}s. Approve more shorts first.')
+  if len(pick)>=MAX_CLIPS or (len(pick)>=MIN_CLIPS and total>=MIN_TOTAL):break
+ if total<MIN_TOTAL or len(pick)<MIN_CLIPS:raise ValueError(f'Only {len(pick)} Shorts / {total:.0f}s of owner-approved shorts fit; a full video needs {MIN_CLIPS} Shorts and at least {MIN_TOTAL:.0f}s. Approve more shorts first.')
  return pick,total
 
 def plan(pick,durations):
@@ -83,9 +122,22 @@ def card(path,lines,voice=None,seconds=CARD):
  else:cmd+=['-f','lavfi','-i',f'anullsrc=r=48000:cl=stereo','-t',str(seconds),'-map','0:v','-map','1:a']
  run(cmd+['-vf',vf]+ENC+['-t',str(seconds),str(path)]);return path
 
-def chapter_clip(path,src):
- fc=(f'[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=40:6,eq=brightness=-0.12[bg];'
-     f'[0:v]scale=-2:{H}:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1[v]')
+def _wrap(t,n=16):
+ words,lines,cur=str(t).split(),[],''
+ for w in words:
+  if len(cur)+len(w)+1>n and cur:lines.append(cur);cur=w
+  else:cur=(cur+' '+w).strip()
+ return (lines+[cur])[:3]
+
+def chapter_clip(path,src,chapter=None,total=None,title=''):
+ def esc(x):return str(x).replace('\\','\\\\').replace("'",'’').replace(':','\\:').replace('%','\\%').replace(',','\\,')
+ side=''
+ if chapter:   # full-video style: the free sides carry the chapter, not empty blur
+  side=f",drawtext=fontfile={FONT}:text='{esc('CHAPTER %d OF %d'%(chapter,total))}':fontcolor=0xffc24b:fontsize=40:x=90:y=330"
+  for k,ln in enumerate(_wrap(title)):side+=f",drawtext=fontfile={FONT}:text='{esc(ln)}':fontcolor=white:fontsize=58:x=90:y={410+k*78}"
+  side+=f",drawtext=fontfile={FONT}:text='How It Ticks':fontcolor=white@0.85:fontsize=46:x=w-text_w-90:y=h-130"
+ fc=(f'[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=40:6,eq=brightness=-0.22[bg];'
+     f'[0:v]scale=-2:{H}:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1{side}[v]')
  run(['ffmpeg','-v','error','-y','-i',str(src),'-filter_complex',fc,'-map','[v]','-map','0:a?','-af','aresample=48000,aformat=channel_layouts=stereo']+ENC+[str(path)]);return path
 
 def speak_lines(lines,work,speaker=None):
@@ -109,19 +161,35 @@ def build(pick,durations,sources,work,out,speaker=None):
  parts=[card(work/'c000.mp4',[(p['title'],64),('How It Ticks',44)],voices.get(0))]
  for k,c in enumerate(p['chapters'],1):
   parts.append(card(work/f'c{k:03d}a.mp4',[(f'Chapter {c["n"]}',56),(c['title'][:44],56)],voices.get(k)))
-  parts.append(chapter_clip(work/f'c{k:03d}b.mp4',sources[c['tag']]))
+  parts.append(chapter_clip(work/f'c{k:03d}b.mp4',sources[c['tag']],c['n'],len(p['chapters']),c['title']))
  parts.append(card(work/'c999.mp4',[('Thanks for watching',64),('More machines every week',44)],voices.get(len(leads)-1)))
  lst=work/'list.txt';lst.write_text(''.join(f"file '{x.resolve()}'\n" for x in parts))
  out=Path(out);out.parent.mkdir(parents=True,exist_ok=True)
- run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(lst),'-c','copy','-movflags','+faststart',str(out)])
+ joined=work/'joined.mp4'
+ run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(lst),'-c','copy',str(joined)])
+ from studio_lib.audio_mastering import mastering_args   # same loudness rule as every other full video
+ run(['ffmpeg','-v','error','-y','-i',str(joined),'-c:v','copy']+mastering_args()+['-c:a','aac','-b:a','160k','-ac','2','-movflags','+faststart',str(out)])
  real=probe(out);p['duration']=round(real,1)
+ if os.environ.get('CE_FULL_RULES','1')=='1':
+  from studio_lib.longform.contract import require_media
+  wh=subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','csv=p=0',str(out)],text=True).strip().split(',')
+  require_media(real,int(wh[0]),int(wh[1]))   # 16:9 and 120-300 s, the same gate as the original full video
+ # thumbnail 1280x720: a frame from chapter 1 with the title (YouTube custom thumbnail)
+ try:
+  c1=p['chapters'][0];at=c1['start']+CARD+min(6.,c1['duration']/2)
+  def esc(x):return str(x).replace('\\','\\\\').replace("'",'’').replace(':','\\:').replace('%','\\%').replace(',','\\,')
+  lines=_wrap(p['title'].replace(' Everyday',''),18)
+  vf='scale=1280:720,eq=brightness=-0.08'+''.join(f",drawtext=fontfile={FONT}:text='{esc(l)}':fontcolor=white:borderw=6:bordercolor=black:fontsize=84:x=60:y={70+k*100}" for k,l in enumerate(lines))
+  run(['ffmpeg','-v','error','-y','-ss',str(at),'-i',str(out),'-frames:v','1','-vf',vf,'-q:v','3',str(out.parent/'thumbnail.jpg')])
+  p['thumbnail']='thumbnail.jpg'
+ except Exception as e:print('thumbnail skipped:',str(e)[:120],flush=True)
  (out.parent/'chapters.txt').write_text(p['description']+'\n');(out.parent/'compilation-plan.json').write_text(json.dumps(p,indent=1))
  return p
 
-def make(videos,index_items,rank,work,out,fetch=fetch_url,speaker=None,probe_fn=probe):
- """Whole job: pick approved shorts, fetch them, check length, build."""
+def make(videos,index_items,rank,work,out,fetch=fetch_url,speaker=None,probe_fn=probe,views=None):
+ """Whole job: pick approved shorts (best YouTube views first), fetch them, check length, build."""
  work=Path(work);work.mkdir(parents=True,exist_ok=True)
- rows=candidates(videos,index_items,rank);sources={};durations={}
+ rows=candidates(videos,index_items,rank,views if views is not None else views_by_tag(videos));sources={};durations={}
  total=CARD*2;pick=[]
  for r in rows:
   try:
@@ -130,6 +198,6 @@ def make(videos,index_items,rank,work,out,fetch=fetch_url,speaker=None,probe_fn=
   if not CLIP_MIN<=d<=CLIP_MAX:continue
   durations[r['tag']]=d;sources[r['tag']]=f
   if total+d+CARD<=MAX_TOTAL:pick.append(r);total+=d+CARD
-  if total>=MIN_TOTAL:break
- if total<MIN_TOTAL:raise ValueError(f'Only {total:.0f}s of owner-approved shorts could be fetched; a long video needs at least {MIN_TOTAL:.0f}s. Approve more shorts first.')
+  if len(pick)>=MAX_CLIPS or (len(pick)>=MIN_CLIPS and total>=MIN_TOTAL):break
+ if total<MIN_TOTAL or len(pick)<MIN_CLIPS:raise ValueError(f'Only {len(pick)} Shorts / {total:.0f}s of owner-approved shorts could be fetched; a full video needs {MIN_CLIPS} Shorts and at least {MIN_TOTAL:.0f}s. Approve more shorts first.')
  return build(pick,durations,sources,work/'build',out,speaker)

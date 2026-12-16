@@ -1,8 +1,9 @@
 name: Original How It Ticks full video
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '35 10 */2 * *'
+  # schedule: PAUSED 2026-12-16 (owner: the full video is now made from 5 to 6 approved 3D Shorts, ce-compilation.yml;
+  #   this original-topic full video had run out of new mechanisms). Manual runs still work.
+  #   - cron: '35 10 */2 * *'
 permissions:
   contents: write
   issues: write

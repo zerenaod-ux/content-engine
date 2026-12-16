@@ -13,6 +13,8 @@ def _read(p,d):
  try:return json.loads(Path(p).read_text())
  except Exception:return d
 
+GAP_DAYS=2   # owner 2026-12-16: a full video every 2 days, built from 5 to 6 approved 3D Shorts
+
 def main():
  print('CE_STAGE=compilation',flush=True)
  videos=_read('data/scenes/videos.json',[]);idx=_read('data/scenes/review/index.json',{}).get('items',[])
@@ -21,7 +23,7 @@ def main():
   if isinstance(v,dict) and v.get('format')=='compilation':
    try:age=(now-datetime.datetime.fromisoformat(str(v['date'])[:10])).days
    except Exception:continue
-   if age<14:print('A compilation was made',age,'days ago; skipping');return
+   if age<GAP_DAYS:print('A compilation was made',age,'days ago; skipping');return
  try:w=winners.report().get('weights',{});rank=sorted(w,key=lambda m:-w[m])
  except Exception:rank=[]
  out=Path('long-output')/'video.mp4'
@@ -39,14 +41,17 @@ def main():
   req=urllib.request.Request('https://uploads.github.com/repos/'+REPO+'/releases/'+str(existing['id'])+'/assets?name='+name,data=out.read_bytes(),method='POST',headers={'Authorization':'Bearer '+TOKEN,'Content-Type':'video/mp4','Accept':'application/vnd.github+json'})
   with urllib.request.urlopen(req,timeout=300) as r:json.load(r)
  url='https://zerenaod-ux.github.io/content-engine/videos/'+name
+ thumb=None
+ if (out.parent/'thumbnail.jpg').is_file():
+  put_file('videos/'+tag+'.jpg',(out.parent/'thumbnail.jpg').read_bytes(),'gh-pages');thumb='https://zerenaod-ux.github.io/content-engine/videos/'+tag+'.jpg'
  def merge(rows):
-  if not any(v.get('tag')==tag for v in rows):rows.append({'date':run['created_at'][:10],'tag':tag,'title':title,'topic':'compilation','mechanism':'compilation','video':url,'kind':'long','format':'compilation','duration':plan['duration'],'chapters':[c['tag'] for c in plan['chapters']],'source_run':RUN,'media_commit':sha,'owner_approved':False})
+  if not any(v.get('tag')==tag for v in rows):rows.append({'date':run['created_at'][:10],'tag':tag,'title':title,'topic':'compilation','mechanism':'compilation','video':url,'kind':'long','format':'compilation','duration':plan['duration'],'chapters':[c['tag'] for c in plan['chapters']],'description':plan['description'],'thumbnail':thumb,'source_run':RUN,'media_commit':sha,'owner_approved':False})
   return rows
  put_file('data/scenes/videos.json',b'','main',merge)
  marker='compilation-source-run: '+RUN
- for label in ('scene-review','checks-warn','long-video'):
+ for label in ('scene-review','checks-ok','long-video'):
   if not get('labels/'+label):api('POST','labels',{'name':label,'color':'1f6feb'})
  if not find_by_marker(api,'long-video',marker):
-  api('POST','issues',{'title':'How It Ticks: '+title,'labels':['scene-review','checks-warn','long-video'],'body':'Long compilation of %d shorts you already approved, 16:9, with chapter cards and voice lead-ins.\n\nWatch: %s\n\nDuration: %d seconds.\n\nChapters:\n%s\n\nApprove or Skip in Studio. Nothing is auto-approved or published.\n\n%s'%(len(plan['chapters']),url,round(plan['duration']),plan['description'],marker)})
+  api('POST','issues',{'title':'How It Ticks: '+title,'labels':['scene-review','checks-ok','long-video'],'body':'Full How It Ticks video: %d approved 3D Shorts in full-video style (1920x1080, chapters, -16 LUFS, thumbnail). Passed the full-video rules. Approve and it is scheduled on YouTube as a normal video (not a Short).\n\nWatch: %s\n\nDuration: %d seconds.\n\nChapters:\n%s\n\nApprove or Skip in Studio. Nothing is published without your approval.\n\n%s'%(len(plan['chapters']),url,round(plan['duration']),plan['description'],marker)})
  print('CE_STAGE=delivered',flush=True)
 if __name__=='__main__':main()
