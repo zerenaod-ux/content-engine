@@ -16,7 +16,12 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 QUEUE = ROOT / 'data' / 'scenes' / 'kids-queue.json'
 VIDEOS = ROOT / 'data' / 'scenes' / 'videos.json'
-SRC = 'zerenaod-ux/shelfmade-dashboard'
+# 2026-12-16 repo split: geary-town (private) runs this with KIDS_SRC=zerenaod-ux/geary-town, SRC_TOKEN = its own token
+# (reads its private releases) and GH_TOKEN = CE_DELIVERY_TOKEN (writes content-engine only). KIDS_TEST=1: prove the path
+# (video to gh-pages, card opened then closed at once), no videos.json entry.
+SRC = os.environ.get('KIDS_SRC') or 'zerenaod-ux/shelfmade-dashboard'
+SRC_TOKEN = os.environ.get('SRC_TOKEN') or ''
+TEST = os.environ.get('KIDS_TEST') == '1'
 PAGES_URL = 'https://zerenaod-ux.github.io/content-engine/videos/'
 REL = re.compile(r'^kids-(ep\d{3})-(gpu-)?\d+$')
 
@@ -30,8 +35,17 @@ def probe(path, entry):
                           capture_output=True, text=True).stdout.strip().splitlines()
 
 
+def src_api(path):
+    env = dict(os.environ, GH_TOKEN=SRC_TOKEN) if SRC_TOKEN else None
+    return subprocess.run(['gh', 'api', path], check=True, capture_output=True, text=True, env=env).stdout
+
+
 def download(asset, dest):
-    req = urllib.request.Request(asset['browser_download_url'], headers={'User-Agent': 'kids-deliver'})
+    if SRC_TOKEN:   # private source repo: API download with its own token
+        req = urllib.request.Request(asset['url'], headers={'User-Agent': 'kids-deliver', 'Accept': 'application/octet-stream',
+                                                            'Authorization': 'Bearer ' + SRC_TOKEN})
+    else:
+        req = urllib.request.Request(asset['browser_download_url'], headers={'User-Agent': 'kids-deliver'})
     with urllib.request.urlopen(req, timeout=600) as r, open(dest, 'wb') as f:
         f.write(r.read())
 
@@ -47,10 +61,11 @@ def main(pages, now=None):
     pages = Path(pages)
     queue = json.loads(QUEUE.read_text()) if QUEUE.is_file() else {'done': {}}
     videos = json.loads(VIDEOS.read_text())
-    rels = json.loads(gh('api', f'repos/{SRC}/releases?per_page=100'))
+    rels = json.loads(src_api(f'repos/{SRC}/releases?per_page=100'))
+    only = os.environ.get('KIDS_ONLY')   # deliver just this release tag
     for r in reversed(rels):   # oldest first
         m = REL.match(r['tag_name'])
-        if not m or r['tag_name'] in queue['done']: continue
+        if not m or r['tag_name'] in queue['done'] or (only and r['tag_name'] != only): continue
         ep = m.group(1); assets = {a['name']: a for a in r['assets']}
         if f'{ep}.mp4' not in assets or 'timeline.json' not in assets: continue
         tmp = Path(tempfile.mkdtemp()); mp4, tl = tmp / f'{ep}.mp4', tmp / 'timeline.json'
@@ -76,6 +91,12 @@ def main(pages, now=None):
                subprocess.run(['git', 'push', '-q', 'origin', 'HEAD:gh-pages'], cwd=pages).returncode == 0: break
         else: raise SystemExit('could not push gh-pages')
         url = PAGES_URL + f'{tag}.mp4'; shorts = [PAGES_URL + n for _, n in files[1:]]
+        if TEST:
+            issue = json.loads(gh('api', 'repos/zerenaod-ux/content-engine/issues', '-f', f'title=REPO TEST (ignore): Geary Town delivery from {SRC}',
+                                  '-f', f'body=Automatic test of the geary-town to review-app path. Video: {url}. Closed at once.'))
+            gh('api', '-X', 'PATCH', f"repos/zerenaod-ux/content-engine/issues/{issue['number']}", '-f', 'state=closed')
+            queue['done'][r['tag_name']] = {'test': True, 'issue': issue['number'], 'video': url}
+            save(videos, queue, f'kids deliver: repo test {r["tag_name"]}'); print('TEST OK', r['tag_name'], url, 'issue', issue['number']); continue
         videos.append({'date': tag[3:7] + '-' + tag[7:9] + '-' + tag[9:11], 'tag': tag, 'title': t.get('title', ep),
                        'video': url, 'shorts': shorts, 'topic': 'Geary Town kids episode: ' + (t.get('badge') or ''),
                        'topic_key': 'geary-' + ep, 'channel': 'geary-town', 'generation_origin': 'claude-3d-blender',
