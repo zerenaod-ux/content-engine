@@ -89,7 +89,9 @@
    "topic": "cuckoo_clock",
    "tag": "ce-20261214-1807-cuckooclock",
    "title": "How Two Tiny Bellows Make a Cuckoo Sing",
-   "topic_key": "cuckoo-clock-3d"
+   "topic_key": "cuckoo-clock-3d",
+   "checked_release": "ht3d-cuckoo_clock-49888257652",
+   "problem": "film is 47.7 s of 51.0 s (a render chunk is missing)"
   },
   {
    "topic": "vacuum_v2",
