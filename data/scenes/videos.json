@@ -3600,20 +3600,6 @@
   ]
  },
  {
-  "date": "2026-12-15",
-  "tag": "ce-20261215-1823-eriep001",
-  "title": "The Bottle Deal (ውዕል ጥርሙዝ)",
-  "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-1823-eriep001.mp4",
-  "shorts": [],
-  "topic": "Eri-Doodles Tigrinya cartoon: Keep places clean: pick up bottles and litter. Bonus: counting one to five.",
-  "topic_key": "eri-ep001",
-  "channel": "eri-doodles",
-  "generation_origin": "eri-doodles-2d-puppets",
-  "production_evidence": null,
-  "seconds": 83.3,
-  "source_release": "zerenaod-ux/Eri-Doodles ep001"
- },
- {
   "date": "2026-12-14",
   "tag": "ce-20261214-1803-discbrake",
   "title": "How One Finger Stops a Speeding Bike",
@@ -3719,5 +3705,19 @@
   "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
   "gpu_seconds": 0,
   "source_release": "ht3d-toilet_siphon-49824527074"
+ },
+ {
+  "date": "2026-12-16",
+  "tag": "ce-20261215-1823-eriep001",
+  "title": "The Bottle Deal (ውዕል ጥርሙዝ)",
+  "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261215-1823-eriep001-v2256.mp4",
+  "shorts": [],
+  "topic": "Eri-Doodles Tigrinya cartoon: Keep places clean: pick up bottles and litter. Bonus: counting one to five.",
+  "topic_key": "eri-ep001",
+  "channel": "eri-doodles",
+  "generation_origin": "eri-doodles-2d-puppets",
+  "production_evidence": null,
+  "seconds": 81.8,
+  "source_release": "zerenaod-ux/Eri-Doodles ep001"
  }
 ]
