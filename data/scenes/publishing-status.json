@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-17T19:46:50.174036+00:00",
+  "checked_at": "2026-12-17T21:11:01.986339+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -2266,6 +2266,30 @@
           }
         ]
       }
+    },
+    {
+      "tag": "ce-20261216-1000-clickpen",
+      "title": "Why a Click Pen Remembers Up and Down",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
     }
   ],
   "timezone": "America/Chicago",
@@ -2290,10 +2314,10 @@
         "source_updated_at": "2026-12-17T11:19:21.787Z"
       },
       "instagram": {
-        "views": 913.0,
+        "views": 1044.0,
         "reactions": 7.0,
         "reported_posts": 6,
-        "source_updated_at": "2026-12-14T20:50:48.534Z"
+        "source_updated_at": "2026-12-17T20:01:33.810Z"
       },
       "tiktok": {
         "views": 967.0,
