@@ -1,20 +1,12 @@
 {
  "repo": "content-engine",
  "label": "How It Ticks, review app",
- "at": "2026-12-16T10:53:45Z",
- "runs": 100,
- "workflows": 18,
- "failed": [
-  {
-   "workflow": "Original How It Ticks full video",
-   "when": "2026-12-16 04:50 UTC",
-   "note": "restarted"
-  }
- ],
+ "at": "2026-12-17T16:53:11Z",
+ "runs": 68,
+ "workflows": 13,
+ "failed": [],
  "stuck": [],
- "restarted": [
-  "Original How It Ticks full video"
- ],
+ "restarted": [],
  "posts_today": 4,
- "ok": false
+ "ok": true
 }
