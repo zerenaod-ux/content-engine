@@ -3758,5 +3758,18 @@
   "production_evidence": null,
   "seconds": 452.0,
   "source_release": "full-20261217-0504"
+ },
+ {
+  "date": "2026-12-16",
+  "tag": "ce-20261216-1000-clickpen",
+  "title": "Why a Click Pen Remembers Up and Down",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@7dbc4b099efc08b0b4a69e0f35b865a2f970938a/videos/ce-20261216-1000-clickpen.mp4",
+  "topic": "Why a Click Pen Remembers Up and Down (3D)",
+  "topic_key": "click-pen-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-click_pen-50084694130"
  }
 ]

@@ -123,7 +123,13 @@
    "tag": "ce-20261216-1000-clickpen",
    "title": "Why a Click Pen Remembers Up and Down",
    "topic_key": "click-pen-3d",
-   "batch": "20 new build-style films, owner 2026-12-16"
+   "batch": "20 new build-style films, owner 2026-12-16",
+   "checked_release": "ht3d-click_pen-50084694130",
+   "delivered": true,
+   "issue": 167,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@7dbc4b099efc08b0b4a69e0f35b865a2f970938a/videos/ce-20261216-1000-clickpen.mp4",
+   "seconds": 46.9,
+   "problem": null
   },
   {
    "topic": "spray_can",
