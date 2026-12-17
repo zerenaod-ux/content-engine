@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-17T07:40:52.652673+00:00",
+  "checked_at": "2026-12-17T12:49:27.433345+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -2242,6 +2242,30 @@
           }
         ]
       }
+    },
+    {
+      "tag": "ce-20261214-1801-toiletflush",
+      "title": "Why Your Toilet Flush Is Secretly a Siphon",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
     }
   ],
   "timezone": "America/Chicago",
@@ -2260,10 +2284,10 @@
     "available": true,
     "platforms": {
       "youtube": {
-        "views": 4360.0,
-        "reactions": 89.0,
+        "views": 4876.0,
+        "reactions": 102.0,
         "reported_posts": 6,
-        "source_updated_at": "2026-12-16T08:24:05.176Z"
+        "source_updated_at": "2026-12-17T11:19:21.787Z"
       },
       "instagram": {
         "views": 913.0,
