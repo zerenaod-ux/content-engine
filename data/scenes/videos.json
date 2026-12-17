@@ -3719,5 +3719,44 @@
   "production_evidence": null,
   "seconds": 81.8,
   "source_release": "zerenaod-ux/Eri-Doodles ep001"
+ },
+ {
+  "date": "2026-12-17",
+  "tag": "ddfull-20261217-0744",
+  "title": "How to Keep a Plant Alive for 7 Days",
+  "video": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/ddfull-20261217-0744/doodles-full-gerald-the-seven-day-plant-quest.mp4",
+  "topic": "Animation Doodles full video: Gerald the seven day plant quest",
+  "topic_key": "doodles-full-gerald-plant",
+  "channel": "doodles",
+  "generation_origin": "doodles-full-builder",
+  "production_evidence": null,
+  "seconds": 167.4,
+  "source_release": "ddfull-20261217-0744"
+ },
+ {
+  "date": "2026-12-17",
+  "tag": "mlfull-20261217-0505",
+  "title": "Psychology and Industrial Efficiency",
+  "video": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/mlfull-20261217-0505/mlfull-15154-5.mp4",
+  "topic": "MindLore full video: Psychology and Industrial Efficiency (book 15154-5)",
+  "topic_key": "mindlore-full-15154-5",
+  "channel": "mindlore",
+  "generation_origin": "mindlore-full-builder",
+  "production_evidence": null,
+  "seconds": 454.0,
+  "source_release": "mlfull-20261217-0505"
+ },
+ {
+  "date": "2026-12-17",
+  "tag": "full-20261217-0504",
+  "title": "Representative Men: Seven Lectures",
+  "video": "https://github.com/zerenaod-ux/shelfmade-dashboard/releases/download/full-20261217-0504/full-6312.mp4",
+  "topic": "ShelfMade full video: Representative Men, Seven Lectures (book 6312)",
+  "topic_key": "shelfmade-full-6312",
+  "channel": "shelfmade",
+  "generation_origin": "shelfmade-full-builder",
+  "production_evidence": null,
+  "seconds": 452.0,
+  "source_release": "full-20261217-0504"
  }
 ]
