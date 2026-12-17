@@ -17,7 +17,13 @@
    "topic": "toilet_siphon",
    "tag": "ce-20261214-1801-toiletflush",
    "title": "Why Your Toilet Flush Is Secretly a Siphon",
-   "topic_key": "toilet-siphon-3d"
+   "topic_key": "toilet-siphon-3d",
+   "checked_release": "ht3d-toilet_siphon-49824527074",
+   "delivered": true,
+   "issue": 166,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@3d8e712bd2ae35f620d7ffe0a4c65615ed812981/videos/ce-20261214-1801-toiletflush.mp4",
+   "seconds": 51.5,
+   "problem": null
   },
   {
    "topic": "dog_leash",
