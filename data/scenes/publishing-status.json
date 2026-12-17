@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-16T20:28:34.827010+00:00",
+  "checked_at": "2026-12-17T00:19:56.945834+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
     "youtube": {
-      "returned_posts": 34,
+      "returned_posts": 35,
       "statuses": {
         "error": 6,
-        "sent": 28
+        "sent": 29
       }
     },
     "instagram": {
@@ -19,10 +19,10 @@
       }
     },
     "tiktok": {
-      "returned_posts": 40,
+      "returned_posts": 41,
       "statuses": {
         "scheduled": 6,
-        "sent": 34
+        "sent": 35
       }
     }
   },
@@ -1829,7 +1829,7 @@
         ],
         "tiktok": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-17T00:00:00.000Z"
           }
         ]
@@ -1961,8 +1961,8 @@
       "platforms": {
         "youtube": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "sent",
+            "due": "2026-12-16T22:30:39.000Z"
           }
         ],
         "instagram": [
@@ -2237,8 +2237,8 @@
         ],
         "tiktok": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-20T00:00:00.000Z"
           }
         ]
       }
@@ -2260,22 +2260,22 @@
     "available": true,
     "platforms": {
       "youtube": {
-        "views": 6814.0,
-        "reactions": 107.0,
+        "views": 5589.0,
+        "reactions": 98.0,
         "reported_posts": 7,
         "source_updated_at": "2026-12-16T08:24:05.176Z"
       },
       "instagram": {
-        "views": 925.0,
+        "views": 1064.0,
         "reactions": 9.0,
         "reported_posts": 6,
-        "source_updated_at": "2026-12-14T20:50:47.514Z"
+        "source_updated_at": "2026-12-16T21:01:17.390Z"
       },
       "tiktok": {
-        "views": 942.0,
-        "reactions": 32.0,
+        "views": 734.0,
+        "reactions": 21.0,
         "reported_posts": 7,
-        "source_updated_at": "2026-12-16T17:45:09.330Z"
+        "source_updated_at": "2026-12-14T20:50:51.477Z"
       }
     },
     "scope": "recent 20 published posts",
