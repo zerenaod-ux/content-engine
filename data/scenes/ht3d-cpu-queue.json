@@ -136,7 +136,13 @@
    "tag": "ce-20261216-1005-spraycan",
    "title": "Why a Spray Can Still Sprays When It's Nearly Empty",
    "topic_key": "spray-can-3d",
-   "batch": "20 new build-style films, owner 2026-12-16"
+   "batch": "20 new build-style films, owner 2026-12-16",
+   "checked_release": "ht3d-spray_can-50185266315",
+   "delivered": true,
+   "issue": 168,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@62e454a159423006282ebe3b79a1057caf8acc78/videos/ce-20261216-1005-spraycan.mp4",
+   "seconds": 42.5,
+   "problem": null
   },
   {
    "topic": "fridge_door",

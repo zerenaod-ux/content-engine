@@ -3771,5 +3771,18 @@
   "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
   "gpu_seconds": 0,
   "source_release": "ht3d-click_pen-50084694130"
+ },
+ {
+  "date": "2026-12-16",
+  "tag": "ce-20261216-1005-spraycan",
+  "title": "Why a Spray Can Still Sprays When It's Nearly Empty",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@62e454a159423006282ebe3b79a1057caf8acc78/videos/ce-20261216-1005-spraycan.mp4",
+  "topic": "Why a Spray Can Still Sprays When It's Nearly Empty (3D)",
+  "topic_key": "spray-can-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-spray_can-50185266315"
  }
 ]
