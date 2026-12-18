@@ -1956,7 +1956,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261216-1005-spraycan/50233330423-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261218-0330-gearyep005",
+   "title": "Surprise Eggs! 🥚 Learn Colors and Counting 1 to 5",
+   "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261218-0330-gearyep005.mp4",
+   "folder": "saved",
+   "issue_number": 169,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/169",
+   "reviewed_at": "2026-12-18T16:39:04.294930+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261218-0330-gearyep005/50340207125-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-18T05:36:09.765844+00:00"
+ "updated_at": "2026-12-18T16:39:04.294930+00:00"
 }
