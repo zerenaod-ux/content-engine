@@ -69,6 +69,16 @@
    "test": true,
    "issue": 160,
    "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261216-0444-gearyep004.mp4"
+  },
+  "kids-ep005-gpu-50232028674": {
+   "tag": "ce-20261218-0330-gearyep005",
+   "issue": 169,
+   "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261218-0330-gearyep005.mp4",
+   "shorts": [
+    "https://zerenaod-ux.github.io/content-engine/videos/ce-20261218-0330-gearyep005-short1.mp4",
+    "https://zerenaod-ux.github.io/content-engine/videos/ce-20261218-0330-gearyep005-short2.mp4",
+    "https://zerenaod-ux.github.io/content-engine/videos/ce-20261218-0330-gearyep005-short3.mp4"
+   ]
   }
  }
 }
