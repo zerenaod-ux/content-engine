@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-18T09:47:29.987096+00:00",
+  "checked_at": "2026-12-18T15:20:07.414433+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -2293,7 +2293,7 @@
     },
     {
       "tag": "ce-20261216-1005-spraycan",
-      "title": "Why a Spray Can Still Sprays When It's Nearly Empty",
+      "title": "Why a Spray Can Sprays When Nearly Empty",
       "platforms": {
         "youtube": [
           {
@@ -2332,10 +2332,10 @@
     "available": true,
     "platforms": {
       "youtube": {
-        "views": 2572.0,
-        "reactions": 50.0,
+        "views": 3453.0,
+        "reactions": 61.0,
         "reported_posts": 7,
-        "source_updated_at": "2026-12-17T11:19:21.787Z"
+        "source_updated_at": "2026-12-18T14:23:04.104Z"
       },
       "instagram": {
         "views": 514.0,
