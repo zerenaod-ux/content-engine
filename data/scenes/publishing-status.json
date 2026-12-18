@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-18T15:46:34.963412+00:00",
+  "checked_at": "2026-12-18T16:39:20.172019+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
     "youtube": {
-      "returned_posts": 38,
+      "returned_posts": 39,
       "statuses": {
         "error": 6,
-        "sent": 32
+        "sent": 33
       }
     },
     "instagram": {
@@ -2201,8 +2201,8 @@
       "platforms": {
         "youtube": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "sent",
+            "due": "2026-12-18T16:00:11.000Z"
           }
         ],
         "instagram": [
@@ -2314,6 +2314,30 @@
           }
         ]
       }
+    },
+    {
+      "tag": "ce-20261218-0330-gearyep005",
+      "title": "Surprise Eggs! \ud83e\udd5a Learn Colors and Counting 1 to 5",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
     }
   ],
   "timezone": "America/Chicago",
@@ -2332,9 +2356,9 @@
     "available": true,
     "platforms": {
       "youtube": {
-        "views": 3453.0,
+        "views": 3454.0,
         "reactions": 61.0,
-        "reported_posts": 7,
+        "reported_posts": 8,
         "source_updated_at": "2026-12-18T14:23:04.104Z"
       },
       "instagram": {
@@ -2344,10 +2368,10 @@
         "source_updated_at": "2026-12-16T03:50:18.616Z"
       },
       "tiktok": {
-        "views": 621.0,
-        "reactions": 25.0,
-        "reported_posts": 7,
-        "source_updated_at": "2026-12-16T03:50:16.801Z"
+        "views": 686.0,
+        "reactions": 28.0,
+        "reported_posts": 6,
+        "source_updated_at": "2026-12-18T15:49:06.372Z"
       }
     },
     "scope": "recent 20 published posts",
