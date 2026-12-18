@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-18T02:35:54.827816+00:00",
+  "checked_at": "2026-12-18T05:36:23.633490+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -14,8 +14,8 @@
       "returned_posts": 44,
       "statuses": {
         "error": 4,
-        "scheduled": 6,
-        "sent": 34
+        "scheduled": 5,
+        "sent": 35
       }
     },
     "tiktok": {
@@ -1871,7 +1871,7 @@
         ],
         "instagram": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-18T03:00:00.000Z"
           }
         ],
@@ -2290,6 +2290,30 @@
           }
         ]
       }
+    },
+    {
+      "tag": "ce-20261216-1005-spraycan",
+      "title": "Why a Spray Can Still Sprays When It's Nearly Empty",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
     }
   ],
   "timezone": "America/Chicago",
@@ -2314,15 +2338,15 @@
         "source_updated_at": "2026-12-17T11:19:21.787Z"
       },
       "instagram": {
-        "views": 510.0,
+        "views": 514.0,
         "reactions": 1.0,
-        "reported_posts": 5,
-        "source_updated_at": "2026-12-16T03:50:16.193Z"
+        "reported_posts": 6,
+        "source_updated_at": "2026-12-16T03:50:18.616Z"
       },
       "tiktok": {
-        "views": 830.0,
-        "reactions": 33.0,
-        "reported_posts": 8,
+        "views": 621.0,
+        "reactions": 25.0,
+        "reported_posts": 7,
         "source_updated_at": "2026-12-16T03:50:16.801Z"
       }
     },
