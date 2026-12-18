@@ -149,7 +149,9 @@
    "tag": "ce-20261216-1010-fridgedoor",
    "title": "Why a Fridge Door Pulls Itself Shut the Last Inch",
    "topic_key": "fridge-door-3d",
-   "batch": "20 new build-style films, owner 2026-12-16"
+   "batch": "20 new build-style films, owner 2026-12-16",
+   "checked_release": "ht3d-fridge_door-50205671295",
+   "problem": "length 38.2 s is outside the allowed length"
   },
   {
    "topic": "spinning_top",
