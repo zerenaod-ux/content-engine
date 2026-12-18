@@ -1,12 +1,12 @@
 {
  "repo": "geary-town",
  "label": "Geary Town",
- "at": "2026-12-17T16:56:01Z",
- "runs": 8,
- "workflows": 3,
+ "at": "2026-12-18T16:29:49Z",
+ "runs": 29,
+ "workflows": 7,
  "failed": [],
  "stuck": [],
  "restarted": [],
- "posts_today": 3,
+ "posts_today": 1,
  "ok": true
 }
