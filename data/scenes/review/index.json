@@ -1943,7 +1943,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261216-1000-clickpen/50158227015-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261216-1005-spraycan",
+   "title": "Why a Spray Can Still Sprays When It's Nearly Empty",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@62e454a159423006282ebe3b79a1057caf8acc78/videos/ce-20261216-1005-spraycan.mp4",
+   "folder": "saved",
+   "issue_number": 168,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/168",
+   "reviewed_at": "2026-12-18T05:36:09.765844+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261216-1005-spraycan/50233330423-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-17T21:10:47.539530+00:00"
+ "updated_at": "2026-12-18T05:36:09.765844+00:00"
 }
