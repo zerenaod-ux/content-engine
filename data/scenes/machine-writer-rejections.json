@@ -360,5 +360,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: Picture check failed; nothing was rendered: beat 2 at 14.1s: too little visible detail (1.7% edges); beat 4 at 26.1s: too little visible detail (1.8% edges); beat 4 at 28.8s: too little visible detail (1.4% edges)",
     "prompt_version": "foundry-v4",
     "at": "2026-12-19T06:51:08+00:00"
+  },
+  {
+    "idea": "spring-loaded tongs",
+    "reason": "No acceptable machine after 5 tries. Last problem: Picture check failed; nothing was rendered: beat 2 at 14.1s: machine fills only 4% of the stage; zoom in; beat 2 at 16.8s: machine fills only 4% of the stage; zoom in; beat 3 at 20.1s: machine fills only 4% of the stage; zoom in; beat 3 at 22.8s: machine fills only 4% of the stage; zoom in",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-19T06:54:55+00:00"
   }
 ]
