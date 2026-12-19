@@ -354,5 +354,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 2: housing, shaft). Not visible: cover, burr, adjuster. Make those parts large, in front, and skipped by draw() when named in hidden",
     "prompt_version": "foundry-v4",
     "at": "2026-12-19T06:46:36+00:00"
+  },
+  {
+    "idea": "manual coffee grinder",
+    "reason": "No acceptable machine after 5 tries. Last problem: Picture check failed; nothing was rendered: beat 2 at 14.1s: too little visible detail (1.7% edges); beat 4 at 26.1s: too little visible detail (1.8% edges); beat 4 at 28.8s: too little visible detail (1.4% edges)",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-19T06:51:08+00:00"
   }
 ]
