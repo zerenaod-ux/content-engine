@@ -1,12 +1,13 @@
 {
  "repo": "Eri-Doodles",
  "label": "Eri-Doodles",
- "at": "2026-12-18T16:28:32Z",
+ "at": "2026-12-19T15:35:10Z",
  "runs": 2,
  "workflows": 1,
  "failed": [],
  "stuck": [],
  "restarted": [],
  "posts_today": 0,
- "ok": true
+ "ok": true,
+ "booked": []
 }
