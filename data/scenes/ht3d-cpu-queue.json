@@ -158,7 +158,9 @@
    "tag": "ce-20261216-1015-spinningtop",
    "title": "Why a Spinning Top Refuses to Fall",
    "topic_key": "spinning-top-3d",
-   "batch": "20 new build-style films, owner 2026-12-16"
+   "batch": "20 new build-style films, owner 2026-12-16",
+   "checked_release": "ht3d-spinning_top-50412732506",
+   "problem": "length 39.5 s is outside the allowed length"
   },
   {
    "topic": "pressure_cooker",
