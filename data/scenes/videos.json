@@ -3820,5 +3820,28 @@
   "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
   "gpu_seconds": 0,
   "source_release": "ht3d-pressure_cooker-50423726962"
+ },
+ {
+  "date": "2026-12-19",
+  "tag": "ce-long-20261219-1534",
+  "title": "How 5 Everyday Machines Really Work ⚙️",
+  "topic": "compilation",
+  "mechanism": "compilation",
+  "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-long-20261219-1534.mp4",
+  "kind": "long",
+  "format": "compilation",
+  "duration": 260.6,
+  "chapters": [
+   "ce-20261214-0942",
+   "ce-20261214-1806-gatearm",
+   "ce-20261214-1802-dogleash",
+   "ce-20261214-1804-powerwindow",
+   "ce-20261214-1805-deadbolt"
+  ],
+  "description": "How 5 Everyday Machines Really Work.\n\n0:00 Intro\n0:02 The Tiny Ball That Writes for You\n0:49 Why a Parking Gate Never Sees Your Car\n1:40 How a Snail-Shell Spring Reels In Your Leash\n2:32 How Hidden Scissors Lift Your Car Window\n3:26 Why You Can't Push a Deadbolt Back In\n\nEvery chapter is a short we already published, explained with a simplified animated model.",
+  "thumbnail": "https://zerenaod-ux.github.io/content-engine/videos/ce-long-20261219-1534.jpg",
+  "source_run": "50505649786",
+  "media_commit": "f83d42e1b04e55e615366f41d5e0e134c5a480f4",
+  "owner_approved": false
  }
 ]
