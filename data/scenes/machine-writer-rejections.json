@@ -348,5 +348,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 1: handle). Not visible: lever, chamber, cover, piston, spring, pin. Make those parts large, in front, and skipped by draw() when named in hidden",
     "prompt_version": "foundry-v4",
     "at": "2026-12-18T10:48:39+00:00"
+  },
+  {
+    "idea": "pepper grinder burr",
+    "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 2: housing, shaft). Not visible: cover, burr, adjuster. Make those parts large, in front, and skipped by draw() when named in hidden",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-19T06:46:36+00:00"
   }
 ]
