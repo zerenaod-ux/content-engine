@@ -3807,5 +3807,18 @@
    "This egg is yellow. Can you guess? | Surprise Eggs! 🥚 Learn Colors and Counting 1 to 5",
    "It opens! Five purple flowers! | Surprise Eggs! 🥚 Learn Colors and Counting 1 to 5"
   ]
+ },
+ {
+  "date": "2026-12-16",
+  "tag": "ce-20261216-1020-pressurecooker",
+  "title": "Why a Pressure Cooker Beats Boiling Water",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@085bfc27642d88fd186b4a818e59a1c20d61775a/videos/ce-20261216-1020-pressurecooker.mp4",
+  "topic": "Why a Pressure Cooker Beats Boiling Water (3D)",
+  "topic_key": "pressure-cooker-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-pressure_cooker-50423726962"
  }
 ]

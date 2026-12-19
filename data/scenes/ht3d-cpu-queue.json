@@ -167,7 +167,13 @@
    "tag": "ce-20261216-1020-pressurecooker",
    "title": "Why a Pressure Cooker Beats Boiling Water",
    "topic_key": "pressure-cooker-3d",
-   "batch": "20 new build-style films, owner 2026-12-16"
+   "batch": "20 new build-style films, owner 2026-12-16",
+   "checked_release": "ht3d-pressure_cooker-50423726962",
+   "delivered": true,
+   "issue": 170,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@085bfc27642d88fd186b4a818e59a1c20d61775a/videos/ce-20261216-1020-pressurecooker.mp4",
+   "seconds": 41.4,
+   "problem": null
   },
   {
    "topic": "thermos",
