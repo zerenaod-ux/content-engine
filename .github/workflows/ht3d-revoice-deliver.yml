@@ -1,0 +1,28 @@
+name: ht3d-revoice-deliver
+# 2026-12-19 (owner: Bella voice permanent): puts re-voiced How It Ticks 3D films over gh-pages videos/<tag>.mp4
+# and points videos.json at them. Old files stay at their old commit (previous_video). Started by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      films: {description: "tag|topic|release;tag|topic|release", required: true}
+permissions:
+  contents: write
+concurrency:
+  group: ht3d-cpu-deliver
+  cancel-in-progress: false
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 1}
+      - uses: actions/checkout@v4
+        with: {ref: gh-pages, path: pages, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo rm -f /var/lib/man-db/auto-update; timeout 300 sudo apt-get update -qq; timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+      - run: |
+          for d in . pages; do git -C $d config user.name 'github-actions[bot]'; git -C $d config user.email '41898282+github-actions[bot]@users.noreply.github.com'; done
+      - env: {GH_TOKEN: '${{ github.token }}', FILMS: '${{ inputs.films }}'}
+        run: python publish/ht3d_revoice_deliver.py pages "$FILMS"
