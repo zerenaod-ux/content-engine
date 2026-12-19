@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-19T19:18:26.690132+00:00",
+  "checked_at": "2026-12-19T19:32:02.685710+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -2323,6 +2323,54 @@
           {
             "status": "not_found_in_buffer",
             "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261216-1020-pressurecooker",
+      "title": "Why a Pressure Cooker Beats Boiling Water",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-long-20261219-1534",
+      "title": "How 5 Everyday Machines Really Work \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "sent",
+            "due": "2026-12-18T16:00:11.000Z"
           }
         ],
         "instagram": [
