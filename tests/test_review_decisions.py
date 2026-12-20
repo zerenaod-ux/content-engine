@@ -24,6 +24,13 @@ class ReviewDecisionTests(unittest.TestCase):
         with self.assertRaises(ValueError):video_for({**ISSUE,'body':'https://evil.example/ce-20261113-2105.mp4'},[VIDEO])
         with self.assertRaises(ValueError):video_for(ISSUE,[])
 
+    def test_render_number_after_the_topic_is_one_tag(self):   # card 172, 2026-12-20
+        tag='ce-20261219-2125-tapemeasure-r4';url='https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@'+'a'*40+'/videos/'+tag+'.mp4'
+        video={'tag':tag,'title':'Example','video':url}
+        issue={**ISSUE,'body':'Watch: '+url+'\n\nSaved in the How It Ticks folder: '+tag}
+        self.assertEqual(video,video_for(issue,[video]))
+        self.assertEqual(tag,file_decision({'items':[]},issue,video,'saved','100-1',now='first')[1]['tag'])
+
     def test_saved_and_delete_are_retained_and_reclassification_is_reversible(self):
         empty={'version':1,'items':[]}
         with tempfile.TemporaryDirectory() as d:
