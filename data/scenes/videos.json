@@ -3413,7 +3413,9 @@
   "source_release": "ht3d-escalator-rv-50526781778",
   "voice": "bella",
   "revoiced": "2026-12-19",
-  "seconds": 46.0
+  "seconds": 46.0,
+  "no_post": true,
+  "parked_note": "owner 2026-12-19 9:46 PM CT: parked. The scene builds a person part (bike freewheel: a torso; escalator: a hand), against his rule of 2026-12-15 (no people in How It Ticks). Kept, not deleted. To bring back: rebuild the scene without the person part, render, review."
  },
  {
   "date": "2026-12-14",
@@ -3447,7 +3449,9 @@
   "source_release": "ht3d-bike_freewheel-rv-50526781778",
   "voice": "bella",
   "revoiced": "2026-12-19",
-  "seconds": 46.7
+  "seconds": 46.7,
+  "no_post": true,
+  "parked_note": "owner 2026-12-19 9:46 PM CT: parked. The scene builds a person part (bike freewheel: a torso; escalator: a hand), against his rule of 2026-12-15 (no people in How It Ticks). Kept, not deleted. To bring back: rebuild the scene without the person part, render, review."
  },
  {
   "date": "2026-12-14",
