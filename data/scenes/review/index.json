@@ -2021,7 +2021,33 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261220-1252-gearyep006/50673181639-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-long-20261220-1405",
+   "title": "How 5 Everyday Machines Really Work ⚙️",
+   "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-long-20261220-1405.mp4",
+   "folder": "saved",
+   "issue_number": 173,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/173",
+   "reviewed_at": "2026-12-20T20:04:59.893493+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-long-20261220-1405/50673300828-1.json",
+   "history": []
+  },
+  {
+   "tag": "ce-20261214-1807-cuckooclock",
+   "title": "How Two Tiny Bellows Make a Cuckoo Sing",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@d314d1301e4e8eb4f10f3a395abc87c15502040a/videos/ce-20261214-1807-cuckooclock.mp4",
+   "folder": "saved",
+   "issue_number": 174,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/174",
+   "reviewed_at": "2026-12-20T20:05:00.214007+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261214-1807-cuckooclock/50673300828-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-20T20:03:33.289478+00:00"
+ "updated_at": "2026-12-20T20:05:00.214007+00:00"
 }
