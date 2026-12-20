@@ -1,0 +1,9 @@
+{
+ "repo": "Eri-Doodles",
+ "at": "2026-12-20T20:30:26Z",
+ "channel": "none_yet",
+ "waits_for_the_owner": [
+  "ep001: watch and approve the current cut, and a channel and its keys",
+  "ep002: record the lines and upload one file"
+ ]
+}
