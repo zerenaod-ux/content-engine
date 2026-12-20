@@ -4058,5 +4058,28 @@
   "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
   "gpu_seconds": 0,
   "source_release": "ht3d-cuckoo_clock-50627815321"
+ },
+ {
+  "date": "2026-12-20",
+  "tag": "ce-20261220-1252-gearyep006",
+  "title": "Surprise Presents! 🎁 Learn Shapes and Colors",
+  "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261220-1252-gearyep006.mp4",
+  "shorts": [
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261220-1252-gearyep006-short1.mp4",
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261220-1252-gearyep006-short2.mp4",
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261220-1252-gearyep006-short3.mp4"
+  ],
+  "topic": "Geary Town kids episode: Shapes and Colors",
+  "topic_key": "geary-ep006",
+  "channel": "geary-town",
+  "generation_origin": "claude-3d-blender",
+  "production_evidence": null,
+  "seconds": 202.4,
+  "source_release": "kids-ep006-50637253927",
+  "short_titles": [
+   "This present is red. What shape hides? | Surprise Presents! 🎁 Learn Shapes and Colors",
+   "This present is yellow. What shape now? | Surprise Presents! 🎁 Learn Shapes and Colors",
+   "Pop! It is a purple heart! | Surprise Presents! 🎁 Learn Shapes and Colors"
+  ]
  }
 ]
