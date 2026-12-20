@@ -70,6 +70,15 @@ def main(pages):
             problem = 'no sound track'
         elif not (40 <= dur <= 92 if item.get('style_test') else 40 <= dur <= 62):   # style tests may run 60 to 90 s
             problem = f'length {dur:.1f} s is outside the allowed length'
+        # 2026-12-19, after the tape measure showcase: four renders were judged for brightness by eye and on a local preview
+        # that read brighter than the real render. Now every film's brightness is MEASURED here on the real file:
+        # average luma (ffmpeg signalstats YAVG, 0 to 255) of one frame every 6 s, plus the first frame.
+        # Measured so far: old dark-studio films about 71 (pressure cooker), showcase render 4 about 103 (owner: 8 of 10,
+        # too dark). The number goes on the review card. A film under DARK_STOP is refused; the line is low on purpose,
+        # because the older films sit near 70 and must keep posting.
+        luma = brightness(mp4)
+        if not problem and luma and luma['avg'] < DARK_STOP:
+            problem = f"too dark: average brightness {luma['avg']:.0f} of 255 (stop line {DARK_STOP})"
         item['checked_release'] = rel['tag_name']
         if problem:
             item['problem'] = problem; changed = True   # a newer release of the same topic is checked again
@@ -95,16 +104,50 @@ def main(pages):
         body = (f"STYLE TEST ({st}). Review only: approving this card files it under Saved but it is NEVER posted or scheduled "
                 "(videos.json no_post).\n\n" if st else '') + (f"How It Ticks video (4th system, NOT posted). 3D (Blender), rendered free on GitHub CPU ({rel['tag_name']}), "
                 f"{dur:.0f} s.\n\nWatch: {url}\n\nSaved in the How It Ticks folder: {tag}. Approve in the app to file it "
-                "under Saved, or Skip to hold it under Delete. Nothing is posted or deleted.\n\nChecks: ok\n")
+                "under Saved, or Skip to hold it under Delete. Nothing is posted or deleted.\n\nChecks: ok\n"
+                + (f"Brightness: {luma['avg']:.0f} of 255 on average, first frame {luma['first']:.0f} (target for new films: {BRIGHT_TARGET} or more).\n" if luma else ''))
+        wait_until_live(tag)   # 2026-12-19: card #172 opened 4 minutes before its file was live; play button dead, link 404
         issue = json.loads(gh(*(['api', 'repos/zerenaod-ux/content-engine/issues', '-f', f"title={'STYLE TEST, ' if st else ''}How It Ticks: {item['title']} ⚙️",
                               '-f', f'body={body}', '-f', 'labels[]=scene-review', '-f', 'labels[]=checks-ok']
                               + (['-f', 'labels[]=style-test'] if st else []))))
-        item.update(delivered=True, issue=issue['number'], video=url, seconds=round(dur, 1), problem=None)
+        item.update(delivered=True, issue=issue['number'], video=url, seconds=round(dur, 1), problem=None, brightness=(round(luma['avg']) if luma else None))
         save(videos, queue, f'review: {tag} ({item["topic"]} 3D, CPU)')   # right away, so a rerun never opens a second card
         print(f"{item['topic']}: delivered as {tag}, issue #{issue['number']}")
     if changed:
         save(videos, queue, 'ht3d cpu deliver: check results')
     return changed
+
+
+DARK_STOP = 50       # average luma below this: refused. Nothing measured so far is this dark.
+BRIGHT_TARGET = 115   # aim for new showcase-style films; reported on the card, not a stop (yet)
+
+
+def brightness(mp4):
+    """Average luma of one frame every 6 s, and of the first frame. None when it cannot be measured (never blocks)."""
+    try:
+        out = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(mp4), '-vf', 'fps=1/6,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-',
+                              '-f', 'null', '-'], capture_output=True, text=True, timeout=300).stdout
+        v = [float(line.split('=')[1]) for line in out.splitlines() if 'YAVG=' in line]
+        return {'avg': sum(v) / len(v), 'first': v[0], 'min': min(v)} if v else None
+    except Exception as e:
+        print('brightness not measured:', str(e)[:80]); return None
+
+
+def wait_until_live(tag, tries=40, gap=15):
+    """The review app plays the file from the GitHub Pages site, which is published by a separate deployment a few
+    minutes after the push. Wait until the file answers there (up to 10 minutes), so a card never opens on a dead player.
+    Never blocks delivery for good: after the wait the card opens anyway and the log says so."""
+    import time, urllib.request
+    url = f'https://zerenaod-ux.github.io/content-engine/videos/{tag}.mp4'
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, method='HEAD', headers={'User-Agent': 'ht3d-cpu-deliver'})
+            if urllib.request.urlopen(req, timeout=20).status == 200:
+                print(f'{tag}: live on the site after about {i * gap} s'); return True
+        except Exception:
+            pass
+        time.sleep(gap)
+    print(f'{tag}: NOT live on the site after {tries * gap} s; card opened anyway'); return False
 
 
 def save(videos, queue, msg):
