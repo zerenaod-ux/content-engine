@@ -163,7 +163,14 @@
    "previous_problem": "length 38.2 s is outside the allowed length",
    "previous_checked_release": "ht3d-fridge_door-50205671295",
    "rerender": "2026-12-20T02:14:10Z",
-   "rerender_note": "2026-12-19: new render asked for; old render was refused. Fridge door and spinning top scripts lengthened first (were 103 and 102 words)."
+   "rerender_note": "2026-12-19: new render asked for; old render was refused. Fridge door and spinning top scripts lengthened first (were 103 and 102 words).",
+   "checked_release": "ht3d-fridge_door-50649564531",
+   "delivered": true,
+   "issue": 176,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@5eff00f1e3288ad33c2e8580f9f01bb0080fcead/videos/ce-20261216-1010-fridgedoor.mp4",
+   "seconds": 45.9,
+   "problem": null,
+   "brightness": 150
   },
   {
    "topic": "spinning_top",

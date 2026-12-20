@@ -4131,5 +4131,18 @@
    "This present is yellow. What shape now? | Surprise Presents! 🎁 Learn Shapes and Colors",
    "Pop! It is a purple heart! | Surprise Presents! 🎁 Learn Shapes and Colors"
   ]
+ },
+ {
+  "date": "2026-12-16",
+  "tag": "ce-20261216-1010-fridgedoor",
+  "title": "Why a Fridge Door Pulls Itself Shut the Last Inch",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@5eff00f1e3288ad33c2e8580f9f01bb0080fcead/videos/ce-20261216-1010-fridgedoor.mp4",
+  "topic": "Why a Fridge Door Pulls Itself Shut the Last Inch (3D)",
+  "topic_key": "fridge-door-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-fridge_door-50649564531"
  }
 ]
