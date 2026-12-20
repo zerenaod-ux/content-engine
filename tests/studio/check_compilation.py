@@ -46,3 +46,20 @@ def test_only_3d_rule_keeps_only_3d_shorts():
     for k,r in enumerate(v):r['topic_key']=('m%d-3d'%k) if k%2==0 else 'm%d'%k
     got=C.candidates(v,idx,only_3d=True)
     assert got and all(r['topic_key'].endswith('-3d') for r in got)
+
+def test_bella_only_no_repeat_and_pinned(monkeypatch):
+    # 2026-12-20: one narrator per full video, no chapter of the newest full video again, and a pinned remake list
+    monkeypatch.setattr(C,'_only_3d',lambda:False)
+    v=[{'tag':f't{i}','video':f'https://x/{i}.mp4','title':f'Machine {i}','mechanism':f'm{i}','format':'short','kind':'short','date':'2026-12-01'} for i in range(14)]
+    for r in v[:11]:r['voice']='bella'
+    idx=[{'tag':r['tag'],'folder':'saved'} for r in v]
+    v.append({'tag':'ce-long-1','video':'https://x/l.mp4','mechanism':'z','format':'compilation','chapters':['t0','t1']})
+    got=[r['tag'] for r in C.candidates(v,idx)]
+    assert set(got)<=set(f't{i}' for i in range(2,11)) and len(got)==9
+    monkeypatch.setenv('CE_CHAPTERS','t1,t12,t0')
+    assert [r['tag'] for r in C.candidates(v,idx)]==['t1','t12','t0']
+
+def test_plan_uses_real_card_lengths():
+    v,_=rows(5)
+    p=C.plan(v,{r['tag']:40 for r in v},[3.0,4.0,2.5,2.5,2.5,2.5,5.0])
+    assert [c['start'] for c in p['chapters']][:3]==[3.0,47.0,89.5] and p['duration']==3+4+2.5*4+200+5

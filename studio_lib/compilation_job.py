@@ -51,6 +51,25 @@ def main():
  except ValueError as e:
   print('Not ready:',e);Path('long-output').mkdir(exist_ok=True);Path('long-output/not-ready.txt').write_text(str(e));return
  run=api('GET','actions/runs/'+RUN);stamp=run['created_at'].replace('-','').replace(':','');tag='ce-long-'+stamp[:8]+'-'+stamp[9:13]
+ replaces=os.environ.get('CE_REPLACES','').strip()
+ if replaces:
+  # 2026-12-20: remake of a full video the owner already approved (same chapters, Bella voice, louder). The new file
+  # goes over videos/<old tag>.mp4, the entry keeps every earlier file in video_history, and NO new card is opened.
+  # Nothing is uploaded to YouTube here: the swap there is a separate step (old upload parked, never deleted).
+  if not any(isinstance(v,dict) and v.get('tag')==replaces for v in videos):raise ValueError('CE_REPLACES names no known full video: '+replaces)
+  size=out.stat().st_size
+  if not 100000<size<90000000:raise ValueError('Compilation size outside supported range: %d'%size)
+  pages={'videos/'+replaces+'.mp4':out.read_bytes()}
+  if (out.parent/'thumbnail.jpg').is_file():pages['videos/'+replaces+'.jpg']=(out.parent/'thumbnail.jpg').read_bytes()
+  sha=push_pages(pages)
+  def swap(rows):
+   for v in rows:
+    if isinstance(v,dict) and v.get('tag')==replaces:
+     v.setdefault('video_history',[]).append({'media_commit':v.get('media_commit'),'source_run':v.get('source_run'),'duration':v.get('duration'),'voice':v.get('voice','af_heart (old voice)'),'until':run['created_at'][:10]})
+     v.update({'duration':plan['duration'],'chapters':[c['tag'] for c in plan['chapters']],'description':plan['description'],'source_run':RUN,'media_commit':sha,'voice':'bella','lufs':plan.get('lufs'),'remade':run['created_at'][:10]})
+   return rows
+  put_file('data/scenes/videos.json',b'','main',swap)
+  print('REMADE',replaces,'duration',plan['duration'],'lufs',plan.get('lufs'),'pages commit',sha,flush=True);print(plan['description'],flush=True);print('CE_STAGE=delivered',flush=True);return
  title=plan['title']+' ⚙️';size=out.stat().st_size
  if not 100000<size<90000000:raise ValueError('Compilation size outside supported range: %d'%size)
  pages={'videos/'+tag+'.mp4':out.read_bytes()}
@@ -74,6 +93,6 @@ def main():
  for label in ('scene-review','checks-ok','long-video'):
   if not get('labels/'+label):api('POST','labels',{'name':label,'color':'1f6feb'})
  if not find_by_marker(api,'long-video',marker):
-  api('POST','issues',{'title':'How It Ticks: '+title,'labels':['scene-review','checks-ok','long-video'],'body':'Full How It Ticks video: %d approved 3D Shorts in full-video style (1920x1080, chapters, -16 LUFS, thumbnail). Passed the full-video rules. Approve and it is scheduled on YouTube as a normal video (not a Short).\n\nWatch: %s\n\nDuration: %d seconds.\n\nChapters:\n%s\n\nApprove or Skip in Studio. Nothing is published without your approval.\n\n%s'%(len(plan['chapters']),url,round(plan['duration']),plan['description'],marker)})
+  api('POST','issues',{'title':'How It Ticks: '+title,'labels':['scene-review','checks-ok','long-video'],'body':'Full How It Ticks video: %d approved 3D Shorts in full-video style (1920x1080, chapters, -14 LUFS, Bella voice, thumbnail). Passed the full-video rules. Approve and it is scheduled on YouTube as a normal video (not a Short).\n\nWatch: %s\n\nDuration: %d seconds.\n\nChapters:\n%s\n\nApprove or Skip in Studio. Nothing is published without your approval.\n\n%s'%(len(plan['chapters']),url,round(plan['duration']),plan['description'],marker)})
  print('CE_STAGE=delivered',flush=True)
 if __name__=='__main__':main()

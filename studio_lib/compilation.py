@@ -62,6 +62,10 @@ def candidates(videos,index_items,rank=None,views=None,only_3d=None):
  """Owner-approved shorts, best machines first, one per machine. While posting-slots.json "only_3d" is true (owner
  2026-12-16: new realistic 3D style only), only 3D Shorts (topic_key ending '-3d') are used."""
  saved={i['tag'] for i in index_items if isinstance(i,dict) and i.get('folder')=='saved'}
+ pinned=[x.strip() for x in os.environ.get('CE_CHAPTERS','').split(',') if x.strip()]
+ if pinned:   # 2026-12-20: remake of one full video with the SAME chapters (new voice or sound), in the given order
+  by={v.get('tag'):v for v in videos if isinstance(v,dict)}
+  return [by[t] for t in pinned if t in by and t in saved and by[t].get('video') and not by[t].get('no_post')]
  if (_only_3d() if only_3d is None else only_3d):
   saved={t for t in saved if any(isinstance(v,dict) and v.get('tag')==t and str(v.get('topic_key') or '').endswith('-3d') and not v.get('no_post') for v in videos)}
  rows=[r for r in videos if isinstance(r,dict) and r.get('tag') in saved and r.get('video') and r.get('format') in (None,'short') and r.get('kind') in (None,'short') and not str(r.get('tag')).startswith('ce-long')]
@@ -71,6 +75,15 @@ def candidates(videos,index_items,rank=None,views=None,only_3d=None):
  posted=_posted_tags();views=views or {}
  # owner 2026-12-16: best-performing, already posted Shorts first (most YouTube views), then the rest in rank order
  rows.sort(key=lambda r:(0 if r.get('tag') in views else 1 if r.get('tag') in posted else 2,-views.get(r.get('tag'),0)))
+ # 2026-12-20 (owner 2026-12-19: Bella is the permanent voice): once at least MIN_CLIPS approved Shorts carry the
+ # Bella voice, a full video uses ONLY those, so no full video mixes two narrators. And a Short that was a chapter of
+ # the newest full video is not used again in the next one (the Dec 16 and Dec 19 full videos shared 2 of 5 chapters).
+ bella=[r for r in rows if r.get('voice')=='bella']
+ if len({machine(r) for r in bella})>=MIN_CLIPS:rows=bella
+ last=sorted((v for v in videos if isinstance(v,dict) and v.get('format')=='compilation' and v.get('chapters')),key=lambda v:str(v.get('tag')))
+ used=set(last[-1]['chapters']) if last else set()
+ fresh=[r for r in rows if r.get('tag') not in used]
+ if len({machine(r) for r in fresh})>=MIN_CLIPS:rows=fresh
  seen={};out=[]
  for r in rows:
   m=machine(r)
@@ -91,12 +104,15 @@ def choose(rows,durations):
  if total<MIN_TOTAL or len(pick)<MIN_CLIPS:raise ValueError(f'Only {len(pick)} Shorts / {total:.0f}s of owner-approved shorts fit; a full video needs {MIN_CLIPS} Shorts and at least {MIN_TOTAL:.0f}s. Approve more shorts first.')
  return pick,total
 
-def plan(pick,durations):
- t=CARD;chapters=[]
+def plan(pick,durations,cards=None):
+ """cards: seconds of each title card in order (intro, one per chapter, outro). Default: CARD each.
+ 2026-12-20: a card now lasts as long as its spoken line, so chapter times are added up from the real lengths."""
+ cards=cards or [CARD]*(len(pick)+2)
+ t=cards[0];chapters=[]
  for n,r in enumerate(pick,1):
   chapters.append({'n':n,'tag':r['tag'],'title':clean(re.sub(r'[^\x00-\x7f]+','',r.get('title','')).strip() or r.get('topic','')),'start':round(t,1),'duration':durations[r['tag']]})
-  t+=CARD+durations[r['tag']]
- total=t+CARD
+  t+=cards[n]+durations[r['tag']]
+ total=t+cards[-1]
  title=f'How {len(chapters)} Everyday Machines Really Work'
  desc=title+'.\n\n'+'\n'.join(f'{int(c["start"]//60)}:{int(c["start"]%60):02d} {c["title"]}' for c in [{'start':0,'title':'Intro'}]+chapters)+'\n\nEvery chapter is a short we already published, explained with a simplified animated model.'
  return {'title':title,'description':desc,'chapters':chapters,'duration':round(total,1)}
@@ -140,11 +156,32 @@ def chapter_clip(path,src,chapter=None,total=None,title=''):
      f'[0:v]scale=-2:{H}:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1{side}[v]')
  run(['ffmpeg','-v','error','-y','-i',str(src),'-filter_complex',fc,'-map','[v]','-map','0:a?','-af','aresample=48000,aformat=channel_layouts=stereo']+ENC+[str(path)]);return path
 
+BELLA_FX=('asetrate=24000*1.03,aresample=24000,atempo=1/1.03,equalizer=f=3200:t=q:w=1.0:g=3.5,'
+          'acompressor=threshold=-18dB:ratio=2.5:attack=8:release=120:makeup=2')
+CARD_MAX=6.0   # a spoken card may grow to this; a longer line leaves the card silent at CARD seconds
+
+def speak_bella(lines,work):
+ """2026-12-20 (owner 2026-12-19: Bella, faster and brighter, permanent for How It Ticks): the lead-ins in the same
+ voice as the films, Kokoro af_bella at speed 0.90, pitch up 3%, presence lift, light compression."""
+ import numpy as np,wave
+ from studio_lib.cpu_voice import engine
+ work=Path(work);model=engine(Path('.ce-cache/cpu-voice-models'));out={}
+ for i,line in enumerate(lines):
+  a,sr=model.create(line,voice='af_bella',speed=0.90,lang='en-us')
+  raw=work/f'lead{i:02d}-raw.wav';wav=work/f'lead{i:02d}.wav'
+  with wave.open(str(raw),'wb') as w:
+   w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((np.clip(a,-1,1)*32767).astype('<i2').tobytes())
+  run(['ffmpeg','-v','error','-y','-i',str(raw),'-af',BELLA_FX,str(wav)])
+  if probe(wav)<=CARD_MAX-.4:out[i]=str(wav)
+ return out
+
 def speak_lines(lines,work,speaker=None):
  """Spoken lead-ins in the channel voice. Returns {index: wav path}; any failure returns {} so the cards are simply silent."""
  if speaker is not None:
   try:return speaker(lines,work)
   except Exception:return {}
+ try:return speak_bella(lines,work)
+ except Exception as e:print('Bella lead-ins failed, trying the old voice:',str(e)[:160],flush=True)
  try:
   work=Path(work);spec={'title':'compilation','beats':[{'say':t,'seconds':2.5} for t in lines]};req=work/'comp-voice-request.json';rep=work/'comp-voice-report.json'
   req.write_text(json.dumps(spec))
@@ -158,18 +195,34 @@ def build(pick,durations,sources,work,out,speaker=None):
  intro=f'How {len(pick)} everyday machines really work.'
  leads=[intro]+[f'Number {c["n"]}. {c["title"]}' for c in p['chapters']]+['That is how they tick. Thanks for watching.']
  voices=speak_lines(leads,work,speaker)
- parts=[card(work/'c000.mp4',[(p['title'],64),('How It Ticks',44)],voices.get(0))]
+ def secs(i):
+  try:return max(CARD,round(probe(voices[i])+.4,2)) if voices.get(i) else CARD
+  except Exception:return CARD
+ cards=[secs(i) for i in range(len(leads))];p=plan(pick,durations,cards)
+ parts=[card(work/'c000.mp4',[(p['title'],64),('How It Ticks',44)],voices.get(0),cards[0])]
  for k,c in enumerate(p['chapters'],1):
-  parts.append(card(work/f'c{k:03d}a.mp4',[(f'Chapter {c["n"]}',56),(c['title'][:44],56)],voices.get(k)))
+  parts.append(card(work/f'c{k:03d}a.mp4',[(f'Chapter {c["n"]}',56),(c['title'][:44],56)],voices.get(k),cards[k]))
   parts.append(chapter_clip(work/f'c{k:03d}b.mp4',sources[c['tag']],c['n'],len(p['chapters']),c['title']))
- parts.append(card(work/'c999.mp4',[('Thanks for watching',64),('More machines every week',44)],voices.get(len(leads)-1)))
+ parts.append(card(work/'c999.mp4',[('Thanks for watching',64),('More machines every week',44)],voices.get(len(leads)-1),cards[-1]))
  lst=work/'list.txt';lst.write_text(''.join(f"file '{x.resolve()}'\n" for x in parts))
  out=Path(out);out.parent.mkdir(parents=True,exist_ok=True)
  joined=work/'joined.mp4'
  run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(lst),'-c','copy',str(joined)])
- from studio_lib.audio_mastering import mastering_args   # same loudness rule as every other full video
- run(['ffmpeg','-v','error','-y','-i',str(joined),'-c:v','copy']+mastering_args()+['-c:a','aac','-b:a','160k','-ac','2','-movflags','+faststart',str(out)])
+ # 2026-12-20 (owner 2026-12-19: Bella "too low", louder): -14 LUFS, the same target as the Shorts (tools/ht3d_mux.py
+ # in shelfmade-dashboard). Was -16 LUFS with a -3 dB ceiling (studio_lib.audio_mastering). The level is measured below.
+ run(['ffmpeg','-v','error','-y','-i',str(joined),'-c:v','copy','-ar','48000','-af','highpass=f=40,loudnorm=I=-14:TP=-1.5:LRA=9,alimiter=limit=0.84:level=false','-c:a','aac','-b:a','160k','-ac','2','-movflags','+faststart',str(out)])
  real=probe(out);p['duration']=round(real,1)
+ try:
+  m=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',str(out),'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr
+  p['lufs']=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',m)[-1]);print('FULL VIDEO LOUDNESS %.1f LUFS (target -14)'%p['lufs'],flush=True)
+ except Exception:pass
+ # chapter times MEASURED from the built parts (never estimated): each part's real length, added up
+ try:
+  t=probe(parts[0])
+  for k,c in enumerate(p['chapters']):
+   c['start']=round(t,1);t+=probe(parts[1+2*k])+probe(parts[2+2*k])
+  p['description']=p['title']+'.\n\n'+'\n'.join(f'{int(c["start"]//60)}:{int(c["start"]%60):02d} {c["title"]}' for c in [{'start':0,'title':'Intro'}]+p['chapters'])+'\n\nEvery chapter is a short we already published, explained with a simplified animated model.'
+ except Exception as e:print('chapter times kept from the plan:',str(e)[:120],flush=True)
  if os.environ.get('CE_FULL_RULES','1')=='1':
   from studio_lib.longform.contract import require_media
   wh=subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','csv=p=0',str(out)],text=True).strip().split(',')
