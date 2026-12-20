@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-20T20:04:12.229057+00:00",
+  "checked_at": "2026-12-20T20:05:19.572588+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -2422,6 +2422,58 @@
     {
       "tag": "ce-20261220-1252-gearyep006",
       "title": "Surprise Presents! \ud83c\udf81 Learn Shapes and Colors",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-long-20261220-1405",
+      "title": "How 5 Everyday Machines Really Work \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "sent",
+            "due": "2026-12-20T16:00:29.000Z"
+          },
+          {
+            "status": "sent",
+            "due": "2026-12-18T16:00:11.000Z"
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261214-1807-cuckooclock",
+      "title": "How Two Tiny Bellows Make a Cuckoo Sing",
       "platforms": {
         "youtube": [
           {
