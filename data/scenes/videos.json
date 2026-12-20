@@ -4042,6 +4042,8 @@
   "thumbnail": "https://zerenaod-ux.github.io/content-engine/videos/ce-long-20261220-1405.jpg",
   "source_run": "50635041658",
   "media_commit": "1326918659e2aefacd819ba8fc80a8c025c930aa",
-  "owner_approved": false
+  "owner_approved": false,
+  "lufs": -14.0,
+  "lufs_note": "2026-12-20: built at -12.9 LUFS (one loudnorm pass); file replaced on gh-pages with a -1.1 dB gain step, measured -14.0 LUFS, peak -2.5 dBFS (gh-pages commit f59b0a0). Builder now corrects itself (studio_lib/compilation.py)."
  }
 ]
