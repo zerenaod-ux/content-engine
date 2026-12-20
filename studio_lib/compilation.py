@@ -104,7 +104,63 @@ def choose(rows,durations):
  if total<MIN_TOTAL or len(pick)<MIN_CLIPS:raise ValueError(f'Only {len(pick)} Shorts / {total:.0f}s of owner-approved shorts fit; a full video needs {MIN_CLIPS} Shorts and at least {MIN_TOTAL:.0f}s. Approve more shorts first.')
  return pick,total
 
-def plan(pick,durations,cards=None):
+# 2026-12-20 B3 (studio road plan): every full video had the SAME title, "How 5 Everyday Machines Really Work" (all five
+# since Nov 29), and the same "Number N. <title>" lead-ins glued between chapters. The owner (2:49 PM CT Dec 20): on his
+# channels the long videos "look like only one video". Now the title names the video's own machines and never repeats the
+# opening words or most topic words of an earlier full video, and the spoken cards are bridges that carry one chapter
+# into the next. Covers are checked by the shared variety guard (shelfmade-dashboard systems/shared/variety_guard.py) at upload.
+NAMES={'toilet-siphon':'Toilet','windup-car':'Wind-Up Car','automatic-watch':'Watch','elevator-brake':'Elevator',
+ 'disc-brake':'Bike Brake','ballpoint-pen':'Ballpoint Pen','power-window':'Car Window','dog-leash':'Dog Leash',
+ 'gate-arm':'Parking Gate','egg-timer':'Kitchen Timer','spray-can':'Spray Can','click-pen':'Click Pen',
+ 'door-closer':'Door Closer','coaster-clack':'Roller Coaster','water-tower':'Water Tower','sewing-machine':'Sewing Machine'}
+TITLE_FORMS=['How a {A} and a {B} Really Work','Why a {A} and a {B} Never Fail','How a {A} Works, Plus {k} More',
+ 'Why a {B} and a {A} Work So Well','How a {C}, {A} and {B} Work','Inside Machines: How a {A} Works']
+BRIDGES=['The {p} used one hidden part. The {c} hides another.','From the {p} to the {c}: a new problem, a new trick.',
+ 'Leave the {p} behind. Now, the {c}.','The {c} looks simple. It is not.','Same kind of idea, new job. Here is the {c}.',
+ 'The {p} was about force. The {c} is about timing.']
+
+def machine_name(r):
+ k=re.sub(r'-3d$','',str(r.get('topic_key') or ''))
+ if k in NAMES:return NAMES[k]
+ if k:return ' '.join(w.capitalize() for w in k.split('-')[:2])
+ t=re.sub(r'[^\x00-\x7f]+','',str(r.get('title') or '')).strip()
+ m=re.search(r"\b(?:a|an|the|your)\s+([A-Z][\w-]*(?:\s+[A-Z][\w-]*)?)",t)
+ return m.group(1) if m else 'Machine'
+
+def _norm_words(t):
+ stop={'how','why','a','an','the','and','really','work','works','never','fail','so','well','plus','more','inside','machines'}
+ return {w for w in re.findall(r"[a-z]+",re.sub(r'[^\x00-\x7f]+','',t).lower()) if w not in stop and len(w)>2}
+
+def pick_title(names,prior=()):
+ """A How/Why title of 4 to 8 words naming this video's own machines (TITLE_RULE in ce_publisher.title_ok), whose first
+ 3 words and whose topic words differ from every earlier full video title in prior."""
+ prior=[p for p in prior if p]
+ opens={' '.join(re.findall(r"[a-z0-9']+",re.sub(r'[^\x00-\x7f]+','',p).lower())[:3]) for p in prior}
+ n=len(names);pairs=[(i,j) for i in range(n) for j in range(n) if i!=j]
+ for form in TITLE_FORMS:
+  for i,j in pairs:
+   c=names[(j+1)%n] if n>2 else names[j]
+   t=form.format(A=names[i],B=names[j],C=c,k=n-1)
+   words=t.split()
+   if not 4<=len(words)<=8 or len(t)>66:continue
+   op=' '.join(re.findall(r"[a-z0-9']+",t.lower())[:3])
+   if op in opens:continue
+   w=_norm_words(t)
+   if any(w and len(w&_norm_words(p))/len(w)>=0.5 for p in prior):continue
+   return t   # the job adds the emoji (compilation_job: title=plan['title']+' \u2699\ufe0f')
+ return f'How {n} Hidden Machine Tricks Work'
+
+def bridge_lines(names):
+ """Spoken cards: an intro that names the first and last machine, one bridge before each later chapter that carries the
+ last chapter into the next (rotating, never the same line twice in one video), and an outro."""
+ names=[x.lower() for x in names];n=len(names)   # spoken, so plain lower case
+ intro=f'{n} machines you use without thinking, from the {names[0]} to the {names[-1]}.'
+ lines=[intro,f'First, the {names[0]}.']
+ for k in range(1,n):lines.append(BRIDGES[(k-1)%len(BRIDGES)].format(p=names[k-1],c=names[k]))
+ lines.append(f'{n} machines, {n} hidden tricks. That is how they tick.')
+ return lines
+
+def plan(pick,durations,cards=None,title=None):
  """cards: seconds of each title card in order (intro, one per chapter, outro). Default: CARD each.
  2026-12-20: a card now lasts as long as its spoken line, so chapter times are added up from the real lengths."""
  cards=cards or [CARD]*(len(pick)+2)
@@ -113,7 +169,7 @@ def plan(pick,durations,cards=None):
   chapters.append({'n':n,'tag':r['tag'],'title':clean(re.sub(r'[^\x00-\x7f]+','',r.get('title','')).strip() or r.get('topic','')),'start':round(t,1),'duration':durations[r['tag']]})
   t+=cards[n]+durations[r['tag']]
  total=t+cards[-1]
- title=f'How {len(chapters)} Everyday Machines Really Work'
+ title=title or f'How {len(chapters)} Everyday Machines Really Work'
  desc=title+'.\n\n'+'\n'.join(f'{int(c["start"]//60)}:{int(c["start"]%60):02d} {c["title"]}' for c in [{'start':0,'title':'Intro'}]+chapters)+'\n\nEvery chapter is a short we already published, explained with a simplified animated model.'
  return {'title':title,'description':desc,'chapters':chapters,'duration':round(total,1)}
 
@@ -189,21 +245,23 @@ def speak_lines(lines,work,speaker=None):
   data=json.loads(rep.read_text());return {i:l['voice'] for i,l in enumerate(data['lines']) if Path(l['voice']).is_file() and probe(l['voice'])<=CARD-.3}
  except Exception:return {}
 
-def build(pick,durations,sources,work,out,speaker=None):
+def build(pick,durations,sources,work,out,speaker=None,prior_titles=(),keep_title=None):
  """sources: tag->local file. Returns the plan dict; writes out (mp4) and chapters.txt next to it."""
- work=Path(work);work.mkdir(parents=True,exist_ok=True);p=plan(pick,durations)
- intro=f'How {len(pick)} everyday machines really work.'
- leads=[intro]+[f'Number {c["n"]}. {c["title"]}' for c in p['chapters']]+['That is how they tick. Thanks for watching.']
+ work=Path(work);work.mkdir(parents=True,exist_ok=True)
+ names=[machine_name(r) for r in pick]
+ title=re.sub(r'[^\x00-\x7f]+','',keep_title).strip() if keep_title else pick_title(names,prior_titles)
+ p=plan(pick,durations,title=title)
+ leads=bridge_lines(names)   # [intro, before chapter 1, before chapter 2 .. n, outro]
  voices=speak_lines(leads,work,speaker)
  def secs(i):
   try:return max(CARD,round(probe(voices[i])+.4,2)) if voices.get(i) else CARD
   except Exception:return CARD
- cards=[secs(i) for i in range(len(leads))];p=plan(pick,durations,cards)
+ cards=[secs(i) for i in range(len(leads))];p=plan(pick,durations,cards,title=title)
  parts=[card(work/'c000.mp4',[(p['title'],64),('How It Ticks',44)],voices.get(0),cards[0])]
  for k,c in enumerate(p['chapters'],1):
   parts.append(card(work/f'c{k:03d}a.mp4',[(f'Chapter {c["n"]}',56),(c['title'][:44],56)],voices.get(k),cards[k]))
   parts.append(chapter_clip(work/f'c{k:03d}b.mp4',sources[c['tag']],c['n'],len(p['chapters']),c['title']))
- parts.append(card(work/'c999.mp4',[('Thanks for watching',64),('More machines every week',44)],voices.get(len(leads)-1),cards[-1]))
+ parts.append(card(work/'c999.mp4',[(f'{len(names)} machines, {len(names)} tricks',64),('More every week',44)],voices.get(len(leads)-1),cards[-1]))
  lst=work/'list.txt';lst.write_text(''.join(f"file '{x.resolve()}'\n" for x in parts))
  out=Path(out);out.parent.mkdir(parents=True,exist_ok=True)
  joined=work/'joined.mp4'
@@ -263,4 +321,7 @@ def make(videos,index_items,rank,work,out,fetch=fetch_url,speaker=None,probe_fn=
   if total+d+CARD<=MAX_TOTAL:pick.append(r);total+=d+CARD
   if len(pick)>=MAX_CLIPS or (len(pick)>=MIN_CLIPS and total>=MIN_TOTAL):break
  if total<MIN_TOTAL or len(pick)<MIN_CLIPS:raise ValueError(f'Only {len(pick)} Shorts / {total:.0f}s of owner-approved shorts could be fetched; a full video needs {MIN_CLIPS} Shorts and at least {MIN_TOTAL:.0f}s. Approve more shorts first.')
- return build(pick,durations,sources,work/'build',out,speaker)
+ prior=[v.get('title') for v in videos if isinstance(v,dict) and v.get('format')=='compilation']
+ keep=None;rep=os.environ.get('CE_REPLACES','').strip()
+ if rep:keep=next((v.get('title') for v in videos if isinstance(v,dict) and v.get('tag')==rep),None)   # a remake keeps its approved title
+ return build(pick,durations,sources,work/'build',out,speaker,prior_titles=prior,keep_title=keep)
