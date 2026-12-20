@@ -1,12 +1,20 @@
 {
  "repo": "content-engine",
  "label": "How It Ticks, review app",
- "at": "2026-12-19T15:35:00Z",
- "runs": 70,
- "workflows": 13,
- "failed": [],
+ "at": "2026-12-20T15:47:58Z",
+ "runs": 87,
+ "workflows": 16,
+ "failed": [
+  {
+   "workflow": "content-engine-review-folders",
+   "when": "2026-12-20 13:35 UTC",
+   "note": "restarted"
+  }
+ ],
  "stuck": [],
- "restarted": [],
+ "restarted": [
+  "content-engine-review-folders"
+ ],
  "posts_today": 4,
- "ok": true
+ "ok": false
 }
