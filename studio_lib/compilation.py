@@ -5,8 +5,10 @@ How/Why title of 4 to 8 words, chapter list in the description, shared loudness 
 (Before 2026-12-16 this made an 8 to 10 minute compilation every 14 days.)
 
 Only videos in the review index folder 'saved' are used, so nothing the owner has not accepted ever reaches a long video.
-Each short becomes a numbered chapter on a 16:9 canvas (blurred fill behind the vertical picture) with a title card and a spoken lead-in
-in the channel's own voice; an intro and an outro card frame the whole. The result is a normal review card for the owner to approve."""
+Each short becomes a numbered chapter on a 16:9 canvas (blurred fill behind the vertical picture) with a title card whose spoken line
+is a BRIDGE from the last chapter into this one (2026-12-20; before: "Number N. <title>"); an intro and an outro frame the whole,
+and the title names the video's own machines and never repeats an earlier full video's (before: always "How 5 Everyday
+Machines Really Work"). The result is a normal review card for the owner to approve."""
 import json,math,os,re,subprocess,urllib.request
 from pathlib import Path
 W,H,FPS=1920,1080,30

@@ -50,6 +50,11 @@ def main():
  try:plan=compilation.make(videos,idx,rank,Path('long-work'),out)
  except ValueError as e:
   print('Not ready:',e);Path('long-output').mkdir(exist_ok=True);Path('long-output/not-ready.txt').write_text(str(e));return
+ if os.environ.get('CE_DRY')=='1':
+  # 2026-12-20 B3: a dry run builds the whole video (title, bridges, measured chapters, loudness) and stops here:
+  # nothing goes to gh-pages, no card, no videos.json entry. Used while the voice switch to Andrew is under way.
+  print('DRY RUN title:',plan['title'],flush=True);print('DRY RUN duration %.1f s, lufs %s'%(plan['duration'],plan.get('lufs')),flush=True)
+  print(plan['description'],flush=True);print('CE_STAGE=dry-run',flush=True);return
  run=api('GET','actions/runs/'+RUN);stamp=run['created_at'].replace('-','').replace(':','');tag='ce-long-'+stamp[:8]+'-'+stamp[9:13]
  replaces=os.environ.get('CE_REPLACES','').strip()
  if replaces:

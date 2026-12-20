@@ -5,6 +5,7 @@ on:
       force: {description: '1 = build even if a full video was made in the last 2 days (remake)', default: '0'}
       chapters: {description: 'remake only: comma-separated chapter tags, in order', default: ''}
       replaces: {description: 'remake only: the full video tag whose file this replaces (no new card)', default: ''}
+      dry: {description: '1 = build and print title, bridges and chapter times; deliver nothing, open no card', default: '0'}
   schedule:
     - cron: '35 10 */2 * *'   # every 2 days, 4:35 AM CT (owner 2026-12-16: full video = 5 to 6 approved 3D Shorts)
 permissions:
@@ -38,4 +39,5 @@ jobs:
           CE_FORCE: ${{ inputs.force == '1' && '1' || '' }}
           CE_CHAPTERS: ${{ inputs.chapters || '' }}
           CE_REPLACES: ${{ inputs.replaces || '' }}
+          CE_DRY: ${{ inputs.dry == '1' && '1' || '' }}
         run: python -m studio_lib.compilation_job
