@@ -215,6 +215,14 @@ def build(pick,durations,sources,work,out,speaker=None):
  try:
   m=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',str(out),'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr
   p['lufs']=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',m)[-1]);print('FULL VIDEO LOUDNESS %.1f LUFS (target -14)'%p['lufs'],flush=True)
+  # 2026-12-20: one loudnorm pass landed at -12.9 LUFS on ce-long-20261220-1405 (1.1 too loud). If the measured level
+  # is more than 0.5 off, correct it with one plain gain step (limiter with level=false, which does not re-raise it).
+  if abs(p['lufs']+14)>0.5:
+   fixed=out.with_name(out.stem+'.lvl.mp4')
+   run(['ffmpeg','-v','error','-y','-i',str(out),'-c:v','copy','-af','volume=%.2fdB,alimiter=limit=0.84:level=false'%(-14-p['lufs']),'-c:a','aac','-b:a','160k','-movflags','+faststart',str(fixed)])
+   fixed.replace(out)
+   m=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',str(out),'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr
+   p['lufs']=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',m)[-1]);print('FULL VIDEO LOUDNESS AFTER CORRECTION %.1f LUFS'%p['lufs'],flush=True)
  except Exception:pass
  # chapter times MEASURED from the built parts (never estimated): each part's real length, added up
  try:
