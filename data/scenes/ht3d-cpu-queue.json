@@ -190,111 +190,6 @@
    "problem": null
   },
   {
-   "topic": "thermos",
-   "tag": "ce-20261216-1025-thermos",
-   "title": "Why a Thermos Keeps Coffee Hot for Hours",
-   "topic_key": "thermos-3d",
-   "batch": "20 new build-style films, owner 2026-12-16"
-  },
-  {
-   "topic": "doorbell",
-   "tag": "ce-20261216-1030-doorbell",
-   "title": "Why a Doorbell Says Ding and Then Dong",
-   "topic_key": "doorbell-3d",
-   "batch": "20 new build-style films, owner 2026-12-16"
-  },
-  {
-   "topic": "scissors",
-   "tag": "ce-20261216-1035-scissors",
-   "title": "Why Scissors Cut Harder Near the Hinge",
-   "topic_key": "scissors-3d",
-   "batch": "20 new build-style films, owner 2026-12-16"
-  },
-  {
-   "topic": "phone_buzz",
-   "tag": "ce-20261216-1040-phonebuzz",
-   "title": "Why a Lopsided Weight Makes Your Phone Buzz",
-   "topic_key": "phone-buzz-3d",
-   "batch": "20 new build-style films, owner 2026-12-16"
-  },
-  {
-   "topic": "roller_blind",
-   "tag": "ce-20261216-1045-rollerblind",
-   "title": "Why a Roller Blind Stops Where You Let Go",
-   "topic_key": "roller-blind-3d",
-   "batch": "20 new build-style films, owner 2026-12-16"
-  },
-  {
-   "topic": "mech_pencil",
-   "tag": "ce-20261216-1050-mechpencil",
-   "title": "Why Pencil Lead Never Slips Back In",
-   "topic_key": "mech-pencil-3d",
-   "batch": "20 new build-style films, owner 2026-12-16"
-  },
-  {
-   "topic": "garage_door",
-   "tag": "ce-20261216-1055-garagedoor",
-   "title": "Why a Heavy Garage Door Feels Light",
-   "topic_key": "garage-door-3d",
-   "batch": "20 new build-style films, owner 2026-12-16"
-  },
-  {
-   "topic": "bottle_opener",
-   "tag": "ce-20261216-1060-bottleopener",
-   "title": "Why a Bottle Opener Needs That Little Lip",
-   "topic_key": "bottle-opener-3d",
-   "batch": "20 new build-style films, owner 2026-12-16"
-  },
-  {
-   "topic": "pocket_knife",
-   "tag": "ce-20261216-1065-pocketknife",
-   "title": "Why a Pocket Knife Can't Snap Shut",
-   "topic_key": "pocket-knife-3d",
-   "batch": "20 new build-style films, owner 2026-12-16"
-  },
-  {
-   "topic": "differential",
-   "tag": "ce-20261216-1070-differential",
-   "title": "Why Car Wheels Don't Turn at the Same Speed",
-   "topic_key": "differential-3d",
-   "batch": "20 new build-style films, owner 2026-12-16"
-  },
-  {
-   "topic": "pull_starter",
-   "tag": "ce-20261216-1075-pullstarter",
-   "title": "Why a Mower Cord Always Snaps Back",
-   "topic_key": "pull-starter-3d",
-   "batch": "20 new build-style films, owner 2026-12-16"
-  },
-  {
-   "topic": "fountain_pen",
-   "tag": "ce-20261216-1080-fountainpen",
-   "title": "Why a Fountain Pen Doesn't Flood the Page",
-   "topic_key": "fountain-pen-3d",
-   "batch": "20 new build-style films, owner 2026-12-16"
-  },
-  {
-   "topic": "desk_lamp",
-   "tag": "ce-20261216-1085-desklamp",
-   "title": "Why a Desk Lamp Stays Where You Leave It",
-   "topic_key": "desk-lamp-3d",
-   "batch": "20 new build-style films, owner 2026-12-16"
-  },
-  {
-   "topic": "clothespin",
-   "tag": "ce-20261216-1090-clothespin",
-   "title": "Why a Clothespin Never Lets Go",
-   "topic_key": "clothespin-3d",
-   "batch": "20 new build-style films, owner 2026-12-16"
-  },
-  {
-   "topic": "wheelbarrow",
-   "tag": "ce-20261216-1095-wheelbarrow",
-   "title": "Why a Wheelbarrow Makes Bricks Feel Light",
-   "topic_key": "wheelbarrow-3d",
-   "batch": "20 new build-style films, owner 2026-12-16"
-  },
-  {
    "topic": "tape_measure",
    "tag": "ce-20261219-2125-tapemeasure-r4",
    "title": "Why the Hook on Your Tape Measure Is Loose",
@@ -307,6 +202,202 @@
    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@7b4748dfcb5b4d08bfecc3ab75e1836224b86b3b/videos/ce-20261219-2125-tapemeasure-r4.mp4",
    "seconds": 56.4,
    "problem": null
+  },
+  {
+   "topic": "garage_door",
+   "tag": "ce-20261216-1055-garagedoor",
+   "title": "Why a Heavy Garage Door Feels Light",
+   "topic_key": "garage-door-3d",
+   "batch": "20 new build-style films, owner 2026-12-16",
+   "radar": {
+    "category": "car and road",
+    "score": 1199,
+    "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "topic": "differential",
+   "tag": "ce-20261216-1070-differential",
+   "title": "Why Car Wheels Don't Turn at the Same Speed",
+   "topic_key": "differential-3d",
+   "batch": "20 new build-style films, owner 2026-12-16",
+   "radar": {
+    "category": "car and road",
+    "score": 1199,
+    "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "topic": "pull_starter",
+   "tag": "ce-20261216-1075-pullstarter",
+   "title": "Why a Mower Cord Always Snaps Back",
+   "topic_key": "pull-starter-3d",
+   "batch": "20 new build-style films, owner 2026-12-16",
+   "radar": {
+    "category": "car and road",
+    "score": 1199,
+    "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "topic": "scissors",
+   "tag": "ce-20261216-1035-scissors",
+   "title": "Why Scissors Cut Harder Near the Hinge",
+   "topic_key": "scissors-3d",
+   "batch": "20 new build-style films, owner 2026-12-16",
+   "radar": {
+    "category": "tools",
+    "score": 1122,
+    "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "topic": "pocket_knife",
+   "tag": "ce-20261216-1065-pocketknife",
+   "title": "Why a Pocket Knife Can't Snap Shut",
+   "topic_key": "pocket-knife-3d",
+   "batch": "20 new build-style films, owner 2026-12-16",
+   "radar": {
+    "category": "tools",
+    "score": 1122,
+    "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "topic": "thermos",
+   "tag": "ce-20261216-1025-thermos",
+   "title": "Why a Thermos Keeps Coffee Hot for Hours",
+   "topic_key": "thermos-3d",
+   "batch": "20 new build-style films, owner 2026-12-16",
+   "radar": {
+    "category": "kitchen and home",
+    "score": 1099,
+    "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "topic": "roller_blind",
+   "tag": "ce-20261216-1045-rollerblind",
+   "title": "Why a Roller Blind Stops Where You Let Go",
+   "topic_key": "roller-blind-3d",
+   "batch": "20 new build-style films, owner 2026-12-16",
+   "radar": {
+    "category": "kitchen and home",
+    "score": 1099,
+    "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "topic": "bottle_opener",
+   "tag": "ce-20261216-1060-bottleopener",
+   "title": "Why a Bottle Opener Needs That Little Lip",
+   "topic_key": "bottle-opener-3d",
+   "batch": "20 new build-style films, owner 2026-12-16",
+   "radar": {
+    "category": "kitchen and home",
+    "score": 1099,
+    "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "topic": "clothespin",
+   "tag": "ce-20261216-1090-clothespin",
+   "title": "Why a Clothespin Never Lets Go",
+   "topic_key": "clothespin-3d",
+   "batch": "20 new build-style films, owner 2026-12-16",
+   "radar": {
+    "category": "kitchen and home",
+    "score": 1099,
+    "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "topic": "wheelbarrow",
+   "tag": "ce-20261216-1095-wheelbarrow",
+   "title": "Why a Wheelbarrow Makes Bricks Feel Light",
+   "topic_key": "wheelbarrow-3d",
+   "batch": "20 new build-style films, owner 2026-12-16",
+   "radar": {
+    "category": "outdoor",
+    "score": 1099,
+    "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "topic": "doorbell",
+   "tag": "ce-20261216-1030-doorbell",
+   "title": "Why a Doorbell Says Ding and Then Dong",
+   "topic_key": "doorbell-3d",
+   "batch": "20 new build-style films, owner 2026-12-16",
+   "radar": {
+    "category": "doors and locks",
+    "score": 778,
+    "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "topic": "phone_buzz",
+   "tag": "ce-20261216-1040-phonebuzz",
+   "title": "Why a Lopsided Weight Makes Your Phone Buzz",
+   "topic_key": "phone-buzz-3d",
+   "batch": "20 new build-style films, owner 2026-12-16",
+   "radar": {
+    "category": "desk and office",
+    "score": 739,
+    "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "topic": "mech_pencil",
+   "tag": "ce-20261216-1050-mechpencil",
+   "title": "Why Pencil Lead Never Slips Back In",
+   "topic_key": "mech-pencil-3d",
+   "batch": "20 new build-style films, owner 2026-12-16",
+   "radar": {
+    "category": "desk and office",
+    "score": 739,
+    "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "topic": "fountain_pen",
+   "tag": "ce-20261216-1080-fountainpen",
+   "title": "Why a Fountain Pen Doesn't Flood the Page",
+   "topic_key": "fountain-pen-3d",
+   "batch": "20 new build-style films, owner 2026-12-16",
+   "radar": {
+    "category": "desk and office",
+    "score": 739,
+    "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "topic": "desk_lamp",
+   "tag": "ce-20261216-1085-desklamp",
+   "title": "Why a Desk Lamp Stays Where You Leave It",
+   "topic_key": "desk-lamp-3d",
+   "batch": "20 new build-style films, owner 2026-12-16",
+   "radar": {
+    "category": "desk and office",
+    "score": 739,
+    "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
+    "date": "2026-12-20"
+   }
   }
- ]
+ ],
+ "radar_note": "2026-12-20 (How It Ticks demand radar, idea A6, shelfmade-dashboard systems/howitticks/stations/ideas/demand_radar.py): films not yet rendered are ordered by their category's median YouTube VIEWS on 3D-era Shorts (published from Dec 9, at least 3 days old; era median 1099 over 15 Shorts). Car and road 1199 (7 Shorts, median 1228) first; desk and office 739 (3 Shorts, median 499) and doors and locks 778 (1 Short, deadbolt 137) last. Films being re-rendered (rerender) keep their place. Each film carries its \"radar\" score. Limits: 1 to 7 Shorts per category; posting hour and title also move views."
 }
