@@ -3312,22 +3312,27 @@
   "date": "2026-12-14",
   "tag": "ce-20261214-1825",
   "title": "How a Wind-Up Car Stores Your Twists",
-  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261214-1825.mp4",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@5166b34f7ee2f7dd75aa7a7d8be1b0d33323b827/videos/ce-20261214-1825.mp4",
   "topic": "How a wind-up toy car stores energy (3D)",
   "topic_key": "windup-car-3d",
   "generation_origin": "claude-3d-blender",
   "production_evidence": null,
   "sound": "each part its own sound + title badge 2026-12-14",
-  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8af85a76b74b221146b3f9d24d670eb304228e3f/videos/ce-20261214-1825.mp4",
-  "previous_source_release": "ht3d-windup_car-rv-50526781778",
-  "source_release": "ht3d-windup_car-rv-50576900239",
+  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261214-1825.mp4",
+  "previous_source_release": "ht3d-windup_car-rv-50576900239",
+  "source_release": "ht3d-windup_car-rv-50673817510",
   "voice": "bella",
   "revoiced": "2026-12-20",
-  "seconds": 47.1,
+  "seconds": 46.2,
   "video_history": [
    {
     "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8af85a76b74b221146b3f9d24d670eb304228e3f/videos/ce-20261214-1825.mp4",
     "source_release": "ht3d-windup_car-rv-50526781778",
+    "until": "2026-12-20"
+   },
+   {
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261214-1825.mp4",
+    "source_release": "ht3d-windup_car-rv-50576900239",
     "until": "2026-12-20"
    }
   ]
@@ -3336,22 +3341,27 @@
   "date": "2026-12-14",
   "tag": "ce-20261214-1826",
   "title": "Why a Heavy Door Never Slams Shut",
-  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261214-1826.mp4",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@5166b34f7ee2f7dd75aa7a7d8be1b0d33323b827/videos/ce-20261214-1826.mp4",
   "topic": "How a hydraulic door closer works (3D)",
   "topic_key": "door-closer-3d",
   "generation_origin": "claude-3d-blender",
   "production_evidence": null,
   "sound": "each part its own sound + title badge 2026-12-14",
-  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8af85a76b74b221146b3f9d24d670eb304228e3f/videos/ce-20261214-1826.mp4",
-  "previous_source_release": "ht3d-door_closer-rv-50526781778",
-  "source_release": "ht3d-door_closer-rv-50576900239",
+  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261214-1826.mp4",
+  "previous_source_release": "ht3d-door_closer-rv-50576900239",
+  "source_release": "ht3d-door_closer-rv-50673817510",
   "voice": "bella",
   "revoiced": "2026-12-20",
-  "seconds": 45.6,
+  "seconds": 41.3,
   "video_history": [
    {
     "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8af85a76b74b221146b3f9d24d670eb304228e3f/videos/ce-20261214-1826.mp4",
     "source_release": "ht3d-door_closer-rv-50526781778",
+    "until": "2026-12-20"
+   },
+   {
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261214-1826.mp4",
+    "source_release": "ht3d-door_closer-rv-50576900239",
     "until": "2026-12-20"
    }
   ]
@@ -3360,7 +3370,7 @@
   "date": "2026-12-14",
   "tag": "ce-20261214-1840",
   "title": "Why a Water Tower Needs No Pump",
-  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@a69510353eb2ddd851ee06803fd419150b422a44/videos/ce-20261214-1840.mp4",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@5166b34f7ee2f7dd75aa7a7d8be1b0d33323b827/videos/ce-20261214-1840.mp4",
   "topic": "How a water tower pushes water to your tap (3D)",
   "topic_key": "water-tower-3d",
   "generation_origin": "claude-3d-blender",
@@ -3371,35 +3381,45 @@
     "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@b2a6f483f022a0afdbf1c9583183bcd8a882c492/videos/ce-20261214-1840.mp4",
     "source_release": null,
     "until": "2026-12-20"
+   },
+   {
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@a69510353eb2ddd851ee06803fd419150b422a44/videos/ce-20261214-1840.mp4",
+    "source_release": "ht3d-water_tower-rv-50631053828",
+    "until": "2026-12-20"
    }
   ],
-  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@b2a6f483f022a0afdbf1c9583183bcd8a882c492/videos/ce-20261214-1840.mp4",
-  "previous_source_release": null,
-  "source_release": "ht3d-water_tower-rv-50631053828",
+  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@a69510353eb2ddd851ee06803fd419150b422a44/videos/ce-20261214-1840.mp4",
+  "previous_source_release": "ht3d-water_tower-rv-50631053828",
+  "source_release": "ht3d-water_tower-rv-50673817510",
   "voice": "bella",
   "revoiced": "2026-12-20",
-  "seconds": 44.5
+  "seconds": 42.3
  },
  {
   "date": "2026-12-14",
   "tag": "ce-20261214-1905",
   "title": "How a Watch Winds Itself",
-  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261214-1905.mp4",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@5166b34f7ee2f7dd75aa7a7d8be1b0d33323b827/videos/ce-20261214-1905.mp4",
   "topic": "How an automatic watch winds itself (3D)",
   "topic_key": "automatic-watch-3d",
   "generation_origin": "claude-3d-blender",
   "production_evidence": null,
   "sound": "each part its own sound + title badge 2026-12-14",
-  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8af85a76b74b221146b3f9d24d670eb304228e3f/videos/ce-20261214-1905.mp4",
-  "previous_source_release": "ht3d-automatic_watch-rv-50526781778",
-  "source_release": "ht3d-automatic_watch-rv-50576900239",
+  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261214-1905.mp4",
+  "previous_source_release": "ht3d-automatic_watch-rv-50576900239",
+  "source_release": "ht3d-automatic_watch-rv-50673817510",
   "voice": "bella",
   "revoiced": "2026-12-20",
-  "seconds": 50.2,
+  "seconds": 49.5,
   "video_history": [
    {
     "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8af85a76b74b221146b3f9d24d670eb304228e3f/videos/ce-20261214-1905.mp4",
     "source_release": "ht3d-automatic_watch-rv-50526781778",
+    "until": "2026-12-20"
+   },
+   {
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261214-1905.mp4",
+    "source_release": "ht3d-automatic_watch-rv-50576900239",
     "until": "2026-12-20"
    }
   ]
@@ -3408,22 +3428,27 @@
   "date": "2026-12-14",
   "tag": "ce-20261214-1906",
   "title": "How a Sewing Machine Ties Every Stitch",
-  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261214-1906.mp4",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@5166b34f7ee2f7dd75aa7a7d8be1b0d33323b827/videos/ce-20261214-1906.mp4",
   "topic": "How a sewing machine hook makes a lock stitch (3D)",
   "topic_key": "sewing-machine-3d",
   "generation_origin": "claude-3d-blender",
   "production_evidence": null,
   "sound": "each part its own sound + title badge 2026-12-14",
-  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8af85a76b74b221146b3f9d24d670eb304228e3f/videos/ce-20261214-1906.mp4",
-  "previous_source_release": "ht3d-sewing_machine-rv-50526781778",
-  "source_release": "ht3d-sewing_machine-rv-50576900239",
+  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261214-1906.mp4",
+  "previous_source_release": "ht3d-sewing_machine-rv-50576900239",
+  "source_release": "ht3d-sewing_machine-rv-50673817510",
   "voice": "bella",
   "revoiced": "2026-12-20",
-  "seconds": 44.8,
+  "seconds": 41.0,
   "video_history": [
    {
     "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8af85a76b74b221146b3f9d24d670eb304228e3f/videos/ce-20261214-1906.mp4",
     "source_release": "ht3d-sewing_machine-rv-50526781778",
+    "until": "2026-12-20"
+   },
+   {
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261214-1906.mp4",
+    "source_release": "ht3d-sewing_machine-rv-50576900239",
     "until": "2026-12-20"
    }
   ]
@@ -3462,22 +3487,27 @@
   "date": "2026-12-14",
   "tag": "ce-20261214-1936",
   "title": "Why an Elevator Can't Fall",
-  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261214-1936.mp4",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@5166b34f7ee2f7dd75aa7a7d8be1b0d33323b827/videos/ce-20261214-1936.mp4",
   "topic": "How elevator safety brakes stop a fall (3D)",
   "topic_key": "elevator-brake-3d",
   "generation_origin": "claude-3d-blender",
   "production_evidence": null,
   "sound": "each part its own sound + title badge 2026-12-14",
-  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8af85a76b74b221146b3f9d24d670eb304228e3f/videos/ce-20261214-1936.mp4",
-  "previous_source_release": "ht3d-elevator_brake-rv-50526781778",
-  "source_release": "ht3d-elevator_brake-rv-50576900239",
+  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261214-1936.mp4",
+  "previous_source_release": "ht3d-elevator_brake-rv-50576900239",
+  "source_release": "ht3d-elevator_brake-rv-50673817510",
   "voice": "bella",
   "revoiced": "2026-12-20",
-  "seconds": 47.7,
+  "seconds": 44.3,
   "video_history": [
    {
     "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8af85a76b74b221146b3f9d24d670eb304228e3f/videos/ce-20261214-1936.mp4",
     "source_release": "ht3d-elevator_brake-rv-50526781778",
+    "until": "2026-12-20"
+   },
+   {
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261214-1936.mp4",
+    "source_release": "ht3d-elevator_brake-rv-50576900239",
     "until": "2026-12-20"
    }
   ]
@@ -3505,22 +3535,27 @@
   "date": "2026-12-14",
   "tag": "ce-20261214-2005",
   "title": "Why Roller Coasters Clack Uphill",
-  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261214-2005.mp4",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@5166b34f7ee2f7dd75aa7a7d8be1b0d33323b827/videos/ce-20261214-2005.mp4",
   "topic": "Why roller coasters clack on the lift hill: the anti-rollback dog (3D)",
   "topic_key": "coaster-clack-3d",
   "generation_origin": "claude-3d-blender",
   "production_evidence": null,
   "sound": "each part its own sound + title badge 2026-12-14",
-  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8af85a76b74b221146b3f9d24d670eb304228e3f/videos/ce-20261214-2005.mp4",
-  "previous_source_release": "ht3d-coaster_clack-rv-50526781778",
-  "source_release": "ht3d-coaster_clack-rv-50576900239",
+  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261214-2005.mp4",
+  "previous_source_release": "ht3d-coaster_clack-rv-50576900239",
+  "source_release": "ht3d-coaster_clack-rv-50673817510",
   "voice": "bella",
   "revoiced": "2026-12-20",
-  "seconds": 45.3,
+  "seconds": 40.6,
   "video_history": [
    {
     "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8af85a76b74b221146b3f9d24d670eb304228e3f/videos/ce-20261214-2005.mp4",
     "source_release": "ht3d-coaster_clack-rv-50526781778",
+    "until": "2026-12-20"
+   },
+   {
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261214-2005.mp4",
+    "source_release": "ht3d-coaster_clack-rv-50576900239",
     "until": "2026-12-20"
    }
   ]
@@ -3710,23 +3745,28 @@
   "date": "2026-12-14",
   "tag": "ce-20261214-1803-discbrake",
   "title": "How One Finger Stops a Speeding Bike",
-  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261214-1803-discbrake.mp4",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@5166b34f7ee2f7dd75aa7a7d8be1b0d33323b827/videos/ce-20261214-1803-discbrake.mp4",
   "topic": "How One Finger Stops a Speeding Bike (3D)",
   "topic_key": "disc-brake-3d",
   "generation_origin": "claude-3d-blender-cpu",
   "production_evidence": null,
   "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
   "gpu_seconds": 0,
-  "source_release": "ht3d-disc_brake-rv-50576900239",
-  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8af85a76b74b221146b3f9d24d670eb304228e3f/videos/ce-20261214-1803-discbrake.mp4",
-  "previous_source_release": "ht3d-disc_brake-rv-50526781778",
+  "source_release": "ht3d-disc_brake-rv-50673817510",
+  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261214-1803-discbrake.mp4",
+  "previous_source_release": "ht3d-disc_brake-rv-50576900239",
   "voice": "bella",
   "revoiced": "2026-12-20",
-  "seconds": 47.8,
+  "seconds": 44.5,
   "video_history": [
    {
     "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8af85a76b74b221146b3f9d24d670eb304228e3f/videos/ce-20261214-1803-discbrake.mp4",
     "source_release": "ht3d-disc_brake-rv-50526781778",
+    "until": "2026-12-20"
+   },
+   {
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261214-1803-discbrake.mp4",
+    "source_release": "ht3d-disc_brake-rv-50576900239",
     "until": "2026-12-20"
    }
   ]
@@ -3914,23 +3954,28 @@
   "date": "2026-12-16",
   "tag": "ce-20261216-1005-spraycan",
   "title": "Why a Spray Can Sprays When Nearly Empty",
-  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261216-1005-spraycan.mp4",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@5166b34f7ee2f7dd75aa7a7d8be1b0d33323b827/videos/ce-20261216-1005-spraycan.mp4",
   "topic": "Why a Spray Can Still Sprays When It's Nearly Empty (3D)",
   "topic_key": "spray-can-3d",
   "generation_origin": "claude-3d-blender-cpu",
   "production_evidence": null,
   "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
   "gpu_seconds": 0,
-  "source_release": "ht3d-spray_can-rv-50576900239",
-  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8af85a76b74b221146b3f9d24d670eb304228e3f/videos/ce-20261216-1005-spraycan.mp4",
-  "previous_source_release": "ht3d-spray_can-rv-50526781778",
+  "source_release": "ht3d-spray_can-rv-50673817510",
+  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261216-1005-spraycan.mp4",
+  "previous_source_release": "ht3d-spray_can-rv-50576900239",
   "voice": "bella",
   "revoiced": "2026-12-20",
-  "seconds": 42.7,
+  "seconds": 41.6,
   "video_history": [
    {
     "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8af85a76b74b221146b3f9d24d670eb304228e3f/videos/ce-20261216-1005-spraycan.mp4",
     "source_release": "ht3d-spray_can-rv-50526781778",
+    "until": "2026-12-20"
+   },
+   {
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261216-1005-spraycan.mp4",
+    "source_release": "ht3d-spray_can-rv-50576900239",
     "until": "2026-12-20"
    }
   ]
@@ -3962,23 +4007,28 @@
   "date": "2026-12-16",
   "tag": "ce-20261216-1020-pressurecooker",
   "title": "Why a Pressure Cooker Beats Boiling Water",
-  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261216-1020-pressurecooker.mp4",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@5166b34f7ee2f7dd75aa7a7d8be1b0d33323b827/videos/ce-20261216-1020-pressurecooker.mp4",
   "topic": "Why a Pressure Cooker Beats Boiling Water (3D)",
   "topic_key": "pressure-cooker-3d",
   "generation_origin": "claude-3d-blender-cpu",
   "production_evidence": null,
   "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
   "gpu_seconds": 0,
-  "source_release": "ht3d-pressure_cooker-rv-50576900239",
-  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8af85a76b74b221146b3f9d24d670eb304228e3f/videos/ce-20261216-1020-pressurecooker.mp4",
-  "previous_source_release": "ht3d-pressure_cooker-rv-50526781778",
+  "source_release": "ht3d-pressure_cooker-rv-50673817510",
+  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261216-1020-pressurecooker.mp4",
+  "previous_source_release": "ht3d-pressure_cooker-rv-50576900239",
   "voice": "bella",
   "revoiced": "2026-12-20",
-  "seconds": 43.8,
+  "seconds": 42.4,
   "video_history": [
    {
     "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8af85a76b74b221146b3f9d24d670eb304228e3f/videos/ce-20261216-1020-pressurecooker.mp4",
     "source_release": "ht3d-pressure_cooker-rv-50526781778",
+    "until": "2026-12-20"
+   },
+   {
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261216-1020-pressurecooker.mp4",
+    "source_release": "ht3d-pressure_cooker-rv-50576900239",
     "until": "2026-12-20"
    }
   ]
