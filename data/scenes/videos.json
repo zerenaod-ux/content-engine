@@ -4045,5 +4045,18 @@
   "owner_approved": false,
   "lufs": -14.0,
   "lufs_note": "2026-12-20: built at -12.9 LUFS (one loudnorm pass); file replaced on gh-pages with a -1.1 dB gain step, measured -14.0 LUFS, peak -2.5 dBFS (gh-pages commit f59b0a0). Builder now corrects itself (studio_lib/compilation.py)."
+ },
+ {
+  "date": "2026-12-14",
+  "tag": "ce-20261214-1807-cuckooclock",
+  "title": "How Two Tiny Bellows Make a Cuckoo Sing",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@d314d1301e4e8eb4f10f3a395abc87c15502040a/videos/ce-20261214-1807-cuckooclock.mp4",
+  "topic": "How Two Tiny Bellows Make a Cuckoo Sing (3D)",
+  "topic_key": "cuckoo-clock-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-cuckoo_clock-50627815321"
  }
 ]

@@ -93,7 +93,14 @@
    "previous_problem": "film is 47.7 s of 51.0 s (a render chunk is missing)",
    "previous_checked_release": "ht3d-cuckoo_clock-49888257652",
    "rerender": "2026-12-20T02:14:10Z",
-   "rerender_note": "2026-12-19: new render asked for; old render was refused. Fridge door and spinning top scripts lengthened first (were 103 and 102 words)."
+   "rerender_note": "2026-12-19: new render asked for; old render was refused. Fridge door and spinning top scripts lengthened first (were 103 and 102 words).",
+   "checked_release": "ht3d-cuckoo_clock-50627815321",
+   "delivered": true,
+   "issue": 174,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@d314d1301e4e8eb4f10f3a395abc87c15502040a/videos/ce-20261214-1807-cuckooclock.mp4",
+   "seconds": 47.2,
+   "problem": null,
+   "brightness": 110
   },
   {
    "topic": "vacuum_v2",
