@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-20T19:43:35.900784+00:00",
+  "checked_at": "2026-12-20T20:03:38.971797+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -2398,6 +2398,30 @@
     {
       "tag": "ce-20261219-2125-tapemeasure-r4",
       "title": "Why the Hook on Your Tape Measure Is Loose",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261220-1252-gearyep006",
+      "title": "Surprise Presents! \ud83c\udf81 Learn Shapes and Colors",
       "platforms": {
         "youtube": [
           {
