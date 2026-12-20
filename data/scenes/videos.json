@@ -3697,7 +3697,9 @@
   "sound": "each part its own sound, no subtitles, new loop ending (style test v3, free)",
   "gpu_seconds": 0,
   "source_release": "ht3d-vacuum_v2-49704469040 (picture) + v3 ending voice",
-  "style_note": "build storytelling, realistic look, no people (owner yes 2026-12-15); v3 after owner review 2026-12-16; owner 2026-12-16 5:12 AM CT: post it like a normal How It Ticks video"
+  "style_note": "build storytelling, realistic look, no people (owner yes 2026-12-15); v3 after owner review 2026-12-16; owner 2026-12-16 5:12 AM CT: post it like a normal How It Ticks video",
+  "no_post": true,
+  "parked_note": "2026-12-19: held, not posted: 66.5 s, old voice, title not How/Why. Remake in Bella to come. Kept, not deleted."
  },
  {
   "date": "2026-12-16",

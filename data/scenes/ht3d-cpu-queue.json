@@ -93,9 +93,7 @@
    "previous_problem": "film is 47.7 s of 51.0 s (a render chunk is missing)",
    "previous_checked_release": "ht3d-cuckoo_clock-49888257652",
    "rerender": "2026-12-20T02:14:10Z",
-   "rerender_note": "2026-12-19: new render asked for; old render was refused. Fridge door and spinning top scripts lengthened first (were 103 and 102 words).",
-   "checked_release": "ht3d-cuckoo_clock-49888257652",
-   "problem": "film is 47.7 s of 51.0 s (a render chunk is missing)"
+   "rerender_note": "2026-12-19: new render asked for; old render was refused. Fridge door and spinning top scripts lengthened first (were 103 and 102 words)."
   },
   {
    "topic": "vacuum_v2",
@@ -120,7 +118,8 @@
    "issue": 159,
    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@d3a6fbdfb3ba238ad7fd15d57ab7e9b8ef934b79/videos/ce-20261216-0420-vacuumv3.mp4",
    "seconds": 66.5,
-   "note": "made by hand from the v2 film (same picture) + new ending voice; owner review 2026-12-16"
+   "note": "made by hand from the v2 film (same picture) + new ending voice; owner review 2026-12-16",
+   "posting_note": "2026-12-19: not posted on purpose: 66.5 s, old voice, title form. A Bella remake at 40 to 60 s is to be made. See STUDIO-ROADMAP repair 4."
   },
   {
    "topic": "click_pen",
@@ -157,9 +156,7 @@
    "previous_problem": "length 38.2 s is outside the allowed length",
    "previous_checked_release": "ht3d-fridge_door-50205671295",
    "rerender": "2026-12-20T02:14:10Z",
-   "rerender_note": "2026-12-19: new render asked for; old render was refused. Fridge door and spinning top scripts lengthened first (were 103 and 102 words).",
-   "checked_release": "ht3d-fridge_door-50205671295",
-   "problem": "length 38.2 s is outside the allowed length"
+   "rerender_note": "2026-12-19: new render asked for; old render was refused. Fridge door and spinning top scripts lengthened first (were 103 and 102 words)."
   },
   {
    "topic": "spinning_top",
@@ -170,9 +167,7 @@
    "previous_problem": "length 39.5 s is outside the allowed length",
    "previous_checked_release": "ht3d-spinning_top-50412732506",
    "rerender": "2026-12-20T02:14:10Z",
-   "rerender_note": "2026-12-19: new render asked for; old render was refused. Fridge door and spinning top scripts lengthened first (were 103 and 102 words).",
-   "checked_release": "ht3d-spinning_top-50412732506",
-   "problem": "length 39.5 s is outside the allowed length"
+   "rerender_note": "2026-12-19: new render asked for; old render was refused. Fridge door and spinning top scripts lengthened first (were 103 and 102 words)."
   },
   {
    "topic": "pressure_cooker",

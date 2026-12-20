@@ -55,6 +55,11 @@ def main(pages):
         rel, assets = find_release(item['topic'])
         if not rel:
             print(f"{item['topic']}: not rendered yet"); continue
+        # 2026-12-19: an entry that asks for a new render ("rerender": time) must not be judged on its OLD release again.
+        # The first version of the rerender fix forgot this job: one hour later it re-checked the old file and wrote the
+        # old problem back, so cuckoo clock, fridge door and spinning top were stuck a second time.
+        if item.get('rerender') and (rel.get('created_at') or '') <= item['rerender']:
+            print(f"{item['topic']}: waiting for the new render asked for at {item['rerender']}"); continue
         if item.get('checked_release') == rel['tag_name'] and item.get('problem'):
             print(f"{item['topic']}: {rel['tag_name']} failed checks before: {item['problem']}"); continue
         tmp = Path(tempfile.mkdtemp())
