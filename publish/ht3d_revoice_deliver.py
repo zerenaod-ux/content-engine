@@ -6,7 +6,7 @@ videos/<tag>.mp4 in ONE commit, then points the videos.json entry at that commit
 Nothing is deleted: the old file stays reachable at the old commit, kept in the entry as `previous_video`.
 Usage: python publish/ht3d_revoice_deliver.py pages 'tag|topic|release;tag|topic|release'
 """
-import json, subprocess, sys, tempfile, urllib.request
+import json, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -57,9 +57,12 @@ def main(pages, spec):
     sha = subprocess.run(['git', 'rev-parse', 'HEAD'], check=True, capture_output=True, text=True, cwd=pages).stdout.strip()
     for tag, release, dur in done:
         e = by_tag[tag]
+        # 2026-12-20: keep EVERY earlier file, not only the last one (the louder re-voice would otherwise drop the
+        # link to the old-voice file from the entry). Nothing is deleted.
+        e.setdefault('video_history', []).append({'video': e['video'], 'source_release': e.get('source_release'), 'until': time.strftime('%Y-%m-%d')})
         e['previous_video'] = e['video']; e['previous_source_release'] = e.get('source_release')
         e['video'] = f'https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@{sha}/videos/{tag}.mp4'
-        e['source_release'] = release; e['voice'] = 'bella'; e['revoiced'] = '2026-12-19'; e['seconds'] = dur
+        e['source_release'] = release; e['voice'] = 'bella'; e['revoiced'] = time.strftime('%Y-%m-%d'); e['seconds'] = dur
         print(f'{tag}: replaced, {dur} s, {release}')
     VIDEOS.write_text(json.dumps(videos, indent=1, ensure_ascii=False) + '\n')
     subprocess.run(['git', 'add', str(VIDEOS.relative_to(ROOT))], check=True, cwd=ROOT)
