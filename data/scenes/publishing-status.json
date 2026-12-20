@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-20T19:22:55.544530+00:00",
+  "checked_at": "2026-12-20T19:42:13.786584+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -2379,6 +2379,30 @@
           {
             "status": "sent",
             "due": "2026-12-18T16:00:11.000Z"
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261219-2125-tapemeasure-r4",
+      "title": "Why the Hook on Your Tape Measure Is Loose",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ],
         "instagram": [
