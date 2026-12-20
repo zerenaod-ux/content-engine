@@ -90,8 +90,10 @@
    "tag": "ce-20261214-1807-cuckooclock",
    "title": "How Two Tiny Bellows Make a Cuckoo Sing",
    "topic_key": "cuckoo-clock-3d",
-   "checked_release": "ht3d-cuckoo_clock-49888257652",
-   "problem": "film is 47.7 s of 51.0 s (a render chunk is missing)"
+   "previous_problem": "film is 47.7 s of 51.0 s (a render chunk is missing)",
+   "previous_checked_release": "ht3d-cuckoo_clock-49888257652",
+   "rerender": "2026-12-20T02:14:10Z",
+   "rerender_note": "2026-12-19: new render asked for; old render was refused. Fridge door and spinning top scripts lengthened first (were 103 and 102 words)."
   },
   {
    "topic": "vacuum_v2",
@@ -150,8 +152,10 @@
    "title": "Why a Fridge Door Pulls Itself Shut the Last Inch",
    "topic_key": "fridge-door-3d",
    "batch": "20 new build-style films, owner 2026-12-16",
-   "checked_release": "ht3d-fridge_door-50205671295",
-   "problem": "length 38.2 s is outside the allowed length"
+   "previous_problem": "length 38.2 s is outside the allowed length",
+   "previous_checked_release": "ht3d-fridge_door-50205671295",
+   "rerender": "2026-12-20T02:14:10Z",
+   "rerender_note": "2026-12-19: new render asked for; old render was refused. Fridge door and spinning top scripts lengthened first (were 103 and 102 words)."
   },
   {
    "topic": "spinning_top",
@@ -159,8 +163,10 @@
    "title": "Why a Spinning Top Refuses to Fall",
    "topic_key": "spinning-top-3d",
    "batch": "20 new build-style films, owner 2026-12-16",
-   "checked_release": "ht3d-spinning_top-50412732506",
-   "problem": "length 39.5 s is outside the allowed length"
+   "previous_problem": "length 39.5 s is outside the allowed length",
+   "previous_checked_release": "ht3d-spinning_top-50412732506",
+   "rerender": "2026-12-20T02:14:10Z",
+   "rerender_note": "2026-12-19: new render asked for; old render was refused. Fridge door and spinning top scripts lengthened first (were 103 and 102 words)."
   },
   {
    "topic": "pressure_cooker",
