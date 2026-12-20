@@ -1995,7 +1995,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-long-20261219-1534/50528970418-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261219-2125-tapemeasure-r4",
+   "title": "Why the Hook on Your Tape Measure Is Loose",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@7b4748dfcb5b4d08bfecc3ab75e1836224b86b3b/videos/ce-20261219-2125-tapemeasure-r4.mp4",
+   "folder": "saved",
+   "issue_number": 172,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/172",
+   "reviewed_at": "2026-12-20T19:41:56.588440+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261219-2125-tapemeasure-r4/50671035974-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-19T19:31:47.628228+00:00"
+ "updated_at": "2026-12-20T19:41:56.588440+00:00"
 }
