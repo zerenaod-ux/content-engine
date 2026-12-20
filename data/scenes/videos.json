@@ -3360,12 +3360,25 @@
   "date": "2026-12-14",
   "tag": "ce-20261214-1840",
   "title": "Why a Water Tower Needs No Pump",
-  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@b2a6f483f022a0afdbf1c9583183bcd8a882c492/videos/ce-20261214-1840.mp4",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@a69510353eb2ddd851ee06803fd419150b422a44/videos/ce-20261214-1840.mp4",
   "topic": "How a water tower pushes water to your tap (3D)",
   "topic_key": "water-tower-3d",
   "generation_origin": "claude-3d-blender",
   "production_evidence": null,
-  "sound": "each part its own sound + title badge 2026-12-14"
+  "sound": "each part its own sound + title badge 2026-12-14",
+  "video_history": [
+   {
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@b2a6f483f022a0afdbf1c9583183bcd8a882c492/videos/ce-20261214-1840.mp4",
+    "source_release": null,
+    "until": "2026-12-20"
+   }
+  ],
+  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@b2a6f483f022a0afdbf1c9583183bcd8a882c492/videos/ce-20261214-1840.mp4",
+  "previous_source_release": null,
+  "source_release": "ht3d-water_tower-rv-50631053828",
+  "voice": "bella",
+  "revoiced": "2026-12-20",
+  "seconds": 44.5
  },
  {
   "date": "2026-12-14",
