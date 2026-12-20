@@ -3916,5 +3916,20 @@
   "source_run": "50505649786",
   "media_commit": "f83d42e1b04e55e615366f41d5e0e134c5a480f4",
   "owner_approved": false
+ },
+ {
+  "date": "2026-12-19",
+  "tag": "ce-20261219-2125-tapemeasure-r4",
+  "title": "Why the Hook on Your Tape Measure Is Loose",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@7b4748dfcb5b4d08bfecc3ab75e1836224b86b3b/videos/ce-20261219-2125-tapemeasure-r4.mp4",
+  "topic": "Why the Hook on Your Tape Measure Is Loose (3D)",
+  "topic_key": "tape-measure-showcase-r4-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + word-by-word captions (style test, free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-tape_measure-50556903871",
+  "no_post": true,
+  "style_test": "showcase film, render 4, for the owner's review only: Claude scores it about 8 of 10 (too dark, plain workshop); a brighter render follows"
  }
 ]

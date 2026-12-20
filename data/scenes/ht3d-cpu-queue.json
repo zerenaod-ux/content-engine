@@ -93,7 +93,9 @@
    "previous_problem": "film is 47.7 s of 51.0 s (a render chunk is missing)",
    "previous_checked_release": "ht3d-cuckoo_clock-49888257652",
    "rerender": "2026-12-20T02:14:10Z",
-   "rerender_note": "2026-12-19: new render asked for; old render was refused. Fridge door and spinning top scripts lengthened first (were 103 and 102 words)."
+   "rerender_note": "2026-12-19: new render asked for; old render was refused. Fridge door and spinning top scripts lengthened first (were 103 and 102 words).",
+   "checked_release": "ht3d-cuckoo_clock-49888257652",
+   "problem": "film is 47.7 s of 51.0 s (a render chunk is missing)"
   },
   {
    "topic": "vacuum_v2",
@@ -155,7 +157,9 @@
    "previous_problem": "length 38.2 s is outside the allowed length",
    "previous_checked_release": "ht3d-fridge_door-50205671295",
    "rerender": "2026-12-20T02:14:10Z",
-   "rerender_note": "2026-12-19: new render asked for; old render was refused. Fridge door and spinning top scripts lengthened first (were 103 and 102 words)."
+   "rerender_note": "2026-12-19: new render asked for; old render was refused. Fridge door and spinning top scripts lengthened first (were 103 and 102 words).",
+   "checked_release": "ht3d-fridge_door-50205671295",
+   "problem": "length 38.2 s is outside the allowed length"
   },
   {
    "topic": "spinning_top",
@@ -166,7 +170,9 @@
    "previous_problem": "length 39.5 s is outside the allowed length",
    "previous_checked_release": "ht3d-spinning_top-50412732506",
    "rerender": "2026-12-20T02:14:10Z",
-   "rerender_note": "2026-12-19: new render asked for; old render was refused. Fridge door and spinning top scripts lengthened first (were 103 and 102 words)."
+   "rerender_note": "2026-12-19: new render asked for; old render was refused. Fridge door and spinning top scripts lengthened first (were 103 and 102 words).",
+   "checked_release": "ht3d-spinning_top-50412732506",
+   "problem": "length 39.5 s is outside the allowed length"
   },
   {
    "topic": "pressure_cooker",
@@ -292,7 +298,13 @@
    "title": "Why the Hook on Your Tape Measure Is Loose",
    "topic_key": "tape-measure-showcase-r4-3d",
    "style_test": "showcase film, render 4, for the owner's review only: Claude scores it about 8 of 10 (too dark, plain workshop); a brighter render follows",
-   "note": "owner asked 2026-12-19 9:23 PM CT to see this version now. Review only: approving never posts it. The final showcase gets its own card."
+   "note": "owner asked 2026-12-19 9:23 PM CT to see this version now. Review only: approving never posts it. The final showcase gets its own card.",
+   "checked_release": "ht3d-tape_measure-50556903871",
+   "delivered": true,
+   "issue": 172,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@7b4748dfcb5b4d08bfecc3ab75e1836224b86b3b/videos/ce-20261219-2125-tapemeasure-r4.mp4",
+   "seconds": 56.4,
+   "problem": null
   }
  ]
 }
