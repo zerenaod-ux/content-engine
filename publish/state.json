@@ -578,11 +578,6 @@
    "due": "2026-12-20T03:00:00.000Z",
    "at": "2026-12-19T20:40:12+00:00"
   },
-  "ce-20261216-1005-spraycan/instagram": {
-   "remote": "6b26ebb1ba690c34a1fa6a1f",
-   "due": "2026-12-21T01:00:00.000Z",
-   "at": "2026-12-19T20:40:12+00:00"
-  },
   "ce-20261216-1000-clickpen/instagram": {
    "remote": "6b26ebb4425e7504c45b5e65",
    "due": "2026-12-21T03:00:00.000Z",
@@ -613,16 +608,6 @@
    "due": "2026-12-22T00:00:00.000Z",
    "at": "2026-12-19T22:26:56+00:00"
   },
-  "ce-20261214-1803-discbrake/instagram": {
-   "remote": "6b272f42c7a6e541bd00f705",
-   "due": "2026-12-23T01:00:00.000Z",
-   "at": "2026-12-20T01:28:30+00:00"
-  },
-  "ce-20261214-1803-discbrake/tiktok": {
-   "remote": "6b272f42544619e160d4a27f",
-   "due": "2026-12-23T00:00:00.000Z",
-   "at": "2026-12-20T01:28:30+00:00"
-  },
   "ce-20261214-1805-deadbolt/instagram": {
    "remote": "6b27539ac7a6e541bd0b6f70",
    "due": "2026-12-23T03:00:00.000Z",
@@ -647,6 +632,27 @@
    "remote": "6b287270e5e3a1422b39bf8f",
    "due": "2026-12-24T00:00:00.000Z",
    "at": "2026-12-21T00:27:23+00:00"
+  },
+  "ce-20261216-1005-spraycan/instagram": {
+   "remote": "6b2873bce5e3a1422b3a33ed",
+   "due": "2026-12-21T01:00:00.000Z",
+   "at": "2026-12-21T00:33:01+00:00",
+   "voice": "andrew",
+   "replaces": "6b26ebb1ba690c34a1fa6a1f"
+  },
+  "ce-20261214-1803-discbrake/tiktok": {
+   "remote": "6b2873c30a2e7b2b42aa900d",
+   "due": "2026-12-23T00:00:00.000Z",
+   "at": "2026-12-21T00:33:07+00:00",
+   "voice": "andrew",
+   "replaces": "6b272f42544619e160d4a27f"
+  },
+  "ce-20261214-1803-discbrake/instagram": {
+   "remote": "6b2873c6f2c012c1b7912007",
+   "due": "2026-12-23T01:00:00.000Z",
+   "at": "2026-12-21T00:33:11+00:00",
+   "voice": "andrew",
+   "replaces": "6b272f42c7a6e541bd00f705"
   }
  },
  "resent": {
@@ -817,6 +823,26 @@
    "due": "2026-12-22T00:00:00.000Z",
    "at": "2026-12-19T19:34:53+00:00",
    "why": "old-voice file; cancelled 2026-12-19 so the Bella file is booked instead"
+  }
+ },
+ "cancelled_for_voice": {
+  "ce-20261216-1005-spraycan/instagram": {
+   "remote": "6b26ebb1ba690c34a1fa6a1f",
+   "due": "2026-12-21T01:00:00.000Z",
+   "at": "2026-12-19T20:40:12+00:00",
+   "why": "booked with a non-Andrew file; owner 2026-12-20 6:25 PM CT: always Andrew"
+  },
+  "ce-20261214-1803-discbrake/tiktok": {
+   "remote": "6b272f42544619e160d4a27f",
+   "due": "2026-12-23T00:00:00.000Z",
+   "at": "2026-12-20T01:28:30+00:00",
+   "why": "booked with a non-Andrew file; owner 2026-12-20 6:25 PM CT: always Andrew"
+  },
+  "ce-20261214-1803-discbrake/instagram": {
+   "remote": "6b272f42c7a6e541bd00f705",
+   "due": "2026-12-23T01:00:00.000Z",
+   "at": "2026-12-20T01:28:30+00:00",
+   "why": "booked with a non-Andrew file; owner 2026-12-20 6:25 PM CT: always Andrew"
   }
  }
 }
