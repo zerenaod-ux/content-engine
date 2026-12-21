@@ -2063,7 +2063,20 @@
    "title_history": [
     "Why a Fridge Door Pulls Itself Shut the Last Inch"
    ]
+  },
+  {
+   "tag": "ce-20261216-1015-spinningtop",
+   "title": "Why a Spinning Top Refuses to Fall",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@5f6375b50b43fc6ed06d51ac44f548991ddd6592/videos/ce-20261216-1015-spinningtop.mp4",
+   "folder": "saved",
+   "issue_number": 177,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/177",
+   "reviewed_at": "2026-12-21T14:38:55.919049+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261216-1015-spinningtop/50824215575-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-21T02:16:49.290653+00:00"
+ "updated_at": "2026-12-21T14:38:55.919049+00:00"
 }
