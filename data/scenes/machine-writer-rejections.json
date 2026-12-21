@@ -420,5 +420,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: at least three of beats 1-6 must show a measurable movement in state(); found 1",
     "prompt_version": "foundry-v4",
     "at": "2026-12-21T06:45:32+00:00"
+  },
+  {
+    "idea": "mechanical pencil",
+    "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 2: barrel, push). Not visible: clip, lead, spring, eraser, tip. Make those parts large, in front, and skipped by draw() when named in hidden",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-21T06:50:31+00:00"
   }
 ]
