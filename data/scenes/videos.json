@@ -4110,13 +4110,13 @@
  {
   "date": "2026-12-20",
   "tag": "ce-long-20261220-1405",
-  "title": "How 5 Everyday Machines Really Work ⚙️",
+  "title": "How a Toilet and a Watch Really Work ⚙️",
   "topic": "compilation",
   "mechanism": "compilation",
   "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-long-20261220-1405.mp4",
   "kind": "long",
   "format": "compilation",
-  "duration": 262.9,
+  "duration": 259.0,
   "chapters": [
    "ce-20261214-1801-toiletflush",
    "ce-20261214-1825",
@@ -4124,13 +4124,31 @@
    "ce-20261214-1936",
    "ce-20261214-1803-discbrake"
   ],
-  "description": "How 5 Everyday Machines Really Work.\n\n0:00 Intro\n0:03 Why Your Toilet Flush Is Secretly a Siphon\n0:53 How a Wind-Up Car Stores Your Twists\n1:44 How a Watch Winds Itself\n2:37 Why an Elevator Can't Fall\n3:28 How One Finger Stops a Speeding Bike\n\nEvery chapter is a short we already published, explained with a simplified animated model.",
+  "description": "How a Toilet and a Watch Really Work.\n\n0:00 Intro\n0:05 Why Your Toilet Flush Is Secretly a Siphon\n0:53 How a Wind-Up Car Stores Your Twists\n1:44 How a Watch Winds Itself\n2:39 Why an Elevator Can't Fall\n3:26 How One Finger Stops a Speeding Bike\n\nEvery chapter is a short we already published, explained with a simplified animated model.",
   "thumbnail": "https://zerenaod-ux.github.io/content-engine/videos/ce-long-20261220-1405.jpg",
-  "source_run": "50635041658",
-  "media_commit": "1326918659e2aefacd819ba8fc80a8c025c930aa",
+  "source_run": "50740334093",
+  "media_commit": "dd212298954620ed273d236a722d239aee737571",
   "owner_approved": false,
-  "lufs": -14.0,
-  "lufs_note": "2026-12-20: built at -12.9 LUFS (one loudnorm pass); file replaced on gh-pages with a -1.1 dB gain step, measured -14.0 LUFS, peak -2.5 dBFS (gh-pages commit f59b0a0). Builder now corrects itself (studio_lib/compilation.py)."
+  "lufs": -13.8,
+  "lufs_note": "2026-12-20: built at -12.9 LUFS (one loudnorm pass); file replaced on gh-pages with a -1.1 dB gain step, measured -14.0 LUFS, peak -2.5 dBFS (gh-pages commit f59b0a0). Builder now corrects itself (studio_lib/compilation.py).",
+  "video_history": [
+   {
+    "media_commit": "1326918659e2aefacd819ba8fc80a8c025c930aa",
+    "source_run": "50635041658",
+    "duration": 262.9,
+    "voice": "af_heart (old voice)",
+    "until": "2026-12-21"
+   }
+  ],
+  "voice": "andrew",
+  "remade": "2026-12-21",
+  "title_history": [
+   {
+    "title": "How 5 Everyday Machines Really Work ⚙️",
+    "until": "2026-12-21",
+    "why": "repeated an earlier full video title (variety rule)"
+   }
+  ]
  },
  {
   "date": "2026-12-14",
