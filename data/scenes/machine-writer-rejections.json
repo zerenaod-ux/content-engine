@@ -426,5 +426,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 2: barrel, push). Not visible: clip, lead, spring, eraser, tip. Make those parts large, in front, and skipped by draw() when named in hidden",
     "prompt_version": "foundry-v4",
     "at": "2026-12-21T06:50:31+00:00"
+  },
+  {
+    "idea": "window blind cord lock",
+    "reason": "No acceptable machine after 5 tries. Last problem: The art director rejected the look (looks like a window blind cord lock: 1/10, detail and beauty: 2/10; 7 needed). Their notes: [\"Replace abstract geometric box with a recognizable window blind cord lock model featuring housing, roller/cam, and cords\", \"Add realistic metallic/plastic materials, mechanical details, and textures\"]. Rebuild the model so it is instantly recognisable as a real window blind cord lock: true proportions, its signature s",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-21T06:54:45+00:00"
   }
 ]
