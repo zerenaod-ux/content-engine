@@ -4222,5 +4222,18 @@
   "voice": "andrew",
   "revoiced": "2026-12-21",
   "seconds": 47.1
+ },
+ {
+  "date": "2026-12-16",
+  "tag": "ce-20261216-1015-spinningtop",
+  "title": "Why a Spinning Top Refuses to Fall",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@5f6375b50b43fc6ed06d51ac44f548991ddd6592/videos/ce-20261216-1015-spinningtop.mp4",
+  "topic": "Why a Spinning Top Refuses to Fall (3D)",
+  "topic_key": "spinning-top-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-spinning_top-50776449299"
  }
 ]

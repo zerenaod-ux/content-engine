@@ -181,7 +181,14 @@
    "previous_problem": "length 39.5 s is outside the allowed length",
    "previous_checked_release": "ht3d-spinning_top-50412732506",
    "rerender": "2026-12-20T02:14:10Z",
-   "rerender_note": "2026-12-19: new render asked for; old render was refused. Fridge door and spinning top scripts lengthened first (were 103 and 102 words)."
+   "rerender_note": "2026-12-19: new render asked for; old render was refused. Fridge door and spinning top scripts lengthened first (were 103 and 102 words).",
+   "checked_release": "ht3d-spinning_top-50776449299",
+   "delivered": true,
+   "issue": 177,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@5f6375b50b43fc6ed06d51ac44f548991ddd6592/videos/ce-20261216-1015-spinningtop.mp4",
+   "seconds": 44.5,
+   "problem": null,
+   "brightness": 60
   },
   {
    "topic": "pressure_cooker",
