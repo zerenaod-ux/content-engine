@@ -414,5 +414,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: The art director rejected the look (looks like a pie crimper wheel: 2/10, detail and beauty: 2/10; 7 needed). Their notes: [\"Make the crimper wheel significantly larger in frame instead of tiny atop a giant grey box\", \"Add handle, axle, and complete tool structure to make it recognizable\", \"Include pie dough context to show crimping action clearly\"]. Rebuild the model so it is instantly recognisable as a real pie crimper wheel: true proportions,",
     "prompt_version": "foundry-v4",
     "at": "2026-12-21T06:42:41+00:00"
+  },
+  {
+    "idea": "retractable ballpoint pen",
+    "reason": "No acceptable machine after 5 tries. Last problem: at least three of beats 1-6 must show a measurable movement in state(); found 1",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-21T06:45:32+00:00"
   }
 ]
