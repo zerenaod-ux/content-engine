@@ -71,6 +71,17 @@ def video_url(tag):
     except (OSError, ValueError): pass
     return video_url_default(tag)
 
+def andrew_ok(tag):
+    """2026-12-20 6:25 PM CT owner: the spray can Reel went out in Bella (booked Dec 19 with the Bella file). A How It Ticks
+    3D film (source release ht3d-*) is booked only when videos.json marks its current file voice "andrew"; the re-voice
+    delivery sets that only after publish/ht3d_voice_gate.py measured the file (Andrew about 119 to 123 Hz, Bella 190+)."""
+    try:
+        for v in json.loads((B / 'data/scenes/videos.json').read_text()):
+            if v.get('tag') == tag:
+                return not str(v.get('source_release', '')).startswith('ht3d-') or v.get('voice') == 'andrew'
+    except (OSError, ValueError): return False
+    return True
+
 def platforms_for(item):
     """Compilations (ce-long-* tag) are excluded from Buffer: too long for Shorts/Reels; needs direct YT API."""
     if str(item.get('tag', '')).startswith('ce-long-'):
@@ -203,6 +214,8 @@ def main():
     creates = 0; failed = []
     for plat, item, due in plan:
         title = item.get('title') or ''
+        if not andrew_ok(item['tag']):
+            print('    SKIPPED (owner 2026-12-20: How It Ticks posts only in the Andrew voice; this file is not marked andrew):', item['tag']); continue
         if not title_ok(title) and title_ok(repair_title(title)):
             print('    title repaired:', title, '->', repair_title(title)); title = repair_title(title)
         if not title_ok(title):
