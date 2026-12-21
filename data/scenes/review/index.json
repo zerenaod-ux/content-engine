@@ -2050,7 +2050,7 @@
   },
   {
    "tag": "ce-20261216-1010-fridgedoor",
-   "title": "Why a Fridge Door Pulls Itself Shut the Last Inch",
+   "title": "Why a Fridge Door Pulls Itself Shut ⚙",
    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@3cdd31a1748de6ff60d20528a8ab657c4eca4993/videos/ce-20261216-1010-fridgedoor.mp4",
    "folder": "saved",
    "issue_number": 176,
@@ -2059,7 +2059,10 @@
    "publishing_enabled": false,
    "ready_for_future_publish": true,
    "record": "saved/ce-20261216-1010-fridgedoor/50713046418-1.json",
-   "history": []
+   "history": [],
+   "title_history": [
+    "Why a Fridge Door Pulls Itself Shut the Last Inch"
+   ]
   }
  ],
  "updated_at": "2026-12-21T02:16:49.290653+00:00"
