@@ -2047,7 +2047,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261214-1807-cuckooclock/50673300828-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261216-1010-fridgedoor",
+   "title": "Why a Fridge Door Pulls Itself Shut the Last Inch",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@3cdd31a1748de6ff60d20528a8ab657c4eca4993/videos/ce-20261216-1010-fridgedoor.mp4",
+   "folder": "saved",
+   "issue_number": 176,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/176",
+   "reviewed_at": "2026-12-21T02:16:49.290653+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261216-1010-fridgedoor/50713046418-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-20T20:05:00.214007+00:00"
+ "updated_at": "2026-12-21T02:16:49.290653+00:00"
 }
