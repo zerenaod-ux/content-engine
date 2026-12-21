@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-21T11:44:37.571642+00:00",
+  "checked_at": "2026-12-21T14:39:14.016940+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -2522,6 +2522,30 @@
           }
         ]
       }
+    },
+    {
+      "tag": "ce-20261216-1015-spinningtop",
+      "title": "Why a Spinning Top Refuses to Fall",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
     }
   ],
   "timezone": "America/Chicago",
@@ -2552,10 +2576,10 @@
         "source_updated_at": "2026-12-21T03:02:08.852Z"
       },
       "tiktok": {
-        "views": 179.0,
-        "reactions": 3.0,
+        "views": 369.0,
+        "reactions": 4.0,
         "reported_posts": 4,
-        "source_updated_at": "2026-12-19T20:40:25.271Z"
+        "source_updated_at": "2026-12-21T12:53:44.076Z"
       }
     },
     "scope": "recent 20 published posts",
@@ -2569,14 +2593,14 @@
         "platform": "youtube",
         "title": "How a Tiny Ball Makes Your Pen Write \u2699\ufe0f",
         "due": "2026-12-14T22:30:00.000Z",
-        "reason": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.",
+        "reason": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
         "message": null
       },
       {
         "platform": "youtube",
         "title": "Why a Flyball Governor Stabilizes Speed \u2699\ufe0f",
         "due": "2026-12-12T18:30:00.000Z",
-        "reason": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.",
+        "reason": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
         "message": null
       },
       {
@@ -2611,28 +2635,28 @@
         "platform": "youtube",
         "title": "Why a Winch Crank Lifts Only Slightly \u2699\ufe0f",
         "due": "2026-11-28T18:30:00.000Z",
-        "reason": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.",
+        "reason": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
         "message": null
       },
       {
         "platform": "youtube",
         "title": "How a Pendulum Clock Keeps Time \u2699\ufe0f",
         "due": "2026-11-22T18:30:00.000Z",
-        "reason": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.",
+        "reason": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
         "message": null
       },
       {
         "platform": "youtube",
         "title": "How a Float Valve Prevents Overfilling \u2699\ufe0f",
         "due": "2026-11-20T22:30:00.000Z",
-        "reason": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.",
+        "reason": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
         "message": null
       },
       {
         "platform": "youtube",
         "title": "Why a Check Valve Prevents Backflow \ud83d\udca7",
         "due": "2026-11-19T18:30:00.000Z",
-        "reason": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.",
+        "reason": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
         "message": null
       }
     ]
