@@ -23,7 +23,7 @@ jobs:
         with: {ref: gh-pages, path: pages, fetch-depth: 1}
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: sudo rm -f /var/lib/man-db/auto-update; timeout 300 sudo apt-get update -qq; timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+      - run: sudo rm -f /var/lib/man-db/auto-update; timeout 300 sudo apt-get update -qq; timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null && pip install --quiet numpy   # numpy: voice gate (owner 2026-12-20)
       - run: |
           for d in . pages; do git -C $d config user.name 'github-actions[bot]'; git -C $d config user.email '41898282+github-actions[bot]@users.noreply.github.com'; done
       - env: {GH_TOKEN: '${{ github.token }}'}

@@ -1,0 +1,26 @@
+name: ce-swap-voice-posts
+# 2026-12-20 6:25 PM CT owner: How It Ticks Buffer posts must carry the Andrew file. Swaps booked posts in the same slot.
+on:
+  workflow_dispatch:
+    inputs:
+      keys: {description: 'state keys, comma separated (tag/platform)', required: true}
+permissions: {contents: write}
+concurrency: {group: ce-publisher, cancel-in-progress: false}
+jobs:
+  swap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo rm -f /var/lib/man-db/auto-update; timeout 300 sudo apt-get update -qq; timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null && pip install --quiet numpy
+      - env: {BUFFER_TOKEN: '${{ secrets.BUFFER_TOKEN }}', PUBLISH_LIVE: '${{ vars.PUBLISH_LIVE }}', KEYS: '${{ inputs.keys }}', GH_TOKEN: '${{ github.token }}'}
+        run: PYTHONPATH=. python publish/swap_voice_posts.py
+      - if: always()
+        run: |
+          git config user.name "publisher-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -f publish/state.json; git diff --cached --quiet && exit 0
+          git commit -qm "How It Ticks: Buffer posts swapped to the Andrew file (same slots)"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1

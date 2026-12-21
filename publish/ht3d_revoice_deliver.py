@@ -46,13 +46,23 @@ def main(pages, spec):
         dur = float((probe(mp4, 'format=duration') or ['0'])[0])
         if not 40 <= dur <= 62 or 'audio' not in probe(mp4, 'stream=codec_type'):
             print(f'{tag}: NOT replaced, {dur:.1f} s or no sound'); continue
+        # 2026-12-20 6:23 PM CT owner: always Andrew, always the viral opener. Read the release's own timeline for the gate.
+        tl_asset = next((a for a in rel['assets'] if a['name'] == 'timeline.json'), None)
+        if tl_asset:
+            tlp = mp4.with_name('timeline.json')
+            with urllib.request.urlopen(urllib.request.Request(tl_asset['browser_download_url'], headers={'User-Agent': 'ht3d-revoice-deliver'}), timeout=120) as r:
+                tlp.write_bytes(r.read())
+            from ht3d_voice_gate import check as voice_gate
+            gp = voice_gate(mp4, tlp)
+            if gp:
+                print(f'{tag}: NOT replaced, {gp}'); continue
         subprocess.run([sys.executable, '-m', 'studio_lib.phone_media', str(mp4), str(pages / 'videos' / f'{tag}.mp4')],
                        check=True, cwd=ROOT)
         subprocess.run(['git', 'add', f'videos/{tag}.mp4'], check=True, cwd=pages)
         done.append((tag, release, round(dur, 1)))
     if not done:
         print('nothing to replace'); return
-    subprocess.run(['git', 'commit', '-qm', 'Bella re-voice: ' + ', '.join(t for t, _, _ in done)], check=True, cwd=pages)
+    subprocess.run(['git', 'commit', '-qm', 'Andrew re-voice: ' + ', '.join(t for t, _, _ in done)], check=True, cwd=pages)
     subprocess.run(['git', 'push', '-q', 'origin', 'HEAD:gh-pages'], check=True, cwd=pages)
     sha = subprocess.run(['git', 'rev-parse', 'HEAD'], check=True, capture_output=True, text=True, cwd=pages).stdout.strip()
     for tag, release, dur in done:
@@ -62,11 +72,11 @@ def main(pages, spec):
         e.setdefault('video_history', []).append({'video': e['video'], 'source_release': e.get('source_release'), 'until': time.strftime('%Y-%m-%d')})
         e['previous_video'] = e['video']; e['previous_source_release'] = e.get('source_release')
         e['video'] = f'https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@{sha}/videos/{tag}.mp4'
-        e['source_release'] = release; e['voice'] = 'bella'; e['revoiced'] = time.strftime('%Y-%m-%d'); e['seconds'] = dur
+        e['source_release'] = release; e['voice'] = 'andrew'; e['revoiced'] = time.strftime('%Y-%m-%d'); e['seconds'] = dur
         print(f'{tag}: replaced, {dur} s, {release}')
     VIDEOS.write_text(json.dumps(videos, indent=1, ensure_ascii=False) + '\n')
     subprocess.run(['git', 'add', str(VIDEOS.relative_to(ROOT))], check=True, cwd=ROOT)
-    subprocess.run(['git', 'commit', '-qm', f'Bella re-voice: videos.json points at the new files ({len(done)})'], check=True, cwd=ROOT)
+    subprocess.run(['git', 'commit', '-qm', f'Andrew re-voice: videos.json points at the new files ({len(done)})'], check=True, cwd=ROOT)
     for _ in range(4):
         if subprocess.run(['git', 'pull', '-q', '--rebase', '--autostash', 'origin', 'main'], cwd=ROOT).returncode == 0 and \
            subprocess.run(['git', 'push', '-q', 'origin', 'HEAD:main'], cwd=ROOT).returncode == 0:

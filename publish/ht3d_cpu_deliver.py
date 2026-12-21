@@ -75,6 +75,10 @@ def main(pages):
             problem = 'no sound track'
         elif not (40 <= dur <= 92 if item.get('style_test') else 40 <= dur <= 62):   # style tests may run 60 to 90 s
             problem = f'length {dur:.1f} s is outside the allowed length'
+        # 2026-12-20 6:23 PM CT owner: always Andrew, always the viral opener (card #176 came in Bella with a "Why" opener).
+        if not problem:
+            from ht3d_voice_gate import check as voice_gate
+            problem = voice_gate(mp4, tl)
         # 2026-12-19, after the tape measure showcase: four renders were judged for brightness by eye and on a local preview
         # that read brighter than the real render. Now every film's brightness is MEASURED here on the real file:
         # average luma (ffmpeg signalstats YAVG, 0 to 255) of one frame every 6 s, plus the first frame.
