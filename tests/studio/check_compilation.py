@@ -47,11 +47,12 @@ def test_only_3d_rule_keeps_only_3d_shorts():
     got=C.candidates(v,idx,only_3d=True)
     assert got and all(r['topic_key'].endswith('-3d') for r in got)
 
-def test_bella_only_no_repeat_and_pinned(monkeypatch):
-    # 2026-12-20: one narrator per full video, no chapter of the newest full video again, and a pinned remake list
+def test_andrew_only_no_repeat_and_pinned(monkeypatch):
+    # 2026-12-20: one narrator per full video, no chapter of the newest full video again, and a pinned remake list.
+    # 2026-12-21: the narrator is Andrew again (owner 2026-12-20), so the filter keeps Andrew Shorts (was Bella).
     monkeypatch.setattr(C,'_only_3d',lambda:False)
     v=[{'tag':f't{i}','video':f'https://x/{i}.mp4','title':f'Machine {i}','mechanism':f'm{i}','format':'short','kind':'short','date':'2026-12-01'} for i in range(14)]
-    for r in v[:11]:r['voice']='bella'
+    for r in v[:11]:r['voice']='andrew'
     idx=[{'tag':r['tag'],'folder':'saved'} for r in v]
     v.append({'tag':'ce-long-1','video':'https://x/l.mp4','mechanism':'z','format':'compilation','chapters':['t0','t1']})
     got=[r['tag'] for r in C.candidates(v,idx)]
@@ -79,3 +80,16 @@ def test_bridges_carry_one_chapter_into_the_next():
     assert len(lines)==len(names)+2 and len(set(lines))==len(lines)
     assert 'toilet' in lines[2] and 'watch' in lines[2]   # the bridge before chapter 2 names chapter 1 and chapter 2
     assert all(len(l.split())<=16 for l in lines)          # fits a spoken card (CARD_MAX 6 s)
+
+def test_remake_drops_a_title_that_repeats_an_earlier_full_video():
+    # 2026-12-21: ce-long-20261220-1405 was approved with the same title as the full video posted Dec 20
+    prior=['How 5 Everyday Machines Really Work \u2699\ufe0f']
+    assert not C._title_ok('How 5 Everyday Machines Really Work \u2699\ufe0f',prior)
+    assert C._title_ok('How a Toilet and a Watch Really Work',prior)
+
+def test_lead_ins_never_fall_back_to_bella(monkeypatch):
+    # 2026-12-21 owner rule: always Andrew. If Andrew fails the cards are silent, never Bella.
+    def boom(lines,work):raise RuntimeError('no audio')
+    called=[]
+    monkeypatch.setattr(C,'speak_andrew',boom);monkeypatch.setattr(C,'speak_bella',lambda l,w:called.append(1) or {0:'x'})
+    assert C.speak_lines(['a'],'.')=={} and not called

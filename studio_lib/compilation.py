@@ -80,8 +80,9 @@ def candidates(videos,index_items,rank=None,views=None,only_3d=None):
  # 2026-12-20 (owner 2026-12-19: Bella is the permanent voice): once at least MIN_CLIPS approved Shorts carry the
  # Bella voice, a full video uses ONLY those, so no full video mixes two narrators. And a Short that was a chapter of
  # the newest full video is not used again in the next one (the Dec 16 and Dec 19 full videos shared 2 of 5 chapters).
- bella=[r for r in rows if r.get('voice')=='bella']
- if len({machine(r) for r in bella})>=MIN_CLIPS:rows=bella
+ # 2026-12-21: the channel voice is Andrew again (owner 2026-12-20), so the filter keeps Andrew Shorts; the Bella rule is reversed.
+ andrew=[r for r in rows if r.get('voice')=='andrew']
+ if len({machine(r) for r in andrew})>=MIN_CLIPS:rows=andrew
  last=sorted((v for v in videos if isinstance(v,dict) and v.get('format')=='compilation' and v.get('chapters')),key=lambda v:str(v.get('tag')))
  used=set(last[-1]['chapters']) if last else set()
  fresh=[r for r in rows if r.get('tag') not in used]
@@ -151,6 +152,13 @@ def pick_title(names,prior=()):
    if any(w and len(w&_norm_words(p))/len(w)>=0.5 for p in prior):continue
    return t   # the job adds the emoji (compilation_job: title=plan['title']+' \u2699\ufe0f')
  return f'How {n} Hidden Machine Tricks Work'
+
+def _title_ok(t,prior):
+ """True when t keeps the variety rule against prior titles: different first 3 words, under half shared topic words."""
+ op=' '.join(re.findall(r"[a-z0-9']+",re.sub(r'[^\x00-\x7f]+','',t).lower())[:3])
+ if op in {' '.join(re.findall(r"[a-z0-9']+",re.sub(r'[^\x00-\x7f]+','',p).lower())[:3]) for p in prior if p}:return False
+ w=_norm_words(t)
+ return not any(w and len(w&_norm_words(p))/len(w)>=0.5 for p in prior if p)
 
 def bridge_lines(names):
  """Spoken cards: an intro that names the first and last machine, one bridge before each later chapter that carries the
@@ -233,11 +241,42 @@ def speak_bella(lines,work):
   if probe(wav)<=CARD_MAX-.4:out[i]=str(wav)
  return out
 
+ANDREW_VOICES=('en-US-AndrewMultilingualNeural','en-US-AndrewNeural')
+
+def speak_andrew(lines,work):
+ """2026-12-21 (owner 2026-12-20 1:52 PM and 6:23 PM CT: How It Ticks is ALWAYS Andrew, full videos too): the lead-ins in
+ the same voice as the films, Microsoft Andrew through free edge-tts at +0% rate and +2Hz pitch with the same brightness
+ chain (BELLA_FX), exactly as shelfmade-dashboard tools/ht3d_voice.py voices the Shorts. Retries; raises if no audio."""
+ import asyncio,time,edge_tts
+ work=Path(work);out={}
+ async def one(text,v):
+  c=edge_tts.Communicate(text,v,rate='+0%',pitch='+2Hz');b=bytearray()
+  async for ch in c.stream():
+   if ch['type']=='audio':b+=ch['data']
+  if not b:raise RuntimeError('no audio')
+  return bytes(b)
+ for i,line in enumerate(lines):
+  mp3=work/f'lead{i:02d}.mp3';wav=work/f'lead{i:02d}.wav';last=None
+  for a in range(4):
+   for v in ANDREW_VOICES:
+    try:mp3.write_bytes(asyncio.run(one(line,v)));last=None;break
+    except Exception as e:last=e
+   if last is None:break
+   time.sleep(3+5*a)
+  if last is not None:raise RuntimeError('Andrew lead-in failed: '+str(last)[:160])
+  run(['ffmpeg','-v','error','-y','-i',str(mp3),'-ar','24000','-ac','1','-af',BELLA_FX,str(wav)])
+  if probe(wav)<=CARD_MAX-.4:out[i]=str(wav)
+ return out
+
 def speak_lines(lines,work,speaker=None):
- """Spoken lead-ins in the channel voice. Returns {index: wav path}; any failure returns {} so the cards are simply silent."""
+ """Spoken lead-ins in the channel voice (Andrew). Returns {index: wav path}. If Andrew fails the cards stay SILENT:
+ never Bella or the old voice (owner 2026-12-20: always Andrew). speak_bella and the old-voice path below are PARKED."""
  if speaker is not None:
   try:return speaker(lines,work)
   except Exception:return {}
+ try:return speak_andrew(lines,work)
+ except Exception as e:print('Andrew lead-ins failed, cards stay silent (no Bella fallback):',str(e)[:160],flush=True);return {}
+ # PARKED 2026-12-21 (kept to be picked back up): Bella, then the old voice.
  try:return speak_bella(lines,work)
  except Exception as e:print('Bella lead-ins failed, trying the old voice:',str(e)[:160],flush=True)
  try:
@@ -323,7 +362,10 @@ def make(videos,index_items,rank,work,out,fetch=fetch_url,speaker=None,probe_fn=
   if total+d+CARD<=MAX_TOTAL:pick.append(r);total+=d+CARD
   if len(pick)>=MAX_CLIPS or (len(pick)>=MIN_CLIPS and total>=MIN_TOTAL):break
  if total<MIN_TOTAL or len(pick)<MIN_CLIPS:raise ValueError(f'Only {len(pick)} Shorts / {total:.0f}s of owner-approved shorts could be fetched; a full video needs {MIN_CLIPS} Shorts and at least {MIN_TOTAL:.0f}s. Approve more shorts first.')
- prior=[v.get('title') for v in videos if isinstance(v,dict) and v.get('format')=='compilation']
  keep=None;rep=os.environ.get('CE_REPLACES','').strip()
+ prior=[v.get('title') for v in videos if isinstance(v,dict) and v.get('format')=='compilation' and v.get('tag')!=rep]
  if rep:keep=next((v.get('title') for v in videos if isinstance(v,dict) and v.get('tag')==rep),None)   # a remake keeps its approved title
+ # 2026-12-21: ...unless that title breaks the variety rule (owner 2026-12-20, strict): ce-long-20261220-1405 was approved as
+ # "How 5 Everyday Machines Really Work", the same title as the full video posted Dec 20 (FZ1s1BOUTcc). Then it gets a new one.
+ if keep and not _title_ok(keep,prior):keep=None
  return build(pick,durations,sources,work/'build',out,speaker,prior_titles=prior,keep_title=keep)

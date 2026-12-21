@@ -1,6 +1,6 @@
 """CI entry: build the long compilation from owner-approved shorts, archive it and open one review card.
 Exits quietly (no failure email) when there are not enough approved shorts yet or one was made in the last 14 days."""
-import datetime,json,os,sys
+import datetime,json,os,re,sys
 from pathlib import Path
 from studio_lib import compilation,winners
 from studio_lib.delivery_archive import release_or_record
@@ -58,7 +58,7 @@ def main():
  run=api('GET','actions/runs/'+RUN);stamp=run['created_at'].replace('-','').replace(':','');tag='ce-long-'+stamp[:8]+'-'+stamp[9:13]
  replaces=os.environ.get('CE_REPLACES','').strip()
  if replaces:
-  # 2026-12-20: remake of a full video the owner already approved (same chapters, Bella voice, louder). The new file
+  # 2026-12-20: remake of a full video the owner already approved (same chapters; since 2026-12-21 Andrew voice). The new file
   # goes over videos/<old tag>.mp4, the entry keeps every earlier file in video_history, and NO new card is opened.
   # Nothing is uploaded to YouTube here: the swap there is a separate step (old upload parked, never deleted).
   if not any(isinstance(v,dict) and v.get('tag')==replaces for v in videos):raise ValueError('CE_REPLACES names no known full video: '+replaces)
@@ -71,7 +71,11 @@ def main():
    for v in rows:
     if isinstance(v,dict) and v.get('tag')==replaces:
      v.setdefault('video_history',[]).append({'media_commit':v.get('media_commit'),'source_run':v.get('source_run'),'duration':v.get('duration'),'voice':v.get('voice','af_heart (old voice)'),'until':run['created_at'][:10]})
-     v.update({'duration':plan['duration'],'chapters':[c['tag'] for c in plan['chapters']],'description':plan['description'],'source_run':RUN,'media_commit':sha,'voice':'bella','lufs':plan.get('lufs'),'remade':run['created_at'][:10]})
+     v.update({'duration':plan['duration'],'chapters':[c['tag'] for c in plan['chapters']],'description':plan['description'],'source_run':RUN,'media_commit':sha,'voice':'andrew','lufs':plan.get('lufs'),'remade':run['created_at'][:10]})
+     # 2026-12-21: a remake whose approved title broke the variety rule gets the new title (old one kept in title_history)
+     nt=plan['title']+' \u2699\ufe0f'
+     if re.sub(r'[^\x00-\x7f]+','',str(v.get('title',''))).strip()!=plan['title'].strip():
+      v.setdefault('title_history',[]).append({'title':v.get('title'),'until':run['created_at'][:10],'why':'repeated an earlier full video title (variety rule)'});v['title']=nt
    return rows
   put_file('data/scenes/videos.json',b'','main',swap)
   print('REMADE',replaces,'duration',plan['duration'],'lufs',plan.get('lufs'),'pages commit',sha,flush=True);print(plan['description'],flush=True);print('CE_STAGE=delivered',flush=True);return
@@ -98,6 +102,6 @@ def main():
  for label in ('scene-review','checks-ok','long-video'):
   if not get('labels/'+label):api('POST','labels',{'name':label,'color':'1f6feb'})
  if not find_by_marker(api,'long-video',marker):
-  api('POST','issues',{'title':'How It Ticks: '+title,'labels':['scene-review','checks-ok','long-video'],'body':'Full How It Ticks video: %d approved 3D Shorts in full-video style (1920x1080, chapters, -14 LUFS, Bella voice, thumbnail). Passed the full-video rules. Approve and it is scheduled on YouTube as a normal video (not a Short).\n\nWatch: %s\n\nDuration: %d seconds.\n\nChapters:\n%s\n\nApprove or Skip in Studio. Nothing is published without your approval.\n\n%s'%(len(plan['chapters']),url,round(plan['duration']),plan['description'],marker)})
+  api('POST','issues',{'title':'How It Ticks: '+title,'labels':['scene-review','checks-ok','long-video'],'body':'Full How It Ticks video: %d approved 3D Shorts in full-video style (1920x1080, chapters, -14 LUFS, Andrew voice, thumbnail). Passed the full-video rules. Approve and it is scheduled on YouTube as a normal video (not a Short).\n\nWatch: %s\n\nDuration: %d seconds.\n\nChapters:\n%s\n\nApprove or Skip in Studio. Nothing is published without your approval.\n\n%s'%(len(plan['chapters']),url,round(plan['duration']),plan['description'],marker)})
  print('CE_STAGE=delivered',flush=True)
 if __name__=='__main__':main()
