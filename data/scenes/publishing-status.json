@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-21T07:12:56.907280+00:00",
+  "checked_at": "2026-12-21T10:52:43.236965+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -11,17 +11,17 @@
       }
     },
     "instagram": {
-      "returned_posts": 50,
+      "returned_posts": 51,
       "statuses": {
         "error": 4,
-        "scheduled": 5,
+        "scheduled": 6,
         "sent": 41
       }
     },
     "tiktok": {
-      "returned_posts": 49,
+      "returned_posts": 50,
       "statuses": {
-        "scheduled": 5,
+        "scheduled": 6,
         "sent": 44
       }
     }
@@ -2501,7 +2501,7 @@
     },
     {
       "tag": "ce-20261216-1010-fridgedoor",
-      "title": "Why a Fridge Door Pulls Itself Shut the Last Inch",
+      "title": "Why a Fridge Door Pulls Itself Shut \u2699",
       "platforms": {
         "youtube": [
           {
@@ -2511,14 +2511,14 @@
         ],
         "instagram": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-24T01:00:00.000Z"
           }
         ],
         "tiktok": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-24T02:30:00.000Z"
           }
         ]
       }
