@@ -3606,27 +3606,51 @@
   "date": "2026-12-14",
   "tag": "ce-20261214-1804-powerwindow",
   "title": "How Hidden Scissors Lift Your Car Window",
-  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@0f7bc126025f498fb0b0dd8af5060f550658ff99/videos/ce-20261214-1804-powerwindow.mp4",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@3cdd31a1748de6ff60d20528a8ab657c4eca4993/videos/ce-20261214-1804-powerwindow.mp4",
   "topic": "How a Car Window Goes Up (3D)",
   "topic_key": "power-window-3d",
   "generation_origin": "claude-3d-blender-cpu",
   "production_evidence": null,
   "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
   "gpu_seconds": 0,
-  "source_release": "ht3d-power_window-49420494149"
+  "source_release": "ht3d-power_window-rv-50700947882",
+  "video_history": [
+   {
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@0f7bc126025f498fb0b0dd8af5060f550658ff99/videos/ce-20261214-1804-powerwindow.mp4",
+    "source_release": "ht3d-power_window-49420494149",
+    "until": "2026-12-21"
+   }
+  ],
+  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@0f7bc126025f498fb0b0dd8af5060f550658ff99/videos/ce-20261214-1804-powerwindow.mp4",
+  "previous_source_release": "ht3d-power_window-49420494149",
+  "voice": "andrew",
+  "revoiced": "2026-12-21",
+  "seconds": 44.8
  },
  {
   "date": "2026-12-14",
   "tag": "ce-20261214-1805-deadbolt",
   "title": "Why You Can't Push a Deadbolt Back In",
-  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@04c00446edcdb12ed0564f15e78320211873de42/videos/ce-20261214-1805-deadbolt.mp4",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@3cdd31a1748de6ff60d20528a8ab657c4eca4993/videos/ce-20261214-1805-deadbolt.mp4",
   "topic": "How a Deadbolt Really Locks Your Door (3D)",
   "topic_key": "deadbolt-3d",
   "generation_origin": "claude-3d-blender-cpu",
   "production_evidence": null,
   "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
   "gpu_seconds": 0,
-  "source_release": "ht3d-deadbolt-49461932761"
+  "source_release": "ht3d-deadbolt-rv-50700947882",
+  "video_history": [
+   {
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@04c00446edcdb12ed0564f15e78320211873de42/videos/ce-20261214-1805-deadbolt.mp4",
+    "source_release": "ht3d-deadbolt-49461932761",
+    "until": "2026-12-21"
+   }
+  ],
+  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@04c00446edcdb12ed0564f15e78320211873de42/videos/ce-20261214-1805-deadbolt.mp4",
+  "previous_source_release": "ht3d-deadbolt-49461932761",
+  "voice": "andrew",
+  "revoiced": "2026-12-21",
+  "seconds": 41.7
  },
  {
   "date": "2026-12-14",
@@ -3858,19 +3882,26 @@
   "date": "2026-12-14",
   "tag": "ce-20261214-1801-toiletflush",
   "title": "Why Your Toilet Flush Is Secretly a Siphon",
-  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8af85a76b74b221146b3f9d24d670eb304228e3f/videos/ce-20261214-1801-toiletflush.mp4",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@3cdd31a1748de6ff60d20528a8ab657c4eca4993/videos/ce-20261214-1801-toiletflush.mp4",
   "topic": "Why Your Toilet Flush Is Secretly a Siphon (3D)",
   "topic_key": "toilet-siphon-3d",
   "generation_origin": "claude-3d-blender-cpu",
   "production_evidence": null,
   "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
   "gpu_seconds": 0,
-  "source_release": "ht3d-toilet_siphon-rv-50526781778",
-  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@3d8e712bd2ae35f620d7ffe0a4c65615ed812981/videos/ce-20261214-1801-toiletflush.mp4",
-  "previous_source_release": "ht3d-toilet_siphon-49824527074",
-  "voice": "bella",
-  "revoiced": "2026-12-19",
-  "seconds": 46.8
+  "source_release": "ht3d-toilet_siphon-rv-50700947882",
+  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8af85a76b74b221146b3f9d24d670eb304228e3f/videos/ce-20261214-1801-toiletflush.mp4",
+  "previous_source_release": "ht3d-toilet_siphon-rv-50526781778",
+  "voice": "andrew",
+  "revoiced": "2026-12-21",
+  "seconds": 45.9,
+  "video_history": [
+   {
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8af85a76b74b221146b3f9d24d670eb304228e3f/videos/ce-20261214-1801-toiletflush.mp4",
+    "source_release": "ht3d-toilet_siphon-rv-50526781778",
+    "until": "2026-12-21"
+   }
+  ]
  },
  {
   "date": "2026-12-16",
@@ -3929,24 +3960,29 @@
   "date": "2026-12-16",
   "tag": "ce-20261216-1000-clickpen",
   "title": "Why a Click Pen Remembers Up and Down",
-  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261216-1000-clickpen.mp4",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@3cdd31a1748de6ff60d20528a8ab657c4eca4993/videos/ce-20261216-1000-clickpen.mp4",
   "topic": "Why a Click Pen Remembers Up and Down (3D)",
   "topic_key": "click-pen-3d",
   "generation_origin": "claude-3d-blender-cpu",
   "production_evidence": null,
   "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
   "gpu_seconds": 0,
-  "source_release": "ht3d-click_pen-rv-50576900239",
-  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8af85a76b74b221146b3f9d24d670eb304228e3f/videos/ce-20261216-1000-clickpen.mp4",
-  "previous_source_release": "ht3d-click_pen-rv-50526781778",
-  "voice": "bella",
-  "revoiced": "2026-12-20",
-  "seconds": 45.0,
+  "source_release": "ht3d-click_pen-rv-50700947882",
+  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261216-1000-clickpen.mp4",
+  "previous_source_release": "ht3d-click_pen-rv-50576900239",
+  "voice": "andrew",
+  "revoiced": "2026-12-21",
+  "seconds": 42.1,
   "video_history": [
    {
     "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8af85a76b74b221146b3f9d24d670eb304228e3f/videos/ce-20261216-1000-clickpen.mp4",
     "source_release": "ht3d-click_pen-rv-50526781778",
     "until": "2026-12-20"
+   },
+   {
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@c0609e26db4f1259a42c809aa95459b551c73874/videos/ce-20261216-1000-clickpen.mp4",
+    "source_release": "ht3d-click_pen-rv-50576900239",
+    "until": "2026-12-21"
    }
   ]
  },
@@ -4100,14 +4136,26 @@
   "date": "2026-12-14",
   "tag": "ce-20261214-1807-cuckooclock",
   "title": "How Two Tiny Bellows Make a Cuckoo Sing",
-  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@d314d1301e4e8eb4f10f3a395abc87c15502040a/videos/ce-20261214-1807-cuckooclock.mp4",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@3cdd31a1748de6ff60d20528a8ab657c4eca4993/videos/ce-20261214-1807-cuckooclock.mp4",
   "topic": "How Two Tiny Bellows Make a Cuckoo Sing (3D)",
   "topic_key": "cuckoo-clock-3d",
   "generation_origin": "claude-3d-blender-cpu",
   "production_evidence": null,
   "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
   "gpu_seconds": 0,
-  "source_release": "ht3d-cuckoo_clock-50627815321"
+  "source_release": "ht3d-cuckoo_clock-rv-50700947882",
+  "video_history": [
+   {
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@d314d1301e4e8eb4f10f3a395abc87c15502040a/videos/ce-20261214-1807-cuckooclock.mp4",
+    "source_release": "ht3d-cuckoo_clock-50627815321",
+    "until": "2026-12-21"
+   }
+  ],
+  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@d314d1301e4e8eb4f10f3a395abc87c15502040a/videos/ce-20261214-1807-cuckooclock.mp4",
+  "previous_source_release": "ht3d-cuckoo_clock-50627815321",
+  "voice": "andrew",
+  "revoiced": "2026-12-21",
+  "seconds": 46.5
  },
  {
   "date": "2026-12-20",
@@ -4136,13 +4184,25 @@
   "date": "2026-12-16",
   "tag": "ce-20261216-1010-fridgedoor",
   "title": "Why a Fridge Door Pulls Itself Shut the Last Inch",
-  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@5eff00f1e3288ad33c2e8580f9f01bb0080fcead/videos/ce-20261216-1010-fridgedoor.mp4",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@3cdd31a1748de6ff60d20528a8ab657c4eca4993/videos/ce-20261216-1010-fridgedoor.mp4",
   "topic": "Why a Fridge Door Pulls Itself Shut the Last Inch (3D)",
   "topic_key": "fridge-door-3d",
   "generation_origin": "claude-3d-blender-cpu",
   "production_evidence": null,
   "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
   "gpu_seconds": 0,
-  "source_release": "ht3d-fridge_door-50649564531"
+  "source_release": "ht3d-fridge_door-rv-50700947882",
+  "video_history": [
+   {
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@5eff00f1e3288ad33c2e8580f9f01bb0080fcead/videos/ce-20261216-1010-fridgedoor.mp4",
+    "source_release": "ht3d-fridge_door-50649564531",
+    "until": "2026-12-21"
+   }
+  ],
+  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@5eff00f1e3288ad33c2e8580f9f01bb0080fcead/videos/ce-20261216-1010-fridgedoor.mp4",
+  "previous_source_release": "ht3d-fridge_door-50649564531",
+  "voice": "andrew",
+  "revoiced": "2026-12-21",
+  "seconds": 47.1
  }
 ]
