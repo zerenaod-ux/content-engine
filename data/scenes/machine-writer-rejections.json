@@ -444,5 +444,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: NameError: name 'e' is not defined [in your code, line 74 (function draw): cover_y=Z_TANK+2.8+0.6*e[1]]",
     "prompt_version": "foundry-v4",
     "at": "2026-12-22T08:06:28+00:00"
+  },
+  {
+    "idea": "door latch and strike",
+    "reason": "No acceptable machine after 5 tries. Last problem: at least three of beats 1-6 must show a measurable movement in state(); found 2",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-22T08:09:55+00:00"
   }
 ]
