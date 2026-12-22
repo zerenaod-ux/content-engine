@@ -4235,5 +4235,18 @@
   "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
   "gpu_seconds": 0,
   "source_release": "ht3d-spinning_top-50776449299"
+ },
+ {
+  "date": "2026-12-16",
+  "tag": "ce-20261216-1055-garagedoor",
+  "title": "Why a Heavy Garage Door Feels Light",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@480bbc9e5f5573bc971130ce0a69f3254b3b0509/videos/ce-20261216-1055-garagedoor.mp4",
+  "topic": "Why a Heavy Garage Door Feels Light (3D)",
+  "topic_key": "garage-door-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-garage_door-50911398667"
  }
 ]

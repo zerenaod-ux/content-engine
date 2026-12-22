@@ -228,7 +228,14 @@
     "score": 1199,
     "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
     "date": "2026-12-20"
-   }
+   },
+   "checked_release": "ht3d-garage_door-50911398667",
+   "delivered": true,
+   "issue": 178,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@480bbc9e5f5573bc971130ce0a69f3254b3b0509/videos/ce-20261216-1055-garagedoor.mp4",
+   "seconds": 48.5,
+   "problem": null,
+   "brightness": 141
   },
   {
    "topic": "differential",
