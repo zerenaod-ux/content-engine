@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-22T11:50:50.297084+00:00",
+  "checked_at": "2026-12-22T11:51:35.577803+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -11,17 +11,17 @@
       }
     },
     "instagram": {
-      "returned_posts": 52,
+      "returned_posts": 53,
       "statuses": {
         "error": 4,
-        "scheduled": 5,
+        "scheduled": 6,
         "sent": 43
       }
     },
     "tiktok": {
-      "returned_posts": 51,
+      "returned_posts": 52,
       "statuses": {
-        "scheduled": 5,
+        "scheduled": 6,
         "sent": 46
       }
     }
@@ -2526,6 +2526,78 @@
     {
       "tag": "ce-20261216-1015-spinningtop",
       "title": "Why a Spinning Top Refuses to Fall",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "scheduled",
+            "due": "2026-12-25T01:00:00.000Z"
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "scheduled",
+            "due": "2026-12-25T00:00:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261216-1055-garagedoor",
+      "title": "Why a Heavy Garage Door Feels Light",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261216-1070-differential",
+      "title": "Why Car Wheels Don't Turn at the Same Speed",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261216-1075-pullstarter",
+      "title": "Why a Mower Cord Always Snaps Back",
       "platforms": {
         "youtube": [
           {
