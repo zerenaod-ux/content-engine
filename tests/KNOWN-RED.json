@@ -1,0 +1,10 @@
+{
+ "_read_me": "Tests that are red for a KNOWN reason, as of the date in each line. tools/test_all.py fails on any red test that is NOT here, and on any test here that passes again (unless \"env\": true, which means it needs something only some machines have). Add a line only with the class and the reason. Never add a line to hide a new failure in live code: fix it.",
+ "_written": "2026-12-21 about 11:32 PM CT",
+ "tests": {
+  "tests/studio/test_stories.py::Stories::test_story_views_keep_the_whole_machine_in_frame": {
+   "class": "real fault, feature switched off",
+   "why": "Found 2026-12-21 about 11:30 PM CT. With the cinematic look installed (numba and OpenCV, as the How It Ticks factory job requires with CE_REQUIRE_LOOK=1), 6 story views fail director.verify_overview with 'Whole-object overview clips essential physical geometry or overlaps the hook': camera_iris blades_together and exposure_link, float_valve washer_seal and refill_after_draw, zipper slider_back_splits, ratchet_wrench one_shape_two_ways. With CE_LOOK=plain all pass, which is why how-it-ticks-verification stayed green (run 50974600580): that job does not install the cinematic look, so it tested a look the factory never uses. Nothing live is affected: stories are OFF (novelty.py, owner 2026-11-24) and the gate refuses such a video before it is rendered. To fix: refit the story_view zoom of these six under the cinematic look, then take this line off."
+  }
+ }
+}

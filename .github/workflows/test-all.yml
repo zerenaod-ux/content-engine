@@ -1,0 +1,40 @@
+name: test-all
+# content-engine's whole test suite, one command: python3 tools/test_all.py  (2026-12-21, written about 11:35 PM CT).
+# Why: offline-checks runs only on pull requests, and work has gone straight to main since 2026-11-20, so it never
+# ran again. It also saw only the 8 files directly in tests/. This job is the referee for all of tests/: it goes RED
+# on a new red test, on a test that changes a real file, on a test file outside tests/, and on a line of
+# tests/KNOWN-RED.json that is no longer true. It runs offline (no outside host, no key reaches a test) and with the
+# SAME picture packages as the How It Ticks factory (numba and OpenCV, the cinematic look), because the older
+# how-it-ticks-verification job leaves them out and so tests a look the factory never uses.
+# It saves the result to data/health/tests.json for the status page. The repo is public, so the minutes are free.
+on:
+  push:
+    branches: [main]
+    paths: ['**.py', 'tests/**', 'machines/**', '.github/workflows/test-all.yml']
+  schedule:
+    - cron: '23 11 * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write   # only to save data/health/tests.json
+concurrency: {group: test-all, cancel-in-progress: true}
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+      # numba and opencv: the cinematic look, pinned like how-it-ticks-factory.yml. edge-tts is imported by the studio code; no test may call it (offline).
+      - run: pip install --quiet pytest numpy pillow imageio-ffmpeg edge-tts numba==0.68.1 opencv-python-headless
+      - name: Whole suite
+        run: python3 tools/test_all.py --write
+      - name: Save the result for the status page
+        if: always()
+        run: |
+          test -f data/health/tests.json || exit 0
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add -f data/health/tests.json; git diff --cached --quiet && exit 0
+          git commit -qm "test-all: result"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 6; done

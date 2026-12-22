@@ -17,3 +17,14 @@ publish/ht3d_voice_gate.py runs on both How It Ticks delivery paths and refuses 
 (voice median above 160 Hz) or opens with a question word. ce_publisher.py books a 3D film only when videos.json marks it
 voice "andrew". Buffer keeps the file a post was booked with: after a voice change, swap booked posts with
 ce-swap-voice-posts (same slot).
+
+## Tests: one command (2026-12-21, about 11:45 PM CT)
+
+`python3 tools/test_all.py` runs every test file under `tests/`, each in its own process, offline, with the cinematic
+look installed. The `test-all` workflow runs it on every push that touches Python and once a day. It is the referee:
+`offline-checks` runs only on pull requests and had not run since 2026-11-20 (run 44666393474), because work goes
+straight to main.
+
+A test that must stay red for a known reason goes in `tests/KNOWN-RED.json` with its class and its reason. Never delete
+a test and never loosen a gate to get it green. The why and the numbers are in the private docs repo, PLATFORM.md,
+"Test health, part 2".
