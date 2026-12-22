@@ -248,7 +248,14 @@
     "score": 1199,
     "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
     "date": "2026-12-20"
-   }
+   },
+   "checked_release": "ht3d-differential-50940620863",
+   "delivered": true,
+   "issue": 179,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@5fb8bc7803995735a64b37d1e482871a52d2686c/videos/ce-20261216-1070-differential.mp4",
+   "seconds": 49.4,
+   "problem": null,
+   "brightness": 103
   },
   {
    "topic": "pull_starter",

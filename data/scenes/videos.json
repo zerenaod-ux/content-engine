@@ -4248,5 +4248,18 @@
   "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
   "gpu_seconds": 0,
   "source_release": "ht3d-garage_door-50911398667"
+ },
+ {
+  "date": "2026-12-16",
+  "tag": "ce-20261216-1070-differential",
+  "title": "Why Car Wheels Don't Turn at the Same Speed",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@5fb8bc7803995735a64b37d1e482871a52d2686c/videos/ce-20261216-1070-differential.mp4",
+  "topic": "Why Car Wheels Don't Turn at the Same Speed (3D)",
+  "topic_key": "differential-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-differential-50940620863"
  }
 ]
