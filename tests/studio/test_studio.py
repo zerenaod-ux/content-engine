@@ -48,6 +48,8 @@ class StudioTests(unittest.TestCase):
             with patch.dict(os.environ,{'GROQ_API_KEY':'test-not-a-real-key','CE_METRICS_PATH':str(ledger)},clear=True),patch('studio_lib.providers.llm._models',return_value=['example']),patch('studio_lib.providers.llm._req',return_value={'choices':[{'message':{'content':'{"ok":true}'}}]}) as request,patch('studio_lib.providers.time.sleep') as sleep:
                 self.assertEqual(call('system','prompt'),{'ok':True});self.assertEqual(request.call_count,1);self.assertGreater(sleep.call_args[0][0],9)
     def test_empty_provider_answer_is_not_success(self):
-        with patch.dict(os.environ,{'GROQ_API_KEY':'test-not-a-real-key','CE_METRICS_PATH':'/nonexistent/test'},clear=True),patch('studio_lib.providers.llm._models',return_value=['example']),patch('studio_lib.providers.llm._req',return_value={'choices':[{'message':{'content':''}}]}):
+        with patch.dict(os.environ,{'GROQ_API_KEY':'test-not-a-real-key','CE_METRICS_PATH':'/nonexistent/test'},clear=True),patch('studio_lib.providers.llm._models',return_value=['example']),patch('studio_lib.providers.llm._req',return_value={'choices':[{'message':{'content':''}}]}),patch('studio_lib.providers.time.sleep') as sleep:
+            # 2026-12-21: call() waits 25 s between its 10 tries; without this stand-in the test slept 225 real seconds (9 waits, seen in run 50974600580). The check is unchanged.
             with self.assertRaisesRegex(ValueError,'empty answer'):call('system','prompt')
+            self.assertEqual(sleep.call_count,9)
 if __name__=='__main__':unittest.main()

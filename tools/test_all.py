@@ -22,7 +22,8 @@ What it does:
      NEW red test                  -> exit 1.
      A listed test that now passes -> exit 1 too ("take it off the list"), so the list can never go stale.
      Entries marked "env": true may pass or fail (they need a font, Node, ffmpeg or the network).
-  5. Writes the result to data/health/tests.json when asked (--write); the status page reads that file.
+  5. One file is too heavy for every push: see PLAIN_UNLESS_FULL below. `--full` (the daily run) runs it like the factory.
+  6. Writes the result to data/health/tests.json when asked (--write); the status page reads that file.
 
 Never delete a test to get this green and never loosen a gate. Fix the code, fix the test, or park the test under
 tests/parked/ with the reason; a red test that must wait goes in KNOWN-RED.json with its class and its reason.
@@ -35,6 +36,13 @@ LEDGER = ROOT / 'tests' / 'KNOWN-RED.json'
 OUT = ROOT / 'data' / 'health' / 'tests.json'
 # test_*.py files that are deliberately outside the run. Anything else that is not covered is reported as a gap.
 NOT_TESTS = {'tests/parked', 'tests/fixtures'}
+# The one sweep that is too heavy for every push. tests/studio/test_machine_specs.py runs the REAL motion and
+# visibility preflight of every machine (62 on 2026-12-21). Measured that night in the agent workspace (2 cores):
+# 1,478 s with the cinematic look. So a normal run gives this one file the plain look (CE_LOOK=plain, the look the
+# older how-it-ticks-verification job has always tested), and `--full` runs it with the cinematic look like the
+# factory. The daily scheduled run is --full. Every other file always runs with the cinematic look.
+PLAIN_UNLESS_FULL = {'tests/studio/test_machine_specs.py'}
+FULL_TIMEOUT = 3600
 
 
 def groups():
@@ -64,10 +72,13 @@ def tracked_changes():
     return {l[3:] for l in r.stdout.splitlines() if l.strip() and '__pycache__' not in l}
 
 
-def run_group(name, paths, timeout):
+def run_group(name, paths, timeout, full=False):
     """-> (results {test id: 'pass'|'fail'|'skip'}, note). A crash or a collection error is one failed id for the group."""
     env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(ROOT), str(ROOT / 'tools')]), PYTHONDONTWRITEBYTECODE='1',
                STUDIO_TESTS_OFFLINE='1', CE_MAX_REQUESTS='0', TZ='UTC')
+    if name in PLAIN_UNLESS_FULL:
+        if full: timeout = max(timeout, FULL_TIMEOUT)
+        else: env['CE_LOOK'] = 'plain'
     for k in list(env):   # no real key may ever reach a test
         if any(s in k.upper() for s in ('TOKEN', 'SECRET', 'API_KEY', 'PASSWORD')) and k != 'STUDIO_TESTS_OFFLINE': env.pop(k)
     with tempfile.TemporaryDirectory() as t:
@@ -108,6 +119,7 @@ def main():
     ap.add_argument('--write', action='store_true', help='save the result to data/health/tests.json')
     ap.add_argument('--only', help='run only groups whose name contains this text')
     ap.add_argument('--timeout', type=int, default=900, help='seconds for ONE test file')
+    ap.add_argument('--full', action='store_true', help='also run the heavy machine sweep with the cinematic look (about 25 minutes more); the daily run does')
     ap.add_argument('--jobs', type=int, default=os.cpu_count() or 2, help='test files run side by side (each still in its own process)')
     a = ap.parse_args()
     ledger = json.loads(LEDGER.read_text()).get('tests', {}) if LEDGER.is_file() else {}
@@ -117,7 +129,7 @@ def main():
     # but each file is still its own process, so nothing leaks between them.
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(max_workers=max(1, a.jobs)) as pool:
-        for (name, paths), (res, tail) in zip(todo, pool.map(lambda g: run_group(g[0], g[1], a.timeout), todo)):
+        for (name, paths), (res, tail) in zip(todo, pool.map(lambda g: run_group(g[0], g[1], a.timeout, a.full), todo)):
             ran.append(name); results.update(res); notes[name] = tail
             bad = sum(1 for v in res.values() if v == 'fail')
             print('%-52s %s' % (name, ('RED %d  ' % bad if bad else 'ok     ') + tail), flush=True)
@@ -134,6 +146,7 @@ def main():
         'tests': len(results), 'passed': sum(1 for v in results.values() if v == 'pass'),
         'skipped': sum(1 for v in results.values() if v == 'skip'),
         'known_red': len(known), 'new_red': new, 'stale_list': stale, 'wrote_real_files': wrote, 'not_run': gap,
+        'full': bool(a.full), 'plain_look_only': [] if a.full else sorted(PLAIN_UNLESS_FULL),
         'run': os.environ.get('GITHUB_RUN_ID', ''), 'commit': os.environ.get('GITHUB_SHA', '')[:7],
     }
     print('\nTESTS %s: %d run, %d passed, %d skipped, %d known red (listed in tests/KNOWN-RED.json), %d NEW red' % (
@@ -145,12 +158,15 @@ def main():
     if a.write and not a.only:
         # Saved only when the result changed or the saved one is older than 20 hours, so a busy day of pushes does not
         # make a commit per push. The status page shows the saved time and flags a result older than 2 days.
-        same = False
+        same = False; old = {}
+        stable = lambda d: {k: v for k, v in d.items() if k not in ('when_utc', 'run', 'commit', 'full', 'plain_look_only', 'last_full')}
         try:
-            old = json.loads(OUT.read_text()); stable = lambda d: {k: v for k, v in d.items() if k not in ('when_utc', 'run', 'commit')}
+            old = json.loads(OUT.read_text())
             age = datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.strptime(old['when_utc'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc)
-            same = stable(old) == stable(summary) and age < datetime.timedelta(hours=20)
+            same = stable(old) == stable(summary) and age < datetime.timedelta(hours=20) and not a.full
         except (OSError, ValueError, KeyError): pass
+        # The last --full run (the heavy sweep with the cinematic look) is remembered across the quick runs.
+        summary['last_full'] = {'when_utc': summary['when_utc'], 'ok': ok, 'run': summary['run']} if a.full else old.get('last_full')
         if not same:
             OUT.parent.mkdir(parents=True, exist_ok=True); OUT.write_text(json.dumps(summary, indent=1) + '\n')
     return 0 if ok else 1

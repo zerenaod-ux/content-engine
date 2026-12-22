@@ -43,6 +43,10 @@ class Coverage(unittest.TestCase):
         for k, e in json.loads(ta.LEDGER.read_text())['tests'].items():
             self.assertTrue(e.get('class') and len(e.get('why', '')) > 30, k)
 
+    def test_the_file_that_gets_the_plain_look_on_a_quick_run_exists(self):
+        for f in ta.PLAIN_UNLESS_FULL:
+            self.assertTrue((ROOT / f).is_file(), f)
+
 
 class Offline(unittest.TestCase):
     def test_the_offline_plugin_blocks_outside_hosts_and_allows_this_machine(self):

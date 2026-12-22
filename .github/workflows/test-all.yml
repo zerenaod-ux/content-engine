@@ -20,7 +20,7 @@ concurrency: {group: test-all, cancel-in-progress: true}
 jobs:
   tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,8 +28,10 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
       # numba and opencv: the cinematic look, pinned like how-it-ticks-factory.yml. edge-tts is imported by the studio code; no test may call it (offline).
       - run: pip install --quiet pytest numpy pillow imageio-ffmpeg edge-tts numba==0.68.1 opencv-python-headless
+      # A push: every file with the cinematic look, except the one heavy machine sweep (plain look), see tools/test_all.py.
+      # The daily run and a run started by hand: --full, the heavy sweep with the cinematic look too.
       - name: Whole suite
-        run: python3 tools/test_all.py --write
+        run: python3 tools/test_all.py --write ${{ github.event_name != 'push' && '--full' || '' }}
       - name: Save the result for the status page
         if: always()
         run: |
