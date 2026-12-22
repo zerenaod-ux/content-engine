@@ -10,7 +10,7 @@ name: test-all
 on:
   push:
     branches: [main]
-    paths: ['**.py', 'tests/**', 'machines/**', '.github/workflows/test-all.yml']
+    paths: ['**.py', 'tests/**', 'machines/**', '.github/workflows/**']
   schedule:
     - cron: '23 11 * * *'
   workflow_dispatch: {}
@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+      - run: ( for t in 1 2 3; do timeout 120 sudo apt-get update -qq || true; timeout 240 sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && exit 0; echo "apt try $t failed or stalled"; sleep 10; done; echo "APT INSTALL FAILED"; exit 1 )
       # numba and opencv: the cinematic look, pinned like how-it-ticks-factory.yml. edge-tts is imported by the studio code; no test may call it (offline).
       - run: pip install --quiet pytest numpy pillow imageio-ffmpeg edge-tts numba==0.68.1 opencv-python-headless
       # A push: every file with the cinematic look, except the one heavy machine sweep (plain look), see tools/test_all.py.
