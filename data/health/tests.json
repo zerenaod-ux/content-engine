@@ -1,19 +1,21 @@
 {
- "when_utc": "2026-12-22T06:41:06Z",
+ "when_utc": "2026-12-22T09:27:17Z",
  "python": "3.11",
  "ok": true,
- "tests": 510,
- "passed": 509,
+ "tests": 512,
+ "passed": 511,
  "skipped": 0,
  "known_red": 1,
  "new_red": [],
  "stale_list": [],
  "wrote_real_files": [],
  "not_run": [],
- "full": true,
- "plain_look_only": [],
- "run": "50987842144",
- "commit": "0122209",
+ "full": false,
+ "plain_look_only": [
+  "tests/studio/test_machine_specs.py"
+ ],
+ "run": "51020296726",
+ "commit": "f6d921f",
  "last_full": {
   "when_utc": "2026-12-22T06:41:06Z",
   "ok": true,
