@@ -468,5 +468,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: Picture check failed; nothing was rendered: beat 7: almost nothing moves between two looks (0.00% of the machine); the narrated action is not visible",
     "prompt_version": "foundry-v4",
     "at": "2026-12-22T11:56:42+00:00"
+  },
+  {
+    "idea": "paper clip binder clip",
+    "reason": "No acceptable machine after 5 tries. Last problem: at least three of beats 1-6 must show a measurable movement in state(); found 2",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-22T12:02:49+00:00"
   }
 ]
