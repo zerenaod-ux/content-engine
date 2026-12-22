@@ -19,5 +19,11 @@ class CinematicTags(unittest.TestCase):
         for tag in ('ce-20261117-0234-p4','ce-long-20261117-1921'):
             url='https://zerenaod-ux.github.io/content-engine/videos/'+tag+'.mp4'
             self.assertEqual(tag_from_url(url),tag)
-        for tag in ('ce-20261117-0234-p0','ce-20261117-0234-px','ce-long-bad'):
-            self.assertIsNone(tag_from_url('https://zerenaod-ux.github.io/content-engine/videos/'+tag+'.mp4'))
+        # 2026-12-21 about 10:50 PM CT: this list used to hold 'ce-20261117-0234-p0' and '-px' as tags to refuse. Since
+        # 2026-12-14 a 3D film tag carries a topic word (ce-20261214-1637-toaster), and 'p0' and 'px' are valid topic
+        # words under that rule, so the test had been red since then. The code was not wrong. The list now holds
+        # names the rule of today still refuses; the two old names are checked as what they now are: topic tags.
+        for tag in ('ce-20261117-0234-p','ce-20261117-0234-P4','ce-20261117-0234-4x','ce-20261117-0234-p4-','ce-long-bad'):
+            self.assertIsNone(tag_from_url('https://zerenaod-ux.github.io/content-engine/videos/'+tag+'.mp4'),tag)
+        for tag in ('ce-20261117-0234-p0','ce-20261117-0234-px'):
+            self.assertEqual(tag_from_url('https://zerenaod-ux.github.io/content-engine/videos/'+tag+'.mp4'),tag)
