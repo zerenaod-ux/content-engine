@@ -58,5 +58,27 @@ def check(mp4, timeline):
     return None
 
 
+def voice_mark(mp4, timeline):
+    """(mark, hz). mark is 'andrew' only when the pitch WAS measured, is at or under ANDREW_MAX_HZ, and the timeline's
+    voice engine is edge or not named. Anything else gives None, so an unmeasured film is never called Andrew.
+
+    Added 2026-12-22 5:27 AM CT. Why: publish/ht3d_cpu_deliver.py ran check() on every new film but never wrote the
+    result into data/scenes/videos.json. Only the re-voice delivery wrote voice "andrew". Since 2026-12-21 the bookers
+    (ce_publisher.andrew_ok, shelfmade-dashboard tools/yt_ht.py) hold a film whose entry is not marked, so every NEW film
+    was held: the spinning top sat approved and unbooked from Dec 21 (ht-yt runs 50944796443, 51037350411, 51044504133
+    printed HOLD SHORT) although its file measured 124 Hz."""
+    try:
+        tl = json.loads(Path(timeline).read_text())
+        if tl.get('voice_engine') and tl['voice_engine'] != 'edge':
+            return None, None
+        beats = tl.get('beats') or []
+        hz = median_pitch(mp4, [(b['start'], b.get('voice_end', b['end'])) for b in beats])
+    except Exception as e:
+        print('VOICE MARK: pitch not measured:', str(e)[:120], flush=True); return None, None
+    if hz and hz <= ANDREW_MAX_HZ:
+        return 'andrew', round(hz, 1)
+    return None, (round(hz, 1) if hz else None)
+
+
 if __name__ == '__main__':
     print(check(sys.argv[1], sys.argv[2]) or 'OK')

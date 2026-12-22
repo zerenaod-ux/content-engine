@@ -77,8 +77,11 @@ def main(pages):
             problem = f'length {dur:.1f} s is outside the allowed length'
         # 2026-12-20 6:23 PM CT owner: always Andrew, always the viral opener (card #176 came in Bella with a "Why" opener).
         if not problem:
-            from ht3d_voice_gate import check as voice_gate
+            from ht3d_voice_gate import check as voice_gate, voice_mark
             problem = voice_gate(mp4, tl)
+        # 2026-12-22 5:27 AM CT: write the measured voice into videos.json. Without the mark the bookers hold the film
+        # (see ht3d_voice_gate.voice_mark). Marked only when the pitch was really measured as Andrew.
+        mark, mark_hz = (voice_mark(mp4, tl) if not problem else (None, None))
         # 2026-12-19, after the tape measure showcase: four renders were judged for brightness by eye and on a local preview
         # that read brighter than the real render. Now every film's brightness is MEASURED here on the real file:
         # average luma (ffmpeg signalstats YAVG, 0 to 255) of one frame every 6 s, plus the first frame.
@@ -106,6 +109,7 @@ def main(pages):
                            'generation_origin': 'claude-3d-blender-cpu', 'production_evidence': None,
                            'sound': 'each part its own sound + title badge, no subtitles (free CPU render)',
                            'gpu_seconds': 0, 'source_release': rel['tag_name']})
+            if mark: videos[-1].update(voice=mark, voice_hz=mark_hz)
             if item.get('style_test'):   # owner 2026-12-15: review only, approving it never posts or schedules it
                 videos[-1].update(no_post=True, style_test=item['style_test'],
                                   sound='each part its own sound + word-by-word captions (style test, free CPU render)')

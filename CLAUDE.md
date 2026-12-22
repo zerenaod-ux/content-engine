@@ -18,6 +18,13 @@ publish/ht3d_voice_gate.py runs on both How It Ticks delivery paths and refuses 
 voice "andrew". Buffer keeps the file a post was booked with: after a voice change, swap booked posts with
 ce-swap-voice-posts (same slot).
 
+Update 2026-12-22 5:27 AM CT: the normal delivery (publish/ht3d_cpu_deliver.py) ran the gate but never WROTE the mark, so
+every new film was held by the bookers. The spinning top sat approved and unbooked from Dec 21 although its file measured
+124 Hz (metric: median voice pitch inside the timeline's voice windows). Now ht3d_voice_gate.voice_mark() marks a film
+voice "andrew" (with voice_hz) only when the pitch was really measured at or under 160 Hz. Four films were marked by hand
+from their release files the same day: spinning top 124, garage door 125, differential 124, pull starter 120.3 Hz.
+tests/delivery/test_voice_mark.py fails if an approved new film is left unmarked.
+
 ## Tests: one command (2026-12-21, about 11:45 PM CT)
 
 `python3 tools/test_all.py` runs every test file under `tests/`, each in its own process, offline, with the cinematic
