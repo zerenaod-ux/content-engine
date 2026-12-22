@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-21T23:32:41.377337+00:00",
+  "checked_at": "2026-12-22T02:30:31.141727+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -14,15 +14,16 @@
       "returned_posts": 51,
       "statuses": {
         "error": 4,
-        "scheduled": 6,
-        "sent": 41
+        "scheduled": 5,
+        "sent": 42
       }
     },
     "tiktok": {
       "returned_posts": 50,
       "statuses": {
-        "scheduled": 6,
-        "sent": 44
+        "scheduled": 4,
+        "sending": 1,
+        "sent": 45
       }
     }
   },
@@ -1949,7 +1950,7 @@
         ],
         "tiktok": [
           {
-            "status": "scheduled",
+            "status": "sending",
             "due": "2026-12-22T02:30:00.000Z"
           }
         ]
@@ -2263,13 +2264,13 @@
         ],
         "instagram": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-22T01:00:00.000Z"
           }
         ],
         "tiktok": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-22T00:00:00.000Z"
           }
         ]
@@ -2564,22 +2565,22 @@
     "available": true,
     "platforms": {
       "youtube": {
-        "views": 1203.0,
-        "reactions": 8.0,
-        "reported_posts": 14,
-        "source_updated_at": "2026-12-20T20:58:16.222Z"
+        "views": 3293.0,
+        "reactions": 47.0,
+        "reported_posts": 12,
+        "source_updated_at": "2026-12-22T00:31:07.286Z"
       },
       "instagram": {
         "views": 376.0,
         "reactions": 0.0,
-        "reported_posts": 3,
-        "source_updated_at": "2026-12-21T16:02:36.429Z"
+        "reported_posts": 4,
+        "source_updated_at": "2026-12-21T00:46:39.962Z"
       },
       "tiktok": {
         "views": 280.0,
         "reactions": 2.0,
-        "reported_posts": 3,
-        "source_updated_at": "2026-12-21T12:53:44.076Z"
+        "reported_posts": 4,
+        "source_updated_at": "2026-12-21T00:46:38.600Z"
       }
     },
     "scope": "recent 20 published posts",
