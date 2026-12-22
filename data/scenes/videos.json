@@ -4261,5 +4261,18 @@
   "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
   "gpu_seconds": 0,
   "source_release": "ht3d-differential-50940620863"
+ },
+ {
+  "date": "2026-12-16",
+  "tag": "ce-20261216-1075-pullstarter",
+  "title": "Why a Mower Cord Always Snaps Back",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8fc5d55f6cbdf6cd49e1fb5cbcac35e5da50dc66/videos/ce-20261216-1075-pullstarter.mp4",
+  "topic": "Why a Mower Cord Always Snaps Back (3D)",
+  "topic_key": "pull-starter-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-pull_starter-50961154453"
  }
 ]

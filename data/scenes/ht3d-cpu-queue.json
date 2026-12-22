@@ -268,7 +268,14 @@
     "score": 1199,
     "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
     "date": "2026-12-20"
-   }
+   },
+   "checked_release": "ht3d-pull_starter-50961154453",
+   "delivered": true,
+   "issue": 180,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8fc5d55f6cbdf6cd49e1fb5cbcac35e5da50dc66/videos/ce-20261216-1075-pullstarter.mp4",
+   "seconds": 49.0,
+   "problem": null,
+   "brightness": 90
   },
   {
    "topic": "scissors",
