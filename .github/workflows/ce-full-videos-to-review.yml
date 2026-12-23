@@ -15,6 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python tools/full_videos_to_review.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}   # 2026-12-23: anonymous calls hit the 60/hour limit (run 51421600867)
       - name: Save
         run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"

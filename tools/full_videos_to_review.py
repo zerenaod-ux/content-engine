@@ -23,11 +23,24 @@ KIND = {"ddfull": ("doodles", "Animation Doodles full video"),
         "full":   ("shelfmade", "ShelfMade full video")}
 
 
-def api(path):
-    r = urllib.request.Request(f"https://api.github.com/repos/{SRC}/{path}",
-                               headers={"Accept": "application/vnd.github+json", "User-Agent": "ce-full-to-review"})
-    with urllib.request.urlopen(r, timeout=60) as f:
-        return json.load(f)
+def api(path, tries=4, wait=30, sleep=None):
+    """GET one GitHub API path. 2026-12-23: run 51421600867 failed on 'HTTP Error 403: rate limit exceeded' because the
+    call went out with no token, so it shared GitHub's 60-an-hour anonymous limit with every job on the runner's address.
+    Now it sends the job's own GITHUB_TOKEN when the workflow gives one (reading a public repo needs no extra secret), and
+    on a 403 or 429 it waits 30, 60, 120 s and tries again before giving up."""
+    import os, time, urllib.error
+    sleep = sleep or time.sleep
+    h = {"Accept": "application/vnd.github+json", "User-Agent": "ce-full-to-review"}
+    tok = os.environ.get("GITHUB_TOKEN")
+    if tok: h["Authorization"] = "Bearer " + tok
+    for n in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(f"https://api.github.com/repos/{SRC}/{path}", headers=h), timeout=60) as f:
+                return json.load(f)
+        except urllib.error.HTTPError as e:
+            if e.code not in (403, 429) or n == tries - 1: raise
+            print(f"GitHub API {e.code} on {path}; waiting {wait * 2 ** n} s, try {n + 2} of {tries}")
+            sleep(wait * 2 ** n)
 
 
 def title_from_zip(url):
