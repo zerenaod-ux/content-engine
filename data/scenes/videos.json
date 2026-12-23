@@ -4286,5 +4286,28 @@
   "voice": "andrew",
   "voice_hz": 120.3,
   "voice_measured": "2026-12-22"
+ },
+ {
+  "date": "2026-12-23",
+  "tag": "ce-long-20261223-1731",
+  "title": "How a Sewing Machine Works, Plus 4 More ⚙️",
+  "topic": "compilation",
+  "mechanism": "compilation",
+  "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-long-20261223-1731.mp4",
+  "kind": "long",
+  "format": "compilation",
+  "duration": 239.6,
+  "chapters": [
+   "ce-20261214-1906",
+   "ce-20261214-2005",
+   "ce-20261214-1804-powerwindow",
+   "ce-20261214-1805-deadbolt",
+   "ce-20261216-1000-clickpen"
+  ],
+  "description": "How a Sewing Machine Works, Plus 4 More.\n\n0:00 Intro\n0:05 How a Sewing Machine Ties Every Stitch\n0:49 Why Roller Coasters Clack Uphill\n1:34 How Hidden Scissors Lift Your Car Window\n2:24 Why You Can't Push a Deadbolt Back In\n3:09 Why a Click Pen Remembers Up and Down\n\nEvery chapter is a short we already published, explained with a simplified animated model.",
+  "thumbnail": "https://zerenaod-ux.github.io/content-engine/videos/ce-long-20261223-1731.jpg",
+  "source_run": "51395243662",
+  "media_commit": "6dd211dd1c15d9a1b6dde44469d42ef27c343fd5",
+  "owner_approved": false
  }
 ]
