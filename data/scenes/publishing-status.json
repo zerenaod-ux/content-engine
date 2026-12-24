@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-24T10:35:12.617831+00:00",
+  "checked_at": "2026-12-24T12:33:43.818689+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -2615,6 +2615,30 @@
           {
             "status": "scheduled",
             "due": "2026-12-26T00:00:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261216-1065-pocketknife",
+      "title": "Why a Pocket Knife Can't Snap Shut",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ]
       }
