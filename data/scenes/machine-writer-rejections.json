@@ -534,5 +534,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 2: support_base, top_body). Not visible: spindle, gimbal_ring, weight_disk, cover. Make those parts large, in front, and skipped by draw() when named in hidden",
     "prompt_version": "foundry-v4",
     "at": "2026-12-24T11:45:35+00:00"
+  },
+  {
+    "idea": "retractable badge reel",
+    "reason": "No acceptable machine after 5 tries. Last problem: Picture check failed; nothing was rendered: beat 7: almost nothing moves between two looks (0.12% of the machine); the narrated action is not visible",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-24T11:49:38+00:00"
   }
 ]
