@@ -4309,5 +4309,20 @@
   "source_run": "51395243662",
   "media_commit": "6dd211dd1c15d9a1b6dde44469d42ef27c343fd5",
   "owner_approved": false
+ },
+ {
+  "date": "2026-12-16",
+  "tag": "ce-20261216-1065-pocketknife",
+  "title": "Why a Pocket Knife Can't Snap Shut",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@dcfcdae5d26ff7ac887425072d518c5441559af4/videos/ce-20261216-1065-pocketknife.mp4",
+  "topic": "Why a Pocket Knife Can't Snap Shut (3D)",
+  "topic_key": "pocket-knife-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-pocket_knife-51486148820",
+  "voice": "andrew",
+  "voice_hz": 116.8
  }
 ]

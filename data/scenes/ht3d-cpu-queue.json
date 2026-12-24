@@ -301,7 +301,14 @@
     "score": 1122,
     "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
     "date": "2026-12-20"
-   }
+   },
+   "checked_release": "ht3d-pocket_knife-51486148820",
+   "delivered": true,
+   "issue": 182,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@dcfcdae5d26ff7ac887425072d518c5441559af4/videos/ce-20261216-1065-pocketknife.mp4",
+   "seconds": 48.8,
+   "problem": null,
+   "brightness": 135
   },
   {
    "topic": "thermos",
