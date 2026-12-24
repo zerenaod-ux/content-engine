@@ -516,5 +516,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: IndexError: index 2 is out of bounds for axis 0 with size 2 [in your code, line 48 (function draw): P.disc(s,(BODY_LEN/2-0.05,Z),0.08,0.0,hb.sh(hb.RED,1.0),n=30)]",
     "prompt_version": "foundry-v4",
     "at": "2026-12-24T07:59:15+00:00"
+  },
+  {
+    "idea": "window blind cord lock",
+    "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 1: housing). Not visible: cover, slider, pin, spring, gear, rod. Make those parts large, in front, and skipped by draw() when named in hidden",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-24T08:03:59+00:00"
   }
 ]
