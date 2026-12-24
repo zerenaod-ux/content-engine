@@ -4335,5 +4335,20 @@
   "source_release": "ht3d-pocket_knife-51486148820",
   "voice": "andrew",
   "voice_hz": 116.8
+ },
+ {
+  "date": "2026-12-16",
+  "tag": "ce-20261216-1025-thermos",
+  "title": "Why a Thermos Keeps Coffee Hot for Hours",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@324daecbc3052ae3ea15be26988dd11dee512b7a/videos/ce-20261216-1025-thermos.mp4",
+  "topic": "Why a Thermos Keeps Coffee Hot for Hours (3D)",
+  "topic_key": "thermos-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-thermos-51618068452",
+  "voice": "andrew",
+  "voice_hz": 123.1
  }
 ]

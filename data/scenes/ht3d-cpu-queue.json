@@ -308,7 +308,14 @@
     "score": 1099,
     "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
     "date": "2026-12-20"
-   }
+   },
+   "checked_release": "ht3d-thermos-51618068452",
+   "delivered": true,
+   "issue": 183,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@324daecbc3052ae3ea15be26988dd11dee512b7a/videos/ce-20261216-1025-thermos.mp4",
+   "seconds": 52.4,
+   "problem": null,
+   "brightness": 112
   },
   {
    "topic": "roller_blind",
