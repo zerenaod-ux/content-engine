@@ -278,19 +278,6 @@
    "brightness": 90
   },
   {
-   "topic": "scissors",
-   "tag": "ce-20261216-1035-scissors",
-   "title": "Why Scissors Cut Harder Near the Hinge",
-   "topic_key": "scissors-3d",
-   "batch": "20 new build-style films, owner 2026-12-16",
-   "radar": {
-    "category": "tools",
-    "score": 1122,
-    "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
-    "date": "2026-12-20"
-   }
-  },
-  {
    "topic": "pocket_knife",
    "tag": "ce-20261216-1065-pocketknife",
    "title": "Why a Pocket Knife Can't Snap Shut",
@@ -439,6 +426,20 @@
     "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
     "date": "2026-12-20"
    }
+  },
+  {
+   "topic": "scissors",
+   "tag": "ce-20261216-1035-scissors",
+   "title": "Why Scissors Cut Harder Near the Hinge",
+   "topic_key": "scissors-3d",
+   "batch": "20 new build-style films, owner 2026-12-16",
+   "radar": {
+    "category": "tools",
+    "score": 1122,
+    "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
+    "date": "2026-12-20"
+   },
+   "order_note": "2026-12-24: moved to the end of the queue. Its look check was refused (run 51477168578: brightness 56 against the line 115 and colour saturation 5 against 12, at +2.0 stops), so the scene needs new colours first. Left in place it would also sit 5 films before wheelbarrow, which uses the same visual idea (slow_motion), now that pocket_knife is made."
   }
  ],
  "radar_note": "2026-12-20 (How It Ticks demand radar, idea A6, shelfmade-dashboard systems/howitticks/stations/ideas/demand_radar.py): films not yet rendered are ordered by their category's median YouTube VIEWS on 3D-era Shorts (published from Dec 9, at least 3 days old; era median 1099 over 15 Shorts). Car and road 1199 (7 Shorts, median 1228) first; desk and office 739 (3 Shorts, median 499) and doors and locks 778 (1 Short, deadbolt 137) last. Films being re-rendered (rerender) keep their place. Each film carries its \"radar\" score. Limits: 1 to 7 Shorts per category; posting hour and title also move views."
