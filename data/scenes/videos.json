@@ -4275,17 +4275,28 @@
   "date": "2026-12-16",
   "tag": "ce-20261216-1075-pullstarter",
   "title": "Why a Mower Cord Always Snaps Back",
-  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8fc5d55f6cbdf6cd49e1fb5cbcac35e5da50dc66/videos/ce-20261216-1075-pullstarter.mp4",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@e7e4fd260fac6dc7d6344a97dba0320ade33207e/videos/ce-20261216-1075-pullstarter.mp4",
   "topic": "Why a Mower Cord Always Snaps Back (3D)",
   "topic_key": "pull-starter-3d",
   "generation_origin": "claude-3d-blender-cpu",
   "production_evidence": null,
   "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
   "gpu_seconds": 0,
-  "source_release": "ht3d-pull_starter-50961154453",
+  "source_release": "ht3d-pull_starter-51346128249",
   "voice": "andrew",
   "voice_hz": 120.3,
-  "voice_measured": "2026-12-22"
+  "voice_measured": "2026-12-22",
+  "video_history": [
+   {
+    "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8fc5d55f6cbdf6cd49e1fb5cbcac35e5da50dc66/videos/ce-20261216-1075-pullstarter.mp4",
+    "source_release": "ht3d-pull_starter-50961154453",
+    "until": "2026-12-24"
+   }
+  ],
+  "previous_video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8fc5d55f6cbdf6cd49e1fb5cbcac35e5da50dc66/videos/ce-20261216-1075-pullstarter.mp4",
+  "previous_source_release": "ht3d-pull_starter-50961154453",
+  "revoiced": "2026-12-24",
+  "seconds": 49.8
  },
  {
   "date": "2026-12-23",
