@@ -4380,5 +4380,28 @@
   "source_release": "ht3d-clothespin-51768331559",
   "voice": "andrew",
   "voice_hz": 122.1
+ },
+ {
+  "date": "2026-12-25",
+  "tag": "ce-long-20261225-1722",
+  "title": "How a Bike Brake Works, Plus 4 More ⚙️",
+  "topic": "compilation",
+  "mechanism": "compilation",
+  "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-long-20261225-1722.mp4",
+  "kind": "long",
+  "format": "compilation",
+  "duration": 251.0,
+  "chapters": [
+   "ce-20261214-1803-discbrake",
+   "ce-20261214-1801-toiletflush",
+   "ce-20261216-1005-spraycan",
+   "ce-20261214-1936",
+   "ce-20261214-1825"
+  ],
+  "description": "How a Bike Brake Works, Plus 4 More.\n\n0:00 Intro\n0:04 How One Finger Stops a Speeding Bike\n0:51 Why Your Toilet Flush Is Secretly a Siphon\n1:41 Why a Spray Can Sprays When Nearly Empty\n2:28 Why an Elevator Can't Fall\n3:16 How a Wind-Up Car Stores Your Twists\n\nEvery chapter is a short we already published, explained with a simplified animated model.",
+  "thumbnail": "https://zerenaod-ux.github.io/content-engine/videos/ce-long-20261225-1722.jpg",
+  "source_run": "51821202022",
+  "media_commit": "3aa8533be007d13b62fb249314e1a1d28c64f426",
+  "owner_approved": false
  }
 ]
