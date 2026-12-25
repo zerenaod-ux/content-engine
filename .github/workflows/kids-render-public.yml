@@ -1,0 +1,105 @@
+name: kids-render-public
+# 2026-12-25 (owner yes, 10:13 AM CT): Geary Town's Blender frames render HERE, on free public runners with no minute limit.
+# Why: geary-town is private and had used about 1,295 of its 2,000 free minutes by Dec 25 (job minutes summed from its 204
+# runs); one episode render is about 870, so ep007 could not render there before Jan 1 and two episodes a month is the most
+# it could ever carry. geary-town's kids-film-public makes the voice, then pushes kids-render/<episode>/ here: the scene
+# files, the font, timeline.json and request.json. This workflow renders the frame ranges and puts the silent parts on a
+# prerelease kids-parts-<episode>-<request run>. geary-town's kids-film-join adds voice, music and checks. Nothing is posted here.
+on:
+  push:
+    branches: [main]
+    paths: ['kids-render/*/request.json']
+  workflow_dispatch:
+    inputs:
+      episode: {description: 'episode folder under kids-render/', default: 'ep007'}
+run-name: "kids-render-public ${{ inputs.episode || 'from push' }}"
+concurrency: {group: kids-render-public, cancel-in-progress: false}
+permissions: {contents: read}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      ep: ${{ steps.p.outputs.ep }}
+      idx: ${{ steps.p.outputs.idx }}
+      n: ${{ steps.p.outputs.n }}
+      par: ${{ steps.p.outputs.par }}
+      samples: ${{ steps.p.outputs.samples }}
+      scale: ${{ steps.p.outputs.scale }}
+      chunks: ${{ steps.p.outputs.chunks }}
+      frames: ${{ steps.p.outputs.frames }}
+      tag: ${{ steps.p.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - id: p
+        env: {EP_IN: '${{ inputs.episode }}'}
+        run: |
+          EP="$EP_IN"
+          if [ -z "$EP" ]; then EP=$(git diff --name-only HEAD~1 HEAD -- 'kids-render/*/request.json' | head -1 | cut -d/ -f2); fi
+          case "$EP" in ''|*[!A-Za-z0-9_-]*) echo "no episode or bad name: '$EP'"; exit 1;; esac
+          test -f "kids-render/$EP/request.json" && test -f "kids-render/$EP/timeline.json" && test -f "kids-render/$EP/kids_engine/scenes/$EP.py"
+          EP="$EP" python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          ep = os.environ['EP']; d = 'kids-render/%s/' % ep
+          r = json.load(open(d + 'request.json')); tl = json.load(open(d + 'timeline.json'))
+          num = lambda k, lo, hi, dflt: min(max(int(r.get(k, dflt)), lo), hi)
+          frames = str(r.get('frames') or '')
+          assert re.fullmatch(r'[0-9,]*', frames), 'frames must be digits and commas'
+          n = int(tl['seconds'] * 24); c = 1 if frames else num('chunks', 1, 20, 8)
+          print('ep=' + ep); print('n=%d' % n); print('idx=' + json.dumps(list(range(c)))); print('chunks=%d' % c)
+          print('par=%d' % num('max_parallel', 1, 8, 4)); print('samples=%d' % num('samples', 1, 64, 6)); print('scale=%d' % num('scale', 25, 100, 85))
+          print('frames=' + frames); print('tag=kids-parts-%s-%s' % (ep, re.sub(r'[^0-9]', '', str(r.get('request_run', '0'))) or '0'))
+          PY
+          cat "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.par) }}
+      matrix:
+        i: ${{ fromJSON(needs.plan.outputs.idx) }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: cache
+        uses: actions/cache@v4
+        with: {path: ~/bl, key: blender-4.2.3-linux-x64}
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: mkdir -p ~/bl && cd ~/bl && wget -q https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz && tar xf blender-4.2.3-linux-x64.tar.xz && rm blender-4.2.3-linux-x64.tar.xz
+      - run: sudo rm -f /var/lib/man-db/auto-update; timeout 300 sudo apt-get update -qq; timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg libxi6 libxrender1 libxkbcommon0 libgl1 libegl1 libsm6 libxext6 libxxf86vm1 libxfixes3 >/dev/null
+      - name: Render this job's frames on CPU (on twos), same steps as geary-town kids-film-cpu
+        working-directory: kids-render/${{ needs.plan.outputs.ep }}
+        env: {TIMELINE: timeline.json, OUT: fr, SAMPLES: '${{ needs.plan.outputs.samples }}', SCALE: '${{ needs.plan.outputs.scale }}', STEP: '2', FR: '${{ needs.plan.outputs.frames }}'}
+        run: |
+          N=${{ needs.plan.outputs.n }}; C=${{ needs.plan.outputs.chunks }}; I=${{ matrix.i }}
+          if [ -n "$FR" ]; then export FRAMES="$FR"; F0=1;
+          else CH=$(( (N + C - 1) / C )); CH=$(( CH + CH % 2 )); F0=$(( I * CH + 1 )); F1=$(( F0 + CH - 1 )); [ $F1 -gt $N ] && F1=$N; export F0 F1; fi
+          echo "frames $F0-${F1:-list} of $N  (nproc $(nproc))"
+          T=$(date +%s); ~/bl/blender-4.2.3-linux-x64/blender -b -P "kids_engine/scenes/${{ needs.plan.outputs.ep }}.py" 2>&1 | grep -E 'RENDER_SECONDS|Error|Traceback' || true
+          S=$(( $(date +%s) - T )); K=$(ls fr/*.png | wc -l); echo "CPU_SECONDS $S FRAMES $K PER_FRAME $(( S / (K>0?K:1) ))"
+          test "$K" -gt 0
+          mkdir -p part seq
+          if [ -n "$FR" ]; then cp fr/*.png part/; else
+          k=0; for f in $(ls fr/*.png | sort); do k=$((k+1)); ln -s "$PWD/$f" seq/s_$(printf %05d $k).png; done
+          ffmpeg -y -v error -framerate 12 -i seq/s_%05d.png -vf fps=24 -c:v libx264 -preset veryfast -pix_fmt yuv420p -crf 15 part/$(printf %05d $F0).mp4; fi
+      - uses: actions/upload-artifact@v4
+        with: {name: 'part-${{ matrix.i }}', path: 'kids-render/${{ needs.plan.outputs.ep }}/part/', retention-days: 3}
+
+  publish:
+    needs: [plan, render]
+    if: always() && needs.render.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: {contents: write}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'part-*', path: parts, merge-multiple: true}
+      - env: {GH_TOKEN: '${{ github.token }}', TAG: '${{ needs.plan.outputs.tag }}', FR: '${{ needs.plan.outputs.frames }}', GH_REPO: '${{ github.repository }}'}
+        run: |
+          ls -la parts | head -40
+          if [ -n "$FR" ]; then (cd parts && zip -q ../frames.zip *.png); FILES=frames.zip; TAG="$TAG-look"; else FILES=$(ls parts/*.mp4 | sort); fi
+          gh release create "$TAG" $FILES --title "Geary Town render parts $TAG" --notes "Silent picture parts for the private join job. Not a finished video. Not posted." --prerelease \
+            || gh release upload "$TAG" $FILES --clobber

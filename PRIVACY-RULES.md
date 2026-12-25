@@ -28,3 +28,11 @@ Everything else goes in a private repo: **geary-town**, **Eri-Doodles**, **scann
 
 ## Known history
 Old commits in the public repos still hold three channel emails and one Mac path. These were removed from the current files on 2026-12-16. The risk is low, so the history was not rewritten.
+
+## Exception, owner yes 2026-12-25 10:13 AM CT: Geary Town scene files render in public
+Asked: "Can I make those two scene files public and render episode 7 on the free public runners?" Owner: "Yes".
+Public from this day, in content-engine under kids-render/<episode>/: kids_engine/scenes/<episode>.py, kids_engine/scenes/geary_common.py,
+motion_modal/scenes/ht3d_common.py (already public in shelfmade-dashboard), the Fredoka One font with its licence, timeline.json and request.json.
+Why: geary-town had used about 1,295 of 2,000 free private minutes by Dec 25 (job minutes, summed from its 204 runs); one episode render is about 870.
+Everything else of Geary Town stays private: the episode scripts, the writer, the voice, the join, the upload, all keys and all docs.
+kids-film-public refuses to send a scene file that matches the privacy check. Never write a key, an email, a name or a Mac path into a scene file.
