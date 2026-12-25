@@ -1,23 +1,21 @@
 {
  "repo": "geary-town",
  "label": "Geary Town",
- "at": "2026-12-24T17:26:45Z",
- "runs": 24,
- "workflows": 6,
+ "at": "2026-12-25T17:24:00Z",
+ "runs": 30,
+ "workflows": 9,
  "failed": [
   {
    "workflow": "sys-geary-status",
-   "when": "2026-12-24 16:22 UTC",
+   "when": "2026-12-25 16:31 UTC",
    "note": "not restarted (it was a manual run)"
   }
  ],
  "stuck": [],
  "restarted": [],
- "posts_today": 1,
+ "posts_today": 3,
  "ok": false,
  "booked": [
-  "2026-12-24T17:30:00.000Z",
-  "2026-12-25T13:30:00.000Z",
   "2026-12-25T17:30:00.000Z",
   "2026-12-25T21:40:00.000Z",
   "2026-12-26T17:30:00.000Z"
