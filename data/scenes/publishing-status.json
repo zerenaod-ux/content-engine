@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-25T07:26:51.065893+00:00",
+  "checked_at": "2026-12-25T07:27:47.303170+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -11,17 +11,17 @@
       }
     },
     "instagram": {
-      "returned_posts": 58,
+      "returned_posts": 59,
       "statuses": {
         "error": 4,
-        "scheduled": 5,
+        "scheduled": 6,
         "sent": 49
       }
     },
     "tiktok": {
-      "returned_posts": 57,
+      "returned_posts": 58,
       "statuses": {
-        "scheduled": 5,
+        "scheduled": 6,
         "sent": 52
       }
     }
@@ -2646,6 +2646,30 @@
     {
       "tag": "ce-20261216-1060-bottleopener",
       "title": "Why a Bottle Opener Needs That Little Lip",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "scheduled",
+            "due": "2026-12-28T01:00:00.000Z"
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "scheduled",
+            "due": "2026-12-28T00:00:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261216-1025-thermos",
+      "title": "Why a Thermos Keeps Coffee Hot for Hours",
       "platforms": {
         "youtube": [
           {
