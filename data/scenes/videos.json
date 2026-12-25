@@ -4403,5 +4403,28 @@
   "source_run": "51821202022",
   "media_commit": "3aa8533be007d13b62fb249314e1a1d28c64f426",
   "owner_approved": false
+ },
+ {
+  "date": "2026-12-25",
+  "tag": "ce-20261225-1329-gearyep007",
+  "title": "Ten Bouncy Balls! 🔴 Learn Counting 1 to 10",
+  "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261225-1329-gearyep007.mp4",
+  "shorts": [
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261225-1329-gearyep007-short1.mp4",
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261225-1329-gearyep007-short2.mp4",
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261225-1329-gearyep007-short3.mp4"
+  ],
+  "topic": "Geary Town kids episode: Count to Ten",
+  "topic_key": "geary-ep007",
+  "channel": "geary-town",
+  "generation_origin": "claude-3d-blender",
+  "production_evidence": null,
+  "seconds": 208.6,
+  "source_release": "kids-ep007-51835746473",
+  "short_titles": [
+   "Three boxes! What is inside them? | Ten Bouncy Balls! 🔴 Learn Counting 1 to 10",
+   "Can I share my box too? | Ten Bouncy Balls! 🔴 Learn Counting 1 to 10",
+   "My box made ten! Hooray! | Ten Bouncy Balls! 🔴 Learn Counting 1 to 10"
+  ]
  }
 ]
