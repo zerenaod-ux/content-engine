@@ -68,7 +68,14 @@ jobs:
         uses: actions/cache@v4
         with: {path: ~/bl, key: blender-4.2.3-linux-x64}
       - if: steps.cache.outputs.cache-hit != 'true'
-        run: mkdir -p ~/bl && cd ~/bl && wget -q https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz && tar xf blender-4.2.3-linux-x64.tar.xz && rm blender-4.2.3-linux-x64.tar.xz
+        # 2026-12-25: the first run here (51813445095) failed on this download with a server error (wget exit 8), so it retries and has a mirror.
+        run: |
+          mkdir -p ~/bl && cd ~/bl
+          F=blender-4.2.3-linux-x64.tar.xz
+          for u in https://download.blender.org/release/Blender4.2/$F https://mirror.clarkson.edu/blender/release/Blender4.2/$F https://download.blender.org/release/Blender4.2/$F; do
+            wget -q --tries=3 --waitretry=20 "$u" -O $F && break || { echo "download failed from $u"; rm -f $F; sleep 20; }
+          done
+          test -s $F && tar xf $F && rm $F
       - run: sudo rm -f /var/lib/man-db/auto-update; timeout 300 sudo apt-get update -qq; timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg libxi6 libxrender1 libxkbcommon0 libgl1 libegl1 libsm6 libxext6 libxxf86vm1 libxfixes3 >/dev/null
       - name: Render this job's frames on CPU (on twos), same steps as geary-town kids-film-cpu
         working-directory: kids-render/${{ needs.plan.outputs.ep }}
