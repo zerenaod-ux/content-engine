@@ -341,7 +341,14 @@
     "score": 1099,
     "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
     "date": "2026-12-20"
-   }
+   },
+   "checked_release": "ht3d-bottle_opener-51677004535",
+   "delivered": true,
+   "issue": 184,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@ff9c3352c65849a45a716a24e4ed4e8f0845cee3/videos/ce-20261216-1060-bottleopener.mp4",
+   "seconds": 44.1,
+   "problem": null,
+   "brightness": 129
   },
   {
    "topic": "clothespin",

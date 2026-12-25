@@ -4350,5 +4350,20 @@
   "source_release": "ht3d-thermos-51618068452",
   "voice": "andrew",
   "voice_hz": 123.1
+ },
+ {
+  "date": "2026-12-16",
+  "tag": "ce-20261216-1060-bottleopener",
+  "title": "Why a Bottle Opener Needs That Little Lip",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@ff9c3352c65849a45a716a24e4ed4e8f0845cee3/videos/ce-20261216-1060-bottleopener.mp4",
+  "topic": "Why a Bottle Opener Needs That Little Lip (3D)",
+  "topic_key": "bottle-opener-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-bottle_opener-51677004535",
+  "voice": "andrew",
+  "voice_hz": 125.0
  }
 ]
