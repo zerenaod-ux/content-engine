@@ -4365,5 +4365,20 @@
   "source_release": "ht3d-bottle_opener-51677004535",
   "voice": "andrew",
   "voice_hz": 125.0
+ },
+ {
+  "date": "2026-12-16",
+  "tag": "ce-20261216-1090-clothespin",
+  "title": "Why a Clothespin Never Lets Go",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@1f1cc4d542d5c4952d3f27da866de4363e58e707/videos/ce-20261216-1090-clothespin.mp4",
+  "topic": "Why a Clothespin Never Lets Go (3D)",
+  "topic_key": "clothespin-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-clothespin-51768331559",
+  "voice": "andrew",
+  "voice_hz": 122.1
  }
 ]

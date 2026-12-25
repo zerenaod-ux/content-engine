@@ -361,7 +361,14 @@
     "score": 1099,
     "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
     "date": "2026-12-20"
-   }
+   },
+   "checked_release": "ht3d-clothespin-51768331559",
+   "delivered": true,
+   "issue": 185,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@1f1cc4d542d5c4952d3f27da866de4363e58e707/videos/ce-20261216-1090-clothespin.mp4",
+   "seconds": 50.5,
+   "problem": null,
+   "brightness": 129
   },
   {
    "topic": "wheelbarrow",
