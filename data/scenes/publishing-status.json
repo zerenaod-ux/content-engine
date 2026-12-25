@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-25T21:32:45.027801+00:00",
+  "checked_at": "2026-12-25T21:33:21.508320+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -2694,6 +2694,30 @@
     {
       "tag": "ce-20261225-1329-gearyep007",
       "title": "Ten Bouncy Balls! \ud83d\udd34 Learn Counting 1 to 10",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261216-1090-clothespin",
+      "title": "Why a Clothespin Never Lets Go",
       "platforms": {
         "youtube": [
           {
