@@ -576,5 +576,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 2: bolt, latch_body). Not visible: spring, strike_plate, cover, pin, rivets. Make those parts large, in front, and skipped by draw() when named in hidden",
     "prompt_version": "foundry-v4",
     "at": "2026-12-25T08:23:54+00:00"
+  },
+  {
+    "idea": "deadbolt cylinder throw",
+    "reason": "No acceptable machine after 5 tries. Last problem: TypeError: can't multiply sequence by non-int of type 'float' [in your code, line 46 (function draw): P.piston_cylinder(s,(0,0,bolt_z),BOLT_R,BOLT_L, hb.sh(hb.MID,1.0), hb.sh(hb.STEEL,0.9), rod_r=0.04)]",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-25T11:40:40+00:00"
   }
 ]
