@@ -564,5 +564,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: AttributeError: module 'studio_lib.hb' has no attribute 'rivets' [in your code, line 42 (function draw): hb.rivets(s,[(x,0,Z) for x in (-HANDLE_LEN/2, HANDLE_LEN/2)],0.03,hb.sh(hb.STEEL,.8))]",
     "prompt_version": "foundry-v4",
     "at": "2026-12-25T08:08:40+00:00"
+  },
+  {
+    "idea": "toilet flush valve",
+    "reason": "No acceptable machine after 5 tries. Last problem: Picture check failed; nothing was rendered: machine is built from too few facets/shades (423 faces, 135 shades; needs 250/170); use the rich parts library",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-25T08:20:21+00:00"
   }
 ]
