@@ -1,0 +1,9 @@
+{
+ "episode": "ep007",
+ "samples": 6,
+ "chunks": 12,
+ "max_parallel": 6,
+ "frames": "49,601,1201,1801,2401,3001,3601,4201",
+ "scale": 100,
+ "request_run": "51813019785"
+}
