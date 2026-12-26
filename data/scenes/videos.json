@@ -4426,5 +4426,20 @@
    "Can I share my box too? | Ten Bouncy Balls! 🔴 Learn Counting 1 to 10",
    "My box made ten! Hooray! | Ten Bouncy Balls! 🔴 Learn Counting 1 to 10"
   ]
+ },
+ {
+  "date": "2026-12-16",
+  "tag": "ce-20261216-1095-wheelbarrow",
+  "title": "Why a Wheelbarrow Makes Bricks Feel Light",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@98d85af21e742ccf7975e0b76905e6d05cfb96a6/videos/ce-20261216-1095-wheelbarrow.mp4",
+  "topic": "Why a Wheelbarrow Makes Bricks Feel Light (3D)",
+  "topic_key": "wheelbarrow-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-wheelbarrow-51856644758",
+  "voice": "andrew",
+  "voice_hz": 123.1
  }
 ]

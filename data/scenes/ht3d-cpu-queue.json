@@ -381,7 +381,14 @@
     "score": 1099,
     "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
     "date": "2026-12-20"
-   }
+   },
+   "checked_release": "ht3d-wheelbarrow-51856644758",
+   "delivered": true,
+   "issue": 188,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@98d85af21e742ccf7975e0b76905e6d05cfb96a6/videos/ce-20261216-1095-wheelbarrow.mp4",
+   "seconds": 44.2,
+   "problem": null,
+   "brightness": 133
   },
   {
    "topic": "doorbell",
