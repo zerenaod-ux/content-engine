@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26T04:03:42.770155+00:00",
+  "checked_at": "2026-12-26T04:04:52.568667+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -2742,6 +2742,54 @@
     {
       "tag": "ce-20261216-1095-wheelbarrow",
       "title": "Why a Wheelbarrow Makes Bricks Feel Light",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-long-20261223-1731",
+      "title": "How a Sewing Machine Works, Plus 4 More \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-long-20261225-1722",
+      "title": "How a Bike Brake Works, Plus 4 More \u2699\ufe0f",
       "platforms": {
         "youtube": [
           {
