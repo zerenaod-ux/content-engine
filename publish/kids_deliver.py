@@ -84,6 +84,9 @@ def main(pages, now=None):
         tmp = Path(tempfile.mkdtemp()); mp4, tl = tmp / f'{ep}.mp4', tmp / 'timeline.json'
         download(assets[f'{ep}.mp4'], mp4); download(assets['timeline.json'], tl)
         t = json.loads(tl.read_text()); dur, problem = check(mp4, float(t['seconds']))
+        # 2026-12-26: GitHub refuses a file over 100 MB on gh-pages. ep008's first film was 109.75 MB; the push failed, the job crashed and
+        # tried again every run, in front of every later film. Now such a film is recorded as a problem and the queue moves on.
+        if not problem and mp4.stat().st_size > 98 * 1048576: problem = 'the film is %.1f MB; the review site takes at most 100 MB' % (mp4.stat().st_size / 1048576)
         if problem:
             queue['done'][r['tag_name']] = {'problem': problem}; save(videos, queue, f'kids deliver: {r["tag_name"]} failed checks')
             print(r['tag_name'], 'NOT delivered:', problem); continue
