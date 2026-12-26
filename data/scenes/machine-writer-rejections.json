@@ -612,5 +612,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: AttributeError: module 'studio_lib.hb' has no attribute 'hook_link' [in your code, line 30 (function draw): hb.hook_link(s,(-0.6,0,Z),(0.6,0,Z),.12,.12,.04,hb.MID,y=0.0,tip_cut=0.35)]",
     "prompt_version": "foundry-v4",
     "at": "2026-12-26T11:06:11+00:00"
+  },
+  {
+    "idea": "cabinet push latch",
+    "reason": "No acceptable machine after 5 tries. Last problem: at least three of beats 1-6 must show a measurable movement in state(); found 2",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-26T11:12:01+00:00"
   }
 ]
