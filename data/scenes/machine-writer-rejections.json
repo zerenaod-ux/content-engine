@@ -588,5 +588,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: AttributeError: 'Scene' object has no attribute 'rotate' [in your code, line 67 (function draw): s.rotate((0,1,0),rot,origin=(0,0,2.5))]",
     "prompt_version": "foundry-v4",
     "at": "2026-12-26T07:50:47+00:00"
+  },
+  {
+    "idea": "sliding drawer ball slide",
+    "reason": "No acceptable machine after 5 tries. Last problem: draw() reads bx before it is certainly assigned (line 78): assign bx=0.0 at the top of the function, before any if/for",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-26T07:54:53+00:00"
   }
 ]
