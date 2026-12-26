@@ -594,5 +594,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: draw() reads bx before it is certainly assigned (line 78): assign bx=0.0 at the top of the function, before any if/for",
     "prompt_version": "foundry-v4",
     "at": "2026-12-26T07:54:53+00:00"
+  },
+  {
+    "idea": "paper clip binder clip",
+    "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 0: none). Not visible: spring, handle, jaw, cover, hinge. Make those parts large, in front, and skipped by draw() when named in hidden",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-26T08:15:04+00:00"
   }
 ]
