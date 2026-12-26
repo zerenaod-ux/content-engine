@@ -318,19 +318,6 @@
    "brightness": 112
   },
   {
-   "topic": "roller_blind",
-   "tag": "ce-20261216-1045-rollerblind",
-   "title": "Why a Roller Blind Stops Where You Let Go",
-   "topic_key": "roller-blind-3d",
-   "batch": "20 new build-style films, owner 2026-12-16",
-   "radar": {
-    "category": "kitchen and home",
-    "score": 1099,
-    "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
-    "date": "2026-12-20"
-   }
-  },
-  {
    "topic": "bottle_opener",
    "tag": "ce-20261216-1060-bottleopener",
    "title": "Why a Bottle Opener Needs That Little Lip",
@@ -404,23 +391,24 @@
    }
   },
   {
-   "topic": "phone_buzz",
-   "tag": "ce-20261216-1040-phonebuzz",
-   "title": "Why a Lopsided Weight Makes Your Phone Buzz",
-   "topic_key": "phone-buzz-3d",
+   "topic": "mech_pencil",
+   "tag": "ce-20261216-1050-mechpencil",
+   "title": "Why Pencil Lead Never Slips Back In",
+   "topic_key": "mech-pencil-3d",
    "batch": "20 new build-style films, owner 2026-12-16",
    "radar": {
     "category": "desk and office",
     "score": 739,
     "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
     "date": "2026-12-20"
-   }
+   },
+   "order_note": "2026-12-26: moved before phone_buzz, so the queue can go on after doorbell (phone_buzz uses top_down, still inside 5 films of thermos at that point)."
   },
   {
-   "topic": "mech_pencil",
-   "tag": "ce-20261216-1050-mechpencil",
-   "title": "Why Pencil Lead Never Slips Back In",
-   "topic_key": "mech-pencil-3d",
+   "topic": "phone_buzz",
+   "tag": "ce-20261216-1040-phonebuzz",
+   "title": "Why a Lopsided Weight Makes Your Phone Buzz",
+   "topic_key": "phone-buzz-3d",
    "batch": "20 new build-style films, owner 2026-12-16",
    "radar": {
     "category": "desk and office",
@@ -468,6 +456,20 @@
     "date": "2026-12-20"
    },
    "order_note": "2026-12-24: moved to the end of the queue. Its look check was refused (run 51477168578: brightness 56 against the line 115 and colour saturation 5 against 12, at +2.0 stops), so the scene needs new colours first. Left in place it would also sit 5 films before wheelbarrow, which uses the same visual idea (slow_motion), now that pocket_knife is made."
+  },
+  {
+   "topic": "roller_blind",
+   "tag": "ce-20261216-1045-rollerblind",
+   "title": "Why a Roller Blind Stops Where You Let Go",
+   "topic_key": "roller-blind-3d",
+   "batch": "20 new build-style films, owner 2026-12-16",
+   "radar": {
+    "category": "kitchen and home",
+    "score": 1099,
+    "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
+    "date": "2026-12-20"
+   },
+   "order_note": "2026-12-26: moved to the end, next to scissors. Its look check was refused on Dec 24 (run 51617746282: colour saturation 10 against the line 12, bright but washed out). The scene needs colour first."
   }
  ],
  "radar_note": "2026-12-20 (How It Ticks demand radar, idea A6, shelfmade-dashboard systems/howitticks/stations/ideas/demand_radar.py): films not yet rendered are ordered by their category's median YouTube VIEWS on 3D-era Shorts (published from Dec 9, at least 3 days old; era median 1099 over 15 Shorts). Car and road 1199 (7 Shorts, median 1228) first; desk and office 739 (3 Shorts, median 499) and doors and locks 778 (1 Short, deadbolt 137) last. Films being re-rendered (rerender) keep their place. Each film carries its \"radar\" score. Limits: 1 to 7 Shorts per category; posting hour and title also move views."
