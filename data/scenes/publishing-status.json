@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-26T21:58:46.852282+00:00",
+  "checked_at": "2026-12-26T22:46:14.056663+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
     "youtube": {
-      "returned_posts": 59,
+      "returned_posts": 60,
       "statuses": {
         "error": 6,
-        "sent": 53
+        "sent": 54
       }
     },
     "instagram": {
@@ -2529,8 +2529,8 @@
       "platforms": {
         "youtube": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "sent",
+            "due": "2026-12-26T22:30:23.000Z"
           }
         ],
         "instagram": [
