@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26T07:17:01.602398+00:00",
+  "checked_at": "2026-12-26T10:13:39.275807+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -2840,10 +2840,10 @@
         "source_updated_at": "2026-12-26T03:03:13.194Z"
       },
       "tiktok": {
-        "views": 214.0,
-        "reactions": 3.0,
+        "views": 440.0,
+        "reactions": 9.0,
         "reported_posts": 5,
-        "source_updated_at": "2026-12-23T01:27:49.993Z"
+        "source_updated_at": "2026-12-26T08:01:02.884Z"
       }
     },
     "scope": "recent 20 published posts",
