@@ -195,23 +195,35 @@ def update(t):
     cam.location = camp; tgt.location = look; cam.data.lens = lens
 
 
+def wide_shot(t, bp, dp):
+    """The game shot follows the racer and keeps the light in the picture, as close as both allow (2026-12-26, after the first full film:
+    the fixed wide shot stood 12 m back, the friends were small and a third of the picture was plain grass)."""
+    k = BT.order[BT.at(t)['action']]
+    if k < BT.order['dot_arrive']: lo = hi = bp.x; left = 2.8         # Bea's round (the bus is long)
+    elif k < BT.order['last_game']: lo = hi = dp.x; left = 1.6        # Dot's round
+    else: lo = min(bp.x, dp.x); hi = max(bp.x, dp.x); left = 2.8      # the last race: both
+    lo = max(-9., min(lo, .2)) - left; hi = min(8., max(hi, 2.6)) + 2.0
+    cx = (lo + hi) / 2; dist = max(7.5, (hi - lo) / 2 / .6)           # lens 30 on a 36 mm sensor: half the width is 0.6 of the distance
+    return Vector((cx, -2.6 - dist, 1.7 + dist * .07)), Vector((cx, -2.4, 1.35)), 30
+
+
 def shot(name, t, u, gp, bp, dp):
     push = ss(u)
     if name == 'geary': return Vector((gp.x + .8, -4.7 + .25 * push, 1.3)), Vector((gp.x, gp.y, .95)), 40
     if name == 'light': return Vector((LX - .9, -7.6 + .4 * push, 3.0)), Vector((LX - .75, LY, 2.75)), 40
     if name == 'gl': return Vector((1.9, -8.2 + .3 * push, 2.2)), Vector((1.75, -1.2, 2.0)), 30
-    if name == 'wide': return Vector((-1.0, -14.5, 3.0)), Vector((-1.0, -2.2, 1.75)), 27
+    if name == 'wide': return wide_shot(t, bp, dp)
     if name == 'down': return Vector((-14.5 + .5 * push, -9.5, 2.6)), Vector((-1.5, -2.7, 1.45)), 30
     if name == 'bea': return Vector((bp.x + 3.9, -7.4, 1.75)), Vector((bp.x + .7, BEA_Y, 1.0)), 34
     if name == 'dot': return Vector((dp.x + .9, -7.9 + .3 * push, 1.35)), Vector((dp.x, dp.y, .72)), 42
     if name == 'finish': return Vector((8.4, -10.0, 2.3)), Vector((4.4, -2.9, 1.25)), 30
-    if name == 'dance': return Vector((3.9, -12.0, 2.5)), Vector((3.9, -2.0, 1.7)), 28
+    if name == 'dance': return Vector((4.9, -10.2, 2.3)), Vector((4.9, -2.4, 1.4)), 30   # closer (was 12 m back, lens 28): the friends were small in the first film
     if name == 'ducks': return Vector((-1.7, -9.9 + .3 * push, 1.25)), Vector((-1.8, -2.6, .45)), 42   # Geary whole in the picture (was cut at the edge, look check Dec 26)
-    if name == 'duckwide': return Vector((-3.6, -13.5, 2.8)), Vector((-3.6, -2.5, 1.5)), 27
+    if name == 'duckwide': return Vector((-3.3, -11.6, 2.4)), Vector((-3.3, -2.5, 1.3)), 28   # closer, same reason
     if name == 'party':
-        ang = math.radians(-97 + 14 * u); c = Vector((3.2, -2.2, 0))
-        return c + Vector((11.5 * math.cos(ang), 11.5 * math.sin(ang), 2.4)), c + Vector((0, 0, 1.7)), 27
-    return Vector((-1.0, -14.5, 3.0)), Vector((-1.0, -2.2, 1.75)), 27
+        ang = math.radians(-97 + 14 * u); c = Vector((4.5, -2.4, 0))
+        return c + Vector((9.6 * math.cos(ang), 9.6 * math.sin(ang), 2.3)), c + Vector((0, 0, 1.5)), 28
+    return wide_shot(t, bp, dp)
 
 
 G.render(sc, tl, update)
