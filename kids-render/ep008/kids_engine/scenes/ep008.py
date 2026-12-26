@@ -40,7 +40,7 @@ for r in range(2):
 for nm, x, col in (('start', START_X, G.SKY), ('finish', FINISH_X, (1., .25, .3))):
     G.cyl(f'{nm}_post', (x, -1.0, 1.0), .06, 2.0, G.toy(f'{nm}_postm', G.CREAM, .5))
     G.box(f'{nm}_flag', (x + .42, -1.0, 1.72), (.8, .05, .5), G.toy(f'{nm}_flagm', col, .4, .4), .03, 0)
-W_START = S.Word('w_start', 'START', G.hexcol('#1E6FD9'), .42); W_FINISH = S.Word('w_finish', 'FINISH', (.9, .12, .2), .42)
+W_START = S.Word('w_start', 'START', G.hexcol('#1E6FD9'), .42); W_FINISH = S.Word('w_finish', 'FINISH', (.7, .0, .06), .5)   # darker and bigger: the first look check (Dec 26) showed it washed out to pale pink
 W_STOP = S.Word('w_stop', 'STOP', (.95, .08, .06), .8); W_GO = S.Word('w_go', 'GO', (.05, .7, .15), .8); W_SLOW = S.Word('w_slow', 'SLOW', (.95, .62, .02), .8)
 NUM = [S.Word(f'w_n{k}', str(k + 1), (.03, .12, .55), .5) for k in range(5)]
 DUCKS = [S.Duck(k, 1.5 if k == 0 else 1.0) for k in range(5)]
@@ -206,7 +206,7 @@ def shot(name, t, u, gp, bp, dp):
     if name == 'dot': return Vector((dp.x + .9, -7.9 + .3 * push, 1.35)), Vector((dp.x, dp.y, .72)), 42
     if name == 'finish': return Vector((8.4, -10.0, 2.3)), Vector((4.4, -2.9, 1.25)), 30
     if name == 'dance': return Vector((3.9, -12.0, 2.5)), Vector((3.9, -2.0, 1.7)), 28
-    if name == 'ducks': return Vector((-2.2, -9.4 + .3 * push, 1.25)), Vector((-2.3, -2.6, .4)), 42
+    if name == 'ducks': return Vector((-1.7, -9.9 + .3 * push, 1.25)), Vector((-1.8, -2.6, .45)), 42   # Geary whole in the picture (was cut at the edge, look check Dec 26)
     if name == 'duckwide': return Vector((-3.6, -13.5, 2.8)), Vector((-3.6, -2.5, 1.5)), 27
     if name == 'party':
         ang = math.radians(-97 + 14 * u); c = Vector((3.2, -2.2, 0))
