@@ -2180,7 +2180,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261216-1090-clothespin/51850997490-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261216-1095-wheelbarrow",
+   "title": "Why a Wheelbarrow Makes Bricks Feel Light",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@98d85af21e742ccf7975e0b76905e6d05cfb96a6/videos/ce-20261216-1095-wheelbarrow.mp4",
+   "folder": "saved",
+   "issue_number": 188,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/188",
+   "reviewed_at": "2026-12-26T04:03:08.265725+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261216-1095-wheelbarrow/51893948355-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-25T21:33:01.744471+00:00"
+ "updated_at": "2026-12-26T04:03:08.265725+00:00"
 }
