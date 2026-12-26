@@ -76,7 +76,13 @@ jobs:
             wget -q --tries=3 --waitretry=20 "$u" -O $F && break || { echo "download failed from $u"; rm -f $F; sleep 20; }
           done
           test -s $F && tar xf $F && rm $F
-      - run: sudo rm -f /var/lib/man-db/auto-update; timeout 300 sudo apt-get update -qq; timeout 600 sudo apt-get install -y -qq --no-install-recommends ffmpeg libxi6 libxrender1 libxkbcommon0 libgl1 libegl1 libsm6 libxext6 libxxf86vm1 libxfixes3 >/dev/null
+      - name: System packages (three tries; one hung apt-get cost part 12 of ep008 on 2026-12-26, exit 124)
+        run: |
+          sudo rm -f /var/lib/man-db/auto-update
+          for n in 1 2 3; do
+            if timeout 300 sudo apt-get update -qq && timeout 400 sudo apt-get install -y -qq --no-install-recommends ffmpeg libxi6 libxrender1 libxkbcommon0 libgl1 libegl1 libsm6 libxext6 libxxf86vm1 libxfixes3 >/dev/null; then exit 0; fi
+            echo "apt try $n failed"; sleep 20
+          done; exit 1
       - name: Render this job's frames on CPU (on twos), same steps as geary-town kids-film-cpu
         working-directory: kids-render/${{ needs.plan.outputs.ep }}
         env: {TIMELINE: timeline.json, OUT: fr, SAMPLES: '${{ needs.plan.outputs.samples }}', SCALE: '${{ needs.plan.outputs.scale }}', STEP: '2', FR: '${{ needs.plan.outputs.frames }}'}
