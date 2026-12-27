@@ -1,0 +1,25 @@
+name: phone-alert
+# 2026-12-27 (phase 1, "never lose a day"): the phone alarm for Geary Town. The Geary repo is private and holds no phone
+# topic, so its status job writes ONE small file here (data/alerts/geary.json: title, text, key) when a rule is broken,
+# and this job sends it to the phone. The file must never hold anything private: this repo is public.
+on:
+  push:
+    branches: [main]
+    paths: ['data/alerts/*.json']
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          [ -z "$NTFY_TOPIC" ] && { echo "no NTFY_TOPIC"; exit 0; }
+          for f in $(git diff --name-only HEAD~1 HEAD -- 'data/alerts/*.json'); do
+            [ -f "$f" ] || continue
+            T=$(python3 -c "import json,sys;print(str(json.load(open(sys.argv[1])).get('title','Studio alert'))[:80])" "$f")
+            B=$(python3 -c "import json,sys;print(str(json.load(open(sys.argv[1])).get('text',''))[:400])" "$f")
+            curl -s -H "Title: $T" -H "Tags: warning" -d "$B" "https://ntfy.sh/$NTFY_TOPIC" >/dev/null && echo "phone alert sent for $f"
+          done
