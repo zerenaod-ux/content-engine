@@ -102,6 +102,21 @@
   },
   "kids-ep008-52007902604": {
    "problem": "the film is 109.8 MB; the review site takes at most 100 MB. Not deleted: the release is kept. A second render with a closer camera and a size cap replaces it (2026-12-26)."
+  },
+  "kids-ep008-52035042454": {
+   "tag": "ce-20261226-1925-gearyep008",
+   "issue": 189,
+   "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261226-1925-gearyep008.mp4",
+   "shorts": [
+    "https://zerenaod-ux.github.io/content-engine/videos/ce-20261226-1925-gearyep008-short1.mp4",
+    "https://zerenaod-ux.github.io/content-engine/videos/ce-20261226-1925-gearyep008-short2.mp4",
+    "https://zerenaod-ux.github.io/content-engine/videos/ce-20261226-1925-gearyep008-short3.mp4",
+    "https://zerenaod-ux.github.io/content-engine/videos/ce-20261226-1925-gearyep008-short4.mp4",
+    "https://zerenaod-ux.github.io/content-engine/videos/ce-20261226-1925-gearyep008-short5.mp4",
+    "https://zerenaod-ux.github.io/content-engine/videos/ce-20261226-1925-gearyep008-short6.mp4",
+    "https://zerenaod-ux.github.io/content-engine/videos/ce-20261226-1925-gearyep008-short7.mp4",
+    "https://zerenaod-ux.github.io/content-engine/videos/ce-20261226-1925-gearyep008-short8.mp4"
+   ]
   }
  }
 }
