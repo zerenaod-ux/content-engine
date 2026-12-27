@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T17:43:57.255995+00:00",
+  "checked_at": "2026-12-27T17:45:07.952698+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -2903,6 +2903,30 @@
           {
             "status": "scheduled",
             "due": "2026-12-30T02:30:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-long-20261227-1704",
+      "title": "How a Door Closer Works, Plus 4 More \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ]
       }
