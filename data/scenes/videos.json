@@ -4504,5 +4504,38 @@
   "source_release": "ht3d-mech_pencil-52092136675",
   "voice": "andrew",
   "voice_hz": 122.1
+ },
+ {
+  "date": "2026-12-27",
+  "tag": "ce-20261227-1050-gearyep009",
+  "title": "Hide and Seek! 🙈 Where Is Dot? Peekaboo Game for Toddlers",
+  "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261227-1050-gearyep009.mp4",
+  "shorts": [
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261227-1050-gearyep009-short1.mp4",
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261227-1050-gearyep009-short2.mp4",
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261227-1050-gearyep009-short3.mp4",
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261227-1050-gearyep009-short4.mp4",
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261227-1050-gearyep009-short5.mp4",
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261227-1050-gearyep009-short6.mp4",
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261227-1050-gearyep009-short7.mp4",
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261227-1050-gearyep009-short8.mp4"
+  ],
+  "topic": "Geary Town kids episode: Where Is Dot?",
+  "topic_key": "geary-ep009",
+  "channel": "geary-town",
+  "generation_origin": "claude-3d-blender",
+  "production_evidence": null,
+  "seconds": 508.2,
+  "source_release": "kids-ep009-52133229128",
+  "short_titles": [
+   "Hi! Can I hide first? | Hide and Seek! 🙈 Where Is Dot? Peekaboo Game for Toddlers",
+   "Can you see Dot? Where is Dot? | Hide and Seek! 🙈 Where Is Dot? Peekaboo Game for Toddlers",
+   "Look at the bridge. Where is Dot? | Hide and Seek! 🙈 Where Is Dot? Peekaboo Game for Toddlers",
+   "Hee hee! Where is Dot now? | Hide and Seek! 🙈 Where Is Dot? Peekaboo Game for Toddlers",
+   "Hide and seek? I want to hide! | Hide and Seek! 🙈 Where Is Dot? Peekaboo Game for Toddlers",
+   "No Bea here. Where is Bea? | Hide and Seek! 🙈 Where Is Dot? Peekaboo Game for Toddlers",
+   "Geary zooms away. Where did he go? | Hide and Seek! 🙈 Where Is Dot? Peekaboo Game for Toddlers",
+   "Look at Dot. Where is Dot now? | Hide and Seek! 🙈 Where Is Dot? Peekaboo Game for Toddlers"
+  ]
  }
 ]
