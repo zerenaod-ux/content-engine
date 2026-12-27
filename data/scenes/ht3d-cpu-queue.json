@@ -429,7 +429,14 @@
     "score": 739,
     "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
     "date": "2026-12-20"
-   }
+   },
+   "checked_release": "ht3d-phone_buzz-52113933331",
+   "delivered": true,
+   "issue": 194,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@313ff2c4472f53ba30e331a2fe9dd42d579bcfb9/videos/ce-20261216-1040-phonebuzz.mp4",
+   "seconds": 48.2,
+   "problem": null,
+   "brightness": 130
   },
   {
    "topic": "fountain_pen",

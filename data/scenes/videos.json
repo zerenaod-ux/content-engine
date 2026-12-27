@@ -4560,5 +4560,20 @@
   "source_run": "52142148001",
   "media_commit": "5f388e8b7be18243f6e7fd3c6bd4ffc5985d0d58",
   "owner_approved": false
+ },
+ {
+  "date": "2026-12-16",
+  "tag": "ce-20261216-1040-phonebuzz",
+  "title": "Why a Lopsided Weight Makes Your Phone Buzz",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@313ff2c4472f53ba30e331a2fe9dd42d579bcfb9/videos/ce-20261216-1040-phonebuzz.mp4",
+  "topic": "Why a Lopsided Weight Makes Your Phone Buzz (3D)",
+  "topic_key": "phone-buzz-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-phone_buzz-52113933331",
+  "voice": "andrew",
+  "voice_hz": 128.0
  }
 ]
