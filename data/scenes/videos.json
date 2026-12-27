@@ -4537,5 +4537,28 @@
    "Geary zooms away. Where did he go? | Hide and Seek! 🙈 Where Is Dot? Peekaboo Game for Toddlers",
    "Look at Dot. Where is Dot now? | Hide and Seek! 🙈 Where Is Dot? Peekaboo Game for Toddlers"
   ]
+ },
+ {
+  "date": "2026-12-27",
+  "tag": "ce-long-20261227-1704",
+  "title": "How a Door Closer Works, Plus 4 More ⚙️",
+  "topic": "compilation",
+  "mechanism": "compilation",
+  "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-long-20261227-1704.mp4",
+  "kind": "long",
+  "format": "compilation",
+  "duration": 245.3,
+  "chapters": [
+   "ce-20261214-1906",
+   "ce-20261214-1826",
+   "ce-20261214-2005",
+   "ce-20261216-1015-spinningtop",
+   "ce-20261214-1807-cuckooclock"
+  ],
+  "description": "How a Door Closer Works, Plus 4 More.\n\n0:00 Intro\n0:06 How a Sewing Machine Ties Every Stitch\n0:49 Why a Heavy Door Never Slams Shut\n1:36 Why Roller Coasters Clack Uphill\n2:22 Why a Spinning Top Refuses to Fall\n3:10 How Two Tiny Bellows Make a Cuckoo Sing\n\nEvery chapter is a short we already published, explained with a simplified animated model.",
+  "thumbnail": "https://zerenaod-ux.github.io/content-engine/videos/ce-long-20261227-1704.jpg",
+  "source_run": "52142148001",
+  "media_commit": "5f388e8b7be18243f6e7fd3c6bd4ffc5985d0d58",
+  "owner_approved": false
  }
 ]
