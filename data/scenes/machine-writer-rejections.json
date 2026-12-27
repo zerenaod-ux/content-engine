@@ -630,5 +630,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: ZeroDivisionError: float division by zero [in your code, line 50 (function draw): P.gear(s,(0,0,Z),ARM_R,0,ang,0.15,hb.sh(hb.BRASS,1.1),y=0.0,tip=0.12,root=0.14,hub=0.05,holes=0,hole_r=0.0,mark=False)]",
     "prompt_version": "foundry-v4",
     "at": "2026-12-27T11:43:32+00:00"
+  },
+  {
+    "idea": "vise screw jaw",
+    "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 2: fixed_jaw, handle). Not visible: screw_jaw, rivets, bolts. Make those parts large, in front, and skipped by draw() when named in hidden",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-27T11:56:06+00:00"
   }
 ]
