@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T20:38:24.434032+00:00",
+  "checked_at": "2026-12-27T22:13:03.700315+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -2910,6 +2910,30 @@
     {
       "tag": "ce-long-20261227-1704",
       "title": "How a Door Closer Works, Plus 4 More \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261216-1040-phonebuzz",
+      "title": "Why a Lopsided Weight Makes Your Phone Buzz",
       "platforms": {
         "youtube": [
           {
