@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T17:28:25.366915+00:00",
+  "checked_at": "2026-12-27T17:42:02.593692+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -2838,6 +2838,30 @@
     {
       "tag": "ce-20261227-1050-gearyep009",
       "title": "Hide and Seek! \ud83d\ude48 Where Is Dot? Peekaboo Game for Toddlers",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261216-1030-doorbell",
+      "title": "Why a Doorbell Says Ding and Then Dong",
       "platforms": {
         "youtube": [
           {
