@@ -2232,7 +2232,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261226-1925-gearyep008/52041340018-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261227-1050-gearyep009",
+   "title": "Hide and Seek! 🙈 Where Is Dot? Peekaboo Game for Toddlers",
+   "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261227-1050-gearyep009.mp4",
+   "folder": "saved",
+   "issue_number": 192,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/192",
+   "reviewed_at": "2026-12-27T17:27:54.388464+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261227-1050-gearyep009/52144937433-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-27T02:00:23.072922+00:00"
+ "updated_at": "2026-12-27T17:27:54.388464+00:00"
 }
