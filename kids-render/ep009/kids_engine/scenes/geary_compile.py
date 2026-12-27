@@ -25,6 +25,9 @@ class Sign:
         self.b = G.text3d(name + '_edge', text, G.mat(name + 'e', (1, 1, 1), .4, emit=.25), size=size, depth=.04)
         try: self.b.data.offset = .045 * size / .62
         except Exception: pass
+        for o in (self.f, self.b):                           # a floating word throws no shadow (on the local preview of count2 the numbers
+            try: o.visible_shadow = False                    # left a dark blob on the tree trunk behind them, 2026-12-26)
+            except Exception: pass
         self.f.scale = self.b.scale = (0, 0, 0)
 
     def show(self, s, where, camp):

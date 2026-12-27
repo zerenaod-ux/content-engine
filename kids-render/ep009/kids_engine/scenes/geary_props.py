@@ -17,7 +17,9 @@ Hiding: prop.hide(how, actor, toward_x) returns a dict
 Measures are metres; x runs left to right, y runs away from the viewer, z is up."""
 import math
 
-PEEK_SHARE = .3       # a hidden friend shows about a third of its width past the edge, seen from straight in front (less when the camera stands
+PEEK_SHARE = .42      # a hidden friend shows about four tenths of its width past the edge, seen from straight in front: for Dot that is the end of
+                      # his blade, one track and ONE EYE (at 0.3 only the blade end and a track showed, too little for a toddler; local preview
+                      # Dec 26). Less shows when the camera stands
                       # nearer the middle of the stage: the planner lets the hider peek out on the side AWAY from the middle), so a child can find it
 
 

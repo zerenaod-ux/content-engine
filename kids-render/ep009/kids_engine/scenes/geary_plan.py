@@ -7,6 +7,7 @@ THE STAGE LANGUAGE (one small JSON file per episode: kids_engine/scenes/<episode
   {"place": "park",                       a place from geary_props.PLACES (its props and named spots come with it)
    "start": {"geary": "home", "dot": "off_left", "bea": "off_back"},      where each friend is before the first beat
    "props": {"box": [1.4, 2.7]},          optional: move a prop
+   "spots": {"watch": [8.3, -0.5]},       optional: more named spots for this episode (x, y in metres)
    "beats": {"<beat action>": {"do": ["<cue>", ...], "shot": "<shot>"}, ...}}    beats with nothing to say are left out
 
   A cue is a short sentence: WHO, WHAT, and sometimes WHERE.
@@ -16,6 +17,8 @@ THE STAGE LANGUAGE (one small JSON file per episode: kids_engine/scenes/<episode
                                    the friend's size, with a little bit left showing so a child can find it
     bea hide behind bush too_big   a friend that cannot fit must say too_big (that is the joke); the checker refuses it otherwise
     dot peek                       show a bit more from the hiding place       dot pop_up     come out: found!
+    dot peek little                lean out part of the way: for the beat that asks "can you see Dot?" (a hider behind a prop shows
+                                   only a sliver from where the camera stands; the dry run asks for this cue when too little shows)
     geary seek tree                the seeker rolls to the prop and looks at it
     geary cover_eyes / open_eyes   eyes covered until open_eyes (a friend with covered eyes cannot go anywhere)
     geary count 5                  numbers 1 to 5 pop up over the friend, each as its word is said
@@ -50,6 +53,9 @@ ADV = {'A': .632, 'B': .534, 'C': .561, 'D': .582, 'E': .527, 'F': .526, 'G': .5
 WORD_H = .68
 WORD_COLS = [(.03, .15, .65), (.75, .03, .05), (.42, .06, .6), (.75, .03, .35), (.9, .32, 0.), (.03, .45, .1)]
 SENSOR = 36.; ASPECT = 9 / 16
+PEEK_LITTLE = .55   # how much of a full peek "peek little" is
+LOW = .9      # a wide row of friends leaves room above and below: they stand this low in the allowed height (1 = on its bottom line), so the
+              # spare is sky and houses, not road (2026-12-26: with the row in the middle, the bottom 35% of the last shot was plain road)
 
 
 def ss(x): x = max(0., min(1., x)); return x * x * (3 - 2 * x)
@@ -164,6 +170,7 @@ def fit(points, lens, az=0., el=math.radians(7), mh=.84, mv=.8, dmin=4.2, ymax=-
         d = max([dmin] + [abs(a) / (mh * th) - c for a, b, c in q] + [abs(b) / (mv * tv) - c for a, b, c in q])
         sx = [a / (d + c) for a, b, c in q]; sy = [b / (d + c) for a, b, c in q]
         ca = (max(sx) + min(sx)) / 2 * d; cb = (max(sy) + min(sy)) / 2 * d
+        cb = max(cb, (min(sy) + LOW * mv * tv) * d)          # room to spare up and down: the feet go near the bottom, the spare goes to the sky
         L = [L[i] + r[i] * ca + u[i] * cb for i in range(3)]
     q = [(dot((p[0] - L[0], p[1] - L[1], p[2] - L[2]), r), dot((p[0] - L[0], p[1] - L[1], p[2] - L[2]), u), dot((p[0] - L[0], p[1] - L[1], p[2] - L[2]), f)) for p in points]
     d = max([dmin] + [abs(a) / (mh * th) - c for a, b, c in q] + [abs(b) / (mv * tv) - c for a, b, c in q])   # the last word: far enough for the look point just chosen
@@ -248,14 +255,16 @@ def parse_cue(cue):
 
 
 def count_onsets(beat, n, fps=24):
-    """When each of the last n spoken words of a counting beat starts, read from the mouth curve (a pause between numbers closes the mouth).
-    Falls back to equal steps over the spoken part."""
-    m = beat.get('mouth') or []; on = []; quiet = 3
-    for i, v in enumerate(m):
-        if v > .15:
-            if quiet >= 3: on.append(beat['start'] + i / fps)
-            quiet = 0
-        else: quiet += 1
+    """When each of the last n spoken words of a counting beat starts, read from the mouth curve (the voice dips between the numbers).
+    Falls back to equal steps over the spoken part when fewer than n words are found."""
+    m = beat.get('mouth') or []; on = []
+    for i in range(len(m) - 1):                              # a valley in the loudness, then a rise of 0.15 or more within 3 frames = a new word
+        if (i == 0 or m[i] <= m[i - 1]) and m[i] <= m[i + 1]:
+            for j in range(i + 1, min(i + 4, len(m))):
+                if m[j] - m[i] >= .15:
+                    if not on or j - on[-1] >= 5: on.append(j)
+                    break
+    on = [beat['start'] + j / fps for j in on]
     if len(on) >= n: return on[-n:]
     v = beat.get('voice_end', beat['end']) - beat['start']
     return [beat['start'] + .1 + k * v / n for k in range(n)]
@@ -336,9 +345,10 @@ class Plan:
             else: obs.append(('circle', o.pos[0], o.pos[1], o.spec['r']))
         return obs
 
-    def _look(self, pr, tr):
+    def _look(self, pr, tr, nearest=False):
         """Where a seeker stands to look at a prop: on the side nearer the middle of the stage (a hider peeks out on the other side), unless something is there."""
         side = -1. if self.place['centre_x'] >= pr.x else 1.; best = None
+        if nearest: side = -1. if tr.pos[0] > pr.x else 1.      # nobody hides behind it: stand on the side the seeker comes from, not across the front
         for sd in (side, -side):
             q = pr.look_spot(tr.spec, sd)
             if best is None: best = q
@@ -433,7 +443,8 @@ class Plan:
             if not an: raise ValueError('%s is not hiding anywhere' % w[0])
             named.append(an['prop']); log = tr.hide_log[-1]; sp = an['spot']
             if v == 'peek':
-                goal = (sp[0] + an['peek'][0], sp[1] + an['peek'][1]); lift = an['peek'][2]
+                k = PEEK_LITTLE if 'little' in w[2:] else 1.   # "dot peek little": lean out part of the way (for the question "can you see Dot?")
+                goal = (sp[0] + an['peek'][0] * k, sp[1] + an['peek'][1] * k); lift = an['peek'][2] * k
             else:
                 goal = an['out'] or sp; lift = an.get('pop', 0.); fl['hop'] = max(fl.get('hop', 0), 2)
             t1 = b['start'] + .3; an.setdefault('_exit', (an['exit'], an['jump']))
@@ -448,7 +459,8 @@ class Plan:
         elif v == 'seek':
             if len(w) != 3 or w[2] not in self.props: raise ValueError('write: %s seek <prop>' % w[0])
             pr = self.props[w[2]]
-            _, mid = self._travel(i, b, tr, self._look(pr, tr), delay=delay); tr.rest.append((mid, ('seek', w[2]))); named.append(w[2])
+            behind = any(o.anchor and o.anchor.get('prop') == w[2] and o.anchor.get('how') == 'behind' for o in self.tracks.values())
+            _, mid = self._travel(i, b, tr, self._look(pr, tr, nearest=not behind), delay=delay); tr.rest.append((mid, ('seek', w[2]))); named.append(w[2])
         elif v == 'cover_eyes': tr.covered = True; tr.eyes.append((b['start'] + .1, 1.))
         elif v == 'open_eyes': tr.covered = False; tr.eyes.append((b['start'] + .05, 0.))
         elif v == 'count':
@@ -502,7 +514,7 @@ class Plan:
                     t = b['start'] + (b['end'] - b['start']) * (k + .5) / 6; st = self.state(t)
                     for who in self.tracks:
                         hs = self.hide_state(who, t)
-                        if who in s['names'] or (hs and hs[3] in ('hidden', 'peek', 'peek!')): continue
+                        if who in s['names'] or (hs and hs[3] in ('hidden', 'peek', 'peek!') and hs[1] != 'on_top'): continue   # on top of a prop = in plain sight
                         if .08 < self.in_picture(who, st) < .9: cuts[who] = cuts.get(who, 0) + 1
                 worst = max(cuts, key=cuts.get) if cuts and max(cuts.values()) >= 2 else None      # cut for a third of the beat or more
                 if worst is None: break
@@ -600,12 +612,16 @@ class Plan:
         return out
 
     def subject_points(self, shot, t, actors, words):
-        pts = []
-        for n in shot['names']:
+        pts = []; names = list(shot['names'])
+        for w in self.tracks:                                # a friend who peeks out of a hiding place the shot shows is in the picture, whole
+            hs = self.hide_state(w, t)                       # (2026-12-26: the bus peeking past the barn was cut by the frame edge)
+            if hs and hs[3] in ('peek', 'peek!') and (hs[0] in names or w in names): names += [hs[0], '+' + w]
+        for n in names:
             if n in self.tracks:
                 hs = self.hide_state(n, t)
-                if hs and hs[3] in ('hidden', 'peek', 'peek!') and hs[0] not in shot['names']: n = hs[0]
+                if hs and hs[3] in ('hidden', 'peek', 'peek!') and hs[0] not in names: n = hs[0]
                 elif hs and hs[3] in ('hidden', 'peek', 'peek!') and hs[1] != 'on_top': continue
+            n = n.lstrip('+')
             if n in self.tracks:
                 a = actors[n]; sp = ACTORS[n]
                 if sp.get('long'):
