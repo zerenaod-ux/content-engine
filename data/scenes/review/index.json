@@ -2258,7 +2258,20 @@
    "ready_for_future_publish": true,
    "record": "saved/ce-20261216-1030-doorbell/52146598462-1.json",
    "history": []
+  },
+  {
+   "tag": "ce-20261216-1050-mechpencil",
+   "title": "Why Pencil Lead Never Slips Back In",
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@73cfa33c80b6d89acc7845a77ea9c84a5609dc5f/videos/ce-20261216-1050-mechpencil.mp4",
+   "folder": "saved",
+   "issue_number": 191,
+   "issue_url": "https://github.com/zerenaod-ux/content-engine/issues/191",
+   "reviewed_at": "2026-12-27T17:43:20.338505+00:00",
+   "publishing_enabled": false,
+   "ready_for_future_publish": true,
+   "record": "saved/ce-20261216-1050-mechpencil/52146755528-1.json",
+   "history": []
   }
  ],
- "updated_at": "2026-12-27T17:41:45.364905+00:00"
+ "updated_at": "2026-12-27T17:43:20.338505+00:00"
 }
