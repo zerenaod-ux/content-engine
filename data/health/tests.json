@@ -1,9 +1,9 @@
 {
- "when_utc": "2026-12-27T17:42:49Z",
+ "when_utc": "2026-12-27T23:45:58Z",
  "python": "3.11",
  "ok": true,
- "tests": 520,
- "passed": 519,
+ "tests": 521,
+ "passed": 520,
  "skipped": 0,
  "known_red": 1,
  "new_red": [],
@@ -14,8 +14,8 @@
  "plain_look_only": [
   "tests/studio/test_machine_specs.py"
  ],
- "run": "52145737071",
- "commit": "03a9079",
+ "run": "52188892395",
+ "commit": "d81c753",
  "last_full": {
   "when_utc": "2026-12-26T17:18:51Z",
   "ok": true,
