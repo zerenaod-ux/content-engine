@@ -636,5 +636,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 2: fixed_jaw, handle). Not visible: screw_jaw, rivets, bolts. Make those parts large, in front, and skipped by draw() when named in hidden",
     "prompt_version": "foundry-v4",
     "at": "2026-12-27T11:56:06+00:00"
+  },
+  {
+    "idea": "spinning top gyroscope",
+    "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 1: base). Not visible: cover, axle, disk, rim, spokes, bearing. Make those parts large, in front, and skipped by draw() when named in hidden",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-27T12:08:36+00:00"
   }
 ]
