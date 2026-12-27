@@ -1,0 +1,29 @@
+name: kids-render-repair
+# 2026-12-27 (phase 1, "never lose a day"): when a Geary Town picture render ends with failed parts, the failed parts
+# are started again by themselves, at most twice. On Dec 26 part 12 of ep008 failed on a hung install step and the
+# episode waited until a person started it again (run 51977218538). After the third failed attempt the run is left
+# red and this job prints KIDS RENDER BROKEN. Switch: repo variable KIDS_RENDER_SELF_RETRY=off.
+on:
+  workflow_run:
+    workflows: [kids-render-public]
+    types: [completed]
+permissions:
+  actions: write
+  contents: read
+jobs:
+  repair:
+    if: ${{ github.event.workflow_run.conclusion == 'failure' && vars.KIDS_RENDER_SELF_RETRY != 'off' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN: ${{ github.event.workflow_run.id }}
+      ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+    steps:
+      - run: |
+          if [ "$ATTEMPT" -lt 3 ]; then
+            gh run rerun "$RUN" --failed && echo "SELF RETRY: kids-render-public run $RUN attempt $ATTEMPT failed, its failed parts are started again"
+          else
+            echo "KIDS RENDER BROKEN: run $RUN failed $ATTEMPT times, not retried again"; exit 1
+          fi
