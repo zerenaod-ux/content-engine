@@ -409,7 +409,14 @@
     "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
     "date": "2026-12-20"
    },
-   "order_note": "2026-12-26: moved before phone_buzz, so the queue can go on after doorbell (phone_buzz uses top_down, still inside 5 films of thermos at that point)."
+   "order_note": "2026-12-26: moved before phone_buzz, so the queue can go on after doorbell (phone_buzz uses top_down, still inside 5 films of thermos at that point).",
+   "checked_release": "ht3d-mech_pencil-52092136675",
+   "delivered": true,
+   "issue": 191,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@73cfa33c80b6d89acc7845a77ea9c84a5609dc5f/videos/ce-20261216-1050-mechpencil.mp4",
+   "seconds": 46.1,
+   "problem": null,
+   "brightness": 129
   },
   {
    "topic": "phone_buzz",

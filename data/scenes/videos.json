@@ -4489,5 +4489,20 @@
   "source_release": "ht3d-doorbell-52045721424",
   "voice": "andrew",
   "voice_hz": 124.5
+ },
+ {
+  "date": "2026-12-16",
+  "tag": "ce-20261216-1050-mechpencil",
+  "title": "Why Pencil Lead Never Slips Back In",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@73cfa33c80b6d89acc7845a77ea9c84a5609dc5f/videos/ce-20261216-1050-mechpencil.mp4",
+  "topic": "Why Pencil Lead Never Slips Back In (3D)",
+  "topic_key": "mech-pencil-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-mech_pencil-52092136675",
+  "voice": "andrew",
+  "voice_hz": 122.1
  }
 ]
