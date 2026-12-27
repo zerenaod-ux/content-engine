@@ -4474,5 +4474,20 @@
    "One more time. Red means? | Red Light, Green Light! 🚦 Stop and Go Game for Toddlers",
    "Everybody stops. Good listening! | Red Light, Green Light! 🚦 Stop and Go Game for Toddlers"
   ]
+ },
+ {
+  "date": "2026-12-16",
+  "tag": "ce-20261216-1030-doorbell",
+  "title": "Why a Doorbell Says Ding and Then Dong",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@6f5953d6c117984c9cbc8ed0d5fef397b01b2584/videos/ce-20261216-1030-doorbell.mp4",
+  "topic": "Why a Doorbell Says Ding and Then Dong (3D)",
+  "topic_key": "doorbell-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-doorbell-52045721424",
+  "voice": "andrew",
+  "voice_hz": 124.5
  }
 ]
