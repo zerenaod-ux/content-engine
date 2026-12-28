@@ -4319,7 +4319,10 @@
   "thumbnail": "https://zerenaod-ux.github.io/content-engine/videos/ce-long-20261223-1731.jpg",
   "source_run": "51395243662",
   "media_commit": "6dd211dd1c15d9a1b6dde44469d42ef27c343fd5",
-  "owner_approved": false
+  "owner_approved": false,
+  "voice": "andrew",
+  "voice_hz": 121.2,
+  "voice_note": "marked by hand 2026-12-28 from the pages file, median pitch of the whole file"
  },
  {
   "date": "2026-12-16",
@@ -4402,7 +4405,10 @@
   "thumbnail": "https://zerenaod-ux.github.io/content-engine/videos/ce-long-20261225-1722.jpg",
   "source_run": "51821202022",
   "media_commit": "3aa8533be007d13b62fb249314e1a1d28c64f426",
-  "owner_approved": false
+  "owner_approved": false,
+  "voice": "andrew",
+  "voice_hz": 119.4,
+  "voice_note": "marked by hand 2026-12-28 from the pages file, median pitch of the whole file"
  },
  {
   "date": "2026-12-25",
@@ -4559,7 +4565,10 @@
   "thumbnail": "https://zerenaod-ux.github.io/content-engine/videos/ce-long-20261227-1704.jpg",
   "source_run": "52142148001",
   "media_commit": "5f388e8b7be18243f6e7fd3c6bd4ffc5985d0d58",
-  "owner_approved": false
+  "owner_approved": false,
+  "voice": "andrew",
+  "voice_hz": 118.5,
+  "voice_note": "marked by hand 2026-12-28 from the pages file, median pitch of the whole file"
  },
  {
   "date": "2026-12-16",

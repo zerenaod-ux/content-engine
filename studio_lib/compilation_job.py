@@ -9,6 +9,17 @@ os.environ.setdefault('SOURCE_RUN',os.environ.get('GITHUB_RUN_ID','0'))
 from studio_lib.cinema.deliver import api,get,put_file,REPO,RUN,TOKEN
 import urllib.request
 
+
+def voice_mark_of(mp4,duration):
+ """('andrew', hz) when the file's median voice pitch was measured at or under the Andrew line, else (None, hz or None)."""
+ try:
+  import sys as _s;_s.path.insert(0,str(Path(__file__).resolve().parents[1]/'publish'))
+  import ht3d_voice_gate as g
+  hz=g.median_pitch(mp4,[(0,float(duration))])
+ except Exception as e:
+  print('VOICE MARK: pitch not measured:',str(e)[:120],flush=True);return None,None
+ return ('andrew',round(hz,1)) if hz and hz<=g.ANDREW_MAX_HZ else (None,round(hz,1) if hz else None)
+
 def _read(p,d):
  try:return json.loads(Path(p).read_text())
  except Exception:return d
@@ -94,8 +105,15 @@ def main():
  thumb=None
  if (out.parent/'thumbnail.jpg').is_file():
   thumb='https://zerenaod-ux.github.io/content-engine/videos/'+tag+'.jpg'
+ # 2026-12-28: a NEW full video never got its voice mark, so the YouTube booker (shelfmade-dashboard tools/yt_ht.py, "HOLD FULL ...
+ # voice is unmarked") held every one since Dec 23: 3 approved full videos sat unbooked although their files measure 121.2, 119.4
+ # and 118.5 Hz (metric: median voice pitch of the whole file; Andrew is at or under 160). Marked only when really measured.
+ _vm=voice_mark_of(out,plan.get('duration') or 0)
+ print('VOICE MARK full video:',_vm,flush=True)
  def merge(rows):
   if not any(v.get('tag')==tag for v in rows):rows.append({'date':run['created_at'][:10],'tag':tag,'title':title,'topic':'compilation','mechanism':'compilation','video':url,'kind':'long','format':'compilation','duration':plan['duration'],'chapters':[c['tag'] for c in plan['chapters']],'description':plan['description'],'thumbnail':thumb,'source_run':RUN,'media_commit':sha,'owner_approved':False})
+  for v in rows:
+   if v.get('tag')==tag and _vm[0] and not v.get('voice'):v.update(voice=_vm[0],voice_hz=_vm[1])
   return rows
  put_file('data/scenes/videos.json',b'','main',merge)
  marker='compilation-source-run: '+RUN
