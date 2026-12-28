@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-28T02:47:16.606458+00:00",
+  "checked_at": "2026-12-28T02:52:38.916495+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -19,9 +19,9 @@
       }
     },
     "tiktok": {
-      "returned_posts": 63,
+      "returned_posts": 64,
       "statuses": {
-        "scheduled": 5,
+        "scheduled": 6,
         "sent": 58
       }
     }
@@ -2877,8 +2877,8 @@
         ],
         "tiktok": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2026-12-31T02:30:00.000Z"
           }
         ]
       }
