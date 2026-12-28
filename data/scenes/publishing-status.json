@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-28T17:52:36.208380+00:00",
+  "checked_at": "2026-12-28T21:38:09.580079+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
     "youtube": {
-      "returned_posts": 62,
+      "returned_posts": 63,
       "statuses": {
         "error": 6,
-        "sent": 56
+        "sent": 57
       }
     },
     "instagram": {
@@ -2972,8 +2972,8 @@
     "available": true,
     "platforms": {
       "youtube": {
-        "views": 3581.0,
-        "reactions": 63.0,
+        "views": 3316.0,
+        "reactions": 58.0,
         "reported_posts": 10,
         "source_updated_at": "2026-12-27T22:23:11.217Z"
       },
