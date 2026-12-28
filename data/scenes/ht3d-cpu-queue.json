@@ -491,6 +491,14 @@
     "date": "2026-12-20"
    },
    "order_note": "2026-12-26: moved to the end, next to scissors. Its look check was refused on Dec 24 (run 51617746282: colour saturation 10 against the line 12, bright but washed out). The scene needs colour first."
+  },
+  {
+   "topic": "light_switch",
+   "tag": "ce-20261227-1850-lightswitch",
+   "title": "Why a Light Switch Snaps",
+   "topic_key": "light-switch-3d",
+   "batch": "first film made from ready parts (shelfmade-dashboard ht3d_parts.py, ht3d_compile.py), 2026-12-27",
+   "order_note": "2026-12-27: look-only run 52195732452 passed (brightness 135, colour 16, viewer check 9 of 10). Looked at all 8 frames: reads as a switch; the machine is about half the picture width in the first beat, still a lot of floor."
   }
  ],
  "radar_note": "2026-12-20 (How It Ticks demand radar, idea A6, shelfmade-dashboard systems/howitticks/stations/ideas/demand_radar.py): films not yet rendered are ordered by their category's median YouTube VIEWS on 3D-era Shorts (published from Dec 9, at least 3 days old; era median 1099 over 15 Shorts). Car and road 1199 (7 Shorts, median 1228) first; desk and office 739 (3 Shorts, median 499) and doors and locks 778 (1 Short, deadbolt 137) last. Films being re-rendered (rerender) keep their place. Each film carries its \"radar\" score. Limits: 1 to 7 Shorts per category; posting hour and title also move views."
