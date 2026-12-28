@@ -666,5 +666,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 1: frame). Not visible: brace, bit, handle, cover, screw, pin. Make those parts large, in front, and skipped by draw() when named in hidden",
     "prompt_version": "foundry-v4",
     "at": "2026-12-28T08:10:27+00:00"
+  },
+  {
+    "idea": "keyring split ring",
+    "reason": "No acceptable machine after 5 tries. Last problem: AttributeError: 'Scene' object has no attribute 'edge' [in your code, line 36 (function draw): s.edge([p1,p2],hb.RED,thick=0.02)]",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-28T13:22:48+00:00"
   }
 ]
