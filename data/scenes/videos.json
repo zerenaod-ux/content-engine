@@ -4584,5 +4584,20 @@
   "source_release": "ht3d-phone_buzz-52113933331",
   "voice": "andrew",
   "voice_hz": 128.0
+ },
+ {
+  "date": "2026-12-16",
+  "tag": "ce-20261216-1085-desklamp",
+  "title": "Why a Desk Lamp Stays Where You Leave It",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@032de13c12112487fb1a02e03804e5288d297406/videos/ce-20261216-1085-desklamp.mp4",
+  "topic": "Why a Desk Lamp Stays Where You Leave It (3D)",
+  "topic_key": "desk-lamp-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-desk_lamp-52372991342",
+  "voice": "andrew",
+  "voice_hz": 125.0
  }
 ]
