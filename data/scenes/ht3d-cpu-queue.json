@@ -504,7 +504,14 @@
     "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
     "date": "2026-12-20"
    },
-   "order_note": "2026-12-26: moved to the end, next to scissors. Its look check was refused on Dec 24 (run 51617746282: colour saturation 10 against the line 12, bright but washed out). The scene needs colour first."
+   "order_note": "2026-12-26: moved to the end, next to scissors. Its look check was refused on Dec 24 (run 51617746282: colour saturation 10 against the line 12, bright but washed out). The scene needs colour first.",
+   "checked_release": "ht3d-roller_blind-52460258298",
+   "delivered": true,
+   "issue": 197,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@e05b0edc5387d737ccceb3294ff28c6399c286b8/videos/ce-20261216-1045-rollerblind.mp4",
+   "seconds": 48.4,
+   "problem": null,
+   "brightness": 140
   },
   {
    "topic": "light_switch",

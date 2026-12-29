@@ -4614,5 +4614,20 @@
   "source_release": "ht3d-scissors-52405472103",
   "voice": "andrew",
   "voice_hz": 124.0
+ },
+ {
+  "date": "2026-12-16",
+  "tag": "ce-20261216-1045-rollerblind",
+  "title": "Why a Roller Blind Stops Where You Let Go",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@e05b0edc5387d737ccceb3294ff28c6399c286b8/videos/ce-20261216-1045-rollerblind.mp4",
+  "topic": "Why a Roller Blind Stops Where You Let Go (3D)",
+  "topic_key": "roller-blind-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-roller_blind-52460258298",
+  "voice": "andrew",
+  "voice_hz": 120.3
  }
 ]
