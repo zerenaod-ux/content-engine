@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-29T04:45:02.560895+00:00",
+  "checked_at": "2026-12-29T04:45:38.038835+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -2951,6 +2951,30 @@
           {
             "status": "scheduled",
             "due": "2026-12-31T00:00:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261216-1035-scissors",
+      "title": "Why Scissors Cut Harder Near the Hinge",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ]
       }
