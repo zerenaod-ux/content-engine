@@ -4599,5 +4599,20 @@
   "source_release": "ht3d-desk_lamp-52372991342",
   "voice": "andrew",
   "voice_hz": 125.0
+ },
+ {
+  "date": "2026-12-16",
+  "tag": "ce-20261216-1035-scissors",
+  "title": "Why Scissors Cut Harder Near the Hinge",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@cf5d127d67129063b44c07e106ca73d5eb23110f/videos/ce-20261216-1035-scissors.mp4",
+  "topic": "Why Scissors Cut Harder Near the Hinge (3D)",
+  "topic_key": "scissors-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-scissors-52405472103",
+  "voice": "andrew",
+  "voice_hz": 124.0
  }
 ]

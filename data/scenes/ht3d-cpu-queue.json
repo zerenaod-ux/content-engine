@@ -483,7 +483,14 @@
     "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
     "date": "2026-12-20"
    },
-   "order_note": "2026-12-24: moved to the end of the queue. Its look check was refused (run 51477168578: brightness 56 against the line 115 and colour saturation 5 against 12, at +2.0 stops), so the scene needs new colours first. Left in place it would also sit 5 films before wheelbarrow, which uses the same visual idea (slow_motion), now that pocket_knife is made."
+   "order_note": "2026-12-24: moved to the end of the queue. Its look check was refused (run 51477168578: brightness 56 against the line 115 and colour saturation 5 against 12, at +2.0 stops), so the scene needs new colours first. Left in place it would also sit 5 films before wheelbarrow, which uses the same visual idea (slow_motion), now that pocket_knife is made.",
+   "checked_release": "ht3d-scissors-52405472103",
+   "delivered": true,
+   "issue": 196,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@cf5d127d67129063b44c07e106ca73d5eb23110f/videos/ce-20261216-1035-scissors.mp4",
+   "seconds": 51.6,
+   "problem": null,
+   "brightness": 131
   },
   {
    "topic": "roller_blind",
