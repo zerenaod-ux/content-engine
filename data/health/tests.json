@@ -1,5 +1,5 @@
 {
- "when_utc": "2026-12-28T21:58:28Z",
+ "when_utc": "2026-12-29T19:16:42Z",
  "python": "3.11",
  "ok": true,
  "tests": 525,
@@ -12,11 +12,11 @@
  "not_run": [],
  "full": true,
  "plain_look_only": [],
- "run": "52390532770",
- "commit": "53c3f2a",
+ "run": "52590894657",
+ "commit": "c3b3d67",
  "last_full": {
-  "when_utc": "2026-12-28T21:58:28Z",
+  "when_utc": "2026-12-29T19:16:42Z",
   "ok": true,
-  "run": "52390532770"
+  "run": "52590894657"
  }
 }
