@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-29T17:22:21.359438+00:00",
+  "checked_at": "2026-12-29T20:14:23.253126+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
     "youtube": {
-      "returned_posts": 65,
+      "returned_posts": 66,
       "statuses": {
         "error": 6,
-        "sent": 59
+        "sent": 60
       }
     },
     "instagram": {
@@ -2673,8 +2673,8 @@
       "platforms": {
         "youtube": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "sent",
+            "due": "2026-12-29T18:30:35.000Z"
           }
         ],
         "instagram": [
@@ -3002,6 +3002,30 @@
           }
         ]
       }
+    },
+    {
+      "tag": "ce-long-20261229-1815",
+      "title": "How a Wind-Up Car Works, Plus 4 More \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
     }
   ],
   "timezone": "America/Chicago",
@@ -3020,9 +3044,9 @@
     "available": true,
     "platforms": {
       "youtube": {
-        "views": 3812.0,
+        "views": 3813.0,
         "reactions": 61.0,
-        "reported_posts": 11,
+        "reported_posts": 12,
         "source_updated_at": "2026-12-29T03:54:10.938Z"
       },
       "instagram": {
@@ -3032,9 +3056,9 @@
         "source_updated_at": "2026-12-29T08:04:08.183Z"
       },
       "tiktok": {
-        "views": 624.0,
-        "reactions": 19.0,
-        "reported_posts": 5,
+        "views": 376.0,
+        "reactions": 6.0,
+        "reported_posts": 4,
         "source_updated_at": "2026-12-29T05:06:07.510Z"
       }
     },
