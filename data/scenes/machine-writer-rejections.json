@@ -720,5 +720,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: The art director rejected the look (looks like a tube cutter wheel: 3/10, detail and beauty: 4/10; 7 needed). Their notes: [\"Redesign model to accurately show tube cutter frame and sharp cutting wheel\", \"Increase model size in frame to reduce empty space\", \"Enhance material textures for realistic metal surfaces\"]. Rebuild the model so it is instantly recognisable as a real tube cutter wheel: true proportions, its signature shapes, many detailed ",
     "prompt_version": "foundry-v4",
     "at": "2026-12-30T08:50:20+00:00"
+  },
+  {
+    "idea": "hand saw set teeth",
+    "reason": "No acceptable machine after 5 tries. Last problem: draw() reads cx before it is certainly assigned (line 73): assign cx=0.0 at the top of the function, before any if/for",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-30T08:55:43+00:00"
   }
 ]
