@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-30T10:39:05.108961+00:00",
+  "checked_at": "2026-12-30T14:28:46.552463+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -3030,6 +3030,30 @@
     {
       "tag": "ce-20261229-2147-gearyep010",
       "title": "Hop, Hop, Hop! \ud83d\udd22 Count to Three with Dot | Counting Game for Toddlers",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261227-1850-lightswitch",
+      "title": "Why a Light Switch Snaps",
       "platforms": {
         "youtube": [
           {
