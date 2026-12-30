@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-30T15:53:46.091544+00:00",
+  "checked_at": "2026-12-30T16:00:32.439798+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -11,17 +11,17 @@
       }
     },
     "instagram": {
-      "returned_posts": 68,
+      "returned_posts": 69,
       "statuses": {
         "error": 4,
-        "scheduled": 5,
+        "scheduled": 6,
         "sent": 59
       }
     },
     "tiktok": {
-      "returned_posts": 67,
+      "returned_posts": 68,
       "statuses": {
-        "scheduled": 5,
+        "scheduled": 6,
         "sent": 62
       }
     }
@@ -2981,7 +2981,7 @@
     },
     {
       "tag": "ce-20261216-1045-rollerblind",
-      "title": "Why a Roller Blind Stops Where You Let Go",
+      "title": "Why a Roller Blind Stops Where You Stop",
       "platforms": {
         "youtube": [
           {
@@ -2991,14 +2991,14 @@
         ],
         "instagram": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2027-01-02T03:00:00.000Z"
           }
         ],
         "tiktok": [
           {
-            "status": "not_found_in_buffer",
-            "prior_owner_skip": false
+            "status": "scheduled",
+            "due": "2027-01-02T02:30:00.000Z"
           }
         ]
       }
