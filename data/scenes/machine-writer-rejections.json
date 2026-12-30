@@ -750,5 +750,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: Picture check failed; nothing was rendered: machine is built from too few facets/shades (281 faces, 140 shades; needs 250/170); use the rich parts library; machine is small in most shots (median fill 13%); frame it bigger",
     "prompt_version": "foundry-v4",
     "at": "2026-12-30T09:18:14+00:00"
+  },
+  {
+    "idea": "mechanical counter clicker",
+    "reason": "No acceptable machine after 5 tries. Last problem: at least three listed parts must clearly change the picture when hidden (found 1: housing). Not visible: wheel, lever, reset_knob, number_drum, cover. Make those parts large, in front, and skipped by draw() when named in hidden",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-30T12:03:42+00:00"
   }
 ]
