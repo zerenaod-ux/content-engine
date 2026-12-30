@@ -4687,5 +4687,20 @@
    "Which was the most hops? One, two or three? | Hop, Hop, Hop! 🔢 Count to Three with Dot | Counting Game for Toddlers",
    "Show me one finger. Now two. Now three! | Hop, Hop, Hop! 🔢 Count to Three with Dot | Counting Game for Toddlers"
   ]
+ },
+ {
+  "date": "2026-12-27",
+  "tag": "ce-20261227-1850-lightswitch",
+  "title": "Why a Light Switch Snaps",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@7ce77f559f2410062bd49d781ddc78e66277eb17/videos/ce-20261227-1850-lightswitch.mp4",
+  "topic": "Why a Light Switch Snaps (3D)",
+  "topic_key": "light-switch-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-light_switch-52653941153",
+  "voice": "andrew",
+  "voice_hz": 121.2
  }
 ]
