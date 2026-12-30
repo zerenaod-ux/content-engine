@@ -439,6 +439,22 @@
    "brightness": 130
   },
   {
+   "topic": "float_valve",
+   "tag": "ce-20261230-1004-floatvalve",
+   "title": "Why a Toilet Tank Stops Filling Itself",
+   "topic_key": "float-valve-3d",
+   "batch": "made from ready parts, script and scene by Claude, 2026-12-30",
+   "order_note": "2026-12-30: look-only run 52787313234 passed (brightness 144, colour 25, viewer check 9 of 10). Looked at all 8 frames: reads as a tank with a float ball on an arm, ball goes down on the flush; my score 6 of 10 (tank small in the wide shots)."
+  },
+  {
+   "topic": "soap_pump",
+   "tag": "ce-20261228-1014-soappump",
+   "title": "Why a Soap Pump Never Flows Backward",
+   "topic_key": "soap-pump-3d",
+   "batch": "made from ready parts, script and scene by Claude, 2026-12-28",
+   "order_note": "2026-12-30: look-only run 52786242550 passed (brightness 142, colour 24, viewer check 9 of 10). Looked at all 8 frames: a cutaway pump, parts joined, ball, ring and spring clear; my score 6 of 10 (a lot of table, sky pale, not blue; sky changed to clear blue after this run)."
+  },
+  {
    "topic": "fountain_pen",
    "tag": "ce-20261216-1080-fountainpen",
    "title": "Why a Fountain Pen Doesn't Flood the Page",
