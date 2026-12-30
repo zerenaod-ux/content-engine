@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-30T06:43:51.171942+00:00",
+  "checked_at": "2026-12-30T07:23:46.275760+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -3026,6 +3026,30 @@
           }
         ]
       }
+    },
+    {
+      "tag": "ce-20261229-2147-gearyep010",
+      "title": "Hop, Hop, Hop! \ud83d\udd22 Count to Three with Dot | Counting Game for Toddlers",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
     }
   ],
   "timezone": "America/Chicago",
@@ -3050,10 +3074,10 @@
         "source_updated_at": "2026-12-29T03:54:10.938Z"
       },
       "instagram": {
-        "views": 510.0,
+        "views": 644.0,
         "reactions": 1.0,
         "reported_posts": 5,
-        "source_updated_at": "2026-12-27T17:43:48.241Z"
+        "source_updated_at": "2026-12-30T07:04:16.208Z"
       },
       "tiktok": {
         "views": 271.0,
