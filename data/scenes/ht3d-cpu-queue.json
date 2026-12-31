@@ -444,7 +444,14 @@
    "title": "Why a Toilet Tank Stops Filling Itself",
    "topic_key": "float-valve-3d",
    "batch": "made from ready parts, script and scene by Claude, 2026-12-30",
-   "order_note": "2026-12-30: look-only run 52787313234 passed (brightness 144, colour 25, viewer check 9 of 10). Looked at all 8 frames: reads as a tank with a float ball on an arm, ball goes down on the flush; my score 6 of 10 (tank small in the wide shots)."
+   "order_note": "2026-12-30: look-only run 52787313234 passed (brightness 144, colour 25, viewer check 9 of 10). Looked at all 8 frames: reads as a tank with a float ball on an arm, ball goes down on the flush; my score 6 of 10 (tank small in the wide shots).",
+   "checked_release": "ht3d-float_valve-52797421700",
+   "delivered": true,
+   "issue": 201,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8a3ae92e8d55049b6e09267dd530c2295c8186cb/videos/ce-20261230-1004-floatvalve.mp4",
+   "seconds": 43.9,
+   "problem": null,
+   "brightness": 150
   },
   {
    "topic": "soap_pump",

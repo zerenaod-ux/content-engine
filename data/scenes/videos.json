@@ -4702,5 +4702,20 @@
   "source_release": "ht3d-light_switch-52653941153",
   "voice": "andrew",
   "voice_hz": 121.2
+ },
+ {
+  "date": "2026-12-30",
+  "tag": "ce-20261230-1004-floatvalve",
+  "title": "Why a Toilet Tank Stops Filling Itself",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@8a3ae92e8d55049b6e09267dd530c2295c8186cb/videos/ce-20261230-1004-floatvalve.mp4",
+  "topic": "Why a Toilet Tank Stops Filling Itself (3D)",
+  "topic_key": "float-valve-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-float_valve-52797421700",
+  "voice": "andrew",
+  "voice_hz": 123.1
  }
 ]
