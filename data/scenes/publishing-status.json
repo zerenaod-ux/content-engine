@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-30T23:43:05.679711+00:00",
+  "checked_at": "2026-12-31T01:04:56.715214+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -14,15 +14,16 @@
       "returned_posts": 69,
       "statuses": {
         "error": 4,
-        "scheduled": 6,
+        "scheduled": 5,
+        "sending": 1,
         "sent": 59
       }
     },
     "tiktok": {
       "returned_posts": 68,
       "statuses": {
-        "scheduled": 6,
-        "sent": 62
+        "scheduled": 5,
+        "sent": 63
       }
     }
   },
@@ -2943,13 +2944,13 @@
         ],
         "instagram": [
           {
-            "status": "scheduled",
+            "status": "sending",
             "due": "2026-12-31T01:00:00.000Z"
           }
         ],
         "tiktok": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2026-12-31T00:00:00.000Z"
           }
         ]
@@ -3074,6 +3075,30 @@
           }
         ]
       }
+    },
+    {
+      "tag": "ce-20261230-1004-floatvalve",
+      "title": "Why a Toilet Tank Stops Filling Itself",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
     }
   ],
   "timezone": "America/Chicago",
@@ -3098,16 +3123,16 @@
         "source_updated_at": "2026-12-30T09:52:06.338Z"
       },
       "instagram": {
-        "views": 511.0,
+        "views": 394.0,
         "reactions": 1.0,
-        "reported_posts": 4,
+        "reported_posts": 3,
         "source_updated_at": "2026-12-30T07:04:16.208Z"
       },
       "tiktok": {
         "views": 271.0,
         "reactions": 7.0,
-        "reported_posts": 4,
-        "source_updated_at": "2026-12-30T04:08:11.739Z"
+        "reported_posts": 5,
+        "source_updated_at": "2026-12-28T01:17:12.116Z"
       }
     },
     "scope": "recent 20 published posts",
