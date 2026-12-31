@@ -1,0 +1,560 @@
+{
+ "_about": "Stage words for ep011 (Up and Down! Climb the Hill with Dot). Language: top of geary_plan.py. Written by Claude 2026-12-31.",
+ "place": "park",
+ "start": {
+  "geary": "home",
+  "dot": "off_left",
+  "bea": "off_right"
+ },
+ "spots": {
+  "g_hill": [
+   6.9,
+   -0.5
+  ],
+  "d_hill": [
+   5.3,
+   -0.4
+  ],
+  "bea_mid": [
+   2.2,
+   0.0
+  ]
+ },
+ "beats": {
+  "open": {
+   "do": [
+    "geary wave"
+   ],
+   "shot": "close geary"
+  },
+  "rules1": {
+   "do": [
+    "geary hop 1"
+   ],
+   "shot": "close geary"
+  },
+  "rules2": {
+   "do": [
+    "geary hop 2"
+   ],
+   "shot": "close geary"
+  },
+  "dot_arrive": {
+   "do": [
+    "dot go home2"
+   ],
+   "shot": "dot"
+  },
+  "dot_hi": {
+   "do": [
+    "dot hop 2"
+   ],
+   "shot": "dot geary"
+  },
+  "yes_dot": {
+   "do": [
+    "geary wave"
+   ],
+   "shot": "geary dot"
+  },
+  "to_hill": {
+   "do": [
+    "geary go g_hill",
+    "dot go d_hill after 1.2"
+   ],
+   "shot": "geary dot hill"
+  },
+  "ready1": {
+   "do": [
+    "hill show"
+   ],
+   "shot": "geary dot hill"
+  },
+  "up1": {
+   "do": [
+    "dot hide on_top hill"
+   ],
+   "shot": "hill"
+  },
+  "ask_up1": {
+   "shot": "geary hill"
+  },
+  "ans_up1": {
+   "do": [
+    "geary cheer"
+   ],
+   "shot": "geary hill"
+  },
+  "dot_up1": {
+   "do": [
+    "dot peek"
+   ],
+   "shot": "hill"
+  },
+  "word_up1": {
+   "do": [
+    "word UP at hill"
+   ],
+   "shot": "hill"
+  },
+  "say_up1": {
+   "do": [
+    "word UP at hill"
+   ],
+   "shot": "geary hill"
+  },
+  "ready_d1": {
+   "do": [
+    "geary wave"
+   ],
+   "shot": "geary hill"
+  },
+  "down1": {
+   "do": [
+    "dot pop_up",
+    "dot go d_hill after 0.8"
+   ],
+   "shot": "dot hill"
+  },
+  "ask_d1": {
+   "shot": "geary dot"
+  },
+  "ans_d1": {
+   "do": [
+    "geary hop 1"
+   ],
+   "shot": "geary dot"
+  },
+  "word_d1": {
+   "do": [
+    "word DOWN at dot"
+   ],
+   "shot": "dot"
+  },
+  "say_d1": {
+   "do": [
+    "word DOWN at dot"
+   ],
+   "shot": "geary dot"
+  },
+  "to_box": {
+   "do": [
+    "dot hop 2"
+   ],
+   "shot": "geary dot"
+  },
+  "ready2": {
+   "do": [
+    "hill show"
+   ],
+   "shot": "geary dot hill"
+  },
+  "up2": {
+   "do": [
+    "dot hide on_top hill"
+   ],
+   "shot": "hill"
+  },
+  "ask_up2": {
+   "shot": "geary hill"
+  },
+  "ans_up2": {
+   "do": [
+    "geary cheer"
+   ],
+   "shot": "geary hill"
+  },
+  "word_up2": {
+   "do": [
+    "word UP at hill"
+   ],
+   "shot": "hill"
+  },
+  "box_giggle": {
+   "do": [
+    "dot peek"
+   ],
+   "shot": "hill"
+  },
+  "ready_d2": {
+   "do": [
+    "geary wave"
+   ],
+   "shot": "geary hill"
+  },
+  "down2": {
+   "do": [
+    "dot pop_up",
+    "dot go d_hill after 0.8"
+   ],
+   "shot": "dot hill"
+  },
+  "ask_d2": {
+   "shot": "geary dot"
+  },
+  "ans_d2": {
+   "do": [
+    "dot hop 1"
+   ],
+   "shot": "close dot"
+  },
+  "word_d2": {
+   "do": [
+    "word DOWN at dot"
+   ],
+   "shot": "dot"
+  },
+  "your_turn": {
+   "do": [
+    "geary go home",
+    "dot go home2 after 1.2"
+   ],
+   "shot": "geary"
+  },
+  "stand_up": {
+   "do": [
+    "geary face viewer",
+    "geary wave"
+   ],
+   "shot": "close geary"
+  },
+  "you_up": {
+   "do": [
+    "geary hop 2",
+    "word UP at geary"
+   ],
+   "shot": "close geary"
+  },
+  "you_down": {
+   "do": [
+    "geary shy",
+    "word DOWN at geary"
+   ],
+   "shot": "close geary"
+  },
+  "you_up2": {
+   "do": [
+    "geary hop 2",
+    "word UP at geary"
+   ],
+   "shot": "close geary"
+  },
+  "you_down2": {
+   "do": [
+    "geary shy",
+    "word DOWN at geary"
+   ],
+   "shot": "close geary"
+  },
+  "you_cheer": {
+   "do": [
+    "dot cheer"
+   ],
+   "shot": "geary dot"
+  },
+  "bea_arrive": {
+   "do": [
+    "bea go bea_mid"
+   ],
+   "shot": "bea"
+  },
+  "bea_hi": {
+   "do": [
+    "bea wave"
+   ],
+   "shot": "bea"
+  },
+  "tell_bea": {
+   "do": [
+    "dot face bea",
+    "dot hop 2"
+   ],
+   "shot": "dot geary"
+  },
+  "bea_wants": {
+   "do": [
+    "bea shy"
+   ],
+   "shot": "bea"
+  },
+  "geary_try": {
+   "do": [
+    "geary face bea",
+    "geary wave"
+   ],
+   "shot": "geary dot"
+  },
+  "bea_up": {
+   "do": [
+    "bea hop 1",
+    "word UP at bea"
+   ],
+   "shot": "bea"
+  },
+  "bea_down": {
+   "do": [
+    "word DOWN at bea"
+   ],
+   "shot": "bea"
+  },
+  "bea_happy": {
+   "do": [
+    "bea cheer"
+   ],
+   "shot": "bea"
+  },
+  "bea_again": {
+   "do": [
+    "bea hop 2"
+   ],
+   "shot": "bea"
+  },
+  "laugh": {
+   "do": [
+    "dot spin"
+   ],
+   "shot": "dot geary"
+  },
+  "game": {
+   "do": [
+    "geary face viewer",
+    "geary hop 1"
+   ],
+   "shot": "close geary"
+  },
+  "game_rule": {
+   "do": [
+    "geary wave"
+   ],
+   "shot": "close geary"
+  },
+  "g_setup": {
+   "do": [
+    "geary go g_hill",
+    "dot hide on_top hill after 2.0"
+   ],
+   "shot": "geary hill"
+  },
+  "ask_who_up": {
+   "shot": "geary hill"
+  },
+  "ans_who_up": {
+   "do": [
+    "word UP at hill"
+   ],
+   "shot": "geary hill"
+  },
+  "ask_who_down": {
+   "shot": "geary hill"
+  },
+  "ans_who_down": {
+   "do": [
+    "word DOWN at geary",
+    "dot peek"
+   ],
+   "shot": "geary hill"
+  },
+  "swap": {
+   "do": [
+    "geary wave"
+   ],
+   "shot": "geary hill"
+  },
+  "swap_move": {
+   "do": [
+    "dot pop_up",
+    "dot go d_hill after 0.6"
+   ],
+   "shot": "dot hill"
+  },
+  "swap_up": {
+   "do": [
+    "geary hide on_top hill"
+   ],
+   "shot": "hill"
+  },
+  "ask_swap": {
+   "shot": "dot hill"
+  },
+  "ans_swap": {
+   "do": [
+    "word UP at hill",
+    "dot hop 1"
+   ],
+   "shot": "dot hill"
+  },
+  "geary_view": {
+   "do": [
+    "geary peek"
+   ],
+   "shot": "hill"
+  },
+  "come_down": {
+   "do": [
+    "geary pop_up",
+    "geary go home after 0.8"
+   ],
+   "shot": "geary hill"
+  },
+  "good_eyes": {
+   "do": [
+    "geary cheer"
+   ],
+   "shot": "geary"
+  },
+  "big_idea": {
+   "do": [
+    "bea hop 1",
+    "dot go home2"
+   ],
+   "shot": "bea"
+  },
+  "yes_all": {
+   "do": [
+    "geary wave"
+   ],
+   "shot": "close geary"
+  },
+  "line_up": {
+   "do": [
+    "dot face viewer",
+    "bea face viewer",
+    "geary face viewer"
+   ],
+   "shot": "wide cast"
+  },
+  "ready_all": {
+   "do": [
+    "geary wave"
+   ],
+   "shot": "wide cast"
+  },
+  "all_up": {
+   "do": [
+    "geary hop 2",
+    "dot hop 2",
+    "bea hop 2"
+   ],
+   "shot": "wide cast"
+  },
+  "all_yay": {
+   "do": [
+    "dot cheer"
+   ],
+   "shot": "close dot"
+  },
+  "again": {
+   "do": [
+    "geary wave"
+   ],
+   "shot": "close geary"
+  },
+  "all_up2": {
+   "do": [
+    "geary hop 2",
+    "dot hop 2",
+    "bea hop 2"
+   ],
+   "shot": "wide cast"
+  },
+  "puff": {
+   "do": [
+    "bea shy"
+   ],
+   "shot": "bea"
+  },
+  "recap": {
+   "do": [
+    "geary face viewer"
+   ],
+   "shot": "geary dot"
+  },
+  "rec_up": {
+   "do": [
+    "word UP at hill"
+   ],
+   "shot": "pov hill"
+  },
+  "rec_down": {
+   "do": [
+    "word DOWN at geary"
+   ],
+   "shot": "geary"
+  },
+  "ask_sky": {
+   "shot": "close geary"
+  },
+  "ans_sky": {
+   "do": [
+    "geary hop 1"
+   ],
+   "shot": "close geary"
+  },
+  "ask_grass": {
+   "shot": "close dot"
+  },
+  "ans_grass": {
+   "do": [
+    "dot hop 1"
+   ],
+   "shot": "close dot"
+  },
+  "tip1": {
+   "do": [
+    "geary wave"
+   ],
+   "shot": "geary dot"
+  },
+  "tip2": {
+   "do": [
+    "bea hop 1"
+   ],
+   "shot": "bea"
+  },
+  "dance": {
+   "do": [
+    "geary dance",
+    "dot dance",
+    "bea dance"
+   ],
+   "shot": "wide cast"
+  },
+  "dance2": {
+   "do": [
+    "geary dance",
+    "dot dance",
+    "bea dance"
+   ],
+   "shot": "wide cast"
+  },
+  "party": {
+   "do": [
+    "confetti",
+    "geary dance",
+    "dot dance",
+    "bea dance"
+   ],
+   "shot": "wide cast"
+  },
+  "thanks": {
+   "do": [
+    "dot wave"
+   ],
+   "shot": "close dot"
+  },
+  "bye_bea": {
+   "do": [
+    "bea wave"
+   ],
+   "shot": "bea"
+  },
+  "bye": {
+   "do": [
+    "geary dance",
+    "dot dance",
+    "bea dance"
+   ],
+   "shot": "wide cast"
+  }
+ }
+}
