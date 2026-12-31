@@ -4717,5 +4717,30 @@
   "source_release": "ht3d-float_valve-52797421700",
   "voice": "andrew",
   "voice_hz": 123.1
+ },
+ {
+  "date": "2026-12-31",
+  "tag": "ce-long-20261231-1804",
+  "title": "How a Bottle Opener Works, Plus 4 More ⚙️",
+  "topic": "compilation",
+  "mechanism": "compilation",
+  "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-long-20261231-1804.mp4",
+  "kind": "long",
+  "format": "compilation",
+  "duration": 250.8,
+  "chapters": [
+   "ce-20261214-1906",
+   "ce-20261216-1060-bottleopener",
+   "ce-20261216-1095-wheelbarrow",
+   "ce-20261214-1826",
+   "ce-20261216-1065-pocketknife"
+  ],
+  "description": "How a Bottle Opener Works, Plus 4 More.\n\n0:00 Intro\n0:06 How a Sewing Machine Ties Every Stitch\n0:49 Why a Bottle Opener Needs That Little Lip\n1:38 Why a Wheelbarrow Makes Bricks Feel Light\n2:28 Why a Heavy Door Never Slams Shut\n3:13 Why a Pocket Knife Can't Snap Shut\n\nEvery chapter is a short we already published, explained with a simplified animated model.",
+  "thumbnail": "https://zerenaod-ux.github.io/content-engine/videos/ce-long-20261231-1804.jpg",
+  "source_run": "53013617113",
+  "media_commit": "58aa0e7f84b2f54044991d5c9b35a067e2613866",
+  "owner_approved": false,
+  "voice": "andrew",
+  "voice_hz": 120.3
  }
 ]
