@@ -4742,5 +4742,20 @@
   "owner_approved": false,
   "voice": "andrew",
   "voice_hz": 120.3
+ },
+ {
+  "date": "2026-12-28",
+  "tag": "ce-20261228-1014-soappump",
+  "title": "Why a Soap Pump Never Flows Backward",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@0036f7d825d55849bad76cafd433e3fc588537d8/videos/ce-20261228-1014-soappump.mp4",
+  "topic": "Why a Soap Pump Never Flows Backward (3D)",
+  "topic_key": "soap-pump-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-soap_pump-52993862485",
+  "voice": "andrew",
+  "voice_hz": 124.0
  }
 ]

@@ -459,7 +459,14 @@
    "title": "Why a Soap Pump Never Flows Backward",
    "topic_key": "soap-pump-3d",
    "batch": "made from ready parts, script and scene by Claude, 2026-12-28",
-   "order_note": "2026-12-30: look-only run 52786242550 passed (brightness 142, colour 24, viewer check 9 of 10). Looked at all 8 frames: a cutaway pump, parts joined, ball, ring and spring clear; my score 6 of 10 (a lot of table, sky pale, not blue; sky changed to clear blue after this run)."
+   "order_note": "2026-12-30: look-only run 52786242550 passed (brightness 142, colour 24, viewer check 9 of 10). Looked at all 8 frames: a cutaway pump, parts joined, ball, ring and spring clear; my score 6 of 10 (a lot of table, sky pale, not blue; sky changed to clear blue after this run).",
+   "checked_release": "ht3d-soap_pump-52993862485",
+   "delivered": true,
+   "issue": 203,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@0036f7d825d55849bad76cafd433e3fc588537d8/videos/ce-20261228-1014-soappump.mp4",
+   "seconds": 46.8,
+   "problem": null,
+   "brightness": 136
   },
   {
    "topic": "fountain_pen",
