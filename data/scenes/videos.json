@@ -4757,5 +4757,38 @@
   "source_release": "ht3d-soap_pump-52993862485",
   "voice": "andrew",
   "voice_hz": 124.0
+ },
+ {
+  "date": "2026-12-31",
+  "tag": "ce-20261231-1732-gearyep011",
+  "title": "Up and Down! ⬆️ Climb the Hill with Dot | Opposites for Toddlers",
+  "video": "https://zerenaod-ux.github.io/content-engine/videos/ce-20261231-1732-gearyep011.mp4",
+  "shorts": [
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261231-1732-gearyep011-short1.mp4",
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261231-1732-gearyep011-short2.mp4",
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261231-1732-gearyep011-short3.mp4",
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261231-1732-gearyep011-short4.mp4",
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261231-1732-gearyep011-short5.mp4",
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261231-1732-gearyep011-short6.mp4",
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261231-1732-gearyep011-short7.mp4",
+   "https://zerenaod-ux.github.io/content-engine/videos/ce-20261231-1732-gearyep011-short8.mp4"
+  ],
+  "topic": "Geary Town kids episode: Up & Down!",
+  "topic_key": "geary-ep011",
+  "channel": "geary-town",
+  "generation_origin": "claude-3d-blender",
+  "production_evidence": null,
+  "seconds": 487.0,
+  "source_release": "kids-ep011-53043993906",
+  "short_titles": [
+   "Where is Dot? Up or down? | Up and Down! ⬆️ Climb the Hill with Dot | Opposites for Toddlers",
+   "Where is Dot now? Up or down? | Up and Down! ⬆️ Climb the Hill with Dot | Opposites for Toddlers",
+   "Is Dot up? Or is Dot down? | Up and Down! ⬆️ Climb the Hill with Dot | Opposites for Toddlers",
+   "Stand up tall. Ready? | Up and Down! ⬆️ Climb the Hill with Dot | Opposites for Toddlers",
+   "Who is up on the hill? | Up and Down! ⬆️ Climb the Hill with Dot | Opposites for Toddlers",
+   "Now who is up? Do you know? | Up and Down! ⬆️ Climb the Hill with Dot | Opposites for Toddlers",
+   "Where is the sky? Up or down? | Up and Down! ⬆️ Climb the Hill with Dot | Opposites for Toddlers",
+   "Stairs go up. Slides go down! | Up and Down! ⬆️ Climb the Hill with Dot | Opposites for Toddlers"
+  ]
  }
 ]
