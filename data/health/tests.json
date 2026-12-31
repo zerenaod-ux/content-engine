@@ -1,5 +1,5 @@
 {
- "when_utc": "2026-12-30T19:02:39Z",
+ "when_utc": "2026-12-31T16:12:27Z",
  "python": "3.11",
  "ok": true,
  "tests": 525,
@@ -10,10 +10,12 @@
  "stale_list": [],
  "wrote_real_files": [],
  "not_run": [],
- "full": true,
- "plain_look_only": [],
- "run": "52814020899",
- "commit": "1c2b944",
+ "full": false,
+ "plain_look_only": [
+  "tests/studio/test_machine_specs.py"
+ ],
+ "run": "52995945722",
+ "commit": "75fafc4",
  "last_full": {
   "when_utc": "2026-12-30T19:02:39Z",
   "ok": true,
