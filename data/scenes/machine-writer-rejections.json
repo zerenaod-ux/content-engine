@@ -786,5 +786,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: draw() reads jaw_x before it is certainly assigned (line 67): assign jaw_x=0.0 at the top of the function, before any if/for",
     "prompt_version": "foundry-v4",
     "at": "2026-12-31T08:18:48+00:00"
+  },
+  {
+    "idea": "hand drill bevel gears",
+    "reason": "No acceptable machine after 5 tries. Last problem: name words collide with the existing machine hand_generator",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-31T08:23:01+00:00"
   }
 ]
