@@ -780,5 +780,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: AttributeError: module 'studio_lib.hb' has no attribute 'rivets' [in your code, line 32 (function draw): hb.rivets(s,[(x,0,z) for x in (-BASE_W/2+0.2,BASE_W/2-0.2) for z in (-BASE_W/2+0.2,BASE_W/2-0.2)],0.05,hb.BRASS)]",
     "prompt_version": "foundry-v4",
     "at": "2026-12-31T08:15:12+00:00"
+  },
+  {
+    "idea": "c-clamp screw",
+    "reason": "No acceptable machine after 5 tries. Last problem: draw() reads jaw_x before it is certainly assigned (line 67): assign jaw_x=0.0 at the top of the function, before any if/for",
+    "prompt_version": "foundry-v4",
+    "at": "2026-12-31T08:18:48+00:00"
   }
 ]
