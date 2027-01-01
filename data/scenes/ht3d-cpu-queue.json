@@ -564,6 +564,14 @@
    "seconds": 53.0,
    "problem": null,
    "brightness": 141
+  },
+  {
+   "topic": "kitchen_scale",
+   "tag": "ce-20270101-1006-kitchenscale",
+   "title": "Why a Kitchen Scale Needs No Battery",
+   "topic_key": "kitchen-scale-3d",
+   "batch": "made from ready parts, script and scene by Claude, 2027-01-01",
+   "order_note": "2027-01-01: look-only run 53175213679 passed the gates. Looked at all 8 frames: pan on a spring, rack, gear, long dark needle sweeping past six marks; my score 6.5 of 10. Opening put back to the whole view afterwards (seen in run 53162298226)."
   }
  ],
  "radar_note": "2026-12-20 (How It Ticks demand radar, idea A6, shelfmade-dashboard systems/howitticks/stations/ideas/demand_radar.py): films not yet rendered are ordered by their category's median YouTube VIEWS on 3D-era Shorts (published from Dec 9, at least 3 days old; era median 1099 over 15 Shorts). Car and road 1199 (7 Shorts, median 1228) first; desk and office 739 (3 Shorts, median 499) and doors and locks 778 (1 Short, deadbolt 137) last. Films being re-rendered (rerender) keep their place. Each film carries its \"radar\" score. Limits: 1 to 7 Shorts per category; posting hour and title also move views."
