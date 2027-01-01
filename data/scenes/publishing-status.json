@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T08:13:02.242445+00:00",
+  "checked_at": "2027-01-01T08:14:05.265153+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -11,17 +11,17 @@
       }
     },
     "instagram": {
-      "returned_posts": 70,
+      "returned_posts": 71,
       "statuses": {
         "error": 4,
-        "scheduled": 3,
+        "scheduled": 4,
         "sent": 63
       }
     },
     "tiktok": {
-      "returned_posts": 69,
+      "returned_posts": 70,
       "statuses": {
-        "scheduled": 3,
+        "scheduled": 4,
         "sent": 66
       }
     }
@@ -3102,6 +3102,78 @@
     {
       "tag": "ce-20261216-1080-fountainpen",
       "title": "Why a Fountain Pen Doesn't Flood the Page",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "scheduled",
+            "due": "2027-01-03T03:00:00.000Z"
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "scheduled",
+            "due": "2027-01-03T02:30:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-long-20261231-1804",
+      "title": "How a Bottle Opener Works, Plus 4 More \u2699\ufe0f",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261228-1014-soappump",
+      "title": "Why a Soap Pump Never Flows Backward",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261231-1732-gearyep011",
+      "title": "Up and Down! \u2b06\ufe0f Climb the Hill with Dot | Opposites for Toddlers",
       "platforms": {
         "youtube": [
           {
