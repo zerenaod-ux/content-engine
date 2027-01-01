@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T00:18:54.468205+00:00",
+  "checked_at": "2027-01-01T01:05:22.308472+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -14,7 +14,8 @@
       "returned_posts": 70,
       "statuses": {
         "error": 4,
-        "scheduled": 5,
+        "scheduled": 4,
+        "sending": 1,
         "sent": 61
       }
     },
@@ -2967,7 +2968,7 @@
         ],
         "instagram": [
           {
-            "status": "scheduled",
+            "status": "sending",
             "due": "2027-01-01T01:00:00.000Z"
           }
         ],
