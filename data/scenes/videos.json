@@ -4790,5 +4790,20 @@
    "Where is the sky? Up or down? | Up and Down! ⬆️ Climb the Hill with Dot | Opposites for Toddlers",
    "Stairs go up. Slides go down! | Up and Down! ⬆️ Climb the Hill with Dot | Opposites for Toddlers"
   ]
+ },
+ {
+  "date": "2026-12-16",
+  "tag": "ce-20261216-1080-fountainpen",
+  "title": "Why a Fountain Pen Doesn't Flood the Page",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@75b9bdf555d0bd5d3eff8844f2971cc4796a20ae/videos/ce-20261216-1080-fountainpen.mp4",
+  "topic": "Why a Fountain Pen Doesn't Flood the Page (3D)",
+  "topic_key": "fountain-pen-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-fountain_pen-53045933955",
+  "voice": "andrew",
+  "voice_hz": 127.0
  }
 ]

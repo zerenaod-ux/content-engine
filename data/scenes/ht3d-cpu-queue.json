@@ -479,7 +479,14 @@
     "score": 739,
     "metric": "views (median of 3D-era Shorts in the category, shrunk to era median 1099)",
     "date": "2026-12-20"
-   }
+   },
+   "checked_release": "ht3d-fountain_pen-53045933955",
+   "delivered": true,
+   "issue": 205,
+   "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@75b9bdf555d0bd5d3eff8844f2971cc4796a20ae/videos/ce-20261216-1080-fountainpen.mp4",
+   "seconds": 48.1,
+   "problem": null,
+   "brightness": 145
   },
   {
    "topic": "desk_lamp",
