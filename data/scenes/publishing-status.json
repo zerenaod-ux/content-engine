@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T08:12:03.436569+00:00",
+  "checked_at": "2027-01-01T08:12:49.686229+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -3095,6 +3095,30 @@
           {
             "status": "scheduled",
             "due": "2027-01-03T00:00:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "ce-20261216-1080-fountainpen",
+      "title": "Why a Fountain Pen Doesn't Flood the Page",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
           }
         ]
       }
