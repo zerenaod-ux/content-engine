@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T01:05:22.308472+00:00",
+  "checked_at": "2027-01-01T07:07:55.071545+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -14,16 +14,15 @@
       "returned_posts": 70,
       "statuses": {
         "error": 4,
-        "scheduled": 4,
-        "sending": 1,
-        "sent": 61
+        "scheduled": 3,
+        "sent": 63
       }
     },
     "tiktok": {
       "returned_posts": 69,
       "statuses": {
-        "scheduled": 4,
-        "sent": 65
+        "scheduled": 3,
+        "sent": 66
       }
     }
   },
@@ -1632,13 +1631,13 @@
         ],
         "instagram": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2027-01-01T03:00:00.000Z"
           }
         ],
         "tiktok": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2027-01-01T02:30:00.000Z"
           }
         ]
@@ -2968,7 +2967,7 @@
         ],
         "instagram": [
           {
-            "status": "sending",
+            "status": "sent",
             "due": "2027-01-01T01:00:00.000Z"
           }
         ],
@@ -3117,22 +3116,22 @@
     "available": true,
     "platforms": {
       "youtube": {
-        "views": 3759.0,
-        "reactions": 42.0,
-        "reported_posts": 13,
+        "views": 3340.0,
+        "reactions": 40.0,
+        "reported_posts": 12,
         "source_updated_at": "2026-12-31T16:10:04.045Z"
       },
       "instagram": {
-        "views": 1802.0,
-        "reactions": 8.0,
-        "reported_posts": 3,
-        "source_updated_at": "2026-12-31T06:04:28.893Z"
+        "views": 1966.0,
+        "reactions": 11.0,
+        "reported_posts": 4,
+        "source_updated_at": "2027-01-01T05:04:37.825Z"
       },
       "tiktok": {
-        "views": 509.0,
-        "reactions": 36.0,
+        "views": 487.0,
+        "reactions": 37.0,
         "reported_posts": 4,
-        "source_updated_at": "2026-12-29T04:45:56.349Z"
+        "source_updated_at": "2026-12-29T04:02:40.672Z"
       }
     },
     "scope": "recent 20 published posts",
