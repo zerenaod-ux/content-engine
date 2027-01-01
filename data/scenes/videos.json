@@ -4805,5 +4805,20 @@
   "source_release": "ht3d-fountain_pen-53045933955",
   "voice": "andrew",
   "voice_hz": 127.0
+ },
+ {
+  "date": "2027-01-01",
+  "tag": "ce-20270101-1006-kitchenscale",
+  "title": "Why a Kitchen Scale Needs No Battery",
+  "video": "https://cdn.jsdelivr.net/gh/zerenaod-ux/content-engine@88033bc58a3a9bc190cece654bd80b4e95947586/videos/ce-20270101-1006-kitchenscale.mp4",
+  "topic": "Why a Kitchen Scale Needs No Battery (3D)",
+  "topic_key": "kitchen-scale-3d",
+  "generation_origin": "claude-3d-blender-cpu",
+  "production_evidence": null,
+  "sound": "each part its own sound + title badge, no subtitles (free CPU render)",
+  "gpu_seconds": 0,
+  "source_release": "ht3d-kitchen_scale-53180767910",
+  "voice": "andrew",
+  "voice_hz": 116.8
  }
 ]
