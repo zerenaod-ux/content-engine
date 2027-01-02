@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T23:48:57.225826+00:00",
+  "checked_at": "2027-01-02T00:28:08.257744+00:00",
   "read_only": true,
   "complete": true,
   "platforms": {
@@ -21,8 +21,8 @@
     "tiktok": {
       "returned_posts": 71,
       "statuses": {
-        "scheduled": 5,
-        "sent": 66
+        "scheduled": 4,
+        "sent": 67
       }
     }
   },
@@ -3073,7 +3073,7 @@
         ],
         "tiktok": [
           {
-            "status": "scheduled",
+            "status": "sent",
             "due": "2027-01-02T00:00:00.000Z"
           }
         ]
@@ -3198,6 +3198,30 @@
           }
         ]
       }
+    },
+    {
+      "tag": "ce-20270101-1006-kitchenscale",
+      "title": "Why a Kitchen Scale Needs No Battery",
+      "platforms": {
+        "youtube": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "instagram": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ],
+        "tiktok": [
+          {
+            "status": "not_found_in_buffer",
+            "prior_owner_skip": false
+          }
+        ]
+      }
     }
   ],
   "timezone": "America/Chicago",
@@ -3222,15 +3246,15 @@
         "source_updated_at": "2027-01-01T22:52:05.507Z"
       },
       "instagram": {
-        "views": 395.0,
+        "views": 273.0,
         "reactions": 3.0,
-        "reported_posts": 3,
+        "reported_posts": 2,
         "source_updated_at": "2027-01-01T05:04:37.825Z"
       },
       "tiktok": {
         "views": 110.0,
         "reactions": 4.0,
-        "reported_posts": 2,
+        "reported_posts": 3,
         "source_updated_at": "2026-12-29T04:02:40.672Z"
       }
     },
