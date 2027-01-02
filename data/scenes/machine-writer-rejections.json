@@ -834,5 +834,11 @@
     "reason": "No acceptable machine after 5 tries. Last problem: Picture check failed; nothing was rendered: beat 2 at 14.1s: machine fills only 5% of the stage; zoom in; beat 2 at 16.8s: machine fills only 5% of the stage; zoom in; beat 3 at 20.1s: machine fills only 5% of the stage; zoom in; beat 3 at 22.8s: machine fills only 5% of the stage; zoom in",
     "prompt_version": "foundry-v4",
     "at": "2027-01-01T13:00:56+00:00"
+  },
+  {
+    "idea": "adjustable wrench worm",
+    "reason": "No acceptable machine after 5 tries. Last problem: Picture check failed; nothing was rendered: beat 2 at 14.1s: flat shading (3 tones); parts look like plain boxes; beat 2 at 16.8s: flat shading (2 tones); parts look like plain boxes; beat 3 at 20.1s: flat shading (3 tones); parts look like plain boxes; beat 3 at 22.8s: flat shading (3 tones); parts",
+    "prompt_version": "foundry-v4",
+    "at": "2027-01-02T09:13:19+00:00"
   }
 ]
